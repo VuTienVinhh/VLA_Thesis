@@ -1,0 +1,16 @@
+{
+  "original": {
+    "calibrate_floor.py": "c0891f7970d41e9b82d7ce264da34ccb01846e94c0b06a8b01a5c978c37a3f13",
+    "chair_vision.py": "2fa967fc476904e854f4798dcb1dffa1fc9e9bf299bdcddb840e9901b21320a5",
+    "floor_camera.py": "830296720bb18eafe39872b6d73843d027fb77ccb2370707bea20737f5e009dc",
+    "floor_objects.py": "20949eba6bd5c74c3cce8080da0ef0e02ac0696493dfd9a64f4dc26e80c11a40",
+    "goal_memory.py": "28ac0d88a3227f412a40b8247c0000bd1f3c63dcaf6a10ed5bac6e78343c339f",
+    "jug_vision.py": "7c1509497016de47a24db76799f9528ef74725b8dbc796b94d3f46d9bc7d5882",
+    "motion_policy.py": "06e5e264be8adc62e829f405b48c691448fbd8e14d0575aea587cdbc526a2c45",
+    "obstacle_pass.py": "52921c8d751b67673a6a38072f54f106749a37d3a49596ad3ce16c1e96b62f67",
+    "passage_geometry.py": "9125592efbd2bd667457479a113c10a09e8a53b361db0b3c76f08a41bd53ec20",
+    "target_history.py": "92b105a5b3383cd93808420bd05b3719adbce8a3ba838c945655c9b6bcba54c3",
+    "velocity_stream.py": "50923704525c912bbe7cd13bdff65e721cdf7e5cf5ecc7aa2b7c3bcf9bca0208"
+  },
+  "patched": "a38ab492039bc6f9e48a9cc410f86dc65dc70dc57b5cba6cadfa85e7fa3ffb29"
+}

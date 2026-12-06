@@ -1,0 +1,19 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=700.1781000290066,age_s=0.7349999999860302,pass=True
+AI_READY_CHECK_OK
+VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_VELOCITY_STREAM_V1\vla_web_oneclick\pc\logs\velocity_20261128_060850_783403.jsonl
+PI: READY,VLA_VELOCITY_V1
+PI: HUB_BUILD,R7_REAR_PIVOT_PWM
+PI: STREAM_READY
+PHASE,VELOCITY_STREAM
+STREAM_PLAN,frame=7524,yaw_deg=-15.0,predict_ms=715.2713000541553
+PI: WHEEL_ASSIST,RR,38,101,2
+PI: WHEEL_RECOVERY,RR,34,11.6
+FINISHED,PLAN_EXPIRED
+STARTER_ENDED. Camera/web that were already open remain open.

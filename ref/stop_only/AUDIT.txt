@@ -1,0 +1,18 @@
+R22 STOP-ONLY — evidence and limits
+Original source: VLA_R22_LIGHTNAV_NE_HAI_VAT.zip, 11 PC modules. Only pc/velocity_stream.py changes. Original motion_policy.py:275-300 blocks STOP on route stage/votes/rejoin/scene_threat and requires two matching STOPs. Original velocity_stream.py:399-412 grants bypass_permission/look_permission and :472-486 can generate motion from a STOP. :425-446 allows a subsequent non-STOP plan to resume after a rejected STOP. The actual earlier conversational request that introduced these conditions is not proven by the source.
+
+Input: VLA_DEBUG_20261205_235114_68a121.zip / pc_logs/velocity_20261205_165041_199679.jsonl
+build R22_LIGHTNAV_PASS; Hub R17_DIRECTIONAL_EXIT
+frame 1201, visible=true, apos=1299, opos=316; stop_check accepted=false WAIT_SECOND_TARGET_STOP, supports=[]; later nonzero packets 102 [23,0,0] and 103 [45,0,0] FOLLOW. End CLOSE_OBSTACLE_NO_CLEAR_EXIT, stop_confirmed=true.
+
+Input: VLA_DEBUG_20261205_235222_7a896d.zip / pc_logs/velocity_20261205_165150_121179.jsonl
+build R22_LIGHTNAV_PASS; Hub R17_DIRECTIONAL_EXIT
+frame 1862, visible=true, apos=1299, opos=312; rejected WAIT_SECOND_TARGET_STOP, supports=[]; 32 later nonzero velocity records.
+frame 1899, visible=true, apos=1299, opos=265; rejected OBSTACLE_OR_TARGET_UNVERIFIED, bypass_only=true; 5 later nonzero velocity records (overlap with prior count).
+frame 1908, visible=true, apos=1299, opos=219; rejected OBSTACLE_OR_TARGET_UNVERIFIED, bypass_only=false; 3 later nonzero velocity records (overlap).
+End PASSAGE_NOT_VERIFIED, stop_confirmed=true (shutdown only, not arrival).
+All four exact JPEG frames are present; the chair is visible in them. No measured physical gap is supplied. The first STOP in each recording would be terminal under the new model-based rule, provided its original model_result validation passed. These records were originally emitted only after that validation. Counts above are by file record order, not capture time.
+
+NEW CONTRACT: An accepted fresh task-matched model STOP with visible=True and valid Opos (1..1296) immediately sends ZERO, clears active plan/goal and returns AI_STOP. Existing start_stream sends STOP and only prints FINISHED after STOPPED,QUIT. Ambiguous STOP also immediately sends ZERO and cannot authorize bypass or search; only a valid non-STOP from a frame received after hold time can resume. Existing blocked timeout and feedback safety retained. No distance/arrival confidence estimator added. A premature false-positive model STOP with visible target can still finish too early: this is a deliberate trade-off to follow LightNav as requested, not independent metric proof of arrival. Physical distance and actual stopped wheels require real test.
+
+TEST: 13 synthetic ControlLoop / parser / shutdown tests passed, including mock Hub stop acknowledgement and its absence. These are not real motor tests or closed-loop replay. Installer/rollback tested on an offline clone with 11 original modules plus dependency velocity_geometry.py and synthetic geometry fixture. Actual Windows and real robot PENDING. No new obstacle avoidance, model, prompt, calibration, firmware or motion gains changes.

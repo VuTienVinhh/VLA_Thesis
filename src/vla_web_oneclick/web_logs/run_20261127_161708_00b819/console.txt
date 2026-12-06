@@ -1,0 +1,20 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=4,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=656.8074999377131,age_s=0.875,pass=True
+AI_READY_CHECK_OK
+VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_VELOCITY_STREAM_V1\vla_web_oneclick\pc\logs\velocity_20261127_091710_778482.jsonl
+PI: READY,VLA_VELOCITY_V1
+PI: STREAM_READY
+PHASE,VELOCITY_STREAM
+STREAM_PLAN,frame=143948,yaw_deg=-10.1,predict_ms=678.929099929519
+STREAM_PLAN,frame=143955,yaw_deg=-10.1,predict_ms=734.1934000141919
+STREAM_PLAN,frame=143963,yaw_deg=0.0,predict_ms=691.5186999831349
+PI: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_FR
+VELOCITY_PI_EXIT,1
+STARTER_ENDED. Camera/web that were already open remain open.
+ERROR: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_FR

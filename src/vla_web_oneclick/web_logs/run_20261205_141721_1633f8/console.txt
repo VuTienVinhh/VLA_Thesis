@@ -1,0 +1,27 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=696.4306000154465,age_s=0.9219999999913853,pass=True
+AI_READY_CHECK_OK
+VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_VELOCITY_STREAM_V1\vla_web_oneclick\pc\logs\velocity_20261205_071723_491825.jsonl
+PI: READY,VLA_VELOCITY_V1
+PI: HUB_BUILD,R17_DIRECTIONAL_EXIT
+PI: STREAM_READY
+PHASE,VELOCITY_STREAM
+R22D_TURN_AND_STOP,waypoint=0
+PHASE,Xe đang chờ dự đoán mới
+MOTION_MODE,WAIT,frame=None
+STREAM_PLAN,frame=48397,yaw_deg=-17.9,predict_ms=822.6494000118691
+PHASE,Camera chưa thấy hết vùng thân xe cần quét khi xoay
+MOTION_MODE,TURN_VIEW_UNKNOWN,frame=48397
+STREAM_PLAN,frame=48406,yaw_deg=-17.9,predict_ms=843.745400023181
+STREAM_PLAN,frame=48415,yaw_deg=-17.9,predict_ms=824.5709000038914
+STREAM_PLAN,frame=48424,yaw_deg=-18.2,predict_ms=824.7414999932516
+STREAM_PLAN,frame=48433,yaw_deg=-18.2,predict_ms=820.7687999820337
+STREAM_PLAN,frame=48442,yaw_deg=-17.9,predict_ms=809.0362000220921
+STREAM_PLAN,frame=48450,yaw_deg=0.0,predict_ms=819.4876999768894
+STARTER_ENDED. Camera/web that were already open remain open.

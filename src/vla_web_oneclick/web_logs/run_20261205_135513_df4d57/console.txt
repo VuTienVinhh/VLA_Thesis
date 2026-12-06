@@ -1,0 +1,50 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=700.7472999976017,age_s=0.9689999999827705,pass=True
+AI_READY_CHECK_OK
+VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_VELOCITY_STREAM_V1\vla_web_oneclick\pc\logs\velocity_20261205_065515_967721.jsonl
+PI: READY,VLA_VELOCITY_V1
+PI: HUB_BUILD,R17_DIRECTIONAL_EXIT
+PI: STREAM_READY
+PHASE,VELOCITY_STREAM
+R22C_PROMPT_GOAL_SMOOTH,waypoint=0
+PHASE,Xe đang chờ dự đoán mới
+MOTION_MODE,WAIT,frame=None
+STREAM_PLAN,frame=35187,yaw_deg=18.6,predict_ms=806.9961000001058
+PHASE,Đang kiểm tra vùng quét của bước LightNav vừa đề xuất
+MOTION_MODE,FOLLOW_CLEARANCE_WAIT,frame=35187
+STREAM_PLAN,frame=35196,yaw_deg=18.0,predict_ms=801.3280000013765
+STREAM_PLAN,frame=35204,yaw_deg=18.0,predict_ms=804.4642999884672
+STREAM_PLAN,frame=35213,yaw_deg=18.0,predict_ms=810.6897999823559
+STREAM_PLAN,frame=35222,yaw_deg=18.0,predict_ms=799.9364000279456
+PLAN_WAIT,frame=35222
+PHASE,Xe đang chờ dự đoán mới
+MOTION_MODE,WAIT,frame=35222
+STREAM_PLAN,frame=35231,yaw_deg=18.0,predict_ms=1027.4485999834724
+PLAN_RESUMED,frame=35231
+PHASE,Đang kiểm tra vùng quét của bước LightNav vừa đề xuất
+MOTION_MODE,FOLLOW_CLEARANCE_WAIT,frame=35231
+PLAN_WAIT,frame=35231
+PHASE,Xe đang chờ dự đoán mới
+MOTION_MODE,WAIT,frame=35231
+STREAM_PLAN,frame=35242,yaw_deg=18.0,predict_ms=810.7221999962348
+PLAN_RESUMED,frame=35242
+PHASE,Đang kiểm tra vùng quét của bước LightNav vừa đề xuất
+MOTION_MODE,FOLLOW_CLEARANCE_WAIT,frame=35242
+STREAM_PLAN,frame=35251,yaw_deg=18.6,predict_ms=814.4114000024274
+STREAM_PLAN,frame=35260,yaw_deg=18.0,predict_ms=840.4260999814142
+STREAM_PLAN,frame=35269,yaw_deg=18.6,predict_ms=824.041700019734
+STREAM_PLAN,frame=35277,yaw_deg=18.0,predict_ms=823.996499995701
+STREAM_PLAN,frame=35286,yaw_deg=18.0,predict_ms=820.5681999970693
+STREAM_PLAN,frame=35295,yaw_deg=18.0,predict_ms=836.3409000157844
+STREAM_PLAN,frame=35304,yaw_deg=18.0,predict_ms=828.8875000143889
+STREAM_PLAN,frame=35313,yaw_deg=18.0,predict_ms=820.8757000102196
+STREAM_PLAN,frame=35322,yaw_deg=18.0,predict_ms=805.9566000010818
+CLEARANCE_END,mode=FOLLOW_CLEARANCE_WAIT,step=FOLLOW_SIDE_UNOBSERVED,turn=TURN_SIDE_UNOBSERVED,target=PROMPT_SURFACE_LOST
+STARTER_ENDED. Camera/web that were already open remain open.
+ERROR: PASSAGE_NOT_VERIFIED · Xe đã dừng vì chưa xác nhận được lối cho cả thân xe.

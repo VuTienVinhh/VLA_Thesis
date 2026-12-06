@@ -1,0 +1,2 @@
+ssh: connect to host 192.168.1.45 port 22: Connection timed out
+ERROR: Command '['ssh', '-T', '-i', 'C:\\Users\\TAN VUONG\\.ssh\\vla_robot_ed25519', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=5', '-o', 'ServerAliveInterval=5', '-o', 'ServerAliveCountMax=2', 'admin123@192.168.1.45', 'python3 -c "print(\'SSH_OK\')"']' returned non-zero exit status 255.

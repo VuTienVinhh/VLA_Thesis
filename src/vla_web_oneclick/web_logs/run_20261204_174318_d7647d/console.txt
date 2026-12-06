@@ -1,0 +1,49 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=670.9523000172339,age_s=0.875,pass=True
+AI_READY_CHECK_OK
+VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_VELOCITY_STREAM_V1\vla_web_oneclick\pc\logs\velocity_20261204_104321_038836.jsonl
+PI: READY,VLA_VELOCITY_V1
+PI: HUB_BUILD,R17_DIRECTIONAL_EXIT
+PI: STREAM_READY
+PHASE,VELOCITY_STREAM
+R22_LIGHTNAV_PASS,waypoint=0
+PHASE,Xe đang chờ dự đoán mới
+MOTION_MODE,WAIT,frame=None
+STREAM_PLAN,frame=43849,yaw_deg=17.3,predict_ms=739.8918000108097
+PHASE,Đang xoay tìm mục tiêu
+MOTION_MODE,SEARCH_TURN,frame=43849
+PI: WHEEL_DRIVE,16,FL:-4.2/0.0/-6,FR:4.2/0.0/6,RL:-4.2/0.0/-6,RR:4.2/0.0/6
+PI: WHEEL_ASSIST,FL,-34,100,0
+PI: WHEEL_ASSIST,FR,34,100,0
+PI: WHEEL_ASSIST,RL,-34,100,-1
+PI: WHEEL_ASSIST,RR,34,100,0
+PI: WHEEL_LAG_LIMIT,FL/FR/RL
+PI: WHEEL_RECOVERY,RR,25,5.6
+PI: WHEEL_RECOVERY,FR,35,5.5
+PI: WHEEL_RECOVERY,RL,-34,-8.5
+PI: WHEEL_LAG_LIMIT,CLEAR
+PI: WHEEL_RECOVERY,FL,-7,-23.7
+PI: WHEEL_DRIVE,21,FL:-18.9/-9.7/-14,FR:18.9/10.8/18,RL:-18.9/-16.7/-25,RR:18.9/17.1/25
+PHASE,Kiểm tra vật cản trước bánh
+MOTION_MODE,BYPASS_CHECK,frame=43849
+PHASE,Đang tìm lối đủ rộng bên vật cản
+MOTION_MODE,NO_SIDE_CLEAR,frame=43849
+STREAM_PLAN,frame=43857,yaw_deg=17.3,predict_ms=750.4541999951471
+STREAM_PLAN,frame=43865,yaw_deg=14.0,predict_ms=709.0033999993466
+STREAM_PLAN,frame=43873,yaw_deg=17.9,predict_ms=712.6638000190724
+STREAM_PLAN,frame=43880,yaw_deg=17.3,predict_ms=710.1081000000704
+STREAM_PLAN,frame=43888,yaw_deg=17.9,predict_ms=710.4227000090759
+STREAM_PLAN,frame=43896,yaw_deg=17.3,predict_ms=724.7109000163618
+STREAM_PLAN,frame=43904,yaw_deg=17.9,predict_ms=732.6757999835536
+STREAM_PLAN,frame=43912,yaw_deg=17.3,predict_ms=692.0222000044305
+STREAM_PLAN,frame=43919,yaw_deg=17.9,predict_ms=719.4198000070173
+STREAM_PLAN,frame=43927,yaw_deg=17.3,predict_ms=720.3763999859802
+STREAM_PLAN,frame=43935,yaw_deg=17.9,predict_ms=709.1638999991119
+STARTER_ENDED. Camera/web that were already open remain open.
+ERROR: PASSAGE_NOT_VERIFIED · Xe đã dừng vì chưa xác nhận được lối cho cả thân xe.

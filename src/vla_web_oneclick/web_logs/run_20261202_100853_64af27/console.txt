@@ -1,0 +1,30 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=723.5982000056538,age_s=4.8439999999973224,pass=False
+AI_RESULT,predict_ms=723.9210000043386,age_s=0.9529999999940628,pass=True
+AI_READY_CHECK_OK
+VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_VELOCITY_STREAM_V1\vla_web_oneclick\pc\logs\velocity_20261202_030902_802332.jsonl
+PI: Traceback (most recent call last):
+PI: File "/home/admin123/mecanum_robot/tests/motion_pi_velocity_v1.py", line 128, in <module>
+PI: main()
+PI: ~~~~^^
+PI: File "/home/admin123/mecanum_robot/tests/motion_pi_velocity_v1.py", line 107, in main
+PI: start_hub(port)
+PI: ~~~~~~~~~^^^^^^
+PI: File "/home/admin123/mecanum_robot/tests/motion_pi_velocity_v1.py", line 25, in start_hub
+PI: read_until(port, b"raw REPL; CTRL-B to exit\r\n>")
+PI: ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PI: File "/home/admin123/mecanum_robot/tests/motion_pi_long_v1.py", line 40, in read_until
+PI: raise RuntimeError("Serial handshake timed out waiting for {!r}; received {!r}".format(
+PI: suffix, bytes(response[-512:])))
+PI: RuntimeError: Serial handshake timed out waiting for b'raw REPL; CTRL-B to exit\r\n>'; received b'No config file found\r\nFirmware version: 2.2\r\nREADY,ORC,MOTOR_PULSE_SAFE_V1\r\nINFO,MAX_POWER_30,MAX_DURATION_800MS\r\nINFO,OUTPUTS_ZERO\r\n'
+PI: BRIDGE_EOF
+VELOCITY_PI_EXIT,1
+VELOCITY_STOP_UNCONFIRMED
+STARTER_ENDED. Camera/web that were already open remain open.
+ERROR: BRIDGE_EOF

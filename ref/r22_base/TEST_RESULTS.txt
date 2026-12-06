@@ -1,0 +1,24 @@
+PASS preview nonmutating
+PASS failed-probe transaction rollback
+PC_CHECK R22_LIGHTNAV_PASS R17_DIRECTIONAL_EXIT
+CURRENT_BUILD R22_FINISH_PRIORITY
+ORIGINAL_ZIP_SHA256 4a88bcc352594a6d9f732716bacc4e8b33bc39d38fcedb09b1e9ca016b86fb1b
+RESTORE 11 original modules
+ARCHIVE /tmp/tmpdmui14_n/Downloads/VLA_R22_FINISH_PRIORITY(2).zip
+ARCHIVE /tmp/tmpdmui14_n/Downloads/VLA_VELOCITY_STREAM_V1/vla_web_oneclick/backup_truoc_r22_finish_priority_test
+ARCHIVE /tmp/tmpdmui14_n/Downloads/VLA_VELOCITY_STREAM_V1/vla_web_oneclick/floor_grid_r22b.json
+ARCHIVE /tmp/tmpdmui14_n/Downloads/VLA_VELOCITY_STREAM_V1/vla_web_oneclick/pc/arrival_check.py
+ARCHIVE /tmp/tmpdmui14_n/Downloads/VLA_VELOCITY_STREAM_V1/vla_web_oneclick/pc/arrival_monitor.py
+ARCHIVE /tmp/tmpdmui14_n/Downloads/VLA_VELOCITY_STREAM_V1/vla_web_oneclick/pc/corridor_calibration.py
+ARCHIVE /tmp/tmpdmui14_n/Downloads/VLA_VELOCITY_STREAM_V1/vla_web_oneclick/pc/floor_grid.py
+ARCHIVE /tmp/tmpdmui14_n/Downloads/VLA_VELOCITY_STREAM_V1/vla_web_oneclick/pc/local_corridor.py
+ARCHIVE /tmp/tmpdmui14_n/Downloads/VLA_VELOCITY_STREAM_V1/vla_web_oneclick/pc/navigation_guard.py
+ARCHIVE_COUNT 9
+PC_BACKUP /tmp/tmpdmui14_n/Archive/before_R22_20261205_124431_746688
+R22_EXACT_RESTORED
+11/11 original PC modules verified; known later files archived, not deleted.
+Preserved geometry, R21 calibration, LightNav model and Pi/Hub firmware; no motor started.
+PENDING_REAL_ROBOT_TEST
+
+PASS original module bytes, known extras archived, config/log preserved, original download preserved
+PASS second apply

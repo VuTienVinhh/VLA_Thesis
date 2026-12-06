@@ -1,0 +1,43 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=730.0627999939024,age_s=0.9219999999913853,pass=True
+AI_READY_CHECK_OK
+VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_VELOCITY_STREAM_V1\vla_web_oneclick\pc\logs\velocity_20261205_071838_493581.jsonl
+PI: READY,VLA_VELOCITY_V1
+PI: HUB_BUILD,R17_DIRECTIONAL_EXIT
+PI: STREAM_READY
+PHASE,VELOCITY_STREAM
+R22D_TURN_AND_STOP,waypoint=0
+PHASE,Xe đang chờ dự đoán mới
+MOTION_MODE,WAIT,frame=None
+STREAM_PLAN,frame=49149,yaw_deg=11.3,predict_ms=872.2392000199761
+PHASE,Camera chưa thấy hết vùng thân xe cần quét khi xoay
+MOTION_MODE,TURN_VIEW_UNKNOWN,frame=49149
+STREAM_PLAN,frame=49158,yaw_deg=11.3,predict_ms=865.9270000061952
+STREAM_PLAN,frame=49168,yaw_deg=11.3,predict_ms=873.5898000013549
+STREAM_PLAN,frame=49177,yaw_deg=11.3,predict_ms=845.5577999993693
+STREAM_PLAN,frame=49186,yaw_deg=1.4,predict_ms=864.8337000049651
+STREAM_PLAN,frame=49195,yaw_deg=11.3,predict_ms=861.7726999800652
+PLAN_WAIT,frame=49195
+PHASE,Xe đang chờ dự đoán mới
+MOTION_MODE,WAIT,frame=49195
+STREAM_PLAN,frame=49205,yaw_deg=1.4,predict_ms=891.6215000208467
+PLAN_RESUMED,frame=49205
+PHASE,Camera chưa thấy hết vùng thân xe cần quét khi xoay
+MOTION_MODE,TURN_VIEW_UNKNOWN,frame=49205
+STREAM_PLAN,frame=49214,yaw_deg=11.2,predict_ms=887.3459000024013
+PLAN_WAIT,frame=49214
+PHASE,Xe đang chờ dự đoán mới
+MOTION_MODE,WAIT,frame=49214
+STREAM_PLAN,frame=49224,yaw_deg=5.6,predict_ms=875.4179000097793
+PLAN_RESUMED,frame=49224
+PHASE,Camera chưa thấy hết vùng thân xe cần quét khi xoay
+MOTION_MODE,TURN_VIEW_UNKNOWN,frame=49224
+CLEARANCE_END,mode=TURN_VIEW_UNKNOWN,step=CLEAR_SHORT_FOOTPRINT,turn=TURN_SIDE_UNOBSERVED,target=NO_RECENT_PROMPT_MATCH
+STARTER_ENDED. Camera/web that were already open remain open.
+ERROR: TURN_SIDE_UNOBSERVED · Camera chưa quan sát được vùng bên hông hoặc sau xe cần dùng để xoay.

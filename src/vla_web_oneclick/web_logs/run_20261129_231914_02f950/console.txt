@@ -1,0 +1,42 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=645.0890000000982,age_s=0.75,pass=True
+AI_READY_CHECK_OK
+VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_VELOCITY_STREAM_V1\vla_web_oneclick\pc\logs\velocity_20261129_161916_540703.jsonl
+PI: READY,VLA_VELOCITY_V1
+PI: HUB_BUILD,R9_FRONT_PIVOT_START_ASSIST
+PI: STREAM_READY
+PHASE,VELOCITY_STREAM
+STREAM_PLAN,frame=863,yaw_deg=0.0,predict_ms=688.9415000000554
+STREAM_PLAN,frame=871,yaw_deg=0.0,predict_ms=714.705899999899
+STREAM_PLAN,frame=879,yaw_deg=0.0,predict_ms=699.7976000002382
+STREAM_PLAN,frame=887,yaw_deg=0.0,predict_ms=644.1571999998814
+STREAM_PLAN,frame=894,yaw_deg=0.0,predict_ms=707.9592000000048
+STREAM_PLAN,frame=902,yaw_deg=0.0,predict_ms=703.6330000000817
+STREAM_PLAN,frame=910,yaw_deg=0.0,predict_ms=723.8110000002962
+STREAM_PLAN,frame=918,yaw_deg=0.0,predict_ms=705.4292000002533
+STREAM_PLAN,frame=926,yaw_deg=0.0,predict_ms=704.1938000002119
+STREAM_PLAN,frame=934,yaw_deg=0.0,predict_ms=707.5583999999253
+STREAM_PLAN,frame=941,yaw_deg=0.0,predict_ms=696.6400999999678
+STREAM_PLAN,frame=949,yaw_deg=0.0,predict_ms=698.1562000000849
+STREAM_PLAN,frame=957,yaw_deg=0.0,predict_ms=719.5607000003292
+STREAM_PLAN,frame=964,yaw_deg=0.0,predict_ms=694.5280999998431
+STREAM_PLAN,frame=972,yaw_deg=0.0,predict_ms=664.6430000000692
+STREAM_PLAN,frame=980,yaw_deg=0.0,predict_ms=677.1075000001474
+STREAM_PLAN,frame=987,yaw_deg=0.0,predict_ms=710.3808000001663
+STREAM_PLAN,frame=995,yaw_deg=0.0,predict_ms=726.0449999998855
+STREAM_PLAN,frame=1003,yaw_deg=0.0,predict_ms=710.3022999999666
+STREAM_PLAN,frame=1011,yaw_deg=-0.0,predict_ms=717.3929999999018
+STREAM_PLAN,frame=1019,yaw_deg=0.0,predict_ms=707.2573000000375
+STREAM_PLAN,frame=1027,yaw_deg=0.0,predict_ms=715.432100000271
+STREAM_PLAN,frame=1035,yaw_deg=-0.0,predict_ms=711.8392999996104
+STREAM_PLAN,frame=1043,yaw_deg=-0.0,predict_ms=720.0057000000015
+STREAM_PLAN,frame=1052,yaw_deg=-0.0,predict_ms=706.8444999999883
+STREAM_PLAN,frame=1059,yaw_deg=-0.0,predict_ms=713.2373999997981
+FINISHED,AI_STOP_UNVERIFIED
+STARTER_ENDED. Camera/web that were already open remain open.

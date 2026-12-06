@@ -1,0 +1,34 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=683.5588999965694,age_s=0.7969999999913853,pass=True
+AI_READY_CHECK_OK
+VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_VELOCITY_STREAM_V1\vla_web_oneclick\pc\logs\velocity_20261204_094619_248599.jsonl
+PI: READY,VLA_VELOCITY_V1
+PI: HUB_BUILD,R17_DIRECTIONAL_EXIT
+PI: STREAM_READY
+PHASE,VELOCITY_STREAM
+R22_LIGHTNAV_PASS,waypoint=0
+PHASE,Xe đang chờ dự đoán mới
+MOTION_MODE,WAIT,frame=None
+STREAM_PLAN,frame=9783,yaw_deg=15.0,predict_ms=715.2319000160787
+PHASE,Kiểm tra vật cản trước bánh
+MOTION_MODE,BYPASS_CHECK,frame=9783
+PHASE,Đang tìm lối đủ rộng bên vật cản
+MOTION_MODE,NO_SIDE_CLEAR,frame=9783
+STREAM_PLAN,frame=9791,yaw_deg=0.0,predict_ms=716.1968000000343
+STREAM_PLAN,frame=9799,yaw_deg=0.0,predict_ms=721.1330000136513
+STREAM_PLAN,frame=9808,yaw_deg=0.0,predict_ms=725.8224000106566
+STREAM_PLAN,frame=9815,yaw_deg=18.6,predict_ms=726.8818000156898
+STREAM_PLAN,frame=9823,yaw_deg=17.4,predict_ms=717.3631000041496
+STREAM_PLAN,frame=9831,yaw_deg=17.4,predict_ms=727.7536999899894
+STREAM_PLAN,frame=9839,yaw_deg=11.4,predict_ms=732.8892999794334
+STREAM_PLAN,frame=9847,yaw_deg=17.4,predict_ms=727.1255999803543
+STREAM_PLAN,frame=9855,yaw_deg=17.4,predict_ms=727.4875000002794
+STREAM_PLAN,frame=9863,yaw_deg=17.4,predict_ms=733.1500000145752
+STARTER_ENDED. Camera/web that were already open remain open.
+ERROR: PASSAGE_NOT_VERIFIED · Xe đã dừng vì chưa xác nhận được lối cho cả thân xe.

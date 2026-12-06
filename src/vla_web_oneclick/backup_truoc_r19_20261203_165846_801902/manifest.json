@@ -1,0 +1,9 @@
+{
+  "jug_vision.py": "7c1509497016de47a24db76799f9528ef74725b8dbc796b94d3f46d9bc7d5882",
+  "chair_vision.py": "840132380874f798c31f300f58e7d57f5ec9551dec9da1481b938157621c0a42",
+  "obstacle_pass.py": "4bc4fcffec768a9b61b644babdfe17b9c692fb55d5d26237e5c433858df9e248",
+  "motion_policy.py": "0651d75d92c23589d65f30025bba437aa30ea942a71e67e412dccd6067976036",
+  "velocity_stream.py": "26f5c9804eeab846c33aa57b9df2bd797de4de86b217b8b30488f2627397905f",
+  "floor_objects.py": null,
+  "goal_memory.py": null
+}

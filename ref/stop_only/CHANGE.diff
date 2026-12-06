@@ -1,0 +1,190 @@
+--- R22_original/velocity_stream.py
++++ STOP_ONLY/velocity_stream.py
+@@ -12,10 +12,10 @@
+ from threading import Event, Thread
+ import time
+ 
+-from .chair_vision import VisionReader
++from .chair_vision import VisionReader, point
+ from .floor_camera import ground
+ from .motion_policy import CommandRamp, MotionPolicy, ZERO
+-from .obstacle_pass import footprint, threat
++from .obstacle_pass import footprint
+ from .velocity_geometry import Odometry, world_waypoint
+ 
+ PERIOD = .08
+@@ -30,11 +30,10 @@
+ ACK_HOLD_S = .34
+ LINK_LOST_S = 1.10
+ VISION_MAX_AGE = .45
+-STOP_VISION_WAIT = .45
+ STOPPED = ("STOPPED,", "HUB_STOP_UNCONFIRMED", "BRIDGE_EOF")
+ PROTOCOL = "VLA_VELOCITY_V1"
+ HUB_BUILD = "R17_DIRECTIONAL_EXIT"
+-PC_BUILD = "R22_LIGHTNAV_PASS"
++PC_BUILD = "R22_LIGHTNAV_STOP_ONLY"
+ DRIVE_MODES = ("GOAL_ALIGN", "GOAL_APPROACH", "FOLLOW", "SEARCH_TURN", "SEARCH_MODEL", "SEARCH_ADVANCE", "TARGET_CHECK",
+                "TERRAIN_EXIT", "PASS_LOOK_LEFT", "PASS_LOOK_RIGHT", "PASS_FORWARD", "PASS_ALONG",
+                "REACQUIRE", "TARGET_RECALL", "EXIT_LEFT", "EXIT_RIGHT", "SEARCH_ROLL", "PASS_CREEP", "PASS_BACKTRACK", "FOLLOW_ROLL", "PASS_LIGHTNAV", "PASS_RETRACE", "PASS_EXTEND")
+@@ -331,14 +330,10 @@
+         started_plan = False
+         waiting_for_plan = False
+         vision_lost_at = None
+-        pending_stop = None
+-        stop_seen_at = None
+         print("PHASE,VELOCITY_STREAM", flush=True)
+         print(PC_BUILD + ",waypoint=0", flush=True)
+         held_stop_at = None
+         held_stop_job = None
+-        bypass_permission = look_permission = None
+-        hold_reason = None
+         next_motion_sample = started
+         blocked_since = blocked_pose = None
+         while True:
+@@ -376,52 +371,27 @@
+                 if not number(clock) or not -.02 <= snapshot[0]-clock <= .25:
+                     raise RuntimeError("LIGHTNAV_CLOCK_MISMATCH")
+                 prediction = model_result(state)
+-                if (pending_stop is None and prediction and prediction["stop"]
+-                        and prediction["job"] != held_stop_job):
+-                    pending_stop = prediction
+-                    stop_seen_at = now
+-                    if bypass_permission is None:
+-                        next_tick = now
++                if prediction and prediction["stop"] and prediction["job"] != held_stop_job:
++                    # model_result already checks identity, freshness and frame metadata.
++                    # STOP must never grant permission for a local movement.
+                     self.event("model_stop", **prediction)
+-                if pending_stop is not None:
+-                    if self.vision is None:
+-                        raise RuntimeError("CAMERA_VISION_STALE")
+-                    self.request_vision(pending_stop)
+-                    checked = self.vision.examined
+-                    checked_job = checked and checked[0] == pending_stop["job"]
+-                    if checked_job or now-stop_seen_at > STOP_VISION_WAIT:
+-                        scene = checked[1] if checked_job else None
+-                        capture = self.odom.at(pending_stop['at'])
+-                        live_scene = live[2] if live_fresh else None
+-                        self.motion.current_pose = pose
+-                        accepted, hold_reason = self.motion.stop_evidence(
+-                            pending_stop, scene, live_scene, capture)
+-                        route = self.motion.pass_route
+-                        # Only the active obstacle maneuver may run from a STOP.
+-                        # Confirm the obstacle on a frame paired to this STOP;
+-                        # once past it, a new non-STOP model result is required.
+-                        same_obstacle = (scene and live_scene and route.matches_stop_frame(scene, capture, now)
+-                                         and (threat(scene, route.rails) or scene.target_on_obstacle
+-                                              or pending_stop['visible'] is False))
+-                        hidden_on_route = (scene and live_scene and pending_stop["visible"] is False
+-                                           and route.occluded_during_pass(capture))
+-                        close_occlusion = (route.stage == 'near_face' and scene and live_scene and
+-                                           live_scene.near_intrusion and pending_stop['visible'] is False)
+-                        bypass_permission = pending_stop if same_obstacle or hidden_on_route or close_occlusion else None
+-                        look_permission = (pending_stop if scene and live_scene and
+-                                           self.motion.can_look_after_stop(pending_stop, now) else None)
+-                        self.event("stop_check", look_only=bool(look_permission), frame=pending_stop["frame"], accepted=accepted,
+-                                   reason=hold_reason, bypass_only=bool(bypass_permission),
+-                                   live_frame=live[1] if live_fresh else None,
+-                                   supports=scene.supports if scene else None)
+-                        if accepted:
+-                            self.save_decision_view("goal_stop", live if live_fresh else None)
+-                            return "AI_STOP"
+-                        held_stop_at, held_stop_job = pending_stop["at"], pending_stop["job"]
+-                        pending_stop = None
+-                        self.plan = self.goal = None
+-                        self.latest_observation_at = held_stop_at
+-                        waiting_for_plan = False
++                    held_stop_at, held_stop_job = now, prediction["job"]
++                    self.latest_observation_at = now
++                    self.plan = self.goal = None
++                    waiting_for_plan = False
++                    self.reported_mode = "AI_STOP_CHECK"
++                    self.ramp.update(ZERO, now, False)
++                    self.send_velocity(ZERO, now, ZERO)
++                    next_tick = now + PERIOD
++                    accepted = prediction["visible"] is True and point(prediction["opos"]) is not None
++                    self.event("stop_check", frame=prediction["frame"], accepted=accepted,
++                               reason="MODEL_TARGET_STOP" if accepted else "MODEL_STOP_TARGET_UNVERIFIED",
++                               bypass_only=False, look_only=False)
++                    if accepted:
++                        self.save_decision_view("goal_stop", live if live_fresh else None)
++                        return "AI_STOP"
++                    # Ambiguous STOP is a safety hold, not FINISH. Only a fresh
++                    # non-STOP captured after the hold may resume navigation.
+                 elif prediction and not prediction["stop"] and (self.latest_observation_at is None
+                                      or prediction["at"] > self.latest_observation_at):
+                     capture_pose = self.odom.at(prediction["at"])
+@@ -437,8 +407,7 @@
+                             pose = self.odom.history[-1][1]
+                             resumed = self.accept_plan(prediction, capture_pose, pose, scene, now)
+                             if resumed:
+-                                held_stop_at = bypass_permission = look_permission = None
+-                                hold_reason = None
++                                held_stop_at = None
+                             started_plan = started_plan or resumed
+                             if waiting_for_plan and resumed:
+                                 waiting_for_plan = False
+@@ -446,7 +415,7 @@
+                                 print("PLAN_RESUMED,frame={}".format(prediction["frame"]), flush=True)
+ 
+             age = now - self.plan["at"] if self.plan else 0
+-            if self.plan and pending_stop is None:
++            if self.plan:
+                 if age >= MAX_PLAN_AGE + PLAN_REFRESH_GRACE:
+                     return "PLAN_EXPIRED"
+                 if age > MOTION_PLAN_MAX_AGE and not waiting_for_plan:
+@@ -454,7 +423,7 @@
+                     next_tick = now
+                     self.event("plan_wait", frame=self.plan["frame"], job=self.plan["job"], age_s=age)
+                     print("PLAN_WAIT,frame={}".format(self.plan["frame"]), flush=True)
+-            if not self.plan and held_stop_at is None and pending_stop is None and now-started > 4:
++            if not self.plan and held_stop_at is None and now-started > 4:
+                 return "NO_CHECKED_CAMERA_WAYPOINT" if self.vision else "NO_FRESH_WAYPOINT"
+             if now >= next_tick:
+                 next_tick = now+PERIOD
+@@ -463,30 +432,11 @@
+                     mode = "HUB_FEEDBACK_WAIT"
+                 elif self.terrain_zero_seq is not None and self.ack < self.terrain_zero_seq:
+                     mode = "TERRAIN_ARM"
++                elif held_stop_at is not None:
++                    mode = "STOP_UNVERIFIED"
+                 elif self.view_after is not None and not (
+-                        (self.plan and self.plan["at"] >= self.view_after) or
+-                        (bypass_permission and bypass_permission["at"] >= self.view_after)):
++                        self.plan and self.plan["at"] >= self.view_after):
+                     mode = "WAIT_NEW_VIEW"
+-                elif pending_stop is not None and pending_stop['visible'] is True:
+-                    mode = "AI_STOP_CHECK"
+-                elif bypass_permission and self.motion.pass_route.stage and live_fresh and (
+-                        now-bypass_permission['at'] <= MAX_PLAN_AGE):
+-                    self.view_after = None
+-                    if self.motion.terrain:
+-                        axes, mode, _ = self.motion.terrain_output(live[2], pose)
+-                    else:
+-                        local = self.motion.route_output(pose, now, live[2])
+-                        if local:
+-                            axes, mode = local
+-                elif (look_permission and live_fresh and now-look_permission['at'] <= MAX_PLAN_AGE
+-                      and self.motion.can_look_after_stop(look_permission, now)):
+-                    # A fresh negative target observation can authorise looking
+-                    # back after a verified pass, never translating on a STOP.
+-                    look = self.motion.reacquire(look_permission, pose, now, live[2], look_only=True)
+-                    axes, mode = look or (ZERO, "STOP_UNVERIFIED")
+-                elif pending_stop is not None or held_stop_at is not None:
+-                    mode = ("AI_STOP_CHECK" if pending_stop or hold_reason == "WAIT_SECOND_TARGET_STOP"
+-                            else "STOP_UNVERIFIED")
+                 elif self.goal and not waiting_for_plan:
+                     if not live_fresh:
+                         vision_lost_at = now if vision_lost_at is None else vision_lost_at
+@@ -503,11 +453,6 @@
+                         remaining = min(1., max(0., (MOTION_PLAN_MAX_AGE - age) / PLAN_SLOWDOWN_S))
+                         if remaining < 1:
+                             axes = tuple(round(value * remaining) for value in axes)
+-                if (mode in ("AI_STOP_CHECK","STOP_UNVERIFIED") and not link_held
+-                        and not self.motion.terrain and live_fresh):
+-                    terminal=self.motion.goal_history.terminal(live[2],self.motion.pass_route,pose,now,allow_drive=False)
+-                    if terminal and terminal[2]:
+-                        return self.finish_range(terminal[2],live,now)
+                 # R19 could switch straight from a loaded forward arc to
+                 # opposite wheel torque in a pivot. Neutralize for two Hub
+                 # sample periods before that specific reversal.

@@ -1,0 +1,38 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=712.310399976559,age_s=0.8910000000032596,pass=True
+AI_READY_CHECK_OK
+VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_VELOCITY_STREAM_V1\vla_web_oneclick\pc\logs\velocity_20261205_164150_840573.jsonl
+PI: Traceback (most recent call last):
+PI: File "/home/admin123/mecanum_robot/tests/motion_pi_velocity_v1.py", line 128, in <module>
+PI: main()
+PI: ~~~~^^
+PI: File "/home/admin123/mecanum_robot/tests/motion_pi_velocity_v1.py", line 107, in main
+PI: start_hub(port)
+PI: ~~~~~~~~~^^^^^^
+PI: File "/home/admin123/mecanum_robot/tests/motion_pi_velocity_v1.py", line 28, in start_hub
+PI: await_line(port, "READY," + VERSION, seconds=5)
+PI: ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PI: File "/home/admin123/mecanum_robot/tests/motion_pi_long_v1.py", line 60, in await_line
+PI: raw_exit_error(port, expected)
+PI: ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+PI: File "/home/admin123/mecanum_robot/tests/motion_pi_long_v1.py", line 47, in raw_exit_error
+PI: raise RuntimeError("Hub program exited before " + expected + ": " + detail)
+PI: RuntimeError: Hub program exited before READY,VLA_VELOCITY_V1: Traceback (most recent call last):
+PI: File "<stdin>", line 1, in <module>
+PI: File "<string>", line 404, in <module>
+PI: File "<string>", line 398, in main
+PI: File "motion_forward_r040.py", line 210, in main
+PI: File "mdv2.py", line 72, in __init__
+PI: RuntimeError: Motor driver not found. Expected: 84, scanned: 0
+PI: 
+PI: BRIDGE_EOF
+VELOCITY_PI_EXIT,1
+VELOCITY_STOP_UNCONFIRMED
+STARTER_ENDED. Camera/web that were already open remain open.
+ERROR: BRIDGE_EOF

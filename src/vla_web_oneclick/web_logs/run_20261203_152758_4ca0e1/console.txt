@@ -1,0 +1,55 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=382.31119999545626,age_s=0.48399999999674037,pass=True
+AI_READY_CHECK_OK
+VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_VELOCITY_STREAM_V1\vla_web_oneclick\pc\logs\velocity_20261203_082759_730515.jsonl
+PI: READY,VLA_VELOCITY_V1
+PI: HUB_BUILD,R17_DIRECTIONAL_EXIT
+PI: STREAM_READY
+PHASE,VELOCITY_STREAM
+R17_JUG_CLEARANCE,waypoint=0
+PHASE,Xe đang chờ dự đoán mới
+MOTION_MODE,WAIT,frame=None
+STREAM_PLAN,frame=4368,yaw_deg=17.4,predict_ms=420.77149999386165
+PHASE,Xe đang chờ: chưa thấy đủ sàn trống bên cạnh
+MOTION_MODE,NO_SIDE_CLEAR,frame=4368
+STREAM_PLAN,frame=4373,yaw_deg=17.4,predict_ms=444.0423999913037
+STREAM_PLAN,frame=4379,yaw_deg=17.4,predict_ms=455.2949000062654
+STREAM_PLAN,frame=4384,yaw_deg=17.4,predict_ms=456.7020000104094
+STREAM_PLAN,frame=4389,yaw_deg=17.4,predict_ms=445.2710999903502
+STREAM_PLAN,frame=4394,yaw_deg=17.4,predict_ms=436.9596000033198
+STREAM_PLAN,frame=4400,yaw_deg=17.4,predict_ms=448.64159999997355
+STREAM_PLAN,frame=4405,yaw_deg=17.4,predict_ms=455.08020000124816
+STREAM_PLAN,frame=4410,yaw_deg=17.4,predict_ms=458.55589999700896
+STREAM_PLAN,frame=4415,yaw_deg=17.4,predict_ms=445.79389999853447
+STREAM_PLAN,frame=4420,yaw_deg=17.4,predict_ms=470.5152999958955
+STREAM_PLAN,frame=4425,yaw_deg=17.4,predict_ms=445.17350000387523
+STREAM_PLAN,frame=4431,yaw_deg=17.4,predict_ms=441.76070000685286
+STREAM_PLAN,frame=4436,yaw_deg=17.4,predict_ms=457.9675999993924
+STREAM_PLAN,frame=4441,yaw_deg=17.4,predict_ms=448.2759999955306
+STREAM_PLAN,frame=4446,yaw_deg=17.4,predict_ms=441.8539999896893
+STREAM_PLAN,frame=4452,yaw_deg=17.4,predict_ms=440.4943999979878
+STREAM_PLAN,frame=4457,yaw_deg=17.4,predict_ms=440.3992000006838
+STREAM_PLAN,frame=4462,yaw_deg=17.4,predict_ms=451.8711999990046
+STREAM_PLAN,frame=4467,yaw_deg=17.4,predict_ms=449.16200000443496
+STREAM_PLAN,frame=4473,yaw_deg=17.4,predict_ms=437.71660000493284
+STREAM_PLAN,frame=4478,yaw_deg=17.4,predict_ms=449.3051000026753
+STREAM_PLAN,frame=4483,yaw_deg=17.4,predict_ms=450.42999999714084
+STREAM_PLAN,frame=4488,yaw_deg=17.4,predict_ms=449.63419999112375
+STREAM_PLAN,frame=4493,yaw_deg=17.4,predict_ms=446.1389999923995
+STREAM_PLAN,frame=4499,yaw_deg=17.4,predict_ms=451.06350000423845
+STREAM_PLAN,frame=4504,yaw_deg=17.4,predict_ms=451.30809998954646
+STREAM_PLAN,frame=4510,yaw_deg=17.4,predict_ms=445.9675999969477
+STREAM_PLAN,frame=4515,yaw_deg=17.4,predict_ms=455.48400000552647
+STREAM_PLAN,frame=4520,yaw_deg=17.4,predict_ms=453.35129999148194
+STREAM_PLAN,frame=4525,yaw_deg=17.4,predict_ms=456.023799997638
+STREAM_PLAN,frame=4530,yaw_deg=17.4,predict_ms=445.5370000068797
+STREAM_PLAN,frame=4535,yaw_deg=17.4,predict_ms=462.84180000657216
+STREAM_PLAN,frame=4540,yaw_deg=17.4,predict_ms=458.24299998639617
+FINISHED,USER_STOP
+STARTER_ENDED. Camera/web that were already open remain open.

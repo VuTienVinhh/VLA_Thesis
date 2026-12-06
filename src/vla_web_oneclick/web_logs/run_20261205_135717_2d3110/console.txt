@@ -1,0 +1,40 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=724.3248000158928,age_s=0.9220000000204891,pass=True
+AI_READY_CHECK_OK
+VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_VELOCITY_STREAM_V1\vla_web_oneclick\pc\logs\velocity_20261205_065719_698177.jsonl
+PI: READY,VLA_VELOCITY_V1
+PI: HUB_BUILD,R17_DIRECTIONAL_EXIT
+PI: STREAM_READY
+PHASE,VELOCITY_STREAM
+R22C_PROMPT_GOAL_SMOOTH,waypoint=0
+PHASE,Xe đang chờ dự đoán mới
+MOTION_MODE,WAIT,frame=None
+STREAM_PLAN,frame=36417,yaw_deg=17.4,predict_ms=839.8432000249159
+PHASE,Kiểm tra vật cản trước bánh
+MOTION_MODE,BYPASS_CHECK,frame=36417
+PHASE,Đang tìm lối đủ rộng bên vật cản
+MOTION_MODE,NO_SIDE_CLEAR,frame=36417
+STREAM_PLAN,frame=36426,yaw_deg=17.4,predict_ms=844.1650999884587
+STREAM_PLAN,frame=36435,yaw_deg=17.4,predict_ms=839.1852999920957
+PLAN_WAIT,frame=36435
+PHASE,Xe đang chờ dự đoán mới
+MOTION_MODE,WAIT,frame=36435
+STREAM_PLAN,frame=36444,yaw_deg=17.4,predict_ms=861.0164999845438
+PLAN_RESUMED,frame=36444
+PHASE,Đang tìm lối đủ rộng bên vật cản
+MOTION_MODE,NO_SIDE_CLEAR,frame=36444
+STREAM_PLAN,frame=36453,yaw_deg=17.4,predict_ms=806.87780000153
+STREAM_PLAN,frame=36462,yaw_deg=17.4,predict_ms=842.2946999780834
+STREAM_PLAN,frame=36471,yaw_deg=17.4,predict_ms=856.023100001039
+STREAM_PLAN,frame=36480,yaw_deg=-18.2,predict_ms=823.3364000043366
+STREAM_PLAN,frame=36489,yaw_deg=17.4,predict_ms=844.03960002237
+STREAM_PLAN,frame=36498,yaw_deg=17.4,predict_ms=844.5419000054244
+CLEARANCE_END,mode=NO_SIDE_CLEAR,step=CLEAR_SHORT_FOOTPRINT,turn=TURN_SIDE_UNOBSERVED,target=NO_RECENT_PROMPT_MATCH
+STARTER_ENDED. Camera/web that were already open remain open.
+ERROR: PASSAGE_NOT_VERIFIED · Xe đã dừng vì chưa xác nhận được lối cho cả thân xe.

@@ -1,0 +1,29 @@
+..PHASE,VELOCITY_STREAM
+R22_LIGHTNAV_STOP_ONLY,waypoint=0
+PHASE,Xe đang chờ: AI báo STOP nhưng chưa xác nhận đúng mục tiêu
+MOTION_MODE,STOP_UNVERIFIED,frame=None
+.PHASE,VELOCITY_STREAM
+R22_LIGHTNAV_STOP_ONLY,waypoint=0
+PHASE,Xe đang chờ: AI báo STOP nhưng chưa xác nhận đúng mục tiêu
+MOTION_MODE,STOP_UNVERIFIED,frame=None
+.PHASE,VELOCITY_STREAM
+R22_LIGHTNAV_STOP_ONLY,waypoint=0
+PHASE,Xe đang chờ: AI báo STOP nhưng chưa xác nhận đúng mục tiêu
+MOTION_MODE,STOP_UNVERIFIED,frame=None
+.PHASE,VELOCITY_STREAM
+R22_LIGHTNAV_STOP_ONLY,waypoint=0
+..PHASE,VELOCITY_STREAM
+R22_LIGHTNAV_STOP_ONLY,waypoint=0
+PHASE,Đang theo mục tiêu
+MOTION_MODE,FOLLOW,frame=100
+..PHASE,VELOCITY_STREAM
+R22_LIGHTNAV_STOP_ONLY,waypoint=0
+.PHASE,VELOCITY_STREAM
+R22_LIGHTNAV_STOP_ONLY,waypoint=0
+.PHASE,VELOCITY_STREAM
+R22_LIGHTNAV_STOP_ONLY,waypoint=0
+..
+----------------------------------------------------------------------
+Ran 13 tests in 0.006s
+
+OK

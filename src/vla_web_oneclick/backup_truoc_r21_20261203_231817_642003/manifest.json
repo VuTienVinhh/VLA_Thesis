@@ -1,0 +1,13 @@
+{
+  "jug_vision.py": "7c1509497016de47a24db76799f9528ef74725b8dbc796b94d3f46d9bc7d5882",
+  "chair_vision.py": "c071896c0c264ede6142abe4c6405e1d58a3c027c6e8d39e49ab056e85b202a3",
+  "obstacle_pass.py": "d895dd8cff93c8d66ec6ef7fcd119c0fc6c185b5088073f76adb39575c3939cb",
+  "motion_policy.py": "7ef2ef7b82e88609c2fd7912950cc6059c4528cf3171839eb4de30fe54355a1b",
+  "velocity_stream.py": "a67a0d4be31205eda1448dac77443f2ab01e7d3490f764b16c570d7bf048831b",
+  "floor_objects.py": "4ac92c5514c6887f2d08da345d4152a7d4543c52f4a28702b6f97bdfcec95ec5",
+  "goal_memory.py": "28ac0d88a3227f412a40b8247c0000bd1f3c63dcaf6a10ed5bac6e78343c339f",
+  "passage_geometry.py": "e80e1facb7be5454b55700c748907d0392022272e82080cd453c1e9b27927fcd",
+  "target_history.py": null,
+  "floor_camera.py": null,
+  "calibrate_floor.py": null
+}

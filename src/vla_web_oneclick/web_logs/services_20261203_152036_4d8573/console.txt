@@ -1,0 +1,13 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+LIGHTNAV_START_LOG,C:\Users\TAN VUONG\Downloads\VLA_VELOCITY_STREAM_V1\vla_web_oneclick\startup_logs\lightnav_20261203_152042.log
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=492.3443000006955,age_s=4.078000000008615,pass=False
+AI_RESULT,predict_ms=497.7779000037117,age_s=0.6880000000091968,pass=True
+AI_READY_CHECK_OK
+OBSERVATION_READY,NO_MOTION
+STARTER_ENDED. Camera/web that were already open remain open.

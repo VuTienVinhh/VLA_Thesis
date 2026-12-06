@@ -1,0 +1,19 @@
+SOURCE AUDIT (read-only)
+Original package checksum: 4a88bcc352594a6d9f732716bacc4e8b33bc39d38fcedb09b1e9ca016b86fb1b
+Three original ZIP copies present in analysis have identical SHA-256.
+R22 original is not a pure direct LightNav execution pipeline:
+- pc/velocity_stream.py 618-640: MotionPolicy.set_plan can reject a proposal before world_waypoint becomes active.
+- pc/motion_policy.py 485-530: native_pass restricts waypoint during bypass by forward/lateral/yaw bounds and floor/swept checks.
+- pc/motion_policy.py 275-300: stop_evidence requires valid target/live scene and two recent consistent STOPs; first vote requires FOLLOW with confirmations. Can reject valid model STOP. This is existing R22 behavior, not new code.
+- pc/velocity_stream.py 395-424: STOP acceptance returns AI_STOP; rejected STOP may permit active bypass/look after verification. Plan/goal cleared.
+- pc/velocity_stream.py 695-724: shutdown waits for STOPPED,QUIT, refuses unconfirmed STOP, raises on blocked/error reasons.
+None of these lines changed in rollback. Full deployed LightNav inference/server and Hub/Pi/ESP32 source not contained in original ZIP; no claim of full upstream equivalence or firmware hash verification.
+
+LATEST DEBUG 193210 (FINISH_PRIORITY, not original):
+pc_logs/velocity_20261205_122949_727604.jsonl: R17_DIRECTIONAL_EXIT handshake; no model_stop; STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RL; stop_confirmed=true.
+pc_logs/velocity_20261205_123021_116807.jsonl: R17_DIRECTIONAL_EXIT handshake; STOP frames 1267 and 1424 rejected with WAIT_SECOND_TARGET_STOP/STOP_POINT_NOT_LINKED and NO_RECENT_TARGET_TRACK/STOP_VISUAL_MATCH_LOST; USER_STOP; stop_confirmed=true.
+
+HISTORICAL R22 REAL LOGS (not new test results):
+172741, 172856, 173319: AI_STOP, stop_confirmed=true.
+173044, 173601: CLOSE_OBSTACLE_NO_CLEAR_EXIT, no model_stop.
+Historical STOP confirmation alone does not prove correct final distance or collision-free travel. Current real acceptance: PENDING REAL ROBOT TEST.

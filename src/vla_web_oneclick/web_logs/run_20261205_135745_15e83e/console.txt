@@ -1,0 +1,42 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=696.0025000153109,age_s=0.7660000000032596,pass=True
+AI_READY_CHECK_OK
+VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_VELOCITY_STREAM_V1\vla_web_oneclick\pc\logs\velocity_20261205_065747_537563.jsonl
+PI: READY,VLA_VELOCITY_V1
+PI: HUB_BUILD,R17_DIRECTIONAL_EXIT
+PI: STREAM_READY
+PHASE,VELOCITY_STREAM
+R22C_PROMPT_GOAL_SMOOTH,waypoint=0
+PHASE,Xe đang chờ dự đoán mới
+MOTION_MODE,WAIT,frame=None
+STREAM_PLAN,frame=36696,yaw_deg=17.4,predict_ms=844.9921999999788
+PHASE,Đang xoay tìm mục tiêu
+MOTION_MODE,SEARCH_TURN,frame=36696
+PI: WHEEL_DRIVE,24,FL:-3.5/0.0/-6,FR:3.5/0.0/6,RL:-3.5/0.0/-6,RR:3.5/0.0/6
+PHASE,Kiểm tra vật cản trước bánh
+MOTION_MODE,BYPASS_CHECK,frame=36696
+PHASE,Đang xoay tìm mục tiêu
+MOTION_MODE,SEARCH_TURN,frame=36696
+PI: WHEEL_DRIVE,30,FL:-7.0/0.0/-18,FR:7.0/0.0/18,RL:-7.0/0.0/-18,RR:7.0/0.0/18
+PHASE,Kiểm tra vật cản trước bánh
+MOTION_MODE,BYPASS_CHECK,frame=36696
+PHASE,Đang tìm lối đủ rộng bên vật cản
+MOTION_MODE,NO_SIDE_CLEAR,frame=36696
+STREAM_PLAN,frame=36705,yaw_deg=17.4,predict_ms=834.531300002709
+STREAM_PLAN,frame=36714,yaw_deg=17.4,predict_ms=834.4171999779064
+STREAM_PLAN,frame=36723,yaw_deg=17.4,predict_ms=803.3519000164233
+STREAM_PLAN,frame=36731,yaw_deg=17.4,predict_ms=835.4656999872532
+STREAM_PLAN,frame=36740,yaw_deg=17.4,predict_ms=838.3253000210971
+STREAM_PLAN,frame=36749,yaw_deg=17.4,predict_ms=847.3709999816492
+STREAM_PLAN,frame=36759,yaw_deg=17.4,predict_ms=814.7963999945205
+STREAM_PLAN,frame=36768,yaw_deg=17.4,predict_ms=840.1034999988042
+STREAM_PLAN,frame=36776,yaw_deg=17.4,predict_ms=840.3959999850485
+CLEARANCE_END,mode=NO_SIDE_CLEAR,step=CLEAR_SHORT_FOOTPRINT,turn=TURN_SIDE_UNOBSERVED,target=NO_RECENT_PROMPT_MATCH
+STARTER_ENDED. Camera/web that were already open remain open.
+ERROR: PASSAGE_NOT_VERIFIED · Xe đã dừng vì chưa xác nhận được lối cho cả thân xe.

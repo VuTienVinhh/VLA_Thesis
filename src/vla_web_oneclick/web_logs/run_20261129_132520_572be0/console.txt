@@ -1,0 +1,31 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=686.4036999995733,age_s=0.8599999999987631,pass=True
+AI_READY_CHECK_OK
+VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_VELOCITY_STREAM_V1\vla_web_oneclick\pc\logs\velocity_20261129_062522_976398.jsonl
+PI: READY,VLA_VELOCITY_V1
+PI: HUB_BUILD,R9_FRONT_PIVOT_START_ASSIST
+PI: STREAM_READY
+PHASE,VELOCITY_STREAM
+STREAM_PLAN,frame=507,yaw_deg=-0.0,predict_ms=746.1674999995012
+PLAN_WAIT,frame=507
+STREAM_PLAN,frame=516,yaw_deg=-0.0,predict_ms=746.881700000813
+PLAN_RESUMED,frame=516
+PLAN_WAIT,frame=516
+STREAM_PLAN,frame=524,yaw_deg=-0.0,predict_ms=736.4665999994031
+PLAN_RESUMED,frame=524
+PLAN_WAIT,frame=524
+ARRIVAL_HOLD,frame=532
+ARRIVAL_RANGE,UNKNOWN,frame=549,gap_cm=None
+ARRIVAL_RANGE,UNKNOWN,frame=557,gap_cm=None
+ARRIVAL_RANGE,UNKNOWN,frame=565,gap_cm=None
+ARRIVAL_RANGE,UNKNOWN,frame=573,gap_cm=None
+ARRIVAL_RANGE,UNKNOWN,frame=582,gap_cm=None
+ARRIVAL_RANGE,UNKNOWN,frame=590,gap_cm=None
+FINISHED,AI_STOP_UNVERIFIED
+STARTER_ENDED. Camera/web that were already open remain open.

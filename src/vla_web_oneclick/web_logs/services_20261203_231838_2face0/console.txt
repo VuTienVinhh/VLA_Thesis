@@ -1,0 +1,11 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=1058.8331000035396,age_s=1.264999999999418,pass=True
+AI_READY_CHECK_OK
+OBSERVATION_READY,NO_MOTION
+STARTER_ENDED. Camera/web that were already open remain open.

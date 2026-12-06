@@ -1,0 +1,16 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=739.6142999641597,age_s=1.062000000034459,pass=True
+AI_READY_CHECK_OK
+VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_VELOCITY_STREAM_V1\vla_web_oneclick\pc\logs\velocity_20261128_121544_707282.jsonl
+PI: READY,VLA_VELOCITY_V1
+PI: HUB_BUILD,R7_REAR_PIVOT_PWM
+PI: STREAM_READY
+PHASE,VELOCITY_STREAM
+STARTER_ENDED. Camera/web that were already open remain open.
+ERROR: ODOMETRY_STALE

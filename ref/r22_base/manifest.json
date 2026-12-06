@@ -1,0 +1,43 @@
+{
+  "original_zip_sha256": "4a88bcc352594a6d9f732716bacc4e8b33bc39d38fcedb09b1e9ca016b86fb1b",
+  "files": {
+    "pc/calibrate_floor.py": "c0891f7970d41e9b82d7ce264da34ccb01846e94c0b06a8b01a5c978c37a3f13",
+    "pc/chair_vision.py": "2fa967fc476904e854f4798dcb1dffa1fc9e9bf299bdcddb840e9901b21320a5",
+    "pc/floor_camera.py": "830296720bb18eafe39872b6d73843d027fb77ccb2370707bea20737f5e009dc",
+    "pc/floor_objects.py": "20949eba6bd5c74c3cce8080da0ef0e02ac0696493dfd9a64f4dc26e80c11a40",
+    "pc/goal_memory.py": "28ac0d88a3227f412a40b8247c0000bd1f3c63dcaf6a10ed5bac6e78343c339f",
+    "pc/jug_vision.py": "7c1509497016de47a24db76799f9528ef74725b8dbc796b94d3f46d9bc7d5882",
+    "pc/motion_policy.py": "06e5e264be8adc62e829f405b48c691448fbd8e14d0575aea587cdbc526a2c45",
+    "pc/obstacle_pass.py": "52921c8d751b67673a6a38072f54f106749a37d3a49596ad3ce16c1e96b62f67",
+    "pc/passage_geometry.py": "9125592efbd2bd667457479a113c10a09e8a53b361db0b3c76f08a41bd53ec20",
+    "pc/target_history.py": "92b105a5b3383cd93808420bd05b3719adbce8a3ba838c945655c9b6bcba54c3",
+    "pc/velocity_stream.py": "50923704525c912bbe7cd13bdff65e721cdf7e5cf5ecc7aa2b7c3bcf9bca0208"
+  },
+  "extra_pc": [
+    "arrival_check.py",
+    "arrival_evidence.py",
+    "arrival_monitor.py",
+    "calibrate_grid.py",
+    "calibrate_ground_grid.py",
+    "calibrate_metric.py",
+    "camera_metric.py",
+    "camera_outline.py",
+    "chassis.py",
+    "clearance_trial.py",
+    "clearance_view.html",
+    "corridor_calibration.py",
+    "floor_grid.py",
+    "front_guard.py",
+    "goal_floor_range.py",
+    "goal_shape.py",
+    "goal_tracking.py",
+    "local_corridor.py",
+    "look_route.py",
+    "mecanum_nav.py",
+    "navigation_guard.py",
+    "r22f_policy.py",
+    "start_area.py",
+    "turn_start.py",
+    "visualize_clearance.py"
+  ]
+}

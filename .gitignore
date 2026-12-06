@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.rar
+*.zip
+*.jpg
+*.png
+pc_logs/
+startup_logs/

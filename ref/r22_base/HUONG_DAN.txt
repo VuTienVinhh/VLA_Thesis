@@ -1,0 +1,18 @@
+R22 EXACT ROLLBACK - KHONG PHAI PHIEN BAN NAVIGATION MOI
+
+Dung xe, ngat nguon motor, dong web va terminal dang dieu khien xe. Khong chay dong thoi hai controller.
+Giai nen goi nay trong Downloads\VLA_R22_EXACT_ROLLBACK.
+Chay KHOI_PHUC_R22_GOC.ps1 de xem danh sach. Chay lai voi -Apply de thuc hien.
+Chi mo web khi co R22_EXACT_RESTORED va PC_CHECK R22_LIGHTNAV_PASS R17_DIRECTIONAL_EXIT.
+
+11 module pc/ duoc lay tung byte tu ZIP VLA_R22_LIGHTNAV_NE_HAI_VAT do nguoi dung gui.
+Khong sua mot dong code navigation. Giu ramp, search, terrain recovery, collision safety R22.
+25 ten module bo sung sau R22 duoc liet ke trong manifest.json. Cac file cau hinh, backup va goi cap nhat da nhan dien duoc se CHUYEN sang %USERPROFILE%\VLA_ARCHIVE_BEFORE_R22\before_R22_*.
+Khong xoa vinh vien. transaction.json ghi duong dan goc va duong dan archive; tu khoi phuc neu startup probe that bai. Giu log va cac file khong xac dinh duoc nguon goc.
+
+ZIP goc chi la PC patch, khong chua toan bo web, model, firmware Pi/ESP32, robot_geometry.json, floor_camera_r21.json hay velocity_geometry.py. Cac thanh phan tien de do duoc giu nguyen; ban sao geometry/calibration hien tai duoc luu de doi chieu. Khong the xac nhan chung khop byte voi ngay cai R22 lan dau. PC_CHECK chi xac nhan import controller va HUB_BUILD ky vong, khong phai xac nhan firmware tren robot.
+Khong nap Hub hay thay calibration. Neu PC_CHECK that bai thi khong chay robot.
+
+TEST 1: Ghế trước mặt, không vật cản; Go to the wooden chair and stop. 5/5 lượt liên tiếp có AI_STOP, stop_confirmed=true, không va chạm, không vượt goal, khoảng cách dừng an toàn. Ghi thêm khoảng cách thực tế.
+Sau khi TEST 1 đạt, kiểm tra quay tìm mục tiêu lệch trái/phải/khuất, quay mượt, terrain exit trong khu vực kiểm soát an toàn, rồi TEST 2: một vật cản; 5/5 lượt có AI_STOP và dừng đúng mục tiêu.
+Không tăng độ khó hoặc cài patch khác nếu bài trước thất bại. Xuất log ngay khi lỗi. Chỉ đánh giá PASS thực tế khi có bằng chứng từ robot.
