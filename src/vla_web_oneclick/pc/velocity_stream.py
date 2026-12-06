@@ -1,174 +1,71 @@
-"""Track LightNav's first waypoint through one persistent SSH/USB session."""
-import base64
+"""Track LightNav waypoint chunks (H=1..10) over one persistent SSH/USB session.
+
+Phase 2 clean core architecture:
+- Single Command Arbitrator with strict priority: P0 > P1 > P2(pass-through) > P3.
+- Preserves VLA_VELOCITY_V1 / HUB_BUILD / STOP->STOPPED,QUIT protocol and Web UI stdout.
+- Zero imports from legacy R22 heuristic vision/policy modules.
+"""
+from __future__ import annotations
+
 from collections import deque
 from datetime import datetime, timezone
-import http.client
 import json
 import math
+import os
 from pathlib import Path
 from queue import Empty, SimpleQueue
 import subprocess
 import sys
-from threading import Event, Thread
+from threading import Thread
 import time
 
-from .chair_vision import VisionReader, point
-from .floor_camera import ground
-from .motion_policy import CommandRamp, MotionPolicy, ZERO
-from .obstacle_pass import footprint
-from .velocity_geometry import Odometry, world_waypoint
+from .lightnav_client import (
+    LightNavClient,
+    LightNavPrediction,
+    create_lightnav_client,
+)
+from .mecanum_tracker import CommandRamp, MecanumTracker, ZERO
+from .stop_supervisor import StopSupervisor
+from .velocity_geometry import Odometry, world_trajectory
 
-PERIOD = .08
-STATE_POLL = .05
+PERIOD = 0.08
 MAX_PLAN_AGE = 1.65
 MOTION_PLAN_MAX_AGE = 2.0
-PLAN_SLOWDOWN_S = .40
+PLAN_SLOWDOWN_S = 0.40
 PLAN_REFRESH_GRACE = 2.0
-MAX_STATE_AGE = .30
-# Receipt times on the PC include USB, the Pi relay and Wi-Fi.
-ODOM_HOLD_S = .30
-ACK_HOLD_S = .34
+NO_WAYPOINT_TIMEOUT_S = 4.0
+
+# Receipt times on the PC include USB, the Pi relay, and Wi-Fi.
+ODOM_HOLD_S = 0.30
+ACK_HOLD_S = 0.34
 LINK_LOST_S = 1.10
-VISION_MAX_AGE = .45
+
 STOPPED = ("STOPPED,", "HUB_STOP_UNCONFIRMED", "BRIDGE_EOF")
 PROTOCOL = "VLA_VELOCITY_V1"
 HUB_BUILD = "R17_DIRECTIONAL_EXIT"
-PC_BUILD = "R22_LIGHTNAV_STOP_ONLY"
-DRIVE_MODES = ("GOAL_ALIGN", "GOAL_APPROACH", "FOLLOW", "SEARCH_TURN", "SEARCH_MODEL", "SEARCH_ADVANCE", "TARGET_CHECK",
-               "TERRAIN_EXIT", "PASS_LOOK_LEFT", "PASS_LOOK_RIGHT", "PASS_FORWARD", "PASS_ALONG",
-               "REACQUIRE", "TARGET_RECALL", "EXIT_LEFT", "EXIT_RIGHT", "SEARCH_ROLL", "PASS_CREEP", "PASS_BACKTRACK", "FOLLOW_ROLL", "PASS_LIGHTNAV", "PASS_RETRACE", "PASS_EXTEND")
-BLOCKED_MODES = {"PASS_VERIFY_VIEW","GOAL_RANGE_HOLD","NO_SIDE_CLEAR", "PASS_WAIT_CLEAR", "PASS_LOOK_BLOCKED", "TERRAIN_WAIT_CLEAR",
-                 "SEARCH_WAIT_CLEAR", "NEAR_VIEW_BLOCKED", "TARGET_NEAR", "STOP_UNVERIFIED"}
+PC_BUILD = "VLA_DEV_PHASE2"
+
 BLOCKED_TEXT = {
-    'GOAL_RANGE_UNCERTAIN': 'Xe đã dừng gần mục tiêu. Các ảnh chưa cho khoảng hở đủ nhất quán.',
-    'TERRAIN_EXIT_NOT_VISIBLE': 'Đã nhả bánh. Camera chưa xác nhận được đường thoát.',
-    'CLOSE_OBSTACLE_NO_CLEAR_EXIT': 'Vật vẫn che sát đầu xe. Xe chưa xác nhận được đoạn đường lùi hoặc lối quay.',
-    'PASSAGE_NOT_VERIFIED': 'Xe đã dừng vì chưa xác nhận được lối cho cả thân xe.',
-    'TARGET_STOP_NOT_VERIFIED': 'Xe đã dừng vì chưa xác nhận được mục tiêu tại vị trí AI báo STOP.',
+    "TARGET_STOP_NOT_VERIFIED": "Xe đã dừng vì chưa xác nhận được mục tiêu tại vị trí AI báo STOP.",
+    "LOCAL_PATH_BLOCKED": "Xe đã dừng vì lối đi phía trước bị chặn.",
 }
 
-# The installed web already surfaces PHASE lines in its main status bar.
+# Surface PHASE lines in the existing Web UI status bar.
 STATUS = {
-    "GOAL_ALIGN":"Đang hướng lại về mục tiêu đã theo dõi",
-    "GOAL_APPROACH":"Đang tiến tới mục tiêu trên phần sàn đã kiểm tra",
-    "GOAL_RANGE_HOLD":"Đã nhả lực, đang xác nhận khoảng hở tới mục tiêu",
-    "TARGET_RECALL": "Đang nhìn về hướng mục tiêu vừa mất dấu",
-    "PASS_EXTEND": "Đang tiến thêm trên lối vòng vừa quan sát",
-    "PASS_VERIFY_VIEW": "Đang xem lại hướng mục tiêu từ lối vòng",
-    "PASS_LIGHTNAV": "Đang bám waypoint LightNav qua lối vừa kiểm tra",
-    "PASS_RETRACE": "Đang lùi theo vệt cong vừa đi để lấy chỗ",
-    "PASS_BACKTRACK": "Đang lùi một đoạn trên vệt xe vừa đi để lấy chỗ xoay",
-    "TARGET_NEAR": "Đang giữ khoảng hở và chờ LightNav xác nhận mục tiêu",
-    "NEAR_VIEW_BLOCKED": "Vật che vùng sát đầu xe, đang kiểm tra vệt đường lùi",
-    "FOLLOW_ROLL": "Đang tiến chậm và chỉnh hướng tới mục tiêu sau khi bánh bị ghì",
-    "TURN_SETTLE": "Đang nhả lực để bánh đổi chiều",
-    "BYPASS_CHECK": "Kiểm tra vật cản trước bánh",
-    "PASS_LOOK_LEFT": "Đang hướng camera sang lối trái", "PASS_LOOK_RIGHT": "Đang hướng camera sang lối phải",
-    "PASS_FORWARD": "Đang vòng sang bên vật cản", "PASS_CORNER": "Đang chuyển hướng để đi qua vật cản",
-    "OBSTACLE_REMOVED": "Vị trí cũ của vật cản đã trống",
-    "PASS_ALONG": "Đang đi qua vật cản", "PASS_COMPLETE": "Đã đi qua vị trí vật cản theo encoder",
-    "NO_SIDE_CLEAR": "Đang tìm lối đủ rộng bên vật cản",
-    "PASS_CREEP": "Đang tiến chậm trên đoạn sàn đã quan sát",
-    "PASS_REPLAN": "Đang nhìn sang lối khác để tiếp tục vòng",
-    "PASS_WAIT_CLEAR": "Đã hướng xe sang bên, đang kiểm tra đường tiến",
-    "PASS_LOOK_BLOCKED": "Chưa xác nhận đủ chỗ cho thân xe xoay",
-    "TARGET_CHECK": "Đang xác nhận lại mục tiêu", "REACQUIRE": "Đang tìm lại mục tiêu sau khi né",
-    "TERRAIN_ARM": "Hub phát hiện bánh bị ghì, đang xác nhận dừng",
-    "TERRAIN_WAIT_CLEAR": "Đã nhả bánh, đang kiểm tra phần sàn ngay trước xe",
-    "TERRAIN_EXIT": "Đang thoát chỗ bánh bị ghì",
-    "EXIT_LEFT": "Đang thoát sang trái trên nền đã quan sát",
-    "EXIT_RIGHT": "Đang thoát sang phải trên nền đã quan sát",
-    "SEARCH_ROLL": "Đang vừa tiến vừa xoay để tiếp tục tìm mục tiêu",
-    "AI_STOP_CHECK": "Đang kiểm tra mục tiêu trước khi kết thúc",
+    "FOLLOW": "Đang bám quỹ đạo LightNav",
+    "FOLLOW_SLOWDOWN": "Đang giảm tốc chờ cập nhật LightNav",
     "STOP_UNVERIFIED": "Xe đang chờ: AI báo STOP nhưng chưa xác nhận đúng mục tiêu",
-    "FOLLOW": "Đang theo mục tiêu", "WAIT_NEW_VIEW": "Đang chờ ảnh mới sau chuyển động",
-    "SEARCH_TURN": "Đang xoay tìm mục tiêu", "SEARCH_MODEL": "Đang tìm theo LightNav",
-    "SEARCH_ADVANCE": "Đang tiến tìm mục tiêu", "SEARCH_WAIT_CLEAR": "Đang chờ lối tìm trống",
-    "WAIT_CAMERA_VISION": "Xe đang chờ ảnh camera mới", "WAIT": "Xe đang chờ dự đoán mới",
+    "AI_STOP_CHECK": "Đã nhận STOP hợp lệ từ LightNav, dừng xe",
+    "HUB_FEEDBACK_WAIT": "Đang chờ phản hồi ổn định từ Hub",
+    "TERRAIN_ARM": "Hub phát hiện bánh bị ghì, đang xác nhận dừng",
+    "WAIT_NEW_VIEW": "Đang chờ ảnh mới sau chuyển động",
+    "WAIT": "Xe đang chờ dự đoán mới",
+    "USER_STOP": "Người dùng yêu cầu dừng xe",
+    "P0_FAULT": "Cắt vận tốc khẩn cấp (P0)",
 }
-CONVENTION = dict(columns=["forward_m", "left_m", "yaw_rad"], units=["m", "m", "rad"],
-                  frame="robot_at_last_observation", representation="ego_absolute",
-                  positive_yaw="counterclockwise_left", origin_in_rows=False)
 
 
-def number(value):
-    return type(value) in (int, float) and math.isfinite(value)
-
-
-def model_result(state):
-    result = state.get("result") or {}
-    if (result.get("status") != "ok" or result.get("stale") is not False
-            or result.get("discarded_from_live") is not False):
-        return None
-    if (result.get("session"), result.get("generation"), result.get("instruction")) != (
-            state.get("session"), state.get("generation"), state.get("instruction")):
-        return None
-    observed = result.get("observed_frame_seqs")
-    if (not isinstance(observed, list) or not observed or
-            any(type(seq) is not int for seq in observed) or observed != sorted(observed) or
-            observed[-1] != result.get("frame_seq") or not result.get("job_id")):
-        return None
-    at = result.get("frame_received_mono")
-    now = state.get("state_mono")
-    if not number(at) or not number(now) or not 0 <= now-at <= MAX_PLAN_AGE:
-        return None
-    signals = result.get("signals") or {}
-    stop = (result.get("decoder_stop") is True or signals.get("stop") is True
-            or signals.get("apos_id") == 1299)
-    prediction = {"stop": stop, "at": at, "job": result["job_id"],
-                  "frame": result["frame_seq"], "visible": signals.get("visible"),
-                  "apos": signals.get("apos_id"), "opos": signals.get("opos_id"),
-                  "predict_ms": result.get("predict_ms")}
-    if stop:
-        return prediction
-    if result.get("decoder_stop") is not False or signals.get("stop") is not False:
-        return None
-    convention = result.get("convention") or {}
-    if any(convention.get(key) != value for key, value in CONVENTION.items()):
-        return None
-    points = result.get("waypoints")
-    point = points[0] if isinstance(points, list) and points else None
-    if not isinstance(point, list) or len(point) != 3 or any(not number(v) for v in point):
-        return None
-    x, y, yaw = point
-    if math.hypot(x, y) > .50 or abs(yaw) > math.pi:
-        return None
-    prediction["waypoint"] = point
-    return prediction
-
-
-class AIReader:
-    """Keep local HTTP latency outside the velocity loop."""
-    def __init__(self):
-        self.newest = None
-        self.closed = Event()
-        self.thread = Thread(target=self.read, daemon=True)
-        self.thread.start()
-
-    def read(self):
-        connection = http.client.HTTPConnection("127.0.0.1", 8785, timeout=.25)
-        try:
-            while not self.closed.is_set():
-                try:
-                    connection.request("GET", "/api/state", headers={"Cache-Control": "no-cache"})
-                    response = connection.getresponse()
-                    data = response.read()
-                    if response.status != 200:
-                        raise ValueError(f"AI_HTTP_{response.status}")
-                    self.newest = time.monotonic(), json.loads(data)
-                except (OSError, ValueError, http.client.HTTPException):
-                    self.newest = None
-                    connection.close()
-                self.closed.wait(STATE_POLL)
-        finally:
-            connection.close()
-
-    def close(self):
-        self.closed.set()
-        self.thread.join(timeout=.5)
-
-
-def read_relay(source, inbox):
+def read_relay(source, inbox: SimpleQueue) -> None:
     try:
         for line in source:
             inbox.put((time.monotonic(), line.strip().decode("utf-8", errors="replace")))
@@ -177,48 +74,106 @@ def read_relay(source, inbox):
 
 
 class ControlLoop:
-    def __init__(self, process, inbox, ai, geometry, identity, log, halt, vision=None):
+    """12.5 Hz Single Command Arbitrator (P0 > P1 > P2 pass-through > P3)."""
+
+    def __init__(
+        self,
+        process,
+        inbox: SimpleQueue,
+        client: LightNavClient,
+        geometry,
+        identity,
+        log,
+        halt,
+        *,
+        tracker: MecanumTracker | None = None,
+        stop_supervisor: StopSupervisor | None = None,
+        ready_timeout_s: float = 12.0,
+        period_s: float = PERIOD,
+        no_waypoint_timeout_s: float = NO_WAYPOINT_TIMEOUT_S,
+        odom_hold_s: float = ODOM_HOLD_S,
+        ack_hold_s: float = ACK_HOLD_S,
+        link_lost_s: float = LINK_LOST_S,
+    ) -> None:
         self.process = process
         self.inbox = inbox
-        self.ai = ai
+        self.client = client
+        self.geometry = geometry
         self.odom = Odometry(geometry)
         self.identity = identity
         self.log = log
         self.halt = halt
-        self.vision = vision
-        self.last_ack_at = None
-        self.link_zero_seq = None
-        self.terrain_zero_seq = None
-        self.view_after = None
-        self.motion = MotionPolicy(*footprint())
+
+        self.tracker = tracker or MecanumTracker()
+        self.stop_sup = stop_supervisor or StopSupervisor()
         self.ramp = CommandRamp()
+
+        self.ready_timeout_s = float(ready_timeout_s)
+        self.period_s = float(period_s)
+        self.no_waypoint_timeout_s = float(no_waypoint_timeout_s)
+        self.odom_hold_s = float(odom_hold_s)
+        self.ack_hold_s = float(ack_hold_s)
+        self.link_lost_s = float(link_lost_s)
+
         self.ready = False
-        self.hub_build = None
+        self.hub_build: str | None = None
         self.sent = 0
         self.ack = 0
-        self.pending = deque()
-        self.plan = None
-        self.goal = None
-        self.latest_observation_at = None
-        self.reported_mode = None
-        self.saved_views = set()
-        self.reversal_until = None
+        self.pending: deque[tuple[int, float]] = deque()
+        self.last_ack_at: float | None = None
+        self.link_zero_seq: int | None = None
+        self.terrain_zero_seq: int | None = None
+        self.view_after: float | None = None
 
-    def event(self, event, **fields):
-        self.log.write(json.dumps({"at": time.monotonic(), "event": event, **fields})+"\n")
+        self.plan: LightNavPrediction | None = None
+        self.trajectory_odom: tuple[tuple[float, float, float], ...] | None = None
+        self.latest_observation_at: float | None = None
+        self.logged_pred_job_id: str | None = None
+        self.accepted_job_id: str | None = None
+        self.reported_mode: str | None = None
 
-    def save_decision_view(self, tag, live):
-        # Store a bounded set inside the same exported velocity log. An old
-        # LightNav job may leave the web export window before a long hold ends.
-        packet = getattr(self.vision, 'jpeg', None)
-        if (tag in self.saved_views or len(self.saved_views) >= 12 or not packet or not live
-                or packet[0] != live[1] or len(packet[1]) > 65536):
+        self.tick_count = 0
+        self.rollout_ticks = 0
+        self.total_motion_ticks = 0
+
+    @property
+    def nonzero_cmds_after_stop(self) -> int:
+        return self.stop_sup.nonzero_cmds_after_stop
+
+    @property
+    def rollout_ratio(self) -> float:
+        if self.total_motion_ticks <= 0:
+            return 0.0
+        return round(self.rollout_ticks / self.total_motion_ticks, 4)
+
+    def event(self, event_name: str, *, at: float | None = None, **fields) -> None:
+        payload = {
+            "at": time.monotonic() if at is None else at,
+            "tick": self.tick_count,
+            "event": event_name,
+            **fields,
+        }
+        self.log.write(json.dumps(payload) + "\n")
+
+    def _geometry_dict(self) -> dict:
+        return {
+            "circumference_mm": getattr(self.geometry, "circumference_mm", None),
+            "arm_mm": getattr(self.geometry, "arm_mm", None),
+            "body_width_mm": getattr(self.geometry, "body_width_mm", None),
+            "body_length_mm": getattr(self.geometry, "body_length_mm", None),
+            "safety_margin_mm": getattr(self.geometry, "safety_margin_mm", None),
+            "geometry_estimated": getattr(self.geometry, "geometry_estimated", True),
+        }
+
+    def _emit_mode_change(self, mode: str) -> None:
+        if mode == self.reported_mode:
             return
-        self.saved_views.add(tag)
-        self.event("decision_jpeg", tag=tag, live_frame=packet[0],
-                   jpeg_b64=base64.b64encode(packet[1]).decode("ascii"))
+        self.reported_mode = mode
+        frame = self.plan.frame_seq if self.plan is not None else None
+        print("PHASE," + STATUS.get(mode, mode), flush=True)
+        print(f"MOTION_MODE,{mode},frame={frame}", flush=True)
 
-    def receive(self):
+    def receive(self) -> None:
         while True:
             try:
                 at, line = self.inbox.get_nowait()
@@ -228,7 +183,7 @@ class ControlLoop:
                 self.ready = True
             elif line.startswith("HUB_BUILD,"):
                 self.hub_build = line.split(",", 1)[1]
-                self.event("hub_build", build=self.hub_build)
+                self.event("relay", at=at, line=line)
                 print("PI:", line, flush=True)
             elif line.startswith("ODOM,"):
                 seq, fl, fr, rl, rr = (int(v) for v in line.split(",")[1:])
@@ -242,382 +197,446 @@ class ControlLoop:
                         raise RuntimeError("USB_ACK_UNEXPECTED")
                     sent_at = self.pending.popleft()[1]
                     self.last_ack_at = at
-                    self.event("ack", seq=seq, round_trip_ms=1000*(at-sent_at), superseded=skipped)
+                    self.event(
+                        "ack",
+                        at=at,
+                        seq=seq,
+                        round_trip_ms=round(1000.0 * (at - sent_at), 2),
+                        superseded=skipped,
+                    )
                 self.ack = seq
                 self.odom.add(at, (fl, fr, rl, rr))
-                self.motion.wheel_progress(self.odom.ticks,self.odom.geometry.circumference_mm)
-                self.event("odometry", received_at=at, seq=seq, ticks=(fl, fr, rl, rr),
-                           pose=self.odom.history[-1][1])
+                self.event(
+                    "odometry",
+                    at=at,
+                    seq=seq,
+                    ticks=[fl, fr, rl, rr],
+                    pose=list(self.odom.history[-1][1]),
+                )
             else:
-                self.event("relay", received_at=at, line=line)
+                self.event("relay", at=at, line=line)
                 print("PI:", line, flush=True)
                 if line.startswith(STOPPED):
                     raise RuntimeError(line)
-                if line.startswith('WHEEL_DRIVE,') and self.reported_mode == 'SEARCH_TURN':
-                    live = self.vision.live if self.vision else None
-                    if live and 0 <= at-live[0] <= VISION_MAX_AGE and self.odom.history:
-                        if self.motion.relieve_search_turn(line, self.odom.history[-1][1], at, live[2]):
-                            self.event("search_relief", wheel_sample=line, live_frame=live[1])
-                if line.startswith("TERRAIN_AXIS,"):
-                    _,_,x,y = line.split(",")
-                    axis = 0 if int(x)>0 else (1 if int(y)>0 else -1)
-                    self.motion.latch_axis(axis,self.odom.ticks)
-                if line.startswith(("TURN_BIND,", "TERRAIN_CLEAR,")):
-                    blocked = line.startswith("TURN_BIND,")
-                    self.motion.terrain_event(blocked, self.odom.history[-1][1], at)
-                    if blocked:
-                        if self.vision is None:
-                            self.vision = VisionReader()
-                        self.terrain_zero_seq = self.sent + 1
-                    else:
-                        self.terrain_zero_seq = None
-                        self.view_after = at
+                if line.startswith("TURN_BIND,"):
+                    self.terrain_zero_seq = self.sent + 1
+                elif line.startswith("TERRAIN_CLEAR,"):
+                    self.terrain_zero_seq = None
+                    self.view_after = at
 
-    def hold_for_feedback(self, now):
+    def hold_for_feedback(self, now: float) -> bool:
         odom_gap = now - self.odom.history[-1][0]
         ack_gap = 0.0
         if self.pending:
-            # ODOM confirms the newest command applied. The relay can coalesce
-            # adjacent requests, so an older seq need never appear on its own.
             oldest = self.pending[0][1]
             ack_gap = now - max(oldest, self.last_ack_at if self.last_ack_at is not None else oldest)
-        if max(odom_gap, ack_gap) >= LINK_LOST_S:
-            self.event("feedback_lost", ack=self.ack, sent=self.sent,
-                       odom_gap_ms=round(1000*odom_gap), ack_gap_ms=round(1000*ack_gap))
+        if max(odom_gap, ack_gap) >= self.link_lost_s:
+            self.event(
+                "relay",
+                at=now,
+                line=f"HUB_FEEDBACK_LOST,odom_gap_ms={round(1000 * odom_gap)},ack_gap_ms={round(1000 * ack_gap)}",
+            )
+            self._emergency_zero(now, mode="P0_FAULT")
             raise RuntimeError("HUB_FEEDBACK_LOST")
         if self.link_zero_seq is not None:
-            if self.ack < self.link_zero_seq or odom_gap > .18 or ack_gap > .22:
+            if self.ack < self.link_zero_seq or odom_gap > 0.18 or ack_gap > 0.22:
                 return True
-            self.event("feedback_resumed", ack=self.ack, neutral_seq=self.link_zero_seq)
-            print("HUB_FEEDBACK_RESUMED,seq={}".format(self.ack), flush=True)
+            self.event("relay", at=now, line=f"HUB_FEEDBACK_RESUMED,seq={self.ack}")
+            print(f"HUB_FEEDBACK_RESUMED,seq={self.ack}", flush=True)
             self.link_zero_seq = None
             self.view_after = now
-        if odom_gap >= ODOM_HOLD_S or ack_gap >= ACK_HOLD_S:
+        if odom_gap >= self.odom_hold_s or ack_gap >= self.ack_hold_s:
             self.link_zero_seq = self.sent + 1
-            self.event("feedback_hold", neutral_seq=self.link_zero_seq, ack=self.ack, sent=self.sent,
-                       odom_gap_ms=round(1000*odom_gap), ack_gap_ms=round(1000*ack_gap))
-            print("HUB_FEEDBACK_HOLD,seq={}".format(self.ack), flush=True)
+            self.event(
+                "relay",
+                at=now,
+                line=f"HUB_FEEDBACK_HOLD,seq={self.ack},neutral_seq={self.link_zero_seq}",
+            )
+            print(f"HUB_FEEDBACK_HOLD,seq={self.ack}", flush=True)
             return True
         return False
 
-    def send_velocity(self, axes, now, target_axes=None):
-        # Always submit the current intent. Never retransmit an old moving packet.
+    def send_velocity(
+        self,
+        axes: tuple[int, int, int],
+        now: float,
+        *,
+        target_axes: tuple[int, int, int],
+        active_layer: str,
+        mode: str,
+    ) -> None:
+        """Send one velocity frame to the Pi relay and emit a control_tick JSONL record."""
+        # Hard P1 invariant at the final velocity gate.
+        gated = self.stop_sup.gate_command(axes)
         self.sent += 1
-        request = "V,{},{},{},{}\n".format(self.sent,*axes)
+        request = f"V,{self.sent},{gated[0]},{gated[1]},{gated[2]}\n"
         self.process.stdin.write(request.encode("ascii"))
         self.process.stdin.flush()
         self.pending.append((self.sent, now))
-        self.event("velocity", seq=self.sent, mm_s_mrad_s=axes,
-                   target_mm_s_mrad_s=target_axes, job=self.plan["job"] if self.plan else None,
-                   mode=self.reported_mode)
+        self.stop_sup.audit_sent_command(gated)
 
-    def wait_ready(self):
-        until = time.monotonic()+12
+        pose = list(self.odom.history[-1][1]) if self.odom.history else [0.0, 0.0, 0.0]
+        odom_gap_ms = (
+            round(1000.0 * (now - self.odom.history[-1][0])) if self.odom.history else None
+        )
+        self.event(
+            "control_tick",
+            at=now,
+            active_layer=active_layer,
+            mode=mode,
+            pose_odom=[round(v, 4) for v in pose],
+            cmd_target=list(target_axes),
+            cmd_sent=list(gated),
+            seq=self.sent,
+            ack_seq=self.ack,
+            odom_gap_ms=odom_gap_ms,
+        )
+
+    def _emergency_zero(self, now: float, *, active_layer: str = "P0_FAULT", mode: str = "P0_FAULT") -> None:
+        """Bypass CommandRamp and immediately issue ZERO on P0/P1 triggers."""
+        self.ramp.update(ZERO, now, False)
+        self._emit_mode_change(mode)
+        self.tick_count += 1
+        try:
+            self.send_velocity(
+                ZERO,
+                now,
+                target_axes=ZERO,
+                active_layer=active_layer,
+                mode=mode,
+            )
+        except OSError:
+            pass
+
+    def wait_ready(self) -> None:
+        allow_override = os.environ.get("VLA_ALLOW_HUB_BUILD_OVERRIDE") == "1"
+        until = time.monotonic() + self.ready_timeout_s
         while time.monotonic() < until:
             self.halt()
             self.receive()
             if self.ready and self.odom.history:
-                if self.hub_build != HUB_BUILD:
+                if not allow_override and self.hub_build != HUB_BUILD:
                     raise RuntimeError("HUB_BUILD_MISMATCH," + str(self.hub_build))
                 return
-            time.sleep(.025)
+            time.sleep(0.025)
         raise RuntimeError("VELOCITY_PI_OR_HUB_NOT_READY")
 
-    def run(self):
+    def _log_prediction(self, pred: LightNavPrediction, now: float) -> None:
+        self.event(
+            "lightnav_pred",
+            at=now,
+            source=pred.source,
+            job_id=pred.job_id,
+            frame_seq=pred.frame_seq,
+            capture_mono=pred.capture_mono,
+            predict_ms=pred.predict_ms,
+            stop=pred.stop,
+            visible=pred.visible,
+            apos_id=pred.apos_id,
+            opos_id=pred.opos_id,
+            num_waypoints=len(pred.waypoints),
+            waypoints_body=[[round(v, 4) for v in pt] for pt in pred.waypoints],
+        )
+
+    def _log_stop_decision(self, decision, now: float) -> None:
+        self.event(
+            "stop_decision",
+            at=now,
+            state=decision.state,
+            reason=decision.reason,
+            job_id=decision.job_id,
+            visible=decision.visible,
+            opos_id=decision.opos_id,
+        )
+
+    def _log_safety_pass_through(self, now: float) -> None:
+        self.event(
+            "safety_eval",
+            at=now,
+            lightnav_safe=True,
+            min_clearance_m=None,
+            occupied_cells=0,
+            free_ratio=None,
+            unknown_ratio=None,
+            rollout_active=False,
+            chosen_primitive=None,
+            handback_count=0,
+        )
+
+    def run(self) -> str:
         self.wait_ready()
         started = time.monotonic()
         next_tick = started
         started_plan = False
         waiting_for_plan = False
-        vision_lost_at = None
+
+        self.event(
+            "session_start",
+            at=started,
+            pc_build=PC_BUILD,
+            hub_build=self.hub_build,
+            identity=list(self.identity),
+            backend=self.client.source,
+            geometry=self._geometry_dict(),
+            calibration={"mode": "uncalibrated", "reproj_err_mm": None},
+        )
         print("PHASE,VELOCITY_STREAM", flush=True)
-        print(PC_BUILD + ",waypoint=0", flush=True)
-        held_stop_at = None
-        held_stop_job = None
-        next_motion_sample = started
-        blocked_since = blocked_pose = None
-        while True:
-            self.halt()
-            self.receive()
-            now = time.monotonic()
-            was_link_held = self.link_zero_seq is not None
-            link_held = self.hold_for_feedback(now)
-            if (link_held and not was_link_held) or self.terrain_zero_seq == self.sent + 1:
-                next_tick = now
-            pose = self.odom.history[-1][1]
-            live = self.vision.live if self.vision else None
-            live_fresh = live is not None and 0 <= now-live[0] <= VISION_MAX_AGE
-            if live_fresh:
-                inspected = self.motion.observe_scene(live[1], live[2], self.odom.at(live[0]) or pose,
-                                                      live[0])
-                live = (live[0],live[1],inspected)
-            snapshot = self.ai.newest
-            if snapshot is None or now-snapshot[0] > MAX_STATE_AGE:
-                if now-started >= MAX_STATE_AGE or started_plan:
-                    raise RuntimeError("AI_STATE_TIMEOUT")
-            else:
-                state = snapshot[1]
-                if (state.get("session"), state.get("generation"), state.get("instruction")) != self.identity:
-                    return "TASK_CHANGED"
-                if state.get("running") is not True:
-                    return "AI_PAUSED"
-                frame_age, worker_age = state.get("camera_age_s"), (state.get("worker") or {}).get("age_s")
-                if (any(state.get(k) for k in ("camera_error", "record_error", "last_result_error"))
-                        or not number(frame_age) or not 0 <= frame_age <= .50
-                        or (state.get("worker") or {}).get("state") != "READY"
-                        or not number(worker_age) or not 0 <= worker_age <= 3):
-                    raise RuntimeError("CAMERA_OR_LIGHTNAV_NOT_READY")
-                clock = state.get("state_mono")
-                if not number(clock) or not -.02 <= snapshot[0]-clock <= .25:
-                    raise RuntimeError("LIGHTNAV_CLOCK_MISMATCH")
-                prediction = model_result(state)
-                if prediction and prediction["stop"] and prediction["job"] != held_stop_job:
-                    # model_result already checks identity, freshness and frame metadata.
-                    # STOP must never grant permission for a local movement.
-                    self.event("model_stop", **prediction)
-                    held_stop_at, held_stop_job = now, prediction["job"]
-                    self.latest_observation_at = now
-                    self.plan = self.goal = None
-                    waiting_for_plan = False
-                    self.reported_mode = "AI_STOP_CHECK"
-                    self.ramp.update(ZERO, now, False)
-                    self.send_velocity(ZERO, now, ZERO)
-                    next_tick = now + PERIOD
-                    accepted = prediction["visible"] is True and point(prediction["opos"]) is not None
-                    self.event("stop_check", frame=prediction["frame"], accepted=accepted,
-                               reason="MODEL_TARGET_STOP" if accepted else "MODEL_STOP_TARGET_UNVERIFIED",
-                               bypass_only=False, look_only=False)
-                    if accepted:
-                        self.save_decision_view("goal_stop", live if live_fresh else None)
-                        return "AI_STOP"
-                    # Ambiguous STOP is a safety hold, not FINISH. Only a fresh
-                    # non-STOP captured after the hold may resume navigation.
-                elif prediction and not prediction["stop"] and (self.latest_observation_at is None
-                                     or prediction["at"] > self.latest_observation_at):
-                    capture_pose = self.odom.at(prediction["at"])
-                    if capture_pose is not None:
-                        scene = None
-                        if self.vision is not None:
-                            self.request_vision(prediction)
-                            checked = self.vision.examined
-                            if checked and checked[0] == prediction["job"]:
-                                scene = checked[1]
-                        if scene is not None:
-                            self.latest_observation_at = prediction["at"]
-                            pose = self.odom.history[-1][1]
-                            resumed = self.accept_plan(prediction, capture_pose, pose, scene, now)
-                            if resumed:
-                                held_stop_at = None
-                            started_plan = started_plan or resumed
-                            if waiting_for_plan and resumed:
-                                waiting_for_plan = False
-                                self.event("plan_resumed", frame=prediction["frame"], job=prediction["job"])
-                                print("PLAN_RESUMED,frame={}".format(prediction["frame"]), flush=True)
+        print(PC_BUILD + ",chunk=1..10", flush=True)
 
-            age = now - self.plan["at"] if self.plan else 0
-            if self.plan:
-                if age >= MAX_PLAN_AGE + PLAN_REFRESH_GRACE:
-                    return "PLAN_EXPIRED"
-                if age > MOTION_PLAN_MAX_AGE and not waiting_for_plan:
-                    waiting_for_plan = True
+        try:
+            while True:
+                # --- P0: User E-STOP / halt ---
+                self.halt()
+                self.receive()
+                now = time.monotonic()
+
+                # --- P0: Hub ODOM / ACK watchdog & terrain ---
+                was_link_held = self.link_zero_seq is not None
+                link_held = self.hold_for_feedback(now)
+                if (link_held and not was_link_held) or self.terrain_zero_seq == self.sent + 1:
                     next_tick = now
-                    self.event("plan_wait", frame=self.plan["frame"], job=self.plan["job"], age_s=age)
-                    print("PLAN_WAIT,frame={}".format(self.plan["frame"]), flush=True)
-            if not self.plan and held_stop_at is None and now-started > 4:
-                return "NO_CHECKED_CAMERA_WAYPOINT" if self.vision else "NO_FRESH_WAYPOINT"
-            if now >= next_tick:
-                next_tick = now+PERIOD
-                axes, mode = ZERO, "WAIT"
-                if link_held:
-                    mode = "HUB_FEEDBACK_WAIT"
-                elif self.terrain_zero_seq is not None and self.ack < self.terrain_zero_seq:
-                    mode = "TERRAIN_ARM"
-                elif held_stop_at is not None:
-                    mode = "STOP_UNVERIFIED"
-                elif self.view_after is not None and not (
-                        self.plan and self.plan["at"] >= self.view_after):
-                    mode = "WAIT_NEW_VIEW"
-                elif self.goal and not waiting_for_plan:
-                    if not live_fresh:
-                        vision_lost_at = now if vision_lost_at is None else vision_lost_at
-                        if now-vision_lost_at >= 2:
-                            return "CAMERA_VISION_STALE"
-                        mode = "WAIT_CAMERA_VISION"
+
+                # --- P0: AI / Camera / Clock / Task health ---
+                health = self.client.poll_health(
+                    now,
+                    self.identity,
+                    started_at=started,
+                    started_plan=started_plan,
+                )
+                if not health.ok and not health.waiting:
+                    self._emergency_zero(now, active_layer="P0_FAULT", mode="P0_FAULT")
+                    if health.fatal:
+                        raise RuntimeError(health.reason or "AI_HEALTH_FAULT")
+                    return health.reason or "AI_PAUSED"
+
+                # --- Prediction ingestion & P1 STOP Supervisor ---
+                if health.ok:
+                    pred = self.client.latest_prediction()
+                    if pred is not None:
+                        is_new_job = pred.job_id != self.logged_pred_job_id
+                        if is_new_job:
+                            self.logged_pred_job_id = pred.job_id
+                            self._log_prediction(pred, now)
+
+                        # Always run P1 on new jobs (and while holding, on any new non-STOP).
+                        if is_new_job or (pred.job_id != self.accepted_job_id):
+                            stop_dec = self.stop_sup.on_prediction(pred, now)
+                            if stop_dec.changed:
+                                self._log_stop_decision(stop_dec, now)
+                            if stop_dec.clear_plan or stop_dec.hold_zero:
+                                self.plan = None
+                                self.trajectory_odom = None
+                                waiting_for_plan = False
+                                if stop_dec.changed or stop_dec.terminal:
+                                    self.latest_observation_at = now
+                                    self._emergency_zero(
+                                        now,
+                                        active_layer="P1_STOP",
+                                        mode=stop_dec.mode or "STOP_UNVERIFIED",
+                                    )
+                                    next_tick = now + self.period_s
+                                if stop_dec.terminal:
+                                    return stop_dec.finish_reason or "AI_STOP"
+                            elif not pred.stop and pred.job_id != self.accepted_job_id:
+                                if (
+                                    self.latest_observation_at is None
+                                    or pred.capture_mono > self.latest_observation_at
+                                ):
+                                    capture_pose = self.odom.at(pred.capture_mono)
+                                    if capture_pose is not None:
+                                        self.latest_observation_at = pred.capture_mono
+                                        self.accepted_job_id = pred.job_id
+                                        self.plan = pred
+                                        self.trajectory_odom = world_trajectory(
+                                            capture_pose, pred.waypoints
+                                        )
+                                        started_plan = True
+                                        print(
+                                            "STREAM_PLAN,frame={},yaw_deg={:.1f},predict_ms={}".format(
+                                                pred.frame_seq,
+                                                math.degrees(pred.waypoints[0][2]),
+                                                pred.predict_ms,
+                                            ),
+                                            flush=True,
+                                        )
+                                        if waiting_for_plan:
+                                            waiting_for_plan = False
+                                            print(f"PLAN_RESUMED,frame={pred.frame_seq}", flush=True)
+
+                # --- Plan freshness checks ---
+                age = (now - self.plan.capture_mono) if self.plan is not None else 0.0
+                if self.plan is not None:
+                    if age >= MAX_PLAN_AGE + PLAN_REFRESH_GRACE:
+                        self._emergency_zero(now, active_layer="P0_FAULT", mode="WAIT")
+                        return "PLAN_EXPIRED"
+                    if age > MOTION_PLAN_MAX_AGE and not waiting_for_plan:
+                        waiting_for_plan = True
+                        next_tick = now
+                        print(f"PLAN_WAIT,frame={self.plan.frame_seq}", flush=True)
+
+                if (
+                    self.plan is None
+                    and not self.stop_sup.is_blocking_motion
+                    and (now - started) > self.no_waypoint_timeout_s
+                ):
+                    self._emergency_zero(now, active_layer="P0_FAULT", mode="WAIT")
+                    return "NO_FRESH_WAYPOINT"
+
+                # --- 12.5 Hz Control Tick: Strict P0 > P1 > P2 > P3 Arbitration ---
+                if now >= next_tick:
+                    next_tick = now + self.period_s
+                    self.tick_count += 1
+                    pose = self.odom.history[-1][1]
+
+                    active_layer = "P3_TRACKER"
+                    mode = "WAIT"
+                    target: tuple[int, int, int] = ZERO
+                    allow_ramp = False
+
+                    # P0: Link hold or Hub terrain arm
+                    if link_held:
+                        active_layer = "P0_FAULT"
+                        mode = "HUB_FEEDBACK_WAIT"
+                        target = ZERO
+                        allow_ramp = False
+                    elif self.terrain_zero_seq is not None and self.ack < self.terrain_zero_seq:
+                        active_layer = "P0_FAULT"
+                        mode = "TERRAIN_ARM"
+                        target = ZERO
+                        allow_ramp = False
                     else:
-                        vision_lost_at = None
-                        self.view_after = None
-                        axes, mode, finished = self.motion.output(
-                            self.plan, pose, self.goal, now, live[2])
-                        if finished:
-                            return self.finish_range(finished,live,now)
-                        remaining = min(1., max(0., (MOTION_PLAN_MAX_AGE - age) / PLAN_SLOWDOWN_S))
-                        if remaining < 1:
-                            axes = tuple(round(value * remaining) for value in axes)
-                # R19 could switch straight from a loaded forward arc to
-                # opposite wheel torque in a pivot. Neutralize for two Hub
-                # sample periods before that specific reversal.
-                if (self.reported_mode == "SEARCH_ROLL" and mode == "SEARCH_TURN"
-                        and self.ramp.axes[0] > 25):
-                    self.reversal_until = now+.13
-                if self.reversal_until is not None:
-                    if now < self.reversal_until and mode == "SEARCH_TURN":
-                        axes, mode = ZERO,"TURN_SETTLE"
-                    else:
-                        self.reversal_until = None
-                if mode != self.reported_mode:
-                    # On entering a sideways maneuver discard residual forward
-                    # speed immediately; no forward ramp through the blocker.
-                    forward_modes={"PASS_CREEP","PASS_FORWARD","PASS_ALONG","PASS_LIGHTNAV","PASS_EXTEND"}
-                    same_forward=mode in forward_modes and self.reported_mode in forward_modes
-                    if not same_forward and mode in ("PASS_LIGHTNAV","PASS_RETRACE","GOAL_ALIGN","GOAL_APPROACH","PASS_LOOK_LEFT", "PASS_LOOK_RIGHT", "PASS_FORWARD", "PASS_ALONG",
-                                "EXIT_LEFT", "EXIT_RIGHT", "PASS_BACKTRACK"):
-                        self.ramp.update(ZERO, now, False)
-                    self.reported_mode = mode
-                    frame = self.plan["frame"] if self.plan else None
-                    self.event("motion_mode", mode=mode, frame=frame,
-                               live_frame=live[1] if live_fresh else None,
-                               floor_lanes=live[2].floor_coverage if live_fresh else None,
-                               near_floor=live[2].near_floor if live_fresh else None,
-                               obstacles=live[2].obstacles if live_fresh else None,
-                               ground_objects=live[2].ground_supports if live_fresh else None,
-                               entering_objects=live[2].entered if live_fresh else None,
-                               step_floor=live[2].step_floor if live_fresh else None,
-                               step_check=self.motion.short_reason,
-                               remembered_bearing_rad=self.motion.memory.direction(pose),
-                               supports=live[2].supports if live_fresh else None,
-                               estimated_center=self.motion.pass_route.center, rails_m=self.motion.pass_route.rails,
-                               side=self.motion.pass_route.side, terrain=self.motion.terrain)
-                    tag = {"PASS_LIGHTNAV":"model_pass","PASS_RETRACE":"curved_retrace","BYPASS_CHECK": "obstacle", "PASS_LOOK_LEFT": "left", "PASS_LOOK_RIGHT": "right",
-                           "PASS_EXTEND": "Đang tiến thêm trên lối vòng vừa quan sát",
-    "PASS_VERIFY_VIEW": "Đang xem lại hướng mục tiêu từ lối vòng",
-    "PASS_LIGHTNAV": "Đang bám waypoint LightNav qua lối vừa kiểm tra",
-    "PASS_RETRACE": "Đang lùi theo vệt cong vừa đi để lấy chỗ",
-    "PASS_BACKTRACK": "backtrack", "REACQUIRE": "reacquire", "TARGET_RECALL": "target_recall",
-                           "PASS_FORWARD": "flank", "PASS_CREEP": "short_pass", "PASS_REPLAN": "look_again", "NO_SIDE_CLEAR": "no_side", "PASS_WAIT_CLEAR": "pass_wait",
-                           "PASS_ALONG": "along", "PASS_COMPLETE": "passed", "TERRAIN_WAIT_CLEAR": "bind",
-                           "EXIT_LEFT": "escape", "EXIT_RIGHT": "escape", "TERRAIN_EXIT": "escape",
-                           "STOP_UNVERIFIED": "stop_unverified"}.get(mode)
-                    if tag:
-                        self.save_decision_view(tag, live if live_fresh else None)
-                    print("PHASE,"+STATUS.get(mode, mode), flush=True)
-                    print("MOTION_MODE,{},frame={}".format(mode, frame), flush=True)
-                if now >= next_motion_sample and (self.motion.pass_route.stage or self.motion.terrain or self.motion.goal_history.landmarks):
-                    next_motion_sample = now+1.
-                    route = self.motion.pass_route
-                    self.event("clearance_sample", mode=mode, pose=pose, stage=route.stage,
-                               **self.motion.goal_history.detail(),
-                               local_pose=route.relative(pose) if route.stage else None,
-                               tracked_center=route.center, radius_m=route.radius, side=route.side,
-                               local_waypoint=route.probe_goal or route.waypoint, front_views=route.forward_views,
-                               creep_views=route.creep_views, primary_behind=route.primary_behind(pose),
-                               near_edge=live[2].deck_contacts if live_fresh else None,
-                               flank_recheck=route.check_phase, model_pass_check=self.motion.native_check, step_check=self.motion.short_reason,
-                               step_floor=live[2].step_floor if live_fresh else None,
-                               remembered_bearing_rad=self.motion.memory.direction(pose),
-                               remembered_position=self.motion.memory.position,
-                               near_floor=live[2].near_floor if live_fresh else None,
-                               floor_lanes=live[2].floor_coverage if live_fresh else None,
-                               supports=live[2].supports if live_fresh else None,
-                               terrain=self.motion.terrain, escape_axis=self.motion.escape_side,
-                               swept_check=route.check_reason,
-                               rear_trail_m=round(route.trail.available(pose,now),3),
-                               escape_remaining_m=round(self.motion.escape_remaining,3),
-                               escape_travel_m=round(self.motion.escape_progress,3),
-                               straight_clear_views=self.motion.escape_forward_views)
-                if mode in BLOCKED_MODES and blocked_since is None:
-                    blocked_since, blocked_pose = now, pose
-                if blocked_since is not None:
-                    moved = (math.dist(pose[:2], blocked_pose[:2]) >= .04
-                             or abs(pose[2]-blocked_pose[2]) >= .13)
-                    if moved or (mode != 'AI_STOP_CHECK' and mode not in BLOCKED_MODES and not (
-                            self.motion.pass_route.stage or self.motion.terrain)):
-                        blocked_since = blocked_pose = None
-                    elif mode in BLOCKED_MODES and now-blocked_since >= 8:
-                        self.send_velocity(ZERO, now, ZERO)
-                        reason = ("TERRAIN_EXIT_NOT_VISIBLE" if self.motion.terrain else
-                                  "CLOSE_OBSTACLE_NO_CLEAR_EXIT" if mode == "NEAR_VIEW_BLOCKED" else
-                                  "GOAL_RANGE_UNCERTAIN" if mode == "GOAL_RANGE_HOLD" else
-                                  "TARGET_STOP_NOT_VERIFIED" if mode in ("STOP_UNVERIFIED","TARGET_NEAR") else
-                                  "PASSAGE_NOT_VERIFIED")
-                        self.event("blocked", reason=reason, mode=mode, waited_s=round(now-blocked_since,2))
-                        self.save_decision_view("blocked_end", live if live_fresh else None)
-                        return reason
-                allow_ramp = mode in DRIVE_MODES and not (mode == "TARGET_CHECK" and axes == ZERO)
-                self.ramp.update(axes, now, allow_ramp)
-                command = self.ramp.restrict(mode,axes)
-                self.send_velocity(command, now, axes)
-            time.sleep(.012)
+                        # P1: Independent STOP Supervisor
+                        stop_tick = self.stop_sup.tick(now)
+                        if stop_tick.hold_zero:
+                            if stop_tick.changed:
+                                self._log_stop_decision(stop_tick, now)
+                            active_layer = "P1_STOP"
+                            mode = stop_tick.mode or "STOP_UNVERIFIED"
+                            target = ZERO
+                            allow_ramp = False
+                            if stop_tick.terminal:
+                                self.ramp.update(ZERO, now, False)
+                                self._emit_mode_change(mode)
+                                self.send_velocity(
+                                    ZERO,
+                                    now,
+                                    target_axes=ZERO,
+                                    active_layer=active_layer,
+                                    mode=mode,
+                                )
+                                return stop_tick.finish_reason or "TARGET_STOP_NOT_VERIFIED"
+                        elif self.view_after is not None and not (
+                            self.plan is not None and self.plan.capture_mono >= self.view_after
+                        ):
+                            active_layer = "P3_TRACKER"
+                            mode = "WAIT_NEW_VIEW"
+                            target = ZERO
+                            allow_ramp = False
+                        elif self.plan is not None and self.trajectory_odom is not None and not waiting_for_plan:
+                            # P2 (Phase 2 pass-through -> P3)
+                            self.view_after = None
+                            self._log_safety_pass_through(now)
 
-    def finish_range(self,reason,live,now):
-        self.ramp.update(ZERO,now,False)
-        self.send_velocity(ZERO,now,ZERO)
-        self.save_decision_view("goal_range",live)
-        self.event("arrival_verified",frame=self.plan["frame"] if self.plan else None,
-                   live_frame=live[1],reason=reason,**self.motion.goal_history.detail())
-        print("PHASE,Đã xác nhận tới mục tiêu theo ảnh và encoder",flush=True)
-        return reason
+                            # P3: Holonomic Mecanum Trajectory Tracker
+                            self.total_motion_ticks += 1
+                            target = self.tracker.compute(
+                                self.trajectory_odom,
+                                pose,
+                                apos_id=self.plan.apos_id,
+                            )
+                            remaining = min(1.0, max(0.0, (MOTION_PLAN_MAX_AGE - age) / PLAN_SLOWDOWN_S))
+                            if remaining < 1.0:
+                                target = tuple(round(v * remaining) for v in target)  # type: ignore[assignment]
+                                mode = "FOLLOW_SLOWDOWN"
+                            else:
+                                mode = "FOLLOW"
+                            active_layer = "P3_TRACKER"
+                            allow_ramp = True
 
-    def request_vision(self, prediction):
-        self.vision.requested = prediction["job"], prediction["frame"], prediction["opos"]
+                    # Final P1 hard gate + CommandRamp
+                    target = self.stop_sup.gate_command(target)
+                    if self.stop_sup.is_blocking_motion:
+                        allow_ramp = False
+                    command = self.ramp.update(target, now, allow_ramp)
+                    command = self.stop_sup.gate_command(command)
 
-    def accept_plan(self, prediction, capture_pose, pose, scene, now):
-        accepted = self.motion.set_plan(prediction, scene, pose, now, capture_pose)
-        target = world_waypoint(capture_pose, prediction["waypoint"])
-        self.event("plan", **prediction, accepted_at=now, used=accepted,
-                   capture_pose=capture_pose, target=target,
-                   floor_lanes=scene.floor_coverage if scene else None,
-                   obstacles=scene.obstacles if scene else None,
-                   blue_at_model_point=scene.blue_target if scene else None,
-                   target_on_obstacle=scene.target_on_obstacle if scene else None,
-                   supports=scene.supports if scene else None,
-                   obstacle_ahead=scene.obstacle_ahead if scene else None,
-                   bottle_ahead=scene.obstacle_ahead if scene else None,
-                   ground_objects=scene.ground_supports if scene else None,
-                   remembered_bearing_rad=self.motion.memory.direction(pose),
-                   remembered_position=self.motion.memory.position,
-                   target_support_world=self.motion.goal_support.anchor,
-                   target_identity=self.identity[2])
-        if accepted:
-            self.plan, self.goal = prediction, target
-            print("STREAM_PLAN,frame={},yaw_deg={:.1f},predict_ms={}".format(
-                prediction["frame"], math.degrees(prediction["waypoint"][2]),
-                prediction["predict_ms"]), flush=True)
-        return accepted
+                    self._emit_mode_change(mode)
+                    self.send_velocity(
+                        command,
+                        now,
+                        target_axes=target,
+                        active_layer=active_layer,
+                        mode=mode,
+                    )
+
+                time.sleep(0.012)
+        except KeyboardInterrupt:
+            self._emergency_zero(time.monotonic(), active_layer="P0_FAULT", mode="USER_STOP")
+            raise
 
 
-def start_stream(ssh, geometry, identity, halt):
+def _run_stream(
+    ssh,
+    geometry,
+    identity,
+    halt,
+    *,
+    client: LightNavClient | None = None,
+    log_dir: Path | None = None,
+    ready_timeout_s: float = 12.0,
+    shutdown_timeout_s: float = 3.0,
+    process_factory=None,
+    loop_kwargs: dict | None = None,
+) -> Path:
     if sys.platform == "win32" and not sys.stdout.isatty() and hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+
     args = (
         "/home/admin123/mecanum_robot/.venv/bin/python -u "
         "/home/admin123/mecanum_robot/tests/motion_pi_velocity_v1.py "
         f"--circ-mm {geometry.circumference_mm} --arm-mm {geometry.arm_mm}"
     )
-    folder = Path(__file__).resolve().parent / "logs"
-    folder.mkdir(exist_ok=True)
+    folder = Path(log_dir) if log_dir is not None else (Path(__file__).resolve().parent / "logs")
+    folder.mkdir(parents=True, exist_ok=True)
     logpath = folder / datetime.now(timezone.utc).strftime("velocity_%Y%m%d_%H%M%S_%f.jsonl")
+
+    session_started = time.monotonic()
     with logpath.open("w", encoding="utf-8", buffering=1) as log:
-        inbox = SimpleQueue()
-        process = subprocess.Popen(ssh(args), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                   stderr=subprocess.STDOUT, bufsize=0)
+        inbox: SimpleQueue = SimpleQueue()
+        if process_factory is not None:
+            process = process_factory(ssh(args))
+        else:
+            process = subprocess.Popen(
+                ssh(args),
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                bufsize=0,
+            )
         thread = Thread(target=read_relay, args=(process.stdout, inbox), daemon=True)
         thread.start()
-        reader = None
-        control = None
-        vision = None
-        reason = None
+
+        owns_client = client is None
+        active_client = client
+        control: ControlLoop | None = None
+        reason = "UNKNOWN"
         confirmed = False
         try:
-            reader = AIReader()
-            vision = VisionReader()
-            control = ControlLoop(process, inbox, reader, geometry, identity, log, halt, vision)
-            control.event("session", identity=identity, geometry=vars(geometry),
-                          build=PC_BUILD, target_vision=True,
-                          floor_projection=dict(calibrated=bool(ground.rows), horizon=ground.horizon,
-                                                scale=ground.scale, bias=ground.bias),
-                          half_corridor_m=control.motion.pass_route.rails,
-                          end_clearance_m=control.motion.pass_route.tail)
-            print("VELOCITY_LOG,"+str(logpath), flush=True)
+            if active_client is None:
+                active_client = create_lightnav_client(instruction=str(identity[2]))
+                active_client.start()
+            control = ControlLoop(
+                process,
+                inbox,
+                active_client,
+                geometry,
+                identity,
+                log,
+                halt,
+                ready_timeout_s=ready_timeout_s,
+                **(loop_kwargs or {}),
+            )
+            print("VELOCITY_LOG," + str(logpath), flush=True)
             reason = control.run()
         except KeyboardInterrupt:
             reason = "USER_STOP"
@@ -628,6 +647,7 @@ def start_stream(ssh, geometry, identity, halt):
             if process.poll() is None:
                 try:
                     process.stdin.write(b"STOP\n")
+                    process.stdin.flush()
                 except OSError:
                     pass
             try:
@@ -635,35 +655,59 @@ def start_stream(ssh, geometry, identity, halt):
             except OSError:
                 pass
             try:
-                code = process.wait(timeout=3)
+                code = process.wait(timeout=shutdown_timeout_s)
                 if code:
-                    print("VELOCITY_PI_EXIT,"+str(code), flush=True)
+                    print("VELOCITY_PI_EXIT," + str(code), flush=True)
             except subprocess.TimeoutExpired:
                 process.kill()
                 process.wait(timeout=2)
                 print("VELOCITY_STOP_UNCONFIRMED", flush=True)
             finally:
-                if reader is not None:
-                    reader.close()
-                if control is not None and control.vision is not None:
-                    control.vision.close()
-                elif vision is not None:
-                    vision.close()
-                thread.join(timeout=.5)
-                process.stdout.close()
+                if owns_client and active_client is not None:
+                    active_client.close()
+                thread.join(timeout=0.5)
+                try:
+                    process.stdout.close()
+                except OSError:
+                    pass
+                tick = control.tick_count if control is not None else 0
                 while not inbox.empty():
                     at, line = inbox.get_nowait()
-                    log.write(json.dumps({"at": at, "event": "relay_shutdown", "line": line})+"\n")
+                    log.write(
+                        json.dumps({"at": at, "tick": tick, "event": "relay", "line": line}) + "\n"
+                    )
                     if line == "STOPPED,QUIT":
                         confirmed = True
                 if not confirmed:
                     print("VELOCITY_STOP_UNCONFIRMED", flush=True)
-                log.write(json.dumps({"at": time.monotonic(), "event": "finished", "reason": reason,
-                                      "stop_confirmed": confirmed})+"\n")
+                log.write(
+                    json.dumps(
+                        {
+                            "at": time.monotonic(),
+                            "tick": tick,
+                            "event": "session_end",
+                            "reason": reason,
+                            "stop_confirmed": confirmed,
+                            "duration_s": round(time.monotonic() - session_started, 3),
+                            "nonzero_cmds_after_stop": (
+                                control.nonzero_cmds_after_stop if control is not None else 0
+                            ),
+                            "rollout_ratio": control.rollout_ratio if control is not None else 0.0,
+                        }
+                    )
+                    + "\n"
+                )
+
         if not confirmed:
             raise RuntimeError("VELOCITY_STOP_UNCONFIRMED")
         if reason in BLOCKED_TEXT:
-            raise RuntimeError(reason + ' · ' + BLOCKED_TEXT[reason])
-        if reason in ("PLAN_EXPIRED", "CAMERA_VISION_STALE", "NO_CHECKED_CAMERA_WAYPOINT", "NO_FRESH_WAYPOINT"):
+            raise RuntimeError(reason + " · " + BLOCKED_TEXT[reason])
+        if reason in ("PLAN_EXPIRED", "NO_FRESH_WAYPOINT"):
             raise RuntimeError(reason)
-        print("FINISHED,"+reason, flush=True)
+        print("FINISHED," + reason, flush=True)
+    return logpath
+
+
+def start_stream(ssh, geometry, identity, halt):
+    """Start one bounded LightNav velocity session (Web UI / start.py entry point)."""
+    _run_stream(ssh, geometry, identity, halt)
