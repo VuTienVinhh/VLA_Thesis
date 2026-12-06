@@ -1,0 +1,30 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=700.4470999818295,age_s=0.875,pass=True
+AI_READY_CHECK_OK
+VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_DEV_TEST\vla_web_oneclick\pc\logs\velocity_20261206_173940_607597.jsonl
+PI: READY,VLA_VELOCITY_V1
+PI: HUB_BUILD,R17_DIRECTIONAL_EXIT
+PI: STREAM_READY
+PHASE,VELOCITY_STREAM
+VLA_DEV_PHASE3,chunk=1..10,cal=homography
+PHASE,Xe đang chờ dự đoán mới
+MOTION_MODE,WAIT,frame=None
+STREAM_PLAN,frame=601,yaw_deg=0.0,predict_ms=850.1283000223339
+PHASE,Lối đi phía trước bị chặn, đang chờ đường thoáng
+MOTION_MODE,LOCAL_BLOCKED,frame=601
+STREAM_PLAN,frame=610,yaw_deg=0.0,predict_ms=847.4084999761544
+STREAM_PLAN,frame=619,yaw_deg=0.0,predict_ms=842.2048999927938
+STREAM_PLAN,frame=628,yaw_deg=0.0,predict_ms=834.2587000224739
+STREAM_PLAN,frame=637,yaw_deg=0.0,predict_ms=868.1317000300623
+STREAM_PLAN,frame=646,yaw_deg=0.0,predict_ms=848.9908999763429
+STREAM_PLAN,frame=656,yaw_deg=0.0,predict_ms=839.7398000233807
+STREAM_PLAN,frame=665,yaw_deg=0.0,predict_ms=831.4185999915935
+STREAM_PLAN,frame=674,yaw_deg=0.0,predict_ms=835.3740999591537
+STARTER_ENDED. Camera/web that were already open remain open.
+ERROR: LOCAL_PATH_BLOCKED · Xe đã dừng vì lối đi phía trước bị chặn.

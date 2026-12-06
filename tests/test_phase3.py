@@ -303,11 +303,58 @@ class TestLocalFreeSpaceEstimator(unittest.TestCase):
         ys = snap.occupied_xy[:, 1]
         self.assertTrue(np.any((xs >= 0.58) & (xs <= 0.74) & (np.abs(ys) <= 0.14)))
 
-        # Floor clearly in front of the obstacle (x=0.35m, y=0.0m) must be FREE
-        self.assertEqual(snap.cell_state_at(0.35, 0.0), CELL_FREE)
+        # Floor clearly in front of the obstacle (x=0.45m, y=0.0m, above bottom 23% mask) must be FREE
+        self.assertEqual(snap.cell_state_at(0.45, 0.0), CELL_FREE)
 
         # Occluded floor behind the obstacle along the center ray (x=1.10m, y=0.0m) must be UNKNOWN
         self.assertEqual(snap.cell_state_at(1.10, 0.0), CELL_UNKNOWN)
+
+    def test_control_hub_in_bottom_23pct_masked_empty_floor_safe_and_real_obstacle_detected(self) -> None:
+        proj, cam_proj = self._make_calibrated_projection()
+        est = LocalFreeSpaceEstimator(proj)
+        geo = load_geometry(SRC_ROOT / "robot_geometry.json")
+        planner = LocalPlanner(geo)
+        fwd_path = [(0.25, 0.0, 0.0), (0.50, 0.0, 0.0)]
+
+        # 640x480 glossy tile floor with subtle reflection gradient & thin 2px grout lines
+        img_640 = np.full((480, 640, 3), (212, 208, 200), dtype=np.uint8)
+        # Subtle overhead light reflection band
+        img_640[200:340, 220:420, :] = (228, 224, 216)
+        # Thin tile grout lines (2px tall in 640x480 -> 1px in 320x240, below min_obstacle_run_px=4)
+        img_640[260:262, :, :] = (165, 160, 152)
+        img_640[320:322, :, :] = (165, 160, 152)
+
+        # Draw high-contrast ORC Control Hub box + colorful wire bundle across bottom 23% (v=370..480)
+        bottom_cut_640 = int(round(480 * 0.77))  # 370
+        img_640[bottom_cut_640:, 140:500, :] = (25, 25, 30)       # dark Control Hub casing
+        img_640[bottom_cut_640 + 4 : 440, 200:300, :] = (220, 40, 35)  # bright red wire bundle
+        img_640[bottom_cut_640 + 2 : 460, 420:540, :] = (30, 175, 65)  # green/yellow cables
+
+        snap_empty = est.process_rgb(img_640, timestamp_mono=20.0)
+        self.assertEqual(snap_empty.occupied_cells, 0)
+        self.assertGreater(snap_empty.free_cells, 1200)
+        dec_empty = planner.evaluate_local(fwd_path, snap_empty, now=20.0)
+        self.assertTrue(dec_empty.lightnav_safe)
+        self.assertEqual(dec_empty.action, "PASS_THROUGH")
+
+        # Add a real obstacle standing on the floor at x=0.55m, y in [-0.10, +0.10]m (above bottom 23%)
+        img_obs = img_640.copy()
+        u_l, v_bot = cam_proj(0.55, 0.10, 0.0)
+        u_r, _ = cam_proj(0.55, -0.10, 0.0)
+        _, v_top = cam_proj(0.55, 0.0, 0.30)
+        u0 = max(0, int(min(u_l, u_r)))
+        u1 = min(639, int(max(u_l, u_r)))
+        r_bot = min(bottom_cut_640 - 4, int(v_bot))
+        r_top = max(0, int(v_top))
+        img_obs[r_top : r_bot + 1, u0 : u1 + 1, :] = (35, 85, 170)
+
+        snap_obs = est.process_rgb(img_obs, timestamp_mono=21.0)
+        self.assertGreater(snap_obs.occupied_cells, 0)
+        xs = snap_obs.occupied_xy[:, 0]
+        ys = snap_obs.occupied_xy[:, 1]
+        self.assertTrue(np.any((xs >= 0.48) & (xs <= 0.65) & (np.abs(ys) <= 0.14)))
+        dec_obs = planner.evaluate_local(fwd_path, snap_obs, now=21.0)
+        self.assertFalse(dec_obs.lightnav_safe)
 
 
 class TestSingleMarginAndLocalPlanner(unittest.TestCase):
@@ -625,7 +672,7 @@ class TestInPlaceSearchAndP1Invariants(unittest.TestCase):
             t_feed.join(timeout=1.0)
 
         start_rec = [r for r in records if r["event"] == "session_start"][0]
-        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE3")
+        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE3_1")
         self.assertEqual(start_rec["calibration"]["mode"], "uncalibrated")
 
         safety_recs = [r for r in records if r["event"] == "safety_eval"]

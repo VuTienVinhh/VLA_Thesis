@@ -110,15 +110,11 @@ def sobel_magnitude(channel: np.ndarray) -> np.ndarray:
 
 
 def default_chassis_mask(width: int = WORK_WIDTH, height: int = WORK_HEIGHT) -> np.ndarray:
-    """Static boolean mask (True = chassis/wires excluded from raycast)."""
+    """Static boolean mask (True = chassis/Control Hub/wires excluded from raycast)."""
     mask = np.zeros((height, width), dtype=bool)
-    # Exclude bottom bumper strip (~6% of image height)
-    bottom_cut = int(round(height * 0.935))
+    # Exclude bottom 23% containing ORC Control Hub + wire bundle (v >= 370 on 640x480)
+    bottom_cut = int(round(height * 0.77))
     mask[bottom_cut:, :] = True
-    # Exclude lower-right camera/power wire corner
-    wire_v = int(round(height * 0.87))
-    wire_u = int(round(width * 0.82))
-    mask[wire_v:, wire_u:] = True
     return mask
 
 
@@ -134,9 +130,9 @@ class LocalFreeSpaceEstimator:
         chassis_mask: np.ndarray | None = None,
         l_weight: float = 0.22,
         sigma_floor: tuple[float, float, float] = (4.5, 4.0, 4.0),
-        maha_threshold: float = 2.8,
-        edge_threshold: float = 16.0,
-        min_obstacle_run_px: int = 3,
+        maha_threshold: float = 3.5,
+        edge_threshold: float = 20.0,
+        min_obstacle_run_px: int = 4,
         min_contact_hits: int = 2,
         ema_alpha: float = 0.15,
         poll_period_s: float = 0.12,
@@ -183,7 +179,7 @@ class LocalFreeSpaceEstimator:
         in_grid = (
             gvalid
             & (~self.chassis_mask)
-            & (gx >= GRID_X_MIN_M)
+            & (gx >= 0.18)
             & (gx < GRID_X_MAX_M)
             & (gy >= GRID_Y_MIN_M)
             & (gy < GRID_Y_MAX_M)
@@ -195,12 +191,12 @@ class LocalFreeSpaceEstimator:
         self._iy = np.clip(np.floor((gy - GRID_Y_MIN_M) / CELL_SIZE_M).astype(np.int32), 0, GRID_CELLS - 1)
 
         # Near-field sampling region for self-supervised floor modeling
-        near_proj = in_grid & (gx >= 0.16) & (gx <= 0.62) & (np.abs(gy) <= 0.32)
+        near_proj = in_grid & (gx >= 0.30) & (gx <= 0.80) & (np.abs(gy) <= 0.30)
         if int(np.count_nonzero(near_proj)) >= 120:
             self._near_mask = near_proj
         else:
             fallback = np.zeros((self.work_h, self.work_w), dtype=bool)
-            r0, r1 = int(self.work_h * 0.72), int(self.work_h * 0.92)
+            r0, r1 = int(self.work_h * 0.58), int(self.work_h * 0.76)
             c0, c1 = int(self.work_w * 0.25), int(self.work_w * 0.75)
             fallback[r0:r1, c0:c1] = True
             self._near_mask = fallback & (~self.chassis_mask)
