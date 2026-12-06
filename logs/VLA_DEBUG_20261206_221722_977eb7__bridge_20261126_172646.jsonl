@@ -1,0 +1,17 @@
+{"event": "timing", "id": "2c51d92258a04abe842c428998fa910c", "pi_mono": 417.12692003, "name": "usb_open_begin"}
+{"event": "timing", "id": "2c51d92258a04abe842c428998fa910c", "pi_mono": 417.131079347, "name": "usb_opened"}
+{"event": "timing", "id": "2c51d92258a04abe842c428998fa910c", "pi_mono": 417.3539603, "name": "hub_ready"}
+{"utc_s": 1795688812.3403325, "state": "READY", "id": "2c51d92258a04abe842c428998fa910c", "action": "LEFT_SHORT"}
+{"utc_s": 1795688812.4009686, "state": "RUNNING", "id": "2c51d92258a04abe842c428998fa910c", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [-0.0006537712761200964, -0.0013621407561004162, 0.3047886788845062], "yaw_deg": 17.46310494345032, "job_id": "7fee12c173af4336b71b6815687e216a", "frame_seq": 17901, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 6, "image_sha256": "212c50aea53ed283d51ab87e9eaa962391d689e760e4a9d645701283f64c4232", "age_s": 1.2349999999860302, "target_visible": false, "apos_id": 1297, "instruction": "Go straight"}}
+{"event": "timing", "id": "2c51d92258a04abe842c428998fa910c", "pi_mono": 417.41537046, "name": "move_write"}
+{"event": "timing", "id": "2c51d92258a04abe842c428998fa910c", "pi_mono": 417.430559047, "name": "ack_rx"}
+{"event": "timing", "id": "2c51d92258a04abe842c428998fa910c", "pi_mono": 417.485404807, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=11.0/9.9/12.3/18.0,TURNS=0.009/0.008/0.01/0.015"}
+{"event": "timing", "id": "2c51d92258a04abe842c428998fa910c", "pi_mono": 417.535784586, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=35.2/33.1/27.9/40.2,TURNS=0.039/0.036/0.033/0.048"}
+{"event": "timing", "id": "2c51d92258a04abe842c428998fa910c", "pi_mono": 417.591664379, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=54.0/53.0/46.8/51.9,TURNS=0.084/0.081/0.073/0.093"}
+{"event": "timing", "id": "2c51d92258a04abe842c428998fa910c", "pi_mono": 417.635218333, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "2c51d92258a04abe842c428998fa910c", "pi_mono": 417.638131951, "name": "serial_sample", "line": "REVS_AT_ZERO,0.145/0.142/0.131/0.15"}
+{"event": "timing", "id": "2c51d92258a04abe842c428998fa910c", "pi_mono": 417.737945623, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.25/0.244/0.221/0.24"}
+{"event": "timing", "id": "2c51d92258a04abe842c428998fa910c", "pi_mono": 417.837933683, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.313/0.302/0.263/0.277"}
+{"event": "timing", "id": "2c51d92258a04abe842c428998fa910c", "pi_mono": 417.939603773, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.339/0.324/0.266/0.277"}
+{"event": "timing", "id": "2c51d92258a04abe842c428998fa910c", "pi_mono": 418.039500203, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.339/0.324/0.266/0.277"}
+{"utc_s": 1795688813.1238716, "state": "FAULT", "id": "2c51d92258a04abe842c428998fa910c", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [-0.0006537712761200964, -0.0013621407561004162, 0.3047886788845062], "yaw_deg": 17.46310494345032, "job_id": "7fee12c173af4336b71b6815687e216a", "frame_seq": 17901, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 6, "image_sha256": "212c50aea53ed283d51ab87e9eaa962391d689e760e4a9d645701283f64c4232", "age_s": 1.2349999999860302, "target_visible": false, "apos_id": 1297, "instruction": "Go straight"}, "error": "RuntimeError('STOP_REQUESTED')"}

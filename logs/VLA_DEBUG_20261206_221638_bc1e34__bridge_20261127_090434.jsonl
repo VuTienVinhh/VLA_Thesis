@@ -1,0 +1,238 @@
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 397.316264101, "name": "usb_open_begin"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 397.318731574, "name": "usb_opened"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 397.547092637, "name": "hub_ready"}
+{"utc_s": 1795745079.3045726, "state": "READY", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "action": "LEFT_SHORT"}
+{"utc_s": 1795745079.4448452, "state": "RUNNING", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.002553406171500683, 0.0022758322302252054, 0.3120356500148773], "yaw_deg": 17.878325803473732, "job_id": "3dafd143eead41f99cc464ed22122dea", "frame_seq": 3511, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "4b19d963e07a5c5534b0d3a11f46d95dbeb47fc356cd10ce718347ba633c62f4", "age_s": 1.2650000000139698, "target_visible": false, "apos_id": 1297, "instruction": "Go to the fridge and stop."}}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 397.688126169, "name": "move_write"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 397.703483666, "name": "ack_rx"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 397.758306348, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=11.0/12.1/9.9/16.5,TURNS=0.009/0.01/0.008/0.014"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 397.808824905, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=37.4/38.6/35.4/41.1,TURNS=0.04/0.042/0.038/0.048"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 397.860772751, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=58.3/59.6/58.1/60.0,TURNS=0.089/0.092/0.086/0.098"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 397.907971703, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 397.910861576, "name": "serial_sample", "line": "REVS_AT_ZERO,0.158/0.165/0.152/0.171"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 398.010397477, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.274/0.288/0.266/0.293"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 398.112690273, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.34/0.369/0.336/0.366"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 398.214364098, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.361/0.41/0.353/0.394"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 398.314239942, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.361/0.414/0.353/0.394"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 398.414147325, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.361/0.414/0.353/0.394"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 398.513898914, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.361/0.414/0.353/0.394"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 398.615390861, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.361/0.414/0.353/0.394"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 398.616677634, "name": "quiet_rx"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 398.619392325, "name": "done_rx"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 398.619392325, "name": "serial_sample", "line": "DONE,LEFT_SHORT,TOTAL_TURNS=0.361/0.414/0.353/0.394"}
+{"event": "timing", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "pi_mono": 398.644663475, "name": "usb_closed"}
+{"utc_s": 1795745080.4021506, "state": "COMPLETE", "id": "7cddb7c0351d4c8c9216a882b49cddf0", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.002553406171500683, 0.0022758322302252054, 0.3120356500148773], "yaw_deg": 17.878325803473732, "job_id": "3dafd143eead41f99cc464ed22122dea", "frame_seq": 3511, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "4b19d963e07a5c5534b0d3a11f46d95dbeb47fc356cd10ce718347ba633c62f4", "age_s": 1.2650000000139698, "target_visible": false, "apos_id": 1297, "instruction": "Go to the fridge and stop."}, "encoder_quiet": true}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 400.877089488, "name": "usb_open_begin"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 400.880654608, "name": "usb_opened"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 401.103377707, "name": "hub_ready"}
+{"utc_s": 1795745082.8608894, "state": "READY", "id": "8eba122c1c5c4261a793f8e80392a20f", "action": "LEFT_SHORT"}
+{"utc_s": 1795745083.006144, "state": "RUNNING", "id": "8eba122c1c5c4261a793f8e80392a20f", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [9.911906090565026e-05, 4.7985489800339565e-05, 0.31460946798324585], "yaw_deg": 18.025794710296186, "job_id": "39c785aaa9d24a34825d1a66879c93c7", "frame_seq": 3547, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "f7b96ac9b2e26f1636236fe54e53b17eefd305181df350a2ab994c9d754a71b1", "age_s": 1.202999999979511, "target_visible": false, "apos_id": 1297, "instruction": "Go to the fridge and stop."}}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 401.24941049, "name": "move_write"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 401.263816156, "name": "ack_rx"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 401.319295359, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=10.8/11.9/13.0/8.8,TURNS=0.009/0.01/0.011/0.007"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 401.369629192, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=35.2/37.5/39.7/26.0,TURNS=0.039/0.041/0.044/0.029"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 401.420279964, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=59.4/60.6/58.4/53.3,TURNS=0.089/0.093/0.094/0.074"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 401.467877958, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 401.470678037, "name": "serial_sample", "line": "REVS_AT_ZERO,0.156/0.16/0.16/0.138"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 401.570849212, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.268/0.279/0.276/0.246"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 401.670682948, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.334/0.353/0.341/0.304"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 401.770874678, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.354/0.386/0.37/0.332"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 401.872325108, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.354/0.39/0.372/0.331"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 401.972412673, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.354/0.39/0.372/0.331"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 402.074090913, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.354/0.39/0.372/0.331"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 402.173969186, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.354/0.39/0.372/0.331"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 402.17529644, "name": "quiet_rx"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 402.17816487, "name": "done_rx"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 402.17816487, "name": "serial_sample", "line": "DONE,LEFT_SHORT,TOTAL_TURNS=0.354/0.39/0.372/0.331"}
+{"event": "timing", "id": "8eba122c1c5c4261a793f8e80392a20f", "pi_mono": 402.202463783, "name": "usb_closed"}
+{"utc_s": 1795745083.959974, "state": "COMPLETE", "id": "8eba122c1c5c4261a793f8e80392a20f", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [9.911906090565026e-05, 4.7985489800339565e-05, 0.31460946798324585], "yaw_deg": 18.025794710296186, "job_id": "39c785aaa9d24a34825d1a66879c93c7", "frame_seq": 3547, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "f7b96ac9b2e26f1636236fe54e53b17eefd305181df350a2ab994c9d754a71b1", "age_s": 1.202999999979511, "target_visible": false, "apos_id": 1297, "instruction": "Go to the fridge and stop."}, "encoder_quiet": true}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 404.403973681, "name": "usb_open_begin"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 404.406481544, "name": "usb_opened"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 404.636747266, "name": "hub_ready"}
+{"utc_s": 1795745086.3942554, "state": "READY", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "action": "LEFT_SHORT"}
+{"utc_s": 1795745086.444794, "state": "RUNNING", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "UNSEEN_SWEEP_THEN_REOBSERVE", "waypoint": [0.013375343754887581, -0.005595340859144926, 0.2726801037788391], "yaw_deg": 15.623419103716772, "job_id": "3aeb160e123049eea20bcace845944f7", "frame_seq": 3582, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "8eb309d96dc73d62463395b27d4acef230df4818fece2c609afed075d17ae186", "age_s": 1.1559999999590218, "target_visible": false, "apos_id": 1249, "instruction": "Go to the fridge and stop."}}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 404.688159978, "name": "move_write"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 404.702428445, "name": "ack_rx"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 404.757397445, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=9.9/12.1/9.5/15.1,TURNS=0.008/0.01/0.008/0.013"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 404.807898118, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=33.5/38.9/34.3/26.9,TURNS=0.037/0.043/0.037/0.035"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 404.859424735, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=54.0/64.9/61.2/48.7,TURNS=0.083/0.098/0.089/0.077"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 404.906850259, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 404.909847928, "name": "serial_sample", "line": "REVS_AT_ZERO,0.145/0.172/0.156/0.139"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 405.009747348, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.25/0.301/0.271/0.247"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 405.109617546, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.307/0.384/0.332/0.31"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 405.212473932, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.318/0.432/0.349/0.333"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 405.313116028, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.319/0.448/0.349/0.33"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 405.41310086, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.319/0.447/0.349/0.33"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 405.512616719, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.319/0.447/0.349/0.33"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 405.612219466, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.319/0.447/0.349/0.33"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 405.613443185, "name": "quiet_rx"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 405.616294986, "name": "done_rx"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 405.616294986, "name": "serial_sample", "line": "DONE,LEFT_SHORT,TOTAL_TURNS=0.319/0.447/0.349/0.33"}
+{"event": "timing", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "pi_mono": 405.640594683, "name": "usb_closed"}
+{"utc_s": 1795745087.3981724, "state": "COMPLETE", "id": "5e326d0068ac45cc8b553cbf99ca1c45", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "UNSEEN_SWEEP_THEN_REOBSERVE", "waypoint": [0.013375343754887581, -0.005595340859144926, 0.2726801037788391], "yaw_deg": 15.623419103716772, "job_id": "3aeb160e123049eea20bcace845944f7", "frame_seq": 3582, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "8eb309d96dc73d62463395b27d4acef230df4818fece2c609afed075d17ae186", "age_s": 1.1559999999590218, "target_visible": false, "apos_id": 1249, "instruction": "Go to the fridge and stop."}, "encoder_quiet": true}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 408.016964657, "name": "usb_open_begin"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 408.020517742, "name": "usb_opened"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 408.251670526, "name": "hub_ready"}
+{"utc_s": 1795745090.009146, "state": "READY", "id": "461fa7c7396544b98d3c33a8361f4a12", "action": "FWD_SEGMENT"}
+{"utc_s": 1795745090.1476588, "state": "RUNNING", "id": "461fa7c7396544b98d3c33a8361f4a12", "action": "FWD_SEGMENT", "evidence": {"action": "FWD_SEGMENT", "reason": "STRAIGHT_HORIZON_35CM_MEASURED_SEGMENT", "waypoint": [0.15143640339374542, 0.0004146301653236151, 0.007649772334843874], "yaw_deg": 0.43829966902249157, "job_id": "3a53c69e31614daf98b04726a53944b4", "frame_seq": 3618, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "90d1c30afca49d591a727f8d478da19f0de64541f189bf858be22256042098d4", "age_s": 1.25, "target_visible": true, "apos_id": 804, "segment_evidence": {"straight_prefix": [[0.15143640339374542, 0.0004146301653236151, 0.007649772334843874], [0.30076122283935547, 0.001773335156030953, 0.010609067976474762], [0.4504421651363373, 0.002170619321987033, -0.005310552194714546]], "max_wheel_turns": 1.0, "measured_travel_cm_range": [18.5, 19.0]}, "instruction": "Go to the fridge and stop."}}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 408.390949368, "name": "move_write"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 408.406230821, "name": "ack_rx"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 408.510975975, "name": "serial_sample", "line": "DATA,STARTUP,RPM=12.7/12.2/10.9/0.5,TURNS=0.022/0.021/0.019/0.001"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 408.62076604, "name": "serial_sample", "line": "DATA,STARTUP,RPM=39.4/40.0/31.5/2.5,TURNS=0.089/0.089/0.072/0.005"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 408.718645093, "name": "serial_sample", "line": "DATA,STARTUP,RPM=46.6/50.9/30.2/11.1,TURNS=0.17/0.177/0.125/0.024"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 408.827119626, "name": "serial_sample", "line": "DATA,PI,RPM=36.4/43.2/32.1/25.6,TURNS=0.234/0.254/0.182/0.07"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 408.927771427, "name": "serial_sample", "line": "DATA,PI,RPM=35.4/36.0/37.7/40.7,TURNS=0.294/0.314/0.245/0.138"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 409.030890424, "name": "serial_sample", "line": "DATA,PI,RPM=37.4/37.5/38.3/36.9,TURNS=0.358/0.379/0.311/0.202"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 409.133367507, "name": "serial_sample", "line": "DATA,PI,RPM=40.5/40.5/41.2/38.2,TURNS=0.427/0.448/0.381/0.267"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 409.233901051, "name": "serial_sample", "line": "DATA,PI,RPM=38.2/39.9/41.4/42.4,TURNS=0.491/0.515/0.451/0.338"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 409.336553395, "name": "serial_sample", "line": "DATA,PI,RPM=38.9/41.1/39.1/35.2,TURNS=0.557/0.585/0.517/0.398"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 409.439055816, "name": "serial_sample", "line": "DATA,PI,RPM=40.1/40.2/41.1/44.8,TURNS=0.626/0.653/0.588/0.475"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 409.539330518, "name": "serial_sample", "line": "DATA,PI,RPM=41.3/41.4/42.3/39.9,TURNS=0.694/0.722/0.658/0.541"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 409.642182989, "name": "serial_sample", "line": "DATA,PI,RPM=41.2/40.7/41.1/39.5,TURNS=0.765/0.792/0.729/0.609"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 409.744693003, "name": "serial_sample", "line": "DATA,PI,RPM=41.2/40.7/40.1/41.1,TURNS=0.836/0.862/0.797/0.68"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 409.845276643, "name": "serial_sample", "line": "DATA,PI,RPM=40.2/41.4/40.9/41.1,TURNS=0.903/0.931/0.866/0.748"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 409.948625976, "name": "serial_sample", "line": "DATA,PI,RPM=42.2/42.3/41.3/40.6,TURNS=0.975/1.004/0.936/0.818"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 409.955178916, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 409.958176271, "name": "serial_sample", "line": "REVS_AT_ZERO,0.9853/1.0147/0.9467/0.8285"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 410.061086297, "name": "serial_sample", "line": "DATA,COAST,DT_MS=101,RPM=33.79/33.85/32.75/35.11,TURNS=1.0422/1.0717/1.0019/0.8876"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 410.166911475, "name": "serial_sample", "line": "DATA,COAST,DT_MS=101,RPM=20.17/19.11/18.25/19.66,TURNS=1.0761/1.1039/1.0326/0.9207"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 410.263310523, "name": "serial_sample", "line": "DATA,COAST,DT_MS=101,RPM=2.73/6.55/3.51/5.15,TURNS=1.0807/1.1149/1.0385/0.9294"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 410.364909855, "name": "serial_sample", "line": "DATA,COAST,DT_MS=102,RPM=0.0/-0.54/0.0/-0.23,TURNS=1.0807/1.114/1.0385/0.929"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 410.46560161, "name": "serial_sample", "line": "DATA,COAST,DT_MS=101,RPM=0.0/0.0/0.0/0.0,TURNS=1.0807/1.114/1.0385/0.929"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 410.566782134, "name": "serial_sample", "line": "DATA,COAST,DT_MS=101,RPM=0.0/0.0/0.0/0.0,TURNS=1.0807/1.114/1.0385/0.929"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 410.569125426, "name": "quiet_rx"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 410.572602125, "name": "done_rx"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 410.572602125, "name": "serial_sample", "line": "DONE,FWD_SEGMENT,TOTAL_TURNS=1.0807/1.114/1.0385/0.929"}
+{"event": "timing", "id": "461fa7c7396544b98d3c33a8361f4a12", "pi_mono": 410.599148586, "name": "usb_closed"}
+{"utc_s": 1795745092.3566055, "state": "COMPLETE", "id": "461fa7c7396544b98d3c33a8361f4a12", "action": "FWD_SEGMENT", "evidence": {"action": "FWD_SEGMENT", "reason": "STRAIGHT_HORIZON_35CM_MEASURED_SEGMENT", "waypoint": [0.15143640339374542, 0.0004146301653236151, 0.007649772334843874], "yaw_deg": 0.43829966902249157, "job_id": "3a53c69e31614daf98b04726a53944b4", "frame_seq": 3618, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "90d1c30afca49d591a727f8d478da19f0de64541f189bf858be22256042098d4", "age_s": 1.25, "target_visible": true, "apos_id": 804, "segment_evidence": {"straight_prefix": [[0.15143640339374542, 0.0004146301653236151, 0.007649772334843874], [0.30076122283935547, 0.001773335156030953, 0.010609067976474762], [0.4504421651363373, 0.002170619321987033, -0.005310552194714546]], "max_wheel_turns": 1.0, "measured_travel_cm_range": [18.5, 19.0]}, "instruction": "Go to the fridge and stop."}, "encoder_quiet": true}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 412.25183229, "name": "usb_open_begin"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 412.254525095, "name": "usb_opened"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 412.484280078, "name": "hub_ready"}
+{"utc_s": 1795745094.2417924, "state": "READY", "id": "13fb336ca7304daca5cb685b959422ac", "action": "LEFT_SHORT"}
+{"utc_s": 1795745094.2844708, "state": "RUNNING", "id": "13fb336ca7304daca5cb685b959422ac", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "UNSEEN_SWEEP_THEN_REOBSERVE", "waypoint": [0.030122915282845497, -0.009574444964528084, -0.3168155550956726], "yaw_deg": -18.152194191076443, "job_id": "3ec381141e8645ad989584f6e70729d4", "frame_seq": 3661, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "095be94aa3b78dbaee42b8c736cdad29ad1dcc4f1473daabee5437b4ef114c2a", "age_s": 1.0940000000409782, "target_visible": false, "apos_id": 1296, "instruction": "Go to the fridge and stop."}}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 412.527630879, "name": "move_write"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 412.543043851, "name": "ack_rx"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 412.598097411, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=12.1/11.0/19.8/17.0,TURNS=0.01/0.009/0.017/0.014"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 412.649062117, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=41.0/35.7/45.9/45.9,TURNS=0.045/0.04/0.056/0.053"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 412.702419744, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=60.4/58.4/70.4/67.2,TURNS=0.096/0.089/0.115/0.11"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 412.747862527, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 412.750747866, "name": "serial_sample", "line": "REVS_AT_ZERO,0.165/0.154/0.194/0.186"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 412.850462648, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.283/0.264/0.336/0.32"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 412.950233708, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.353/0.327/0.436/0.403"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 413.050295152, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.39/0.347/0.493/0.438"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 413.149919695, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.394/0.346/0.503/0.441"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 413.251742405, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.394/0.346/0.503/0.441"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 413.355363347, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.394/0.346/0.503/0.441"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 413.450778895, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.394/0.346/0.503/0.441"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 413.452054743, "name": "quiet_rx"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 413.454985063, "name": "done_rx"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 413.454985063, "name": "serial_sample", "line": "DONE,LEFT_SHORT,TOTAL_TURNS=0.394/0.346/0.503/0.441"}
+{"event": "timing", "id": "13fb336ca7304daca5cb685b959422ac", "pi_mono": 413.480459565, "name": "usb_closed"}
+{"utc_s": 1795745095.2379644, "state": "COMPLETE", "id": "13fb336ca7304daca5cb685b959422ac", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "UNSEEN_SWEEP_THEN_REOBSERVE", "waypoint": [0.030122915282845497, -0.009574444964528084, -0.3168155550956726], "yaw_deg": -18.152194191076443, "job_id": "3ec381141e8645ad989584f6e70729d4", "frame_seq": 3661, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "095be94aa3b78dbaee42b8c736cdad29ad1dcc4f1473daabee5437b4ef114c2a", "age_s": 1.0940000000409782, "target_visible": false, "apos_id": 1296, "instruction": "Go to the fridge and stop."}, "encoder_quiet": true}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 415.717569823, "name": "usb_open_begin"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 415.720508217, "name": "usb_opened"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 415.950270179, "name": "hub_ready"}
+{"utc_s": 1795745097.7077863, "state": "READY", "id": "d1aee37f04744aefa9c92e3c34b477b5", "action": "RIGHT_SHORT"}
+{"utc_s": 1795745097.8150997, "state": "RUNNING", "id": "d1aee37f04744aefa9c92e3c34b477b5", "action": "RIGHT_SHORT", "evidence": {"action": "RIGHT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.00029341151821427047, 0.00010047502291854471, -0.31411096453666687], "yaw_deg": -17.997232566734485, "job_id": "d2f464b228ef47ec87df1e0d9b69c610", "frame_seq": 3696, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "9dba7cd2338dc8578e0b008ef9387cb667194d7cb2c5245a2f39b5935273b6b6", "age_s": 1.0939999999245629, "target_visible": false, "apos_id": 1298, "instruction": "Go to the fridge and stop."}}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 416.058285723, "name": "move_write"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 416.073681494, "name": "ack_rx"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 416.129409311, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=14.3/13.2/18.0/17.0,TURNS=0.012/0.011/0.015/0.014"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 416.180245082, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=42.1/43.3/44.5/35.7,TURNS=0.048/0.048/0.053/0.045"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 416.231681343, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=64.8/68.1/58.4/63.0,TURNS=0.103/0.106/0.102/0.098"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 416.278996083, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 416.281792517, "name": "serial_sample", "line": "REVS_AT_ZERO,0.175/0.181/0.167/0.163"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 416.382201123, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.302/0.314/0.268/0.265"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 416.482181866, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.383/0.401/0.302/0.31"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 416.583900857, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.424/0.444/0.306/0.314"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 416.68657309, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.429/0.452/0.306/0.314"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 416.78238085, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.429/0.452/0.306/0.314"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 416.883003545, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.429/0.452/0.306/0.314"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 416.983729312, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.429/0.452/0.306/0.314"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 416.984998383, "name": "quiet_rx"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 416.987856445, "name": "done_rx"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 416.987856445, "name": "serial_sample", "line": "DONE,RIGHT_SHORT,TOTAL_TURNS=0.429/0.452/0.306/0.314"}
+{"event": "timing", "id": "d1aee37f04744aefa9c92e3c34b477b5", "pi_mono": 417.014396766, "name": "usb_closed"}
+{"utc_s": 1795745098.7718873, "state": "COMPLETE", "id": "d1aee37f04744aefa9c92e3c34b477b5", "action": "RIGHT_SHORT", "evidence": {"action": "RIGHT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.00029341151821427047, 0.00010047502291854471, -0.31411096453666687], "yaw_deg": -17.997232566734485, "job_id": "d2f464b228ef47ec87df1e0d9b69c610", "frame_seq": 3696, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "9dba7cd2338dc8578e0b008ef9387cb667194d7cb2c5245a2f39b5935273b6b6", "age_s": 1.0939999999245629, "target_visible": false, "apos_id": 1298, "instruction": "Go to the fridge and stop."}, "encoder_quiet": true}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 419.343860889, "name": "usb_open_begin"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 419.346435512, "name": "usb_opened"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 419.569292747, "name": "hub_ready"}
+{"utc_s": 1795745101.326788, "state": "READY", "id": "19baf37aec164334bc2b566238304cc3", "action": "LEFT_SHORT"}
+{"utc_s": 1795745101.4671497, "state": "RUNNING", "id": "19baf37aec164334bc2b566238304cc3", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "UNSEEN_SWEEP_THEN_REOBSERVE", "waypoint": [0.030122915282845497, -0.009574444964528084, -0.3168155550956726], "yaw_deg": -18.152194191076443, "job_id": "97aa7790569d4b17bc7ad4bfbbfff414", "frame_seq": 3732, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "f64ee9150f577876ad67d7e4a4b33b4bc2935b22ab6eb026457bbfee4ccd435e", "age_s": 1.1560000000754371, "target_visible": false, "apos_id": 1296, "instruction": "Go to the fridge and stop."}}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 419.710511283, "name": "move_write"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 419.725075016, "name": "ack_rx"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 419.780480552, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=13.0/14.1/11.6/14.8,TURNS=0.011/0.012/0.01/0.013"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 419.83098932, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=40.7/40.8/45.4/46.3,TURNS=0.045/0.046/0.048/0.051"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 419.884756588, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=62.6/64.9/68.6/63.5,TURNS=0.098/0.101/0.106/0.105"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 419.929429993, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 419.932330999, "name": "serial_sample", "line": "REVS_AT_ZERO,0.166/0.172/0.176/0.181"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 420.032588233, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.287/0.294/0.314/0.307"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 420.13429448, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.361/0.369/0.407/0.39"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 420.23516124, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.402/0.399/0.444/0.41"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 420.333435068, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.41/0.399/0.444/0.41"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 420.437116952, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.409/0.399/0.444/0.41"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 420.537459967, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.409/0.399/0.444/0.41"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 420.639522694, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.409/0.399/0.444/0.41"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 420.640795376, "name": "quiet_rx"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 420.643498497, "name": "done_rx"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 420.643498497, "name": "serial_sample", "line": "DONE,LEFT_SHORT,TOTAL_TURNS=0.409/0.399/0.444/0.41"}
+{"event": "timing", "id": "19baf37aec164334bc2b566238304cc3", "pi_mono": 420.668356093, "name": "usb_closed"}
+{"utc_s": 1795745102.4258018, "state": "COMPLETE", "id": "19baf37aec164334bc2b566238304cc3", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "UNSEEN_SWEEP_THEN_REOBSERVE", "waypoint": [0.030122915282845497, -0.009574444964528084, -0.3168155550956726], "yaw_deg": -18.152194191076443, "job_id": "97aa7790569d4b17bc7ad4bfbbfff414", "frame_seq": 3732, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "f64ee9150f577876ad67d7e4a4b33b4bc2935b22ab6eb026457bbfee4ccd435e", "age_s": 1.1560000000754371, "target_visible": false, "apos_id": 1296, "instruction": "Go to the fridge and stop."}, "encoder_quiet": true}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 422.922628035, "name": "usb_open_begin"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 422.926386972, "name": "usb_opened"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 423.156704797, "name": "hub_ready"}
+{"utc_s": 1795745104.9141903, "state": "READY", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "action": "LEFT_SHORT"}
+{"utc_s": 1795745105.0065002, "state": "RUNNING", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "UNSEEN_SWEEP_THEN_REOBSERVE", "waypoint": [0.030122915282845497, -0.009574444964528084, -0.3168155550956726], "yaw_deg": -18.152194191076443, "job_id": "bd2ce968202a424689d9f5c821bdb4ac", "frame_seq": 3767, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "4ce691f1074d4c29923b5d71d87da3d288d99858f53bda2099a69cebb9ba3779", "age_s": 1.202999999979511, "target_visible": false, "apos_id": 1296, "instruction": "Go to the fridge and stop."}}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 423.24970689, "name": "move_write"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 423.264402808, "name": "ack_rx"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 423.319702431, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=9.9/12.1/16.1/10.9,TURNS=0.008/0.01/0.013/0.009"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 423.370245392, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=33.0/36.4/38.8/38.3,TURNS=0.036/0.04/0.046/0.041"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 423.421314401, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=52,RPM=56.1/54.1/63.6/61.4,TURNS=0.084/0.087/0.101/0.094"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 423.468447642, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 423.471213744, "name": "serial_sample", "line": "REVS_AT_ZERO,0.15/0.151/0.171/0.163"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 423.571324314, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.263/0.258/0.302/0.278"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 423.671076908, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.33/0.316/0.382/0.348"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 423.770849983, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.359/0.338/0.417/0.372"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 423.870457691, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.36/0.338/0.417/0.374"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 423.970484392, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.36/0.338/0.417/0.374"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 424.072572817, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.36/0.338/0.417/0.374"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 424.172431373, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.36/0.338/0.417/0.374"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 424.17525401, "name": "quiet_rx"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 424.1780525, "name": "done_rx"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 424.1780525, "name": "serial_sample", "line": "DONE,LEFT_SHORT,TOTAL_TURNS=0.36/0.338/0.417/0.374"}
+{"event": "timing", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "pi_mono": 424.202320016, "name": "usb_closed"}
+{"utc_s": 1795745105.959765, "state": "COMPLETE", "id": "b10a76cc781d4a39889d3544f9d0f2cd", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "UNSEEN_SWEEP_THEN_REOBSERVE", "waypoint": [0.030122915282845497, -0.009574444964528084, -0.3168155550956726], "yaw_deg": -18.152194191076443, "job_id": "bd2ce968202a424689d9f5c821bdb4ac", "frame_seq": 3767, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "4ce691f1074d4c29923b5d71d87da3d288d99858f53bda2099a69cebb9ba3779", "age_s": 1.202999999979511, "target_visible": false, "apos_id": 1296, "instruction": "Go to the fridge and stop."}, "encoder_quiet": true}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 426.460620969, "name": "usb_open_begin"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 426.464460479, "name": "usb_opened"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 426.689280621, "name": "hub_ready"}
+{"utc_s": 1795745108.446781, "state": "READY", "id": "03208add9d134b0ebec7d3d8495fe954", "action": "LEFT_SHORT"}
+{"utc_s": 1795745108.4778657, "state": "RUNNING", "id": "03208add9d134b0ebec7d3d8495fe954", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "UNSEEN_SWEEP_THEN_REOBSERVE", "waypoint": [0.09982939064502716, 0.021487383171916008, 0.23798340559005737], "yaw_deg": 13.63544473446037, "job_id": "130d1938af744e54ad93297b7a95f63e", "frame_seq": 3803, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "07529c6c5f41dd5b177dc197d105e3bc2c7ca0e3d60bdba285c901410a10c4ae", "age_s": 1.077999999979511, "target_visible": false, "apos_id": 913, "instruction": "Go to the fridge and stop."}}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 426.72107207, "name": "move_write"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 426.73507928, "name": "ack_rx"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 426.790633831, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=11.0/13.2/8.5/13.2,TURNS=0.009/0.011/0.007/0.011"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 426.841063542, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=39.6/38.6/24.6/29.3,TURNS=0.042/0.043/0.028/0.035"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 426.892070169, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=52,RPM=59.3/60.4/44.1/46.8,TURNS=0.094/0.096/0.066/0.076"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 426.939323582, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 426.942268366, "name": "serial_sample", "line": "REVS_AT_ZERO,0.161/0.165/0.123/0.133"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 427.042261672, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.282/0.279/0.219/0.233"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 427.142113408, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.356/0.347/0.262/0.28"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 427.243627448, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.394/0.37/0.273/0.281"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 427.341504442, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.404/0.369/0.285/0.278"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 427.441539605, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.404/0.369/0.284/0.278"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 427.541461954, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.404/0.369/0.284/0.278"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 427.641438191, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.404/0.369/0.284/0.278"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 427.642673078, "name": "quiet_rx"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 427.645455902, "name": "done_rx"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 427.645455902, "name": "serial_sample", "line": "DONE,LEFT_SHORT,TOTAL_TURNS=0.404/0.369/0.284/0.278"}
+{"event": "timing", "id": "03208add9d134b0ebec7d3d8495fe954", "pi_mono": 427.670272728, "name": "usb_closed"}
+{"utc_s": 1795745109.4277124, "state": "COMPLETE", "id": "03208add9d134b0ebec7d3d8495fe954", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "UNSEEN_SWEEP_THEN_REOBSERVE", "waypoint": [0.09982939064502716, 0.021487383171916008, 0.23798340559005737], "yaw_deg": 13.63544473446037, "job_id": "130d1938af744e54ad93297b7a95f63e", "frame_seq": 3803, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "07529c6c5f41dd5b177dc197d105e3bc2c7ca0e3d60bdba285c901410a10c4ae", "age_s": 1.077999999979511, "target_visible": false, "apos_id": 913, "instruction": "Go to the fridge and stop."}, "encoder_quiet": true}
+{"event": "timing", "id": "e055ab0181814c4e8ba04c735752e9f6", "pi_mono": 429.380435025, "name": "usb_open_begin"}
+{"event": "timing", "id": "e055ab0181814c4e8ba04c735752e9f6", "pi_mono": 429.384262609, "name": "usb_opened"}
+{"event": "timing", "id": "e055ab0181814c4e8ba04c735752e9f6", "pi_mono": 429.614460264, "name": "hub_ready"}
+{"utc_s": 1795745111.3719723, "state": "READY", "id": "e055ab0181814c4e8ba04c735752e9f6", "action": "FWD_SEGMENT"}
+{"utc_s": 1795745111.4677794, "state": "RUNNING", "id": "e055ab0181814c4e8ba04c735752e9f6", "action": "FWD_SEGMENT", "evidence": {"action": "FWD_SEGMENT", "reason": "STRAIGHT_HORIZON_35CM_MEASURED_SEGMENT", "waypoint": [0.1505054235458374, -9.453255916014314e-05, 7.818009180482477e-06], "yaw_deg": 0.0004479389302361774, "job_id": "f0191e51b3254dfc85480825e6c32ef3", "frame_seq": 3832, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "09c40dd5339fcc727e7cd199fcd8a660abc64fdfa599e88ed8f6deb677cab6bc", "age_s": 1.172000000020489, "target_visible": true, "apos_id": 847, "segment_evidence": {"straight_prefix": [[0.1505054235458374, -9.453255916014314e-05, 7.818009180482477e-06], [0.30027416348457336, -0.00018079452274832875, 0.002052201656624675], [0.45122644305229187, 0.0004253805091138929, 0.004769528284668922]], "max_wheel_turns": 1.0, "measured_travel_cm_range": [18.5, 19.0]}, "instruction": "Go to the fridge and stop."}}
+{"event": "timing", "id": "e055ab0181814c4e8ba04c735752e9f6", "pi_mono": 429.711577834, "name": "move_write"}
+{"event": "timing", "id": "e055ab0181814c4e8ba04c735752e9f6", "pi_mono": 429.727082058, "name": "ack_rx"}
+{"event": "timing", "id": "e055ab0181814c4e8ba04c735752e9f6", "pi_mono": 429.833477215, "name": "serial_sample", "line": "DATA,STARTUP,RPM=16.9/0.5/3.2/2.3,TURNS=0.029/0.001/0.006/0.004"}
+{"event": "timing", "id": "e055ab0181814c4e8ba04c735752e9f6", "pi_mono": 429.935387651, "name": "serial_sample", "line": "DATA,STARTUP,RPM=30.7/2.1/0.7/0.2,TURNS=0.083/0.005/0.007/0.004"}
+{"event": "timing", "id": "e055ab0181814c4e8ba04c735752e9f6", "pi_mono": 430.038054296, "name": "stopped_rx"}
+{"utc_s": 1795745111.7956455, "state": "FAULT", "id": "e055ab0181814c4e8ba04c735752e9f6", "action": "FWD_SEGMENT", "evidence": {"action": "FWD_SEGMENT", "reason": "STRAIGHT_HORIZON_35CM_MEASURED_SEGMENT", "waypoint": [0.1505054235458374, -9.453255916014314e-05, 7.818009180482477e-06], "yaw_deg": 0.0004479389302361774, "job_id": "f0191e51b3254dfc85480825e6c32ef3", "frame_seq": 3832, "session": "c853d7f82bdc44b9a594a8ee352e1938", "generation": 7, "image_sha256": "09c40dd5339fcc727e7cd199fcd8a660abc64fdfa599e88ed8f6deb677cab6bc", "age_s": 1.172000000020489, "target_visible": true, "apos_id": 847, "segment_evidence": {"straight_prefix": [[0.1505054235458374, -9.453255916014314e-05, 7.818009180482477e-06], [0.30027416348457336, -0.00018079452274832875, 0.002052201656624675], [0.45122644305229187, 0.0004253805091138929, 0.004769528284668922]], "max_wheel_turns": 1.0, "measured_travel_cm_range": [18.5, 19.0]}, "instruction": "Go to the fridge and stop."}, "error": "RuntimeError('Short move ended early: STOPPED,START_FAILED_RL')"}

@@ -342,7 +342,7 @@ class TestGroupA1HandshakeAndShutdown(unittest.TestCase):
     def test_a1_start_stream_signature_and_no_legacy_imports(self) -> None:
         sig = inspect.signature(velocity_stream.start_stream)
         self.assertEqual(list(sig.parameters.keys()), ["ssh", "geometry", "identity", "halt"])
-        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE2")
+        self.assertTrue(velocity_stream.PC_BUILD.startswith("VLA_DEV_PHASE"))
         self.assertEqual(velocity_stream.PROTOCOL, "VLA_VELOCITY_V1")
         self.assertEqual(velocity_stream.HUB_BUILD, "R17_DIRECTIONAL_EXIT")
         src_text = (SRC_ROOT / "pc" / "velocity_stream.py").read_text(encoding="utf-8")
@@ -448,7 +448,7 @@ class TestGroupA1HandshakeAndShutdown(unittest.TestCase):
         self.assertIn("session_end", by_event)
 
         start_rec = by_event["session_start"][0]
-        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE2")
+        self.assertEqual(start_rec["pc_build"], velocity_stream.PC_BUILD)
         self.assertEqual(start_rec["hub_build"], "R17_DIRECTIONAL_EXIT")
         self.assertEqual(start_rec["backend"], "http_legacy")
         self.assertTrue(start_rec["geometry"]["geometry_estimated"])

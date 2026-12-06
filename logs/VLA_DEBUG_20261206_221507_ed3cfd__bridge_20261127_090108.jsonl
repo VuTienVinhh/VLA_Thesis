@@ -1,0 +1,2 @@
+{"event": "timing", "id": "ddaaa3295a1540e792d66a3cdcbb3b20", "pi_mono": 191.582557169, "name": "usb_open_begin"}
+{"utc_s": 1795744873.3410206, "state": "FAULT", "id": "ddaaa3295a1540e792d66a3cdcbb3b20", "action": "LEFT_SHORT", "error": "SerialException(2, \"could not open port /dev/ttyACM0: [Errno 2] No such file or directory: '/dev/ttyACM0'\")"}

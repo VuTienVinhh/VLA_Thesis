@@ -1,9 +1,12 @@
 """Track LightNav waypoint chunks (H=1..10) over one persistent SSH/USB session.
 
-Phase 2 clean core architecture:
-- Single Command Arbitrator with strict priority: P0 > P1 > P2(pass-through) > P3.
+Phase 3 full clean control architecture:
+- Single Command Arbitrator with strict priority: P0 > P1 > P2 > P3.
+- Layer P2: FloorProjection + 3-state LocalFreeSpaceEstimator + Single-Margin
+  Swept-Footprint Checker + 19-primitive Local Mecanum Rollout + Immediate Handback.
+- Clean in-place SEARCH_SPIN when target is not visible (with 2-frame flicker guard
+  after target has been seen, and rotation-only footprint check during in-place spin).
 - Preserves VLA_VELOCITY_V1 / HUB_BUILD / STOP->STOPPED,QUIT protocol and Web UI stdout.
-- Zero imports from legacy R22 heuristic vision/policy modules.
 """
 from __future__ import annotations
 
@@ -19,12 +22,20 @@ import sys
 from threading import Thread
 import time
 
+from .floor_projection import FloorProjection, load_floor_projection
 from .lightnav_client import (
     LightNavClient,
     LightNavPrediction,
     create_lightnav_client,
 )
-from .mecanum_tracker import CommandRamp, MecanumTracker, ZERO
+from .local_freespace import LocalFreeSpaceEstimator
+from .local_planner import LocalPlanner, SafetyDecision
+from .mecanum_tracker import (
+    CommandRamp,
+    InPlaceSearchController,
+    MecanumTracker,
+    ZERO,
+)
 from .stop_supervisor import StopSupervisor
 from .velocity_geometry import Odometry, world_trajectory
 
@@ -43,7 +54,7 @@ LINK_LOST_S = 1.10
 STOPPED = ("STOPPED,", "HUB_STOP_UNCONFIRMED", "BRIDGE_EOF")
 PROTOCOL = "VLA_VELOCITY_V1"
 HUB_BUILD = "R17_DIRECTIONAL_EXIT"
-PC_BUILD = "VLA_DEV_PHASE2"
+PC_BUILD = "VLA_DEV_PHASE3"
 
 BLOCKED_TEXT = {
     "TARGET_STOP_NOT_VERIFIED": "Xe đã dừng vì chưa xác nhận được mục tiêu tại vị trí AI báo STOP.",
@@ -54,6 +65,9 @@ BLOCKED_TEXT = {
 STATUS = {
     "FOLLOW": "Đang bám quỹ đạo LightNav",
     "FOLLOW_SLOWDOWN": "Đang giảm tốc chờ cập nhật LightNav",
+    "SEARCH_SPIN": "Đang xoay tại chỗ tìm mục tiêu",
+    "LOCAL_AVOID": "Đang né vật cản cục bộ (Mecanum rollout)",
+    "LOCAL_BLOCKED": "Lối đi phía trước bị chặn, đang chờ đường thoáng",
     "STOP_UNVERIFIED": "Xe đang chờ: AI báo STOP nhưng chưa xác nhận đúng mục tiêu",
     "AI_STOP_CHECK": "Đã nhận STOP hợp lệ từ LightNav, dừng xe",
     "HUB_FEEDBACK_WAIT": "Đang chờ phản hồi ổn định từ Hub",
@@ -74,7 +88,7 @@ def read_relay(source, inbox: SimpleQueue) -> None:
 
 
 class ControlLoop:
-    """12.5 Hz Single Command Arbitrator (P0 > P1 > P2 pass-through > P3)."""
+    """12.5 Hz Single Command Arbitrator (P0 > P1 > P2 > P3)."""
 
     def __init__(
         self,
@@ -88,6 +102,11 @@ class ControlLoop:
         *,
         tracker: MecanumTracker | None = None,
         stop_supervisor: StopSupervisor | None = None,
+        planner: LocalPlanner | None = None,
+        freespace: LocalFreeSpaceEstimator | None = None,
+        projection: FloorProjection | None = None,
+        search_controller: InPlaceSearchController | None = None,
+        config_dir: Path | None = None,
         ready_timeout_s: float = 12.0,
         period_s: float = PERIOD,
         no_waypoint_timeout_s: float = NO_WAYPOINT_TIMEOUT_S,
@@ -104,7 +123,21 @@ class ControlLoop:
         self.log = log
         self.halt = halt
 
+        cfg_root = Path(config_dir) if config_dir is not None else Path(__file__).resolve().parents[1]
+        if projection is not None:
+            self.projection = projection
+        elif freespace is not None:
+            self.projection = freespace.projection
+        else:
+            self.projection = load_floor_projection(
+                cfg_root,
+                half_length_m=getattr(geometry, "body_length_mm", 204) / 2000.0,
+            )
+
+        self.freespace = freespace
+        self.planner = planner or LocalPlanner(geometry)
         self.tracker = tracker or MecanumTracker()
+        self.search_ctrl = search_controller or InPlaceSearchController()
         self.stop_sup = stop_supervisor or StopSupervisor()
         self.ramp = CommandRamp()
 
@@ -206,12 +239,14 @@ class ControlLoop:
                     )
                 self.ack = seq
                 self.odom.add(at, (fl, fr, rl, rr))
+                pose = self.odom.history[-1][1]
+                self.search_ctrl.update_odometry(pose[2])
                 self.event(
                     "odometry",
                     at=at,
                     seq=seq,
                     ticks=[fl, fr, rl, rr],
-                    pose=list(self.odom.history[-1][1]),
+                    pose=list(pose),
                 )
             else:
                 self.event("relay", at=at, line=line)
@@ -349,19 +384,8 @@ class ControlLoop:
             opos_id=decision.opos_id,
         )
 
-    def _log_safety_pass_through(self, now: float) -> None:
-        self.event(
-            "safety_eval",
-            at=now,
-            lightnav_safe=True,
-            min_clearance_m=None,
-            occupied_cells=0,
-            free_ratio=None,
-            unknown_ratio=None,
-            rollout_active=False,
-            chosen_primitive=None,
-            handback_count=0,
-        )
+    def _log_safety_eval(self, safety: SafetyDecision, now: float) -> None:
+        self.event("safety_eval", at=now, **safety.safety_eval_fields())
 
     def run(self) -> str:
         self.wait_ready()
@@ -378,10 +402,13 @@ class ControlLoop:
             identity=list(self.identity),
             backend=self.client.source,
             geometry=self._geometry_dict(),
-            calibration={"mode": "uncalibrated", "reproj_err_mm": None},
+            calibration=self.projection.calibration_info(),
         )
         print("PHASE,VELOCITY_STREAM", flush=True)
-        print(PC_BUILD + ",chunk=1..10", flush=True)
+        print(
+            f"{PC_BUILD},chunk=1..10,cal={self.projection.mode}",
+            flush=True,
+        )
 
         try:
             while True:
@@ -426,6 +453,8 @@ class ControlLoop:
                             if stop_dec.clear_plan or stop_dec.hold_zero:
                                 self.plan = None
                                 self.trajectory_odom = None
+                                self.planner.reset()
+                                self.search_ctrl.on_stop()
                                 waiting_for_plan = False
                                 if stop_dec.changed or stop_dec.terminal:
                                     self.latest_observation_at = now
@@ -450,6 +479,8 @@ class ControlLoop:
                                         self.trajectory_odom = world_trajectory(
                                             capture_pose, pred.waypoints
                                         )
+                                        cur_yaw = self.odom.history[-1][1][2]
+                                        self.search_ctrl.on_prediction(pred, current_yaw=cur_yaw)
                                         started_plan = True
                                         print(
                                             "STREAM_PLAN,frame={},yaw_deg={:.1f},predict_ms={}".format(
@@ -487,6 +518,7 @@ class ControlLoop:
                     next_tick = now + self.period_s
                     self.tick_count += 1
                     pose = self.odom.history[-1][1]
+                    self.search_ctrl.update_odometry(pose[2])
 
                     active_layer = "P3_TRACKER"
                     mode = "WAIT"
@@ -510,6 +542,8 @@ class ControlLoop:
                         if stop_tick.hold_zero:
                             if stop_tick.changed:
                                 self._log_stop_decision(stop_tick, now)
+                            self.planner.reset()
+                            self.search_ctrl.on_stop()
                             active_layer = "P1_STOP"
                             mode = stop_tick.mode or "STOP_UNVERIFIED"
                             target = ZERO
@@ -533,25 +567,87 @@ class ControlLoop:
                             target = ZERO
                             allow_ramp = False
                         elif self.plan is not None and self.trajectory_odom is not None and not waiting_for_plan:
-                            # P2 (Phase 2 pass-through -> P3)
                             self.view_after = None
-                            self._log_safety_pass_through(now)
-
-                            # P3: Holonomic Mecanum Trajectory Tracker
-                            self.total_motion_ticks += 1
-                            target = self.tracker.compute(
-                                self.trajectory_odom,
-                                pose,
-                                apos_id=self.plan.apos_id,
-                            )
+                            grid = self.freespace.latest_grid(now) if self.freespace is not None else None
                             remaining = min(1.0, max(0.0, (MOTION_PLAN_MAX_AGE - age) / PLAN_SLOWDOWN_S))
-                            if remaining < 1.0:
-                                target = tuple(round(v * remaining) for v in target)  # type: ignore[assignment]
-                                mode = "FOLLOW_SLOWDOWN"
+                            spin_cmd = self.search_ctrl.spin_command()
+
+                            if spin_cmd is not None:
+                                # P2 (In-place rotation footprint only during SEARCH_SPIN)
+                                safety = self.planner.evaluate_in_place_spin(spin_cmd[2], grid, now)
+                                self._log_safety_eval(safety, now)
+                                if safety.action == "BLOCKED":
+                                    active_layer = "P2_BLOCKED"
+                                    mode = "LOCAL_BLOCKED"
+                                    target = ZERO
+                                    allow_ramp = False
+                                    if safety.timed_out:
+                                        self.ramp.update(ZERO, now, False)
+                                        self._emit_mode_change(mode)
+                                        self.send_velocity(
+                                            ZERO,
+                                            now,
+                                            target_axes=ZERO,
+                                            active_layer=active_layer,
+                                            mode=mode,
+                                        )
+                                        return safety.finish_reason or "LOCAL_PATH_BLOCKED"
+                                else:
+                                    self.total_motion_ticks += 1
+                                    target = (
+                                        tuple(round(v * remaining) for v in spin_cmd)  # type: ignore[assignment]
+                                        if remaining < 1.0
+                                        else spin_cmd
+                                    )
+                                    active_layer = "P3_TRACKER"
+                                    mode = "SEARCH_SPIN"
+                                    allow_ramp = True
                             else:
-                                mode = "FOLLOW"
-                            active_layer = "P3_TRACKER"
-                            allow_ramp = True
+                                # P2: Single-Margin Swept-Footprint + Local Mecanum Rollout
+                                safety = self.planner.evaluate(self.trajectory_odom, pose, grid, now)
+                                self._log_safety_eval(safety, now)
+
+                                if safety.action == "BLOCKED":
+                                    active_layer = "P2_BLOCKED"
+                                    mode = "LOCAL_BLOCKED"
+                                    target = ZERO
+                                    allow_ramp = False
+                                    if safety.timed_out:
+                                        self.ramp.update(ZERO, now, False)
+                                        self._emit_mode_change(mode)
+                                        self.send_velocity(
+                                            ZERO,
+                                            now,
+                                            target_axes=ZERO,
+                                            active_layer=active_layer,
+                                            mode=mode,
+                                        )
+                                        return safety.finish_reason or "LOCAL_PATH_BLOCKED"
+                                elif safety.action == "ROLLOUT" and safety.cmd is not None:
+                                    self.total_motion_ticks += 1
+                                    self.rollout_ticks += 1
+                                    target = (
+                                        tuple(round(v * remaining) for v in safety.cmd)  # type: ignore[assignment]
+                                        if remaining < 1.0
+                                        else safety.cmd
+                                    )
+                                    active_layer = "P2_ROLLOUT"
+                                    mode = "LOCAL_AVOID"
+                                    allow_ramp = True
+                                else:
+                                    # P3: Holonomic Mecanum Trajectory Tracker
+                                    self.total_motion_ticks += 1
+                                    target = self.tracker.compute(
+                                        self.trajectory_odom,
+                                        pose,
+                                        apos_id=self.plan.apos_id,
+                                    )
+                                    factor = remaining * safety.speed_scale
+                                    if factor < 1.0:
+                                        target = tuple(round(v * factor) for v in target)  # type: ignore[assignment]
+                                    mode = "FOLLOW_SLOWDOWN" if remaining < 1.0 else "FOLLOW"
+                                    active_layer = "P3_TRACKER"
+                                    allow_ramp = True
 
                     # Final P1 hard gate + CommandRamp
                     target = self.stop_sup.gate_command(target)
@@ -582,6 +678,9 @@ def _run_stream(
     halt,
     *,
     client: LightNavClient | None = None,
+    freespace: LocalFreeSpaceEstimator | None = None,
+    projection: FloorProjection | None = None,
+    enable_camera: bool | None = None,
     log_dir: Path | None = None,
     ready_timeout_s: float = 12.0,
     shutdown_timeout_s: float = 3.0,
@@ -599,6 +698,19 @@ def _run_stream(
     folder = Path(log_dir) if log_dir is not None else (Path(__file__).resolve().parent / "logs")
     folder.mkdir(parents=True, exist_ok=True)
     logpath = folder / datetime.now(timezone.utc).strftime("velocity_%Y%m%d_%H%M%S_%f.jsonl")
+
+    web_root = Path(__file__).resolve().parents[1]
+    active_projection = projection or (
+        freespace.projection
+        if freespace is not None
+        else load_floor_projection(
+            web_root,
+            half_length_m=getattr(geometry, "body_length_mm", 204) / 2000.0,
+        )
+    )
+    should_start_camera = (
+        enable_camera if enable_camera is not None else (process_factory is None)
+    )
 
     session_started = time.monotonic()
     with logpath.open("w", encoding="utf-8", buffering=1) as log:
@@ -618,6 +730,8 @@ def _run_stream(
 
         owns_client = client is None
         active_client = client
+        owns_freespace = freespace is None and should_start_camera
+        active_freespace = freespace
         control: ControlLoop | None = None
         reason = "UNKNOWN"
         confirmed = False
@@ -625,6 +739,9 @@ def _run_stream(
             if active_client is None:
                 active_client = create_lightnav_client(instruction=str(identity[2]))
                 active_client.start()
+            if owns_freespace:
+                active_freespace = LocalFreeSpaceEstimator(active_projection)
+                active_freespace.start()
             control = ControlLoop(
                 process,
                 inbox,
@@ -633,6 +750,8 @@ def _run_stream(
                 identity,
                 log,
                 halt,
+                freespace=active_freespace,
+                projection=active_projection,
                 ready_timeout_s=ready_timeout_s,
                 **(loop_kwargs or {}),
             )
@@ -663,6 +782,8 @@ def _run_stream(
                 process.wait(timeout=2)
                 print("VELOCITY_STOP_UNCONFIRMED", flush=True)
             finally:
+                if owns_freespace and active_freespace is not None:
+                    active_freespace.close()
                 if owns_client and active_client is not None:
                     active_client.close()
                 thread.join(timeout=0.5)

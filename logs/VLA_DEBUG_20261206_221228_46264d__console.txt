@@ -1,0 +1,74 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=719.104099960532,age_s=0.8280000000377186,pass=True
+AI_READY_CHECK_OK
+VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_DEV_TEST\vla_web_oneclick\pc\logs\velocity_20261206_151216_443065.jsonl
+PI: READY,VLA_VELOCITY_V1
+PI: HUB_BUILD,R17_DIRECTIONAL_EXIT
+PI: STREAM_READY
+PHASE,VELOCITY_STREAM
+VLA_DEV_PHASE2,chunk=1..10
+PHASE,Xe đang chờ dự đoán mới
+MOTION_MODE,WAIT,frame=None
+STREAM_PLAN,frame=24449,yaw_deg=0.0,predict_ms=767.3347000381909
+PHASE,Đang bám quỹ đạo LightNav
+MOTION_MODE,FOLLOW,frame=24449
+PI: WHEEL_ASSIST,FL,22,101,0
+PI: WHEEL_ASSIST,FR,22,101,0
+PI: WHEEL_ASSIST,RL,22,101,0
+PI: WHEEL_ASSIST,RR,22,101,0
+PI: WHEEL_LAG_LIMIT,FL/FR/RR
+PI: WHEEL_DRIVE,16,FL:14.4/0.0/38,FR:14.4/1.1/38,RL:14.4/3.2/38,RR:14.4/0.5/38
+PI: WHEEL_RECOVERY,RL,28,13.6
+PI: WHEEL_RECOVERY,RR,28,11.4
+PI: WHEEL_LAG_LIMIT,FL/FR
+PI: WHEEL_RECOVERY,FL,29,25.3
+PI: WHEEL_RECOVERY,FR,11,30.9
+PI: WHEEL_LAG_LIMIT,CLEAR
+PHASE,Đang giảm tốc chờ cập nhật LightNav
+MOTION_MODE,FOLLOW_SLOWDOWN,frame=24449
+STREAM_PLAN,frame=24458,yaw_deg=0.0,predict_ms=733.7993000401184
+PHASE,Đang bám quỹ đạo LightNav
+MOTION_MODE,FOLLOW,frame=24458
+STREAM_PLAN,frame=24465,yaw_deg=0.0,predict_ms=692.3270000261255
+PHASE,Đang giảm tốc chờ cập nhật LightNav
+MOTION_MODE,FOLLOW_SLOWDOWN,frame=24465
+STREAM_PLAN,frame=24473,yaw_deg=14.9,predict_ms=766.5360000100918
+PHASE,Đang bám quỹ đạo LightNav
+MOTION_MODE,FOLLOW,frame=24473
+PHASE,Đang giảm tốc chờ cập nhật LightNav
+MOTION_MODE,FOLLOW_SLOWDOWN,frame=24473
+STREAM_PLAN,frame=24481,yaw_deg=0.0,predict_ms=778.2854000106454
+PHASE,Đang bám quỹ đạo LightNav
+MOTION_MODE,FOLLOW,frame=24481
+PHASE,Đang giảm tốc chờ cập nhật LightNav
+MOTION_MODE,FOLLOW_SLOWDOWN,frame=24481
+STREAM_PLAN,frame=24489,yaw_deg=-0.0,predict_ms=773.026300012134
+PHASE,Đang bám quỹ đạo LightNav
+MOTION_MODE,FOLLOW,frame=24489
+PHASE,Đang giảm tốc chờ cập nhật LightNav
+MOTION_MODE,FOLLOW_SLOWDOWN,frame=24489
+STREAM_PLAN,frame=24498,yaw_deg=-0.0,predict_ms=767.9859000490978
+PHASE,Đang bám quỹ đạo LightNav
+MOTION_MODE,FOLLOW,frame=24498
+PHASE,Đang giảm tốc chờ cập nhật LightNav
+MOTION_MODE,FOLLOW_SLOWDOWN,frame=24498
+STREAM_PLAN,frame=24506,yaw_deg=-0.0,predict_ms=776.0206999955699
+PHASE,Đang bám quỹ đạo LightNav
+MOTION_MODE,FOLLOW,frame=24506
+PHASE,Đang giảm tốc chờ cập nhật LightNav
+MOTION_MODE,FOLLOW_SLOWDOWN,frame=24506
+STREAM_PLAN,frame=24515,yaw_deg=-0.2,predict_ms=773.9262999966741
+PHASE,Đang bám quỹ đạo LightNav
+MOTION_MODE,FOLLOW,frame=24515
+PHASE,Đang giảm tốc chờ cập nhật LightNav
+MOTION_MODE,FOLLOW_SLOWDOWN,frame=24515
+PHASE,Đã nhận STOP hợp lệ từ LightNav, dừng xe
+MOTION_MODE,AI_STOP_CHECK,frame=None
+FINISHED,AI_STOP
+STARTER_ENDED. Camera/web that were already open remain open.

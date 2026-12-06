@@ -15,14 +15,17 @@ VX_MIN_M_S = -0.06
 VX_MAX_M_S = 0.12
 VY_MAX_M_S = 0.08
 V_NORM_MAX_M_S = 0.12
-WZ_MAX_DEFAULT_RAD_S = 0.50
+WZ_MAX_DEFAULT_RAD_S = 0.35
 WZ_MAX_MIN_RAD_S = 0.35
 WZ_MAX_MAX_RAD_S = 0.75
 
-# Gentle in-place turn when apos_id signals left/right behind target with near-zero waypoint
+# Gentle in-place turn / search spin parameters
 APOS_ROT_LEFT_ID = 1297
 APOS_ROT_RIGHT_ID = 1298
 APOS_TURN_RATE_RAD_S = 0.30
+SEARCH_SPIN_MRAD_S = 300
+SEARCH_FULL_SWEEP_DEG = 330.0
+SEARCH_LOST_CONFIRM_PREDS = 2
 NEAR_ZERO_DIST_M = 0.03
 NEAR_ZERO_YAW_RAD = 0.05
 
@@ -336,3 +339,114 @@ class MecanumTracker:
 
         vx, vy, wz = self.saturate(vx, vy, wz)
         return (round(1000.0 * vx), round(1000.0 * vy), round(1000.0 * wz))
+
+
+class InPlaceSearchController:
+    """Clean in-place spin search when target is not visible (visible=False).
+
+    Behavior:
+    - Never activates on STOP (Layer P1 has strict priority).
+    - If target has never been seen in the session (ever_seen_target=False):
+      enters SEARCH_SPIN immediately on visible=False.
+    - If target was already seen (ever_seen_target=True): requires >= 2 consecutive
+      visible=False predictions so 1-frame visibility flickers do not cause braking.
+    - Rotates smoothly in place at (0, 0, +-300 mrad/s), picking direction from
+      apos_id=1297/1298 or waypoint yaw sign and holding a steady scan direction.
+    - Releases to cautious forward exploration only after sweeping >= 330 deg
+      (which still passes through P2 safety checking).
+    """
+
+    def __init__(
+        self,
+        *,
+        spin_rate_mrad_s: int = SEARCH_SPIN_MRAD_S,
+        full_sweep_deg: float = SEARCH_FULL_SWEEP_DEG,
+        lost_confirm_preds: int = SEARCH_LOST_CONFIRM_PREDS,
+    ) -> None:
+        self.spin_rate_mrad_s = abs(int(spin_rate_mrad_s))
+        self.full_sweep_rad = math.radians(float(full_sweep_deg))
+        self.lost_confirm_preds = max(1, int(lost_confirm_preds))
+        self.reset()
+
+    def reset(self) -> None:
+        self.ever_seen_target: bool = False
+        self.consec_invisible_preds: int = 0
+        self.active: bool = False
+        self.sweep_completed: bool = False
+        self.spin_sign: int = 1
+        self.swept_rad: float = 0.0
+        self.last_yaw: float | None = None
+        self.last_pred_job_id: str | None = None
+
+    def on_stop(self) -> None:
+        """Immediately cancel any search spin when P1 STOP triggers."""
+        self.active = False
+
+    def _pick_spin_sign(self, apos_id: int | None, waypoints: Sequence[tuple[float, float, float]]) -> int:
+        if apos_id == APOS_ROT_LEFT_ID:
+            return 1
+        if apos_id == APOS_ROT_RIGHT_ID:
+            return -1
+        if waypoints:
+            wp_yaw = float(waypoints[0][2])
+            if abs(wp_yaw) > NEAR_ZERO_YAW_RAD:
+                return 1 if wp_yaw > 0.0 else -1
+        return self.spin_sign
+
+    def on_prediction(self, pred, current_yaw: float | None = None) -> bool:
+        """Update search state on a newly received LightNavPrediction. Returns active flag."""
+        if getattr(pred, "job_id", None) == self.last_pred_job_id:
+            return self.active
+        self.last_pred_job_id = getattr(pred, "job_id", None)
+
+        if getattr(pred, "stop", False):
+            self.active = False
+            return False
+
+        visible = getattr(pred, "visible", None)
+        if visible is True:
+            self.ever_seen_target = True
+            self.consec_invisible_preds = 0
+            self.active = False
+            self.sweep_completed = False
+            self.swept_rad = 0.0
+            if current_yaw is not None:
+                self.last_yaw = float(current_yaw)
+            return False
+
+        if visible is False:
+            self.consec_invisible_preds += 1
+            threshold = 1 if not self.ever_seen_target else self.lost_confirm_preds
+            if self.consec_invisible_preds >= threshold and not self.sweep_completed:
+                if not self.active:
+                    self.spin_sign = self._pick_spin_sign(
+                        getattr(pred, "apos_id", None),
+                        getattr(pred, "waypoints", ()),
+                    )
+                    self.active = True
+                    self.swept_rad = 0.0
+                    if current_yaw is not None:
+                        self.last_yaw = float(current_yaw)
+            return self.active
+
+        # visible is None -> do not override tracker
+        return self.active
+
+    def update_odometry(self, current_yaw: float) -> None:
+        """Accumulate real swept yaw angle from wheel odometry during SEARCH_SPIN."""
+        yaw = float(current_yaw)
+        if self.active:
+            if self.last_yaw is not None:
+                self.swept_rad += abs(wrap(yaw - self.last_yaw))
+            self.last_yaw = yaw
+            if self.swept_rad >= self.full_sweep_rad:
+                self.active = False
+                self.sweep_completed = True
+        else:
+            self.last_yaw = yaw
+
+    def spin_command(self) -> tuple[int, int, int] | None:
+        """Return (0, 0, +-spin_rate_mrad_s) while active, else None."""
+        if not self.active:
+            return None
+        return (0, 0, self.spin_sign * self.spin_rate_mrad_s)

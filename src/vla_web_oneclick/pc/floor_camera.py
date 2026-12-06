@@ -1,63 +1,69 @@
-"""Ground contact range along the chassis axis, optionally calibrated from bumper marks."""
+"""Backward-compatible wrapper around pc.floor_projection for legacy 3-mark callers."""
+from __future__ import annotations
+
 import json
 import math
 from pathlib import Path
 
-from .passage_geometry import CAMERA_FORWARD, FOCAL, GROUND_SCALE, HORIZON
+from .floor_projection import (
+    DEFAULT_CAMERA_FORWARD_M,
+    DEFAULT_CX_160,
+    DEFAULT_FOCAL_160,
+    DEFAULT_GROUND_SCALE_160,
+    DEFAULT_HALF_LENGTH_M,
+    DEFAULT_HORIZON_160,
+    LEGACY_3MARK_CONFIG,
+    fit_three_mark_params,
+)
 
-CONFIG = 'floor_camera_r21.json'
+CONFIG = LEGACY_3MARK_CONFIG
 
 
 class FloorCamera:
-    def __init__(self):
-        self.horizon, self.scale, self.bias = HORIZON, GROUND_SCALE, 0.
-        self.half_length = .1325
-        self.rows = ()
+    """Thin compatibility shim preserving the R21 3-mark FloorCamera interface."""
 
-    def configure(self, half_length, marks=None):
+    def __init__(self) -> None:
+        self.horizon = DEFAULT_HORIZON_160
+        self.scale = DEFAULT_GROUND_SCALE_160
+        self.bias = 0.0
+        self.half_length = DEFAULT_HALF_LENGTH_M
+        self.rows: tuple[float, float] = ()
+
+    def configure(self, half_length: float, marks=None) -> None:
         self.__init__()
-        self.half_length = half_length
+        self.half_length = float(half_length)
         if marks is None:
             return
-        if len(marks)!=3:
-            raise ValueError('Can 3 vach san o khoang cach khac nhau.')
-        (v1,d1),(v2,d2),(v3,d3) = [(float(v)/4,float(cm)/100) for v,cm in marks]
-        if (not all(math.isfinite(n) for n in (v1,v2,v3,d1,d2,d3))
-                or not (109>v1>v2+2 and v2>v3+2 and v3>25)
-                or not (.05<=d1<d2-.08 and d2<d3-.15 and d3<=2.)):
-            raise ValueError('Thu tu vach sai hoac qua gan nhau. Chon vach gan truoc.')
-        q = ((d2-d1)/(d3-d2))*((v2-v3)/(v1-v2))
-        if not 0 < q < 1:
-            raise ValueError('Vi tri vach khong phu hop phep chieu mat san.')
-        horizon = (v3-q*v1)/(1-q)
-        scale = (d2-d1)*(v1-horizon)*(v2-horizon)/(v1-v2)
-        bias = d1-scale/(v1-horizon)+half_length-CAMERA_FORWARD
-        if not -5<horizon<v3-2 or not 1.5<scale<65 or abs(bias)>.45:
-            raise ValueError('Phep chieu khong hop ly. Kiem tra vach va don vi cm.')
-        self.horizon,self.scale,self.bias=horizon,scale,bias
-        self.rows=(v3,v1)
+        params = fit_three_mark_params(marks, half_length_m=self.half_length)
+        self.horizon = params.horizon_160
+        self.scale = params.scale_160
+        self.bias = params.bias_m
+        self.rows = params.valid_rows_160
 
-    def depth(self, row):
-        return max(.06,min(2.5,self.scale/max(1.,row-self.horizon)+self.bias))
+    def depth(self, row: float) -> float:
+        return max(0.06, min(2.5, self.scale / max(1.0, row - self.horizon) + self.bias))
 
-    def row(self, z):
-        return self.horizon+self.scale/max(.025,z-self.bias)
+    def row(self, z: float) -> float:
+        return self.horizon + self.scale / max(0.025, z - self.bias)
 
-    def calibrated_contact(self, row, col, radius, half_width):
-        # Extrapolating a clipped foot under the deck can invent centimetres.
-        if not self.rows or not self.rows[0]-1<=row<=self.rows[1]+2:
+    def calibrated_contact(self, row: float, col: float, radius: float, half_width: float):
+        if not self.rows or not self.rows[0] - 1 <= row <= self.rows[1] + 2:
             return None
-        def gap(r):
-            z=self.depth(r)
-            return math.hypot(max(0,z+CAMERA_FORWARD-self.half_length),
-                              max(0,abs((80-col)*z/FOCAL)-half_width-radius))
-        return gap(row), max(.018,abs(gap(row-1.5)-gap(row))+.01)
+
+        def gap(r: float) -> float:
+            z = self.depth(r)
+            return math.hypot(
+                max(0.0, z + DEFAULT_CAMERA_FORWARD_M - self.half_length),
+                max(0.0, abs((DEFAULT_CX_160 - col) * z / DEFAULT_FOCAL_160) - half_width - radius),
+            )
+
+        return gap(row), max(0.018, abs(gap(row - 1.5) - gap(row)) + 0.01)
 
 
 ground = FloorCamera()
 
 
-def load_camera(web, half_length):
-    path = Path(web)/CONFIG
-    marks = json.loads(path.read_text('utf-8-sig'))['marks'] if path.is_file() else None
-    ground.configure(half_length,marks)
+def load_camera(web, half_length: float) -> None:
+    path = Path(web) / CONFIG
+    marks = json.loads(path.read_text("utf-8-sig"))["marks"] if path.is_file() else None
+    ground.configure(half_length, marks)

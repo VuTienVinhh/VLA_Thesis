@@ -1,0 +1,234 @@
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 604.254134623, "name": "usb_open_begin"}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 604.257401021, "name": "usb_opened"}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 604.489645083, "name": "hub_ready"}
+{"utc_s": 1795688999.4760048, "state": "READY", "id": "105a9004eab845848d976bfed812044e", "action": "LEFT_SHORT"}
+{"utc_s": 1795688999.5679598, "state": "RUNNING", "id": "105a9004eab845848d976bfed812044e", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.002553406171500683, 0.0022758322302252054, 0.3120356500148773], "yaw_deg": 17.878325803473732, "job_id": "9f1f1a3bb9ce483b9b99325822dfea59", "frame_seq": 19771, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "d929ff73414eec6c4496237daffa45da8c643d60360e7e8616e60a52645917bb", "age_s": 1.1559999999590218, "target_visible": false, "apos_id": 1297, "instruction": "Go to the chair and stop."}}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 604.58266368, "name": "move_write"}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 604.597217277, "name": "ack_rx"}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 604.652172193, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=9.9/7.7/13.7/17.5,TURNS=0.008/0.006/0.011/0.015"}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 604.702718142, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=34.1/28.7/29.3/35.0,TURNS=0.037/0.03/0.036/0.044"}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 604.753999557, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=50.6/48.5/51.0/51.1,TURNS=0.079/0.071/0.078/0.086"}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 604.801301349, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 604.804132885, "name": "serial_sample", "line": "REVS_AT_ZERO,0.14/0.131/0.143/0.141"}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 604.904295449, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.245/0.226/0.238/0.23"}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 605.006064722, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.308/0.278/0.275/0.255"}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 605.106197665, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.339/0.297/0.281/0.255"}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 605.205714288, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.339/0.296/0.281/0.255"}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 605.305805325, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.339/0.296/0.281/0.255"}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 605.405560739, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.339/0.296/0.281/0.255"}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 605.406804455, "name": "quiet_rx"}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 605.409616788, "name": "done_rx"}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 605.409616788, "name": "serial_sample", "line": "DONE,LEFT_SHORT,TOTAL_TURNS=0.339/0.296/0.281/0.255"}
+{"event": "timing", "id": "105a9004eab845848d976bfed812044e", "pi_mono": 605.433308981, "name": "usb_closed"}
+{"utc_s": 1795689000.4197063, "state": "COMPLETE", "id": "105a9004eab845848d976bfed812044e", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.002553406171500683, 0.0022758322302252054, 0.3120356500148773], "yaw_deg": 17.878325803473732, "job_id": "9f1f1a3bb9ce483b9b99325822dfea59", "frame_seq": 19771, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "d929ff73414eec6c4496237daffa45da8c643d60360e7e8616e60a52645917bb", "age_s": 1.1559999999590218, "target_visible": false, "apos_id": 1297, "instruction": "Go to the chair and stop."}, "encoder_quiet": true}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 609.002351454, "name": "usb_open_begin"}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 609.005425856, "name": "usb_opened"}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 609.231114567, "name": "hub_ready"}
+{"utc_s": 1795689004.217502, "state": "READY", "id": "71527f1895c24442986bca247cecc1db", "action": "LEFT_SHORT"}
+{"utc_s": 1795689004.348837, "state": "RUNNING", "id": "71527f1895c24442986bca247cecc1db", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.002553406171500683, 0.0022758322302252054, 0.3120356500148773], "yaw_deg": 17.878325803473732, "job_id": "039e7d4522a34cebab38a6a46c59d3e2", "frame_seq": 19817, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "12dde472e8d3f8759437deb47a23340d20ad2430c974d1cbc2144cb9caf6a02c", "age_s": 1.3589999999385327, "target_visible": false, "apos_id": 1297, "instruction": "Go to the chair and stop."}}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 609.363570779, "name": "move_write"}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 609.378629131, "name": "ack_rx"}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 609.433694178, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=8.6/10.8/18.5/12.1,TURNS=0.007/0.009/0.016/0.01"}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 609.484621696, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=34.1/36.4/37.8/30.7,TURNS=0.036/0.04/0.047/0.036"}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 609.535010539, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=55.0/50.8/48.6/51.9,TURNS=0.083/0.083/0.089/0.08"}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 609.582711712, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 609.585639044, "name": "serial_sample", "line": "REVS_AT_ZERO,0.146/0.141/0.143/0.133"}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 609.685119773, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.252/0.243/0.234/0.216"}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 609.785979698, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.312/0.302/0.265/0.246"}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 609.885558815, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.332/0.329/0.265/0.248"}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 609.985734698, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.332/0.331/0.265/0.249"}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 610.085615926, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.332/0.331/0.265/0.249"}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 610.185528563, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.332/0.331/0.265/0.249"}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 610.186873184, "name": "quiet_rx"}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 610.189968976, "name": "done_rx"}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 610.189968976, "name": "serial_sample", "line": "DONE,LEFT_SHORT,TOTAL_TURNS=0.332/0.331/0.265/0.249"}
+{"event": "timing", "id": "71527f1895c24442986bca247cecc1db", "pi_mono": 610.215352016, "name": "usb_closed"}
+{"utc_s": 1795689005.2016938, "state": "COMPLETE", "id": "71527f1895c24442986bca247cecc1db", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.002553406171500683, 0.0022758322302252054, 0.3120356500148773], "yaw_deg": 17.878325803473732, "job_id": "039e7d4522a34cebab38a6a46c59d3e2", "frame_seq": 19817, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "12dde472e8d3f8759437deb47a23340d20ad2430c974d1cbc2144cb9caf6a02c", "age_s": 1.3589999999385327, "target_visible": false, "apos_id": 1297, "instruction": "Go to the chair and stop."}, "encoder_quiet": true}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 613.682239081, "name": "usb_open_begin"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 613.685453037, "name": "usb_opened"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 613.917350108, "name": "hub_ready"}
+{"utc_s": 1795689008.9037101, "state": "READY", "id": "f18014f995c14ede982788e5da3935c9", "action": "LEFT_SHORT"}
+{"utc_s": 1795689009.007694, "state": "RUNNING", "id": "f18014f995c14ede982788e5da3935c9", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.002553406171500683, 0.0022758322302252054, 0.3120356500148773], "yaw_deg": 17.878325803473732, "job_id": "251f399ada5e45a597d38bfdda5b28f7", "frame_seq": 19864, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "b580462e99887f784f41aa1b497e33dc7f1444f27d754f2c3a4c56a13fbc50e5", "age_s": 1.297000000020489, "target_visible": false, "apos_id": 1297, "instruction": "Go to the chair and stop."}}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 614.022016066, "name": "move_write"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 614.036508972, "name": "ack_rx"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 614.092093975, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=9.9/9.9/12.8/19.4,TURNS=0.008/0.008/0.011/0.016"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 614.14243895, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=34.1/34.2/26.5/39.7,TURNS=0.037/0.037/0.033/0.049"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 614.195504039, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=50.7/55.1/48.2/51.4,TURNS=0.08/0.084/0.074/0.093"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 614.240870109, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 614.243730795, "name": "serial_sample", "line": "REVS_AT_ZERO,0.138/0.143/0.128/0.152"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 614.343638926, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.234/0.245/0.211/0.254"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 614.443045345, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.283/0.307/0.243/0.299"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 614.542931606, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.294/0.334/0.243/0.303"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 614.644932882, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.294/0.335/0.243/0.304"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 614.750542347, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.294/0.335/0.243/0.304"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 614.846975231, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.294/0.335/0.243/0.304"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 614.946833011, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.294/0.335/0.243/0.304"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 614.94815193, "name": "quiet_rx"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 614.950997764, "name": "done_rx"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 614.950997764, "name": "serial_sample", "line": "DONE,LEFT_SHORT,TOTAL_TURNS=0.294/0.335/0.243/0.304"}
+{"event": "timing", "id": "f18014f995c14ede982788e5da3935c9", "pi_mono": 614.975392331, "name": "usb_closed"}
+{"utc_s": 1795689009.961753, "state": "COMPLETE", "id": "f18014f995c14ede982788e5da3935c9", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.002553406171500683, 0.0022758322302252054, 0.3120356500148773], "yaw_deg": 17.878325803473732, "job_id": "251f399ada5e45a597d38bfdda5b28f7", "frame_seq": 19864, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "b580462e99887f784f41aa1b497e33dc7f1444f27d754f2c3a4c56a13fbc50e5", "age_s": 1.297000000020489, "target_visible": false, "apos_id": 1297, "instruction": "Go to the chair and stop."}, "encoder_quiet": true}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 618.160577052, "name": "usb_open_begin"}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 618.16357981, "name": "usb_opened"}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 618.386595545, "name": "hub_ready"}
+{"utc_s": 1795689013.3729572, "state": "READY", "id": "ddb14a33b7d44203ab1351d3930fe797", "action": "LEFT_SHORT"}
+{"utc_s": 1795689013.4349022, "state": "RUNNING", "id": "ddb14a33b7d44203ab1351d3930fe797", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.002553406171500683, 0.0022758322302252054, 0.3120356500148773], "yaw_deg": 17.878325803473732, "job_id": "c8124533c9324a02b4e58b5d936ad259", "frame_seq": 19910, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "7be193b00e3739678b639d8073ed882f786d04335be5b980d87cd70375f4b40c", "age_s": 1.1400000000139698, "target_visible": false, "apos_id": 1297, "instruction": "Go to the chair and stop."}}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 618.44925532, "name": "move_write"}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 618.46324074, "name": "ack_rx"}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 618.518628634, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=11.0/9.9/6.6/18.4,TURNS=0.009/0.008/0.006/0.015"}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 618.568829627, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=34.1/34.2/27.4/34.5,TURNS=0.038/0.037/0.028/0.044"}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 618.619694478, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=52.9/54.1/48.6/53.3,TURNS=0.083/0.083/0.07/0.089"}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 618.667318167, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 618.670183798, "name": "serial_sample", "line": "REVS_AT_ZERO,0.142/0.142/0.125/0.146"}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 618.774765741, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.243/0.244/0.213/0.242"}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 618.870428057, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.295/0.304/0.255/0.288"}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 618.970615195, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.312/0.324/0.256/0.294"}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 619.07041251, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.312/0.324/0.256/0.294"}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 619.171002278, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.312/0.324/0.256/0.294"}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 619.270919594, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.312/0.324/0.256/0.294"}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 619.272248384, "name": "quiet_rx"}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 619.275184384, "name": "done_rx"}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 619.275184384, "name": "serial_sample", "line": "DONE,LEFT_SHORT,TOTAL_TURNS=0.312/0.324/0.256/0.294"}
+{"event": "timing", "id": "ddb14a33b7d44203ab1351d3930fe797", "pi_mono": 619.301789382, "name": "usb_closed"}
+{"utc_s": 1795689014.288165, "state": "COMPLETE", "id": "ddb14a33b7d44203ab1351d3930fe797", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.002553406171500683, 0.0022758322302252054, 0.3120356500148773], "yaw_deg": 17.878325803473732, "job_id": "c8124533c9324a02b4e58b5d936ad259", "frame_seq": 19910, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "7be193b00e3739678b639d8073ed882f786d04335be5b980d87cd70375f4b40c", "age_s": 1.1400000000139698, "target_visible": false, "apos_id": 1297, "instruction": "Go to the chair and stop."}, "encoder_quiet": true}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 624.405407763, "name": "usb_open_begin"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 624.407862717, "name": "usb_opened"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 624.640158618, "name": "hub_ready"}
+{"utc_s": 1795689019.6265106, "state": "READY", "id": "2e4891bb322245f2a96b2e61dfbaa779", "action": "LEFT_SHORT"}
+{"utc_s": 1795689019.7829947, "state": "RUNNING", "id": "2e4891bb322245f2a96b2e61dfbaa779", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.002553406171500683, 0.0022758322302252054, 0.3120356500148773], "yaw_deg": 17.878325803473732, "job_id": "4064395bb853450d90ad6fb6cd454900", "frame_seq": 19968, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "a5b713f67fed66077e3753e31910ce52ef181429b4f50a858a3402b1cc459fb3", "age_s": 1.202999999979511, "target_visible": false, "apos_id": 1297, "instruction": "Go to the chair and stop."}}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 624.797397854, "name": "move_write"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 624.812157507, "name": "ack_rx"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 624.867531426, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=8.8/9.9/13.7/13.7,TURNS=0.007/0.008/0.011/0.011"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 624.917985232, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=31.9/34.2/30.2/30.3,TURNS=0.034/0.037/0.037/0.037"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 624.969172895, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=51.8/55.1/49.6/47.3,TURNS=0.078/0.084/0.079/0.077"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 625.016232208, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 625.019103804, "name": "serial_sample", "line": "REVS_AT_ZERO,0.136/0.143/0.131/0.136"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 625.119063126, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.235/0.249/0.221/0.227"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 625.218728509, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.292/0.311/0.253/0.257"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 625.318391874, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.312/0.34/0.252/0.262"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 625.420205662, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.312/0.343/0.252/0.268"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 625.520327833, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.312/0.342/0.252/0.268"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 625.62115601, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.312/0.342/0.252/0.268"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 625.719933873, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.312/0.342/0.252/0.268"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 625.721270904, "name": "quiet_rx"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 625.723978983, "name": "done_rx"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 625.723978983, "name": "serial_sample", "line": "DONE,LEFT_SHORT,TOTAL_TURNS=0.312/0.342/0.252/0.268"}
+{"event": "timing", "id": "2e4891bb322245f2a96b2e61dfbaa779", "pi_mono": 625.747783451, "name": "usb_closed"}
+{"utc_s": 1795689020.734196, "state": "COMPLETE", "id": "2e4891bb322245f2a96b2e61dfbaa779", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.002553406171500683, 0.0022758322302252054, 0.3120356500148773], "yaw_deg": 17.878325803473732, "job_id": "4064395bb853450d90ad6fb6cd454900", "frame_seq": 19968, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "a5b713f67fed66077e3753e31910ce52ef181429b4f50a858a3402b1cc459fb3", "age_s": 1.202999999979511, "target_visible": false, "apos_id": 1297, "instruction": "Go to the chair and stop."}, "encoder_quiet": true}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 629.211395519, "name": "usb_open_begin"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 629.213947473, "name": "usb_opened"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 629.435958827, "name": "hub_ready"}
+{"utc_s": 1795689024.4223557, "state": "READY", "id": "60f55d77870c419293ffbb6a37c83858", "action": "LEFT_SHORT"}
+{"utc_s": 1795689024.5238898, "state": "RUNNING", "id": "60f55d77870c419293ffbb6a37c83858", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.002553406171500683, 0.0022758322302252054, 0.3120356500148773], "yaw_deg": 17.878325803473732, "job_id": "d1faf78b25704c85bdb7ac14a73f3107", "frame_seq": 20014, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "01a14ce90261eb8bf693cd9315f878b795c4bc93f50141b1c646e777d81e91e4", "age_s": 1.3290000000270084, "target_visible": false, "apos_id": 1297, "instruction": "Go to the chair and stop."}}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 629.538275894, "name": "move_write"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 629.552458895, "name": "ack_rx"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 629.607214196, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=2.2/11.0/11.8/15.1,TURNS=0.002/0.009/0.01/0.013"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 629.657502208, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=21.6/31.4/25.9/40.8,TURNS=0.02/0.036/0.032/0.047"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 629.711547393, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=41.0/53.0/43.6/57.9,TURNS=0.055/0.081/0.069/0.097"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 629.760806516, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 629.764288916, "name": "serial_sample", "line": "REVS_AT_ZERO,0.111/0.145/0.124/0.165"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 629.863861255, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.197/0.251/0.207/0.272"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 629.966005806, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.239/0.315/0.243/0.322"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 630.065921234, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.248/0.345/0.242/0.335"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 630.165957386, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.248/0.347/0.242/0.336"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 630.265913095, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.248/0.347/0.242/0.336"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 630.365468163, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.248/0.347/0.242/0.336"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 630.466882142, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.248/0.347/0.242/0.336"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 630.468285968, "name": "quiet_rx"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 630.471108824, "name": "done_rx"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 630.471108824, "name": "serial_sample", "line": "DONE,LEFT_SHORT,TOTAL_TURNS=0.248/0.347/0.242/0.336"}
+{"event": "timing", "id": "60f55d77870c419293ffbb6a37c83858", "pi_mono": 630.496242203, "name": "usb_closed"}
+{"utc_s": 1795689025.4826877, "state": "COMPLETE", "id": "60f55d77870c419293ffbb6a37c83858", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.002553406171500683, 0.0022758322302252054, 0.3120356500148773], "yaw_deg": 17.878325803473732, "job_id": "d1faf78b25704c85bdb7ac14a73f3107", "frame_seq": 20014, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "01a14ce90261eb8bf693cd9315f878b795c4bc93f50141b1c646e777d81e91e4", "age_s": 1.3290000000270084, "target_visible": false, "apos_id": 1297, "instruction": "Go to the chair and stop."}, "encoder_quiet": true}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 633.975533867, "name": "usb_open_begin"}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 633.978072488, "name": "usb_opened"}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 634.209793871, "name": "hub_ready"}
+{"utc_s": 1795689029.19616, "state": "READY", "id": "a0fca95e834a482b921ec38b3537285d", "action": "LEFT_SHORT"}
+{"utc_s": 1795689029.3033793, "state": "RUNNING", "id": "a0fca95e834a482b921ec38b3537285d", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.002553406171500683, 0.0022758322302252054, 0.3120356500148773], "yaw_deg": 17.878325803473732, "job_id": "a4ffd356fc4c4eaaae04379000f3ed4f", "frame_seq": 20061, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "50f072638b16609f245039f0de66196240f7706657840d304dcf5b941fde2e42", "age_s": 1.375, "target_visible": false, "apos_id": 1297, "instruction": "Go to the chair and stop."}}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 634.317742186, "name": "move_write"}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 634.332972637, "name": "ack_rx"}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 634.388266391, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=7.7/9.9/6.1/19.9,TURNS=0.006/0.008/0.005/0.017"}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 634.438746546, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=29.7/33.1/22.7/38.8,TURNS=0.031/0.036/0.024/0.049"}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 634.489233257, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=52,RPM=44.5/54.1/41.3/53.6,TURNS=0.07/0.083/0.06/0.095"}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 634.536875444, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 634.539668653, "name": "serial_sample", "line": "REVS_AT_ZERO,0.124/0.143/0.111/0.156"}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 634.639709351, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.21/0.246/0.189/0.259"}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 634.739377628, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.25/0.309/0.224/0.306"}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 634.841113091, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.259/0.335/0.224/0.314"}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 634.939123103, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.259/0.336/0.224/0.314"}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 635.04519649, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.259/0.336/0.224/0.314"}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 635.141375225, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.259/0.336/0.224/0.314"}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 635.142629944, "name": "quiet_rx"}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 635.145462986, "name": "done_rx"}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 635.145462986, "name": "serial_sample", "line": "DONE,LEFT_SHORT,TOTAL_TURNS=0.259/0.336/0.224/0.314"}
+{"event": "timing", "id": "a0fca95e834a482b921ec38b3537285d", "pi_mono": 635.170034642, "name": "usb_closed"}
+{"utc_s": 1795689030.1563811, "state": "COMPLETE", "id": "a0fca95e834a482b921ec38b3537285d", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.002553406171500683, 0.0022758322302252054, 0.3120356500148773], "yaw_deg": 17.878325803473732, "job_id": "a4ffd356fc4c4eaaae04379000f3ed4f", "frame_seq": 20061, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "50f072638b16609f245039f0de66196240f7706657840d304dcf5b941fde2e42", "age_s": 1.375, "target_visible": false, "apos_id": 1297, "instruction": "Go to the chair and stop."}, "encoder_quiet": true}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 640.836198225, "name": "usb_open_begin"}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 640.838488296, "name": "usb_opened"}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 641.062686479, "name": "hub_ready"}
+{"utc_s": 1795689036.0490441, "state": "READY", "id": "69d64afb525d42ffbce4e7e50880f7dc", "action": "LEFT_SHORT"}
+{"utc_s": 1795689036.0997655, "state": "RUNNING", "id": "69d64afb525d42ffbce4e7e50880f7dc", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.002553406171500683, 0.0022758322302252054, 0.3120356500148773], "yaw_deg": 17.878325803473732, "job_id": "9c04c4c33dbf44fc87f7e3644b247c5f", "frame_seq": 20131, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "b9d82b6b6c3de4d08e22da388b21b0ba30d4da5dfca166003409ce05a29f0be4", "age_s": 1.2189999999245629, "target_visible": false, "apos_id": 1297, "instruction": "Go to the chair and stop."}}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 641.114126418, "name": "move_write"}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 641.128562556, "name": "ack_rx"}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 641.183522285, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=8.8/8.8/6.6/19.9,TURNS=0.007/0.007/0.006/0.017"}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 641.233937464, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=31.9/32.0/27.4/39.2,TURNS=0.034/0.034/0.028/0.049"}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 641.285271127, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=52,RPM=45.5/54.1/49.1/54.5,TURNS=0.073/0.081/0.071/0.097"}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 641.332718098, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 641.335540031, "name": "serial_sample", "line": "REVS_AT_ZERO,0.126/0.142/0.129/0.154"}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 641.435602124, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.216/0.244/0.209/0.255"}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 641.541802889, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.256/0.307/0.252/0.308"}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 641.637915717, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.261/0.332/0.254/0.314"}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 641.737815795, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.262/0.333/0.254/0.314"}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 641.838130773, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.262/0.333/0.254/0.314"}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 641.938111127, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.262/0.333/0.254/0.314"}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 641.939369161, "name": "quiet_rx"}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 641.942204593, "name": "done_rx"}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 641.942204593, "name": "serial_sample", "line": "DONE,LEFT_SHORT,TOTAL_TURNS=0.262/0.333/0.254/0.314"}
+{"event": "timing", "id": "69d64afb525d42ffbce4e7e50880f7dc", "pi_mono": 641.966490134, "name": "usb_closed"}
+{"utc_s": 1795689036.9528437, "state": "COMPLETE", "id": "69d64afb525d42ffbce4e7e50880f7dc", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "EXPLICIT_SEARCH_TURN_THEN_REOBSERVE", "waypoint": [0.002553406171500683, 0.0022758322302252054, 0.3120356500148773], "yaw_deg": 17.878325803473732, "job_id": "9c04c4c33dbf44fc87f7e3644b247c5f", "frame_seq": 20131, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "b9d82b6b6c3de4d08e22da388b21b0ba30d4da5dfca166003409ce05a29f0be4", "age_s": 1.2189999999245629, "target_visible": false, "apos_id": 1297, "instruction": "Go to the chair and stop."}, "encoder_quiet": true}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 644.719767777, "name": "usb_open_begin"}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 644.722471861, "name": "usb_opened"}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 644.955257504, "name": "hub_ready"}
+{"utc_s": 1795689039.9416347, "state": "READY", "id": "fd505c33098e48e487162efdecf89487", "action": "LEFT_SHORT"}
+{"utc_s": 1795689039.9942994, "state": "RUNNING", "id": "fd505c33098e48e487162efdecf89487", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "ONE_MEASURED_TURN_THEN_REOBSERVE", "waypoint": [9.340114047518e-06, 5.743551355408272e-06, 0.31417277455329895], "yaw_deg": 18.000774019819136, "job_id": "ddcc8c43be58459db4efcec8b59298cc", "frame_seq": 20171, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "a4c28348c546420daf87042d955960fec2566e0c1a672cd32dc853dd4b9b9eff", "age_s": 1.109000000054948, "target_visible": true, "apos_id": 1064, "instruction": "Go to the chair and stop."}}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 645.008662344, "name": "move_write"}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 645.023008839, "name": "ack_rx"}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 645.078472258, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=9.7/8.7/6.0/16.7,TURNS=0.008/0.007/0.005/0.014"}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 645.128449476, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=31.9/33.1/26.9/33.1,TURNS=0.035/0.035/0.028/0.042"}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 645.179768707, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=46.4/55.1/52.8/55.2,TURNS=0.074/0.082/0.072/0.089"}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 645.227194875, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 645.230028123, "name": "serial_sample", "line": "REVS_AT_ZERO,0.128/0.142/0.134/0.149"}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 645.329851041, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.221/0.246/0.232/0.259"}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 645.429749718, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.266/0.309/0.287/0.329"}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 645.531457622, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.272/0.334/0.299/0.346"}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 645.633435707, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.273/0.333/0.299/0.346"}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 645.73325857, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.273/0.333/0.299/0.346"}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 645.833411538, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.273/0.333/0.299/0.346"}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 645.834650739, "name": "quiet_rx"}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 645.837475043, "name": "done_rx"}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 645.837475043, "name": "serial_sample", "line": "DONE,LEFT_SHORT,TOTAL_TURNS=0.273/0.333/0.299/0.346"}
+{"event": "timing", "id": "fd505c33098e48e487162efdecf89487", "pi_mono": 645.86250828, "name": "usb_closed"}
+{"utc_s": 1795689040.8488727, "state": "COMPLETE", "id": "fd505c33098e48e487162efdecf89487", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "ONE_MEASURED_TURN_THEN_REOBSERVE", "waypoint": [9.340114047518e-06, 5.743551355408272e-06, 0.31417277455329895], "yaw_deg": 18.000774019819136, "job_id": "ddcc8c43be58459db4efcec8b59298cc", "frame_seq": 20171, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "a4c28348c546420daf87042d955960fec2566e0c1a672cd32dc853dd4b9b9eff", "age_s": 1.109000000054948, "target_visible": true, "apos_id": 1064, "instruction": "Go to the chair and stop."}, "encoder_quiet": true}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 648.756960214, "name": "usb_open_begin"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 648.760540227, "name": "usb_opened"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 648.983298115, "name": "hub_ready"}
+{"utc_s": 1795689043.9696646, "state": "READY", "id": "d299266402a34b16aef720c5cfb68845", "action": "LEFT_SHORT"}
+{"utc_s": 1795689044.0864885, "state": "RUNNING", "id": "d299266402a34b16aef720c5cfb68845", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "ONE_MEASURED_TURN_THEN_REOBSERVE", "waypoint": [0.14566482603549957, 0.039034388959407806, 0.261774480342865], "yaw_deg": 14.998572907876495, "job_id": "c1a7d9aa1eac488fac4672a9a60bb9da", "frame_seq": 20210, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "96f42d513904834adb08be22410145b3d9b73583778d84911aa4979de1d51aac", "age_s": 1.297000000020489, "target_visible": true, "apos_id": 1024, "instruction": "Go to the chair and stop."}}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 649.100883143, "name": "move_write"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 649.11524203, "name": "ack_rx"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 649.170602261, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=8.8/8.8/8.5/16.1,TURNS=0.007/0.007/0.007/0.013"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 649.221157777, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=50,RPM=33.0/30.9/32.1/36.9,TURNS=0.035/0.033/0.034/0.044"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 649.273880163, "name": "serial_sample", "line": "DATA,PIVOT,DT_MS=51,RPM=50.7/51.9/53.3/60.7,TURNS=0.078/0.077/0.079/0.096"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 649.319520095, "name": "pwm_zero_rx"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 649.322398769, "name": "serial_sample", "line": "REVS_AT_ZERO,0.135/0.135/0.141/0.16"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 649.422105713, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.228/0.233/0.246/0.274"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 649.525999308, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.274/0.287/0.305/0.341"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 649.621713542, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.284/0.301/0.32/0.371"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 649.721768462, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.284/0.301/0.32/0.373"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 649.822215134, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.284/0.301/0.32/0.373"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 649.922037947, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.284/0.301/0.32/0.373"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 650.022273197, "name": "serial_sample", "line": "DATA,COAST,TURNS=0.284/0.301/0.32/0.373"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 650.023547287, "name": "quiet_rx"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 650.026411201, "name": "done_rx"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 650.026411201, "name": "serial_sample", "line": "DONE,LEFT_SHORT,TOTAL_TURNS=0.284/0.301/0.32/0.373"}
+{"event": "timing", "id": "d299266402a34b16aef720c5cfb68845", "pi_mono": 650.052393801, "name": "usb_closed"}
+{"utc_s": 1795689045.0387425, "state": "COMPLETE", "id": "d299266402a34b16aef720c5cfb68845", "action": "LEFT_SHORT", "evidence": {"action": "LEFT_SHORT", "reason": "ONE_MEASURED_TURN_THEN_REOBSERVE", "waypoint": [0.14566482603549957, 0.039034388959407806, 0.261774480342865], "yaw_deg": 14.998572907876495, "job_id": "c1a7d9aa1eac488fac4672a9a60bb9da", "frame_seq": 20210, "session": "cfb70c1596a54b8d9fb76a1099e2939d", "generation": 12, "image_sha256": "96f42d513904834adb08be22410145b3d9b73583778d84911aa4979de1d51aac", "age_s": 1.297000000020489, "target_visible": true, "apos_id": 1024, "instruction": "Go to the chair and stop."}, "encoder_quiet": true}

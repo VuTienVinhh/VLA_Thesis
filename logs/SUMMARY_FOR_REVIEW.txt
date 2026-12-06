@@ -1,0 +1,870 @@
+Tong so ZIP: 7 (nguon: D:\VLA-PROJECT\logs)
+
+================ VLA_DEBUG_20261206_221228_46264d ================
+[console.txt] 74 dong | 8 dong cuoi:
+  PHASE,Đang bám quỹ đạo LightNav
+  MOTION_MODE,FOLLOW,frame=24515
+  PHASE,Đang giảm tốc chờ cập nhật LightNav
+  MOTION_MODE,FOLLOW_SLOWDOWN,frame=24515
+  PHASE,Đã nhận STOP hợp lệ từ LightNav, dừng xe
+  MOTION_MODE,AI_STOP_CHECK,frame=None
+  FINISHED,AI_STOP
+  STARTER_ENDED. Camera/web that were already open remain open.
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=9.578s | post_stop_nz=0
+  preds=12 | ticks=93 | stops=1 | apos=[1079, 1125, 1273, 1299] | visible=[True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=24433 stop=False vis=True apos=1079 opos=455 wps=[[0.1457, 0.0388, 0.2605], [0.2912, 0.0775, 0.2598]]
+    f=24441 stop=False vis=True apos=1273 opos=455 wps=[[0.1511, 0.0, 0.0], [0.302, 0.0, 0.0]]
+    f=24449 stop=False vis=True apos=1273 opos=455 wps=[[0.15, 0.0, 0.0], [0.3005, 0.0, 0.0]]
+    f=24506 stop=False vis=True apos=1273 opos=313 wps=[[0.1502, -0.0, -0.0002], [0.3006, -0.0, -0.0004]]
+    f=24515 stop=False vis=True apos=1273 opos=265 wps=[[0.1549, 0.0001, -0.0042], [0.294, 0.0004, -0.011]]
+    f=24523 stop=True vis=True apos=1299 opos=217 wps=[]
+  max_abs_cmd=[120, 44, 126] | final_pose=[0.7729, 0.0755, 0.1209]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+
+================ VLA_DEBUG_20261206_221311_125bfd ================
+[console.txt] 89 dong | 8 dong cuoi:
+  PHASE,Đang bám quỹ đạo LightNav
+  MOTION_MODE,FOLLOW,frame=24926
+  PHASE,Đang giảm tốc chờ cập nhật LightNav
+  MOTION_MODE,FOLLOW_SLOWDOWN,frame=24926
+  PHASE,Đã nhận STOP hợp lệ từ LightNav, dừng xe
+  MOTION_MODE,AI_STOP_CHECK,frame=None
+  FINISHED,AI_STOP
+  STARTER_ENDED. Camera/web that were already open remain open.
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=9.578s | post_stop_nz=0
+  preds=12 | ticks=93 | stops=1 | apos=[1079, 1125, 1273, 1299] | visible=[True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=24433 stop=False vis=True apos=1079 opos=455 wps=[[0.1457, 0.0388, 0.2605], [0.2912, 0.0775, 0.2598]]
+    f=24441 stop=False vis=True apos=1273 opos=455 wps=[[0.1511, 0.0, 0.0], [0.302, 0.0, 0.0]]
+    f=24449 stop=False vis=True apos=1273 opos=455 wps=[[0.15, 0.0, 0.0], [0.3005, 0.0, 0.0]]
+    f=24506 stop=False vis=True apos=1273 opos=313 wps=[[0.1502, -0.0, -0.0002], [0.3006, -0.0, -0.0004]]
+    f=24515 stop=False vis=True apos=1273 opos=265 wps=[[0.1549, 0.0001, -0.0042], [0.294, 0.0004, -0.011]]
+    f=24523 stop=True vis=True apos=1299 opos=217 wps=[]
+  max_abs_cmd=[120, 44, 126] | final_pose=[0.7729, 0.0755, 0.1209]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=8.907s | post_stop_nz=0
+  preds=11 | ticks=86 | stops=1 | apos=[1046, 1187, 1273, 1281, 1290, 1296, 1297, 1299] | visible=[False, True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=24856 stop=False vis=True apos=1046 opos=422 wps=[[-0.0, -0.0, -0.3142], [0.1304, -0.0753, -0.5237]]
+    f=24863 stop=False vis=False apos=1297 opos=0 wps=[[0.0026, 0.0023, 0.312], [0.004, 0.0046, 0.634]]
+    f=24871 stop=False vis=False apos=1273 opos=0 wps=[[0.1504, 0.0236, 0.2235], [0.2957, 0.0675, 0.4002]]
+    f=24919 stop=False vis=True apos=1281 opos=368 wps=[[0.1484, -0.0417, -0.3005], [0.2847, -0.0858, -0.3579]]
+    f=24926 stop=False vis=True apos=1273 opos=362 wps=[[0.1497, -0.0002, -0.0026], [0.2997, -0.0008, -0.006]]
+    f=24931 stop=True vis=True apos=1299 opos=360 wps=[]
+  max_abs_cmd=[120, 80, 349] | final_pose=[0.4763, -0.2021, -0.5778]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+
+================ VLA_DEBUG_20261206_221401_714e09 ================
+[console.txt] 210 dong | 8 dong cuoi:
+  PI: WHEEL_LAG_LIMIT,CLEAR
+  PLAN_WAIT,frame=25424
+  PHASE,Xe đang chờ dự đoán mới
+  MOTION_MODE,WAIT,frame=25424
+  PHASE,Đã nhận STOP hợp lệ từ LightNav, dừng xe
+  MOTION_MODE,AI_STOP_CHECK,frame=None
+  FINISHED,AI_STOP
+  STARTER_ENDED. Camera/web that were already open remain open.
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=9.578s | post_stop_nz=0
+  preds=12 | ticks=93 | stops=1 | apos=[1079, 1125, 1273, 1299] | visible=[True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=24433 stop=False vis=True apos=1079 opos=455 wps=[[0.1457, 0.0388, 0.2605], [0.2912, 0.0775, 0.2598]]
+    f=24441 stop=False vis=True apos=1273 opos=455 wps=[[0.1511, 0.0, 0.0], [0.302, 0.0, 0.0]]
+    f=24449 stop=False vis=True apos=1273 opos=455 wps=[[0.15, 0.0, 0.0], [0.3005, 0.0, 0.0]]
+    f=24506 stop=False vis=True apos=1273 opos=313 wps=[[0.1502, -0.0, -0.0002], [0.3006, -0.0, -0.0004]]
+    f=24515 stop=False vis=True apos=1273 opos=265 wps=[[0.1549, 0.0001, -0.0042], [0.294, 0.0004, -0.011]]
+    f=24523 stop=True vis=True apos=1299 opos=217 wps=[]
+  max_abs_cmd=[120, 44, 126] | final_pose=[0.7729, 0.0755, 0.1209]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=8.907s | post_stop_nz=0
+  preds=11 | ticks=86 | stops=1 | apos=[1046, 1187, 1273, 1281, 1290, 1296, 1297, 1299] | visible=[False, True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=24856 stop=False vis=True apos=1046 opos=422 wps=[[-0.0, -0.0, -0.3142], [0.1304, -0.0753, -0.5237]]
+    f=24863 stop=False vis=False apos=1297 opos=0 wps=[[0.0026, 0.0023, 0.312], [0.004, 0.0046, 0.634]]
+    f=24871 stop=False vis=False apos=1273 opos=0 wps=[[0.1504, 0.0236, 0.2235], [0.2957, 0.0675, 0.4002]]
+    f=24919 stop=False vis=True apos=1281 opos=368 wps=[[0.1484, -0.0417, -0.3005], [0.2847, -0.0858, -0.3579]]
+    f=24926 stop=False vis=True apos=1273 opos=362 wps=[[0.1497, -0.0002, -0.0026], [0.2997, -0.0008, -0.006]]
+    f=24931 stop=True vis=True apos=1299 opos=360 wps=[]
+  max_abs_cmd=[120, 80, 349] | final_pose=[0.4763, -0.2021, -0.5778]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=17.625s | post_stop_nz=0
+  preds=18 | ticks=184 | stops=1 | apos=[1064, 1249, 1266, 1272, 1273, 1297, 1299] | visible=[False, True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=25271 stop=False vis=False apos=1249 opos=0 wps=[[0.0234, 0.006, 0.3009], [0.1643, 0.0591, 0.4014]]
+    f=25279 stop=False vis=False apos=1249 opos=0 wps=[[0.033, 0.0057, 0.3043], [0.1822, 0.0613, 0.3938]]
+    f=25288 stop=False vis=False apos=1249 opos=0 wps=[[0.033, 0.0057, 0.3043], [0.1822, 0.0613, 0.3938]]
+    f=25412 stop=False vis=False apos=1273 opos=0 wps=[[0.1505, -0.0, 0.0], [0.3009, 0.0, 0.0]]
+    f=25424 stop=False vis=False apos=1297 opos=0 wps=[[0.0026, 0.0023, 0.312], [0.004, 0.0046, 0.634]]
+    f=25437 stop=True vis=True apos=1299 opos=169 wps=[]
+  max_abs_cmd=[120, 42, 285] | final_pose=[0.6551, 0.6927, 1.0868]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+
+================ VLA_DEBUG_20261206_221507_ed3cfd ================
+[console.txt] 210 dong | 8 dong cuoi:
+  PI: WHEEL_LAG_LIMIT,CLEAR
+  PLAN_WAIT,frame=25424
+  PHASE,Xe đang chờ dự đoán mới
+  MOTION_MODE,WAIT,frame=25424
+  PHASE,Đã nhận STOP hợp lệ từ LightNav, dừng xe
+  MOTION_MODE,AI_STOP_CHECK,frame=None
+  FINISHED,AI_STOP
+  STARTER_ENDED. Camera/web that were already open remain open.
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=9.578s | post_stop_nz=0
+  preds=12 | ticks=93 | stops=1 | apos=[1079, 1125, 1273, 1299] | visible=[True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=24433 stop=False vis=True apos=1079 opos=455 wps=[[0.1457, 0.0388, 0.2605], [0.2912, 0.0775, 0.2598]]
+    f=24441 stop=False vis=True apos=1273 opos=455 wps=[[0.1511, 0.0, 0.0], [0.302, 0.0, 0.0]]
+    f=24449 stop=False vis=True apos=1273 opos=455 wps=[[0.15, 0.0, 0.0], [0.3005, 0.0, 0.0]]
+    f=24506 stop=False vis=True apos=1273 opos=313 wps=[[0.1502, -0.0, -0.0002], [0.3006, -0.0, -0.0004]]
+    f=24515 stop=False vis=True apos=1273 opos=265 wps=[[0.1549, 0.0001, -0.0042], [0.294, 0.0004, -0.011]]
+    f=24523 stop=True vis=True apos=1299 opos=217 wps=[]
+  max_abs_cmd=[120, 44, 126] | final_pose=[0.7729, 0.0755, 0.1209]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=8.907s | post_stop_nz=0
+  preds=11 | ticks=86 | stops=1 | apos=[1046, 1187, 1273, 1281, 1290, 1296, 1297, 1299] | visible=[False, True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=24856 stop=False vis=True apos=1046 opos=422 wps=[[-0.0, -0.0, -0.3142], [0.1304, -0.0753, -0.5237]]
+    f=24863 stop=False vis=False apos=1297 opos=0 wps=[[0.0026, 0.0023, 0.312], [0.004, 0.0046, 0.634]]
+    f=24871 stop=False vis=False apos=1273 opos=0 wps=[[0.1504, 0.0236, 0.2235], [0.2957, 0.0675, 0.4002]]
+    f=24919 stop=False vis=True apos=1281 opos=368 wps=[[0.1484, -0.0417, -0.3005], [0.2847, -0.0858, -0.3579]]
+    f=24926 stop=False vis=True apos=1273 opos=362 wps=[[0.1497, -0.0002, -0.0026], [0.2997, -0.0008, -0.006]]
+    f=24931 stop=True vis=True apos=1299 opos=360 wps=[]
+  max_abs_cmd=[120, 80, 349] | final_pose=[0.4763, -0.2021, -0.5778]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=17.625s | post_stop_nz=0
+  preds=18 | ticks=184 | stops=1 | apos=[1064, 1249, 1266, 1272, 1273, 1297, 1299] | visible=[False, True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=25271 stop=False vis=False apos=1249 opos=0 wps=[[0.0234, 0.006, 0.3009], [0.1643, 0.0591, 0.4014]]
+    f=25279 stop=False vis=False apos=1249 opos=0 wps=[[0.033, 0.0057, 0.3043], [0.1822, 0.0613, 0.3938]]
+    f=25288 stop=False vis=False apos=1249 opos=0 wps=[[0.033, 0.0057, 0.3043], [0.1822, 0.0613, 0.3938]]
+    f=25412 stop=False vis=False apos=1273 opos=0 wps=[[0.1505, -0.0, 0.0], [0.3009, 0.0, 0.0]]
+    f=25424 stop=False vis=False apos=1297 opos=0 wps=[[0.0026, 0.0023, 0.312], [0.004, 0.0046, 0.634]]
+    f=25437 stop=True vis=True apos=1299 opos=169 wps=[]
+  max_abs_cmd=[120, 42, 285] | final_pose=[0.6551, 0.6927, 1.0868]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+
+================ VLA_DEBUG_20261206_221638_bc1e34 ================
+[console.txt] 84 dong | 8 dong cuoi:
+  PHASE,Đang giảm tốc chờ cập nhật LightNav
+  MOTION_MODE,FOLLOW_SLOWDOWN,frame=26910
+  PI: WHEEL_RECOVERY,FR,27,34.6
+  PI: WHEEL_LAG_LIMIT,CLEAR
+  PHASE,Đã nhận STOP hợp lệ từ LightNav, dừng xe
+  MOTION_MODE,AI_STOP_CHECK,frame=None
+  FINISHED,AI_STOP
+  STARTER_ENDED. Camera/web that were already open remain open.
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=9.578s | post_stop_nz=0
+  preds=12 | ticks=93 | stops=1 | apos=[1079, 1125, 1273, 1299] | visible=[True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=24433 stop=False vis=True apos=1079 opos=455 wps=[[0.1457, 0.0388, 0.2605], [0.2912, 0.0775, 0.2598]]
+    f=24441 stop=False vis=True apos=1273 opos=455 wps=[[0.1511, 0.0, 0.0], [0.302, 0.0, 0.0]]
+    f=24449 stop=False vis=True apos=1273 opos=455 wps=[[0.15, 0.0, 0.0], [0.3005, 0.0, 0.0]]
+    f=24506 stop=False vis=True apos=1273 opos=313 wps=[[0.1502, -0.0, -0.0002], [0.3006, -0.0, -0.0004]]
+    f=24515 stop=False vis=True apos=1273 opos=265 wps=[[0.1549, 0.0001, -0.0042], [0.294, 0.0004, -0.011]]
+    f=24523 stop=True vis=True apos=1299 opos=217 wps=[]
+  max_abs_cmd=[120, 44, 126] | final_pose=[0.7729, 0.0755, 0.1209]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=8.907s | post_stop_nz=0
+  preds=11 | ticks=86 | stops=1 | apos=[1046, 1187, 1273, 1281, 1290, 1296, 1297, 1299] | visible=[False, True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=24856 stop=False vis=True apos=1046 opos=422 wps=[[-0.0, -0.0, -0.3142], [0.1304, -0.0753, -0.5237]]
+    f=24863 stop=False vis=False apos=1297 opos=0 wps=[[0.0026, 0.0023, 0.312], [0.004, 0.0046, 0.634]]
+    f=24871 stop=False vis=False apos=1273 opos=0 wps=[[0.1504, 0.0236, 0.2235], [0.2957, 0.0675, 0.4002]]
+    f=24919 stop=False vis=True apos=1281 opos=368 wps=[[0.1484, -0.0417, -0.3005], [0.2847, -0.0858, -0.3579]]
+    f=24926 stop=False vis=True apos=1273 opos=362 wps=[[0.1497, -0.0002, -0.0026], [0.2997, -0.0008, -0.006]]
+    f=24931 stop=True vis=True apos=1299 opos=360 wps=[]
+  max_abs_cmd=[120, 80, 349] | final_pose=[0.4763, -0.2021, -0.5778]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=17.625s | post_stop_nz=0
+  preds=18 | ticks=184 | stops=1 | apos=[1064, 1249, 1266, 1272, 1273, 1297, 1299] | visible=[False, True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=25271 stop=False vis=False apos=1249 opos=0 wps=[[0.0234, 0.006, 0.3009], [0.1643, 0.0591, 0.4014]]
+    f=25279 stop=False vis=False apos=1249 opos=0 wps=[[0.033, 0.0057, 0.3043], [0.1822, 0.0613, 0.3938]]
+    f=25288 stop=False vis=False apos=1249 opos=0 wps=[[0.033, 0.0057, 0.3043], [0.1822, 0.0613, 0.3938]]
+    f=25412 stop=False vis=False apos=1273 opos=0 wps=[[0.1505, -0.0, 0.0], [0.3009, 0.0, 0.0]]
+    f=25424 stop=False vis=False apos=1297 opos=0 wps=[[0.0026, 0.0023, 0.312], [0.004, 0.0046, 0.634]]
+    f=25437 stop=True vis=True apos=1299 opos=169 wps=[]
+  max_abs_cmd=[120, 42, 285] | final_pose=[0.6551, 0.6927, 1.0868]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=2.218s | post_stop_nz=0
+  preds=3 | ticks=17 | stops=1 | apos=[933, 1299] | visible=[True] | modes=['AI_STOP_CHECK', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=26588 stop=False vis=True apos=933 opos=359 wps=[[0.1457, 0.039, 0.2618], [0.2913, 0.078, 0.2617]]
+    f=26596 stop=False vis=True apos=933 opos=359 wps=[[0.1457, 0.039, 0.2618], [0.2913, 0.078, 0.2617]]
+    f=26604 stop=True vis=True apos=1299 opos=408 wps=[]
+  max_abs_cmd=[0, 0, 0] | final_pose=[0.0, 0.0, 0.0]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=8.891s | post_stop_nz=0
+  preds=11 | ticks=88 | stops=1 | apos=[837, 838, 845, 992, 1088, 1273, 1299] | visible=[True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=26836 stop=False vis=True apos=838 opos=408 wps=[[0.1457, 0.039, 0.2618], [0.2913, 0.078, 0.2617]]
+    f=26844 stop=False vis=True apos=838 opos=407 wps=[[0.1457, 0.039, 0.2618], [0.2913, 0.078, 0.2617]]
+    f=26852 stop=False vis=True apos=838 opos=407 wps=[[0.1457, 0.039, 0.2618], [0.2913, 0.078, 0.2617]]
+    f=26902 stop=False vis=True apos=1273 opos=368 wps=[[0.1456, 0.0036, 0.0266], [0.2734, 0.0059, 0.0163]]
+    f=26910 stop=False vis=True apos=1088 opos=419 wps=[[0.1515, -0.0187, -0.162], [0.2994, -0.0483, -0.2598]]
+    f=26918 stop=True vis=True apos=1299 opos=24 wps=[]
+  max_abs_cmd=[120, 68, 326] | final_pose=[0.6156, 0.1428, 0.1526]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+
+================ VLA_DEBUG_20261206_221722_977eb7 ================
+[console.txt] 90 dong | 8 dong cuoi:
+  PI: WHEEL_ASSIST,FL,28,100,0
+  PI: WHEEL_RECOVERY,FL,34,22.2
+  PHASE,Đang giảm tốc chờ cập nhật LightNav
+  MOTION_MODE,FOLLOW_SLOWDOWN,frame=27429
+  PHASE,Đã nhận STOP hợp lệ từ LightNav, dừng xe
+  MOTION_MODE,AI_STOP_CHECK,frame=None
+  FINISHED,AI_STOP
+  STARTER_ENDED. Camera/web that were already open remain open.
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=9.578s | post_stop_nz=0
+  preds=12 | ticks=93 | stops=1 | apos=[1079, 1125, 1273, 1299] | visible=[True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=24433 stop=False vis=True apos=1079 opos=455 wps=[[0.1457, 0.0388, 0.2605], [0.2912, 0.0775, 0.2598]]
+    f=24441 stop=False vis=True apos=1273 opos=455 wps=[[0.1511, 0.0, 0.0], [0.302, 0.0, 0.0]]
+    f=24449 stop=False vis=True apos=1273 opos=455 wps=[[0.15, 0.0, 0.0], [0.3005, 0.0, 0.0]]
+    f=24506 stop=False vis=True apos=1273 opos=313 wps=[[0.1502, -0.0, -0.0002], [0.3006, -0.0, -0.0004]]
+    f=24515 stop=False vis=True apos=1273 opos=265 wps=[[0.1549, 0.0001, -0.0042], [0.294, 0.0004, -0.011]]
+    f=24523 stop=True vis=True apos=1299 opos=217 wps=[]
+  max_abs_cmd=[120, 44, 126] | final_pose=[0.7729, 0.0755, 0.1209]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=8.907s | post_stop_nz=0
+  preds=11 | ticks=86 | stops=1 | apos=[1046, 1187, 1273, 1281, 1290, 1296, 1297, 1299] | visible=[False, True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=24856 stop=False vis=True apos=1046 opos=422 wps=[[-0.0, -0.0, -0.3142], [0.1304, -0.0753, -0.5237]]
+    f=24863 stop=False vis=False apos=1297 opos=0 wps=[[0.0026, 0.0023, 0.312], [0.004, 0.0046, 0.634]]
+    f=24871 stop=False vis=False apos=1273 opos=0 wps=[[0.1504, 0.0236, 0.2235], [0.2957, 0.0675, 0.4002]]
+    f=24919 stop=False vis=True apos=1281 opos=368 wps=[[0.1484, -0.0417, -0.3005], [0.2847, -0.0858, -0.3579]]
+    f=24926 stop=False vis=True apos=1273 opos=362 wps=[[0.1497, -0.0002, -0.0026], [0.2997, -0.0008, -0.006]]
+    f=24931 stop=True vis=True apos=1299 opos=360 wps=[]
+  max_abs_cmd=[120, 80, 349] | final_pose=[0.4763, -0.2021, -0.5778]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=17.625s | post_stop_nz=0
+  preds=18 | ticks=184 | stops=1 | apos=[1064, 1249, 1266, 1272, 1273, 1297, 1299] | visible=[False, True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=25271 stop=False vis=False apos=1249 opos=0 wps=[[0.0234, 0.006, 0.3009], [0.1643, 0.0591, 0.4014]]
+    f=25279 stop=False vis=False apos=1249 opos=0 wps=[[0.033, 0.0057, 0.3043], [0.1822, 0.0613, 0.3938]]
+    f=25288 stop=False vis=False apos=1249 opos=0 wps=[[0.033, 0.0057, 0.3043], [0.1822, 0.0613, 0.3938]]
+    f=25412 stop=False vis=False apos=1273 opos=0 wps=[[0.1505, -0.0, 0.0], [0.3009, 0.0, 0.0]]
+    f=25424 stop=False vis=False apos=1297 opos=0 wps=[[0.0026, 0.0023, 0.312], [0.004, 0.0046, 0.634]]
+    f=25437 stop=True vis=True apos=1299 opos=169 wps=[]
+  max_abs_cmd=[120, 42, 285] | final_pose=[0.6551, 0.6927, 1.0868]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=2.218s | post_stop_nz=0
+  preds=3 | ticks=17 | stops=1 | apos=[933, 1299] | visible=[True] | modes=['AI_STOP_CHECK', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=26588 stop=False vis=True apos=933 opos=359 wps=[[0.1457, 0.039, 0.2618], [0.2913, 0.078, 0.2617]]
+    f=26596 stop=False vis=True apos=933 opos=359 wps=[[0.1457, 0.039, 0.2618], [0.2913, 0.078, 0.2617]]
+    f=26604 stop=True vis=True apos=1299 opos=408 wps=[]
+  max_abs_cmd=[0, 0, 0] | final_pose=[0.0, 0.0, 0.0]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=8.891s | post_stop_nz=0
+  preds=11 | ticks=88 | stops=1 | apos=[837, 838, 845, 992, 1088, 1273, 1299] | visible=[True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=26836 stop=False vis=True apos=838 opos=408 wps=[[0.1457, 0.039, 0.2618], [0.2913, 0.078, 0.2617]]
+    f=26844 stop=False vis=True apos=838 opos=407 wps=[[0.1457, 0.039, 0.2618], [0.2913, 0.078, 0.2617]]
+    f=26852 stop=False vis=True apos=838 opos=407 wps=[[0.1457, 0.039, 0.2618], [0.2913, 0.078, 0.2617]]
+    f=26902 stop=False vis=True apos=1273 opos=368 wps=[[0.1456, 0.0036, 0.0266], [0.2734, 0.0059, 0.0163]]
+    f=26910 stop=False vis=True apos=1088 opos=419 wps=[[0.1515, -0.0187, -0.162], [0.2994, -0.0483, -0.2598]]
+    f=26918 stop=True vis=True apos=1299 opos=24 wps=[]
+  max_abs_cmd=[120, 68, 326] | final_pose=[0.6156, 0.1428, 0.1526]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=8.016s | post_stop_nz=0
+  preds=10 | ticks=78 | stops=1 | apos=[1128, 1273, 1297, 1299] | visible=[False, True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=27362 stop=False vis=True apos=1128 opos=456 wps=[[0.1497, -0.0002, -0.0026], [0.2997, -0.0008, -0.006]]
+    f=27370 stop=False vis=False apos=1273 opos=0 wps=[[0.1502, -0.0, -0.0], [0.3004, -0.0, -0.0]]
+    f=27378 stop=False vis=False apos=1273 opos=0 wps=[[0.1502, -0.0, -0.0], [0.3004, -0.0, -0.0]]
+    f=27420 stop=False vis=False apos=1297 opos=0 wps=[[0.0026, 0.0023, 0.312], [0.004, 0.0046, 0.634]]
+    f=27429 stop=False vis=False apos=1273 opos=0 wps=[[0.1465, -0.0004, -0.0024], [0.2935, -0.0007, 0.005]]
+    f=27437 stop=True vis=True apos=1299 opos=169 wps=[]
+  max_abs_cmd=[120, 47, 500] | final_pose=[0.3773, 0.0342, 0.4976]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+
+================ VLA_DEBUG_20261206_221808_b4b783 ================
+[console.txt] 111 dong | 8 dong cuoi:
+  PI: WHEEL_RECOVERY,RR,28,12.5
+  PI: WHEEL_LAG_LIMIT,FR/RL/RR
+  PI: STALL_CONTEXT,RL,100,556,50
+  PI: STALL_DETAIL,RL,26,21.8,0.0,0
+  PI: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RL
+  VELOCITY_PI_EXIT,1
+  STARTER_ENDED. Camera/web that were already open remain open.
+  ERROR: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RL
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=9.578s | post_stop_nz=0
+  preds=12 | ticks=93 | stops=1 | apos=[1079, 1125, 1273, 1299] | visible=[True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=24433 stop=False vis=True apos=1079 opos=455 wps=[[0.1457, 0.0388, 0.2605], [0.2912, 0.0775, 0.2598]]
+    f=24441 stop=False vis=True apos=1273 opos=455 wps=[[0.1511, 0.0, 0.0], [0.302, 0.0, 0.0]]
+    f=24449 stop=False vis=True apos=1273 opos=455 wps=[[0.15, 0.0, 0.0], [0.3005, 0.0, 0.0]]
+    f=24506 stop=False vis=True apos=1273 opos=313 wps=[[0.1502, -0.0, -0.0002], [0.3006, -0.0, -0.0004]]
+    f=24515 stop=False vis=True apos=1273 opos=265 wps=[[0.1549, 0.0001, -0.0042], [0.294, 0.0004, -0.011]]
+    f=24523 stop=True vis=True apos=1299 opos=217 wps=[]
+  max_abs_cmd=[120, 44, 126] | final_pose=[0.7729, 0.0755, 0.1209]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=8.907s | post_stop_nz=0
+  preds=11 | ticks=86 | stops=1 | apos=[1046, 1187, 1273, 1281, 1290, 1296, 1297, 1299] | visible=[False, True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=24856 stop=False vis=True apos=1046 opos=422 wps=[[-0.0, -0.0, -0.3142], [0.1304, -0.0753, -0.5237]]
+    f=24863 stop=False vis=False apos=1297 opos=0 wps=[[0.0026, 0.0023, 0.312], [0.004, 0.0046, 0.634]]
+    f=24871 stop=False vis=False apos=1273 opos=0 wps=[[0.1504, 0.0236, 0.2235], [0.2957, 0.0675, 0.4002]]
+    f=24919 stop=False vis=True apos=1281 opos=368 wps=[[0.1484, -0.0417, -0.3005], [0.2847, -0.0858, -0.3579]]
+    f=24926 stop=False vis=True apos=1273 opos=362 wps=[[0.1497, -0.0002, -0.0026], [0.2997, -0.0008, -0.006]]
+    f=24931 stop=True vis=True apos=1299 opos=360 wps=[]
+  max_abs_cmd=[120, 80, 349] | final_pose=[0.4763, -0.2021, -0.5778]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=17.625s | post_stop_nz=0
+  preds=18 | ticks=184 | stops=1 | apos=[1064, 1249, 1266, 1272, 1273, 1297, 1299] | visible=[False, True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=25271 stop=False vis=False apos=1249 opos=0 wps=[[0.0234, 0.006, 0.3009], [0.1643, 0.0591, 0.4014]]
+    f=25279 stop=False vis=False apos=1249 opos=0 wps=[[0.033, 0.0057, 0.3043], [0.1822, 0.0613, 0.3938]]
+    f=25288 stop=False vis=False apos=1249 opos=0 wps=[[0.033, 0.0057, 0.3043], [0.1822, 0.0613, 0.3938]]
+    f=25412 stop=False vis=False apos=1273 opos=0 wps=[[0.1505, -0.0, 0.0], [0.3009, 0.0, 0.0]]
+    f=25424 stop=False vis=False apos=1297 opos=0 wps=[[0.0026, 0.0023, 0.312], [0.004, 0.0046, 0.634]]
+    f=25437 stop=True vis=True apos=1299 opos=169 wps=[]
+  max_abs_cmd=[120, 42, 285] | final_pose=[0.6551, 0.6927, 1.0868]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=2.218s | post_stop_nz=0
+  preds=3 | ticks=17 | stops=1 | apos=[933, 1299] | visible=[True] | modes=['AI_STOP_CHECK', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=26588 stop=False vis=True apos=933 opos=359 wps=[[0.1457, 0.039, 0.2618], [0.2913, 0.078, 0.2617]]
+    f=26596 stop=False vis=True apos=933 opos=359 wps=[[0.1457, 0.039, 0.2618], [0.2913, 0.078, 0.2617]]
+    f=26604 stop=True vis=True apos=1299 opos=408 wps=[]
+  max_abs_cmd=[0, 0, 0] | final_pose=[0.0, 0.0, 0.0]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=8.891s | post_stop_nz=0
+  preds=11 | ticks=88 | stops=1 | apos=[837, 838, 845, 992, 1088, 1273, 1299] | visible=[True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=26836 stop=False vis=True apos=838 opos=408 wps=[[0.1457, 0.039, 0.2618], [0.2913, 0.078, 0.2617]]
+    f=26844 stop=False vis=True apos=838 opos=407 wps=[[0.1457, 0.039, 0.2618], [0.2913, 0.078, 0.2617]]
+    f=26852 stop=False vis=True apos=838 opos=407 wps=[[0.1457, 0.039, 0.2618], [0.2913, 0.078, 0.2617]]
+    f=26902 stop=False vis=True apos=1273 opos=368 wps=[[0.1456, 0.0036, 0.0266], [0.2734, 0.0059, 0.0163]]
+    f=26910 stop=False vis=True apos=1088 opos=419 wps=[[0.1515, -0.0187, -0.162], [0.2994, -0.0483, -0.2598]]
+    f=26918 stop=True vis=True apos=1299 opos=24 wps=[]
+  max_abs_cmd=[120, 68, 326] | final_pose=[0.6156, 0.1428, 0.1526]
+[jsonl] build=VLA_DEV_PHASE2 | end=AI_STOP | stop_ok=True | dur=8.016s | post_stop_nz=0
+  preds=10 | ticks=78 | stops=1 | apos=[1128, 1273, 1297, 1299] | visible=[False, True] | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=27362 stop=False vis=True apos=1128 opos=456 wps=[[0.1497, -0.0002, -0.0026], [0.2997, -0.0008, -0.006]]
+    f=27370 stop=False vis=False apos=1273 opos=0 wps=[[0.1502, -0.0, -0.0], [0.3004, -0.0, -0.0]]
+    f=27378 stop=False vis=False apos=1273 opos=0 wps=[[0.1502, -0.0, -0.0], [0.3004, -0.0, -0.0]]
+    f=27420 stop=False vis=False apos=1297 opos=0 wps=[[0.0026, 0.0023, 0.312], [0.004, 0.0046, 0.634]]
+    f=27429 stop=False vis=False apos=1273 opos=0 wps=[[0.1465, -0.0004, -0.0024], [0.2935, -0.0007, 0.005]]
+    f=27437 stop=True vis=True apos=1299 opos=169 wps=[]
+  max_abs_cmd=[120, 47, 500] | final_pose=[0.3773, 0.0342, 0.4976]
+[jsonl] build=VLA_DEV_PHASE2 | end=STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RL | stop_ok=True | dur=10.171s | post_stop_nz=0
+  preds=12 | ticks=101 | stops=0 | apos=[1249, 1273, 1296] | visible=[False] | modes=['FOLLOW', 'FOLLOW_SLOWDOWN', 'WAIT']
+  relays_warn=['STALL_CONTEXT,RL,93,509,50', 'STALL_RECOVERY,RL,28,20.7,0.0,0,150', 'STALL_RECOVERY_RESUME,95', 'STALL_CONTEXT,RL,100,556,50', 'STALL_DETAIL,RL,26,21.8,0.0,0', 'STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RL', 'STOPPED,COMMAND', 'STOPPED,QUIT']
+  3 pred dau / 3 pred cuoi:
+    f=27800 stop=False vis=False apos=1296 opos=0 wps=[[0.0301, -0.0096, -0.3168], [0.1729, -0.0586, -0.3601]]
+    f=27808 stop=False vis=False apos=1273 opos=0 wps=[[0.1486, -0.0214, -0.2003], [0.2962, -0.0595, -0.3306]]
+    f=27816 stop=False vis=False apos=1273 opos=0 wps=[[0.1486, -0.0214, -0.2003], [0.2962, -0.0595, -0.3306]]
+    f=27875 stop=False vis=False apos=1296 opos=0 wps=[[0.0301, -0.0096, -0.3168], [0.1729, -0.0586, -0.3601]]
+    f=27883 stop=False vis=False apos=1249 opos=0 wps=[[0.0365, 0.0074, 0.3035], [0.1913, 0.0686, 0.4258]]
+    f=27891 stop=False vis=False apos=1296 opos=0 wps=[[0.0301, -0.0096, -0.3168], [0.1729, -0.0586, -0.3601]]
+  max_abs_cmd=[120, 80, 337] | final_pose=[0.4818, -0.3475, -0.8231]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]
+[jsonl] build=None | end=None | stop_ok=None | dur=Nones | post_stop_nz=None
+  preds=0 | ticks=0 | stops=0 | apos=[] | visible=[] | modes=[]

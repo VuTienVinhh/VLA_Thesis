@@ -1,5 +1,8 @@
 {
   "wheel_circumference_mm": 188.496,
   "wheelbase_mm": 155,
-  "track_width_mm": 215
+  "track_width_mm": 215,
+  "body_width_mm": 230,
+  "body_length_mm": 230,
+  "safety_margin_mm": 35
 }

@@ -1,0 +1,477 @@
+"""Layer P2: Safety Checker & Local Mecanum Trajectory Rollout Planner.
+
+Follows docs/ARCHITECTURE.md §1.2 and §3.3:
+- Evaluates the native LightNav trajectory first with Single-Margin Swept-Footprint.
+- Passes through to P3 whenever native clearance >= 0.
+- Activates 19 fixed Mecanum primitives (straight/strafe/diagonal/arc + standstill)
+  ONLY when native clearance < 0.
+- Returns control to P3 immediately after 2 consecutive safe ticks (hysteresis).
+- Holds (0, 0, 0) in LOCAL_BLOCKED if all moving candidates are unsafe; never performs
+  blind reverse or blind spin.
+- For in-place SEARCH_SPIN (vx=0, vy=0), checks only the in-place rotation footprint.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+import math
+from typing import Sequence
+
+import numpy as np
+
+from .local_freespace import CELL_UNKNOWN, FreeSpaceGrid
+from .passage_geometry import (
+    SingleMarginFootprint,
+    clip_local_polyline,
+    polyline_clearance,
+    turn_clearance,
+    twist_clearance,
+    twist_endpoint,
+)
+from .velocity_geometry import rotate, wrap
+
+ZERO: tuple[int, int, int] = (0, 0, 0)
+
+LOOKAHEAD_CHECK_M = 0.45
+ROLLOUT_HORIZON_S = 0.60
+HANDBACK_HYSTERESIS_TICKS = 2
+LOCAL_BLOCKED_TIMEOUT_S = 8.0
+UNKNOWN_NEAR_SPEED_SCALE = 0.65
+
+
+@dataclass(frozen=True)
+class MecanumPrimitive:
+    """One fixed holonomic velocity primitive (m/s, m/s, rad/s)."""
+
+    name: str
+    vx_m_s: float
+    vy_m_s: float
+    wz_rad_s: float
+
+    @property
+    def is_standstill(self) -> bool:
+        return self.vx_m_s == 0.0 and self.vy_m_s == 0.0 and self.wz_rad_s == 0.0
+
+    def hub_cmd(self) -> tuple[int, int, int]:
+        return (
+            round(1000.0 * self.vx_m_s),
+            round(1000.0 * self.vy_m_s),
+            round(1000.0 * self.wz_rad_s),
+        )
+
+
+def build_default_primitives() -> tuple[MecanumPrimitive, ...]:
+    """Build the 19 fixed Mecanum primitives specified in ARCHITECTURE.md §3.3."""
+    primitives: list[MecanumPrimitive] = [
+        # 2 Straight (reduced speed)
+        MecanumPrimitive("straight_060", 0.06, 0.0, 0.0),
+        MecanumPrimitive("straight_100", 0.10, 0.0, 0.0),
+    ]
+    # 12 Strafe & Diagonal: vx in {0.0, 0.05, 0.09} x vy in {-0.07, -0.04, +0.04, +0.07}
+    for vx in (0.0, 0.05, 0.09):
+        for vy in (-0.07, -0.04, 0.04, 0.07):
+            tag_x = "strafe" if vx == 0.0 else f"diag_{round(vx * 1000):03d}"
+            side = "l" if vy > 0 else "r"
+            name = f"{tag_x}_{side}{round(abs(vy) * 1000):02d}"
+            primitives.append(MecanumPrimitive(name, vx, vy, 0.0))
+    # 4 Gentle Arcs: vx=0.08, vy=0, wz in {-0.35, -0.20, +0.20, +0.35}
+    for wz in (-0.35, -0.20, 0.20, 0.35):
+        side = "l" if wz > 0 else "r"
+        primitives.append(MecanumPrimitive(f"arc_{side}{round(abs(wz) * 1000):03d}", 0.08, 0.0, wz))
+    # 1 Standstill fallback
+    primitives.append(MecanumPrimitive("standstill", 0.0, 0.0, 0.0))
+    return tuple(primitives)
+
+
+DEFAULT_PRIMITIVES: tuple[MecanumPrimitive, ...] = build_default_primitives()
+
+
+@dataclass(frozen=True)
+class SafetyDecision:
+    """Layer P2 arbitration result and telemetry fields for safety_eval JSONL."""
+
+    action: str                        # "PASS_THROUGH" | "ROLLOUT" | "BLOCKED"
+    active_layer: str                  # "P3_TRACKER" | "P2_ROLLOUT" | "P2_BLOCKED"
+    mode: str | None                   # None (P3 decides) | "LOCAL_AVOID" | "LOCAL_BLOCKED"
+    cmd: tuple[int, int, int] | None   # None for PASS_THROUGH, else (vx, vy, wz)
+    lightnav_safe: bool
+    min_clearance_m: float | None
+    occupied_cells: int
+    free_ratio: float | None
+    unknown_ratio: float | None
+    rollout_active: bool
+    chosen_primitive: str | None
+    handback_count: int
+    speed_scale: float = 1.0
+    timed_out: bool = False
+    finish_reason: str | None = None
+
+    def safety_eval_fields(self) -> dict:
+        return {
+            "lightnav_safe": self.lightnav_safe,
+            "min_clearance_m": (
+                None
+                if (self.min_clearance_m is None or not math.isfinite(self.min_clearance_m))
+                else round(self.min_clearance_m, 4)
+            ),
+            "occupied_cells": self.occupied_cells,
+            "free_ratio": self.free_ratio,
+            "unknown_ratio": self.unknown_ratio,
+            "rollout_active": self.rollout_active,
+            "chosen_primitive": self.chosen_primitive,
+            "handback_count": self.handback_count,
+        }
+
+
+def odom_trajectory_to_local(
+    trajectory_odom: Sequence[tuple[float, float, float]],
+    robot_pose: tuple[float, float, float],
+) -> list[tuple[float, float, float]]:
+    """Transform an odom-frame waypoint sequence into the current robot body frame."""
+    px, py, pyaw = float(robot_pose[0]), float(robot_pose[1]), float(robot_pose[2])
+    local: list[tuple[float, float, float]] = []
+    for wx, wy, wyaw in trajectory_odom:
+        lx, ly = rotate(float(wx) - px, float(wy) - py, -pyaw)
+        local.append((lx, ly, wrap(float(wyaw) - pyaw)))
+    return local
+
+
+class LocalPlanner:
+    """Layer P2 Single-Margin safety verifier and 19-primitive Mecanum rollout planner."""
+
+    def __init__(
+        self,
+        geometry,
+        *,
+        primitives: Sequence[MecanumPrimitive] = DEFAULT_PRIMITIVES,
+        lookahead_m: float = LOOKAHEAD_CHECK_M,
+        horizon_s: float = ROLLOUT_HORIZON_S,
+        handback_cycles: int = HANDBACK_HYSTERESIS_TICKS,
+        blocked_timeout_s: float = LOCAL_BLOCKED_TIMEOUT_S,
+        w_pos: float = 3.0,
+        w_yaw: float = 0.6,
+        w_clear: float = 0.04,
+        w_smooth: float = 1.5,
+    ) -> None:
+        self.footprint = SingleMarginFootprint.from_geometry(geometry)
+        self.primitives = tuple(primitives)
+        self.lookahead_m = float(lookahead_m)
+        self.horizon_s = float(horizon_s)
+        self.handback_cycles = max(1, int(handback_cycles))
+        self.blocked_timeout_s = float(blocked_timeout_s)
+        self.w_pos = float(w_pos)
+        self.w_yaw = float(w_yaw)
+        self.w_clear = float(w_clear)
+        self.w_smooth = float(w_smooth)
+
+        self.rollout_active: bool = False
+        self.handback_count: int = 0
+        self.blocked_since: float | None = None
+        self.prev_u: tuple[float, float, float] | None = None
+
+    def reset(self) -> None:
+        """Clear rollout, handback, and block timers (called on STOP or session reset)."""
+        self.rollout_active = False
+        self.handback_count = 0
+        self.blocked_since = None
+        self.prev_u = None
+
+    def _near_unknown_speed_scale(
+        self,
+        local_poly: Sequence[tuple[float, float, float]],
+        grid: FreeSpaceGrid,
+    ) -> float:
+        """Slow gently if near-field path passes through UNKNOWN cells in a calibrated live grid."""
+        if grid.calibration_mode == "uncalibrated" or grid.stale or grid.free_cells == 0:
+            return 1.0
+        near = clip_local_polyline(local_poly[1:], max_length_m=0.30)
+        if len(near) < 2:
+            return 1.0
+        unk_hits = 0
+        total_pts = 0
+        for (x0, y0, _), (x1, y1, _) in zip(near, near[1:]):
+            steps = max(1, math.ceil(math.hypot(x1 - x0, y1 - y0) / 0.04))
+            for i in range(1, steps + 1):
+                f = i / steps
+                sx = x0 + f * (x1 - x0)
+                sy = y0 + f * (y1 - y0)
+                # Skip blind zone directly under the chassis (< 0.16 m)
+                if sx < 0.16:
+                    continue
+                total_pts += 1
+                if grid.cell_state_at(sx, sy) == CELL_UNKNOWN:
+                    unk_hits += 1
+        if total_pts >= 3 and (unk_hits / total_pts) >= 0.65:
+            return UNKNOWN_NEAR_SPEED_SCALE
+        return 1.0
+
+    def _select_primitive(
+        self,
+        ref_point: tuple[float, float, float],
+        occupied_xy: np.ndarray,
+    ) -> tuple[MecanumPrimitive, float]:
+        """Score all safe moving Mecanum primitives; fall back to standstill if all blocked."""
+        ref_x, ref_y, ref_yaw = ref_point
+        best_prim: MecanumPrimitive | None = None
+        best_cost = math.inf
+        best_clr = -math.inf
+
+        for prim in self.primitives:
+            if prim.is_standstill:
+                continue
+            fwd = prim.vx_m_s * self.horizon_s
+            left = prim.vy_m_s * self.horizon_s
+            yaw = prim.wz_rad_s * self.horizon_s
+            clr = twist_clearance(occupied_xy, self.footprint, fwd, left, yaw)
+            if clr < 0.0:
+                continue
+
+            end_x, end_y, end_yaw = twist_endpoint(fwd, left, yaw)
+            pos_err = math.hypot(end_x - ref_x, end_y - ref_y)
+            yaw_err = abs(wrap(end_yaw - ref_yaw))
+            clr_pen = 1.0 / max(clr, 0.02)
+            if self.prev_u is not None:
+                smooth_err = math.sqrt(
+                    (prim.vx_m_s - self.prev_u[0]) ** 2
+                    + (prim.vy_m_s - self.prev_u[1]) ** 2
+                    + 0.25 * (prim.wz_rad_s - self.prev_u[2]) ** 2
+                )
+            else:
+                smooth_err = 0.0
+
+            cost = (
+                self.w_pos * pos_err
+                + self.w_yaw * yaw_err
+                + self.w_clear * clr_pen
+                + self.w_smooth * smooth_err
+            )
+            if cost < best_cost:
+                best_cost = cost
+                best_prim = prim
+                best_clr = clr
+
+        if best_prim is None:
+            standstill = next((p for p in self.primitives if p.is_standstill), MecanumPrimitive("standstill", 0.0, 0.0, 0.0))
+            return standstill, -math.inf
+        return best_prim, best_clr
+
+    def evaluate(
+        self,
+        trajectory_odom: Sequence[tuple[float, float, float]],
+        robot_pose: tuple[float, float, float],
+        grid: FreeSpaceGrid | None,
+        now: float,
+    ) -> SafetyDecision:
+        """Evaluate native LightNav trajectory on the local 3-state grid (Layer P2)."""
+        if grid is None:
+            self.reset()
+            return SafetyDecision(
+                action="PASS_THROUGH",
+                active_layer="P3_TRACKER",
+                mode=None,
+                cmd=None,
+                lightnav_safe=True,
+                min_clearance_m=None,
+                occupied_cells=0,
+                free_ratio=None,
+                unknown_ratio=None,
+                rollout_active=False,
+                chosen_primitive=None,
+                handback_count=0,
+            )
+
+        local_wps = odom_trajectory_to_local(trajectory_odom, robot_pose)
+        return self.evaluate_local(local_wps, grid, now)
+
+    def evaluate_local(
+        self,
+        waypoints_local: Sequence[tuple[float, float, float]],
+        grid: FreeSpaceGrid | None,
+        now: float,
+    ) -> SafetyDecision:
+        """Evaluate a body-frame LightNav waypoint sequence against the local grid."""
+        if grid is None:
+            self.reset()
+            return SafetyDecision(
+                action="PASS_THROUGH",
+                active_layer="P3_TRACKER",
+                mode=None,
+                cmd=None,
+                lightnav_safe=True,
+                min_clearance_m=None,
+                occupied_cells=0,
+                free_ratio=None,
+                unknown_ratio=None,
+                rollout_active=False,
+                chosen_primitive=None,
+                handback_count=0,
+            )
+
+        occ_xy = grid.occupied_xy
+        clipped = clip_local_polyline(waypoints_local, max_length_m=self.lookahead_m)
+        native_clr = polyline_clearance(
+            waypoints_local, occ_xy, self.footprint, lookahead_m=self.lookahead_m
+        )
+        lightnav_safe = native_clr >= 0.0
+        speed_scale = self._near_unknown_speed_scale(clipped, grid) if lightnav_safe else 1.0
+
+        # Case 1: Not currently in rollout and native path is safe -> immediate pass-through
+        if not self.rollout_active and lightnav_safe:
+            self.blocked_since = None
+            self.handback_count = 0
+            return SafetyDecision(
+                action="PASS_THROUGH",
+                active_layer="P3_TRACKER",
+                mode=None,
+                cmd=None,
+                lightnav_safe=True,
+                min_clearance_m=native_clr,
+                occupied_cells=grid.occupied_cells,
+                free_ratio=grid.free_ratio,
+                unknown_ratio=grid.unknown_ratio,
+                rollout_active=False,
+                chosen_primitive=None,
+                handback_count=0,
+                speed_scale=speed_scale,
+            )
+
+        # Case 2: Currently in rollout and native path became safe -> hysteresis handback
+        if self.rollout_active and lightnav_safe:
+            self.handback_count += 1
+            if self.handback_count >= self.handback_cycles:
+                hb = self.handback_count
+                self.rollout_active = False
+                self.handback_count = 0
+                self.blocked_since = None
+                self.prev_u = None
+                return SafetyDecision(
+                    action="PASS_THROUGH",
+                    active_layer="P3_TRACKER",
+                    mode=None,
+                    cmd=None,
+                    lightnav_safe=True,
+                    min_clearance_m=native_clr,
+                    occupied_cells=grid.occupied_cells,
+                    free_ratio=grid.free_ratio,
+                    unknown_ratio=grid.unknown_ratio,
+                    rollout_active=False,
+                    chosen_primitive=None,
+                    handback_count=hb,
+                    speed_scale=speed_scale,
+                )
+        else:
+            self.rollout_active = True
+            self.handback_count = 0
+
+        # Case 3: Native path unsafe (or awaiting 2nd safe handback tick) -> Local Mecanum Rollout
+        ref_point = clipped[-1] if clipped else (0.25, 0.0, 0.0)
+        chosen, chosen_clr = self._select_primitive(ref_point, occ_xy)
+
+        if chosen.is_standstill:
+            if self.blocked_since is None:
+                self.blocked_since = now
+            timed_out = (now - self.blocked_since) >= self.blocked_timeout_s
+            self.prev_u = (0.0, 0.0, 0.0)
+            return SafetyDecision(
+                action="BLOCKED",
+                active_layer="P2_BLOCKED",
+                mode="LOCAL_BLOCKED",
+                cmd=ZERO,
+                lightnav_safe=lightnav_safe,
+                min_clearance_m=native_clr,
+                occupied_cells=grid.occupied_cells,
+                free_ratio=grid.free_ratio,
+                unknown_ratio=grid.unknown_ratio,
+                rollout_active=True,
+                chosen_primitive=chosen.name,
+                handback_count=self.handback_count,
+                timed_out=timed_out,
+                finish_reason="LOCAL_PATH_BLOCKED" if timed_out else None,
+            )
+
+        self.blocked_since = None
+        self.prev_u = (chosen.vx_m_s, chosen.vy_m_s, chosen.wz_rad_s)
+        return SafetyDecision(
+            action="ROLLOUT",
+            active_layer="P2_ROLLOUT",
+            mode="LOCAL_AVOID",
+            cmd=chosen.hub_cmd(),
+            lightnav_safe=lightnav_safe,
+            min_clearance_m=native_clr if not lightnav_safe else chosen_clr,
+            occupied_cells=grid.occupied_cells,
+            free_ratio=grid.free_ratio,
+            unknown_ratio=grid.unknown_ratio,
+            rollout_active=True,
+            chosen_primitive=chosen.name,
+            handback_count=self.handback_count,
+        )
+
+    def evaluate_in_place_spin(
+        self,
+        wz_mrad_s: int,
+        grid: FreeSpaceGrid | None,
+        now: float,
+    ) -> SafetyDecision:
+        """Check only the in-place rotation swept footprint during SEARCH_SPIN (vx=0, vy=0).
+
+        Obstacles 40-45 cm ahead are outside the rotation footprint and do not block spinning.
+        """
+        if grid is None:
+            self.blocked_since = None
+            return SafetyDecision(
+                action="PASS_THROUGH",
+                active_layer="P3_TRACKER",
+                mode=None,
+                cmd=None,
+                lightnav_safe=True,
+                min_clearance_m=None,
+                occupied_cells=0,
+                free_ratio=None,
+                unknown_ratio=None,
+                rollout_active=False,
+                chosen_primitive=None,
+                handback_count=0,
+            )
+
+        # By symmetry of a centered rectangle, a 90-deg sweep checks the full in-place
+        # rotation envelope (~corner_radius ~25 cm) while ignoring obstacles 40-45 cm ahead.
+        spin_sign = 1.0 if wz_mrad_s >= 0 else -1.0
+        angle_rad = spin_sign * max(abs(float(wz_mrad_s) / 1000.0) * self.horizon_s, math.pi * 0.5)
+        spin_clr = turn_clearance(grid.occupied_xy, self.footprint, angle_rad)
+        if spin_clr >= 0.0:
+            self.blocked_since = None
+            self.rollout_active = False
+            self.handback_count = 0
+            return SafetyDecision(
+                action="PASS_THROUGH",
+                active_layer="P3_TRACKER",
+                mode=None,
+                cmd=None,
+                lightnav_safe=True,
+                min_clearance_m=spin_clr,
+                occupied_cells=grid.occupied_cells,
+                free_ratio=grid.free_ratio,
+                unknown_ratio=grid.unknown_ratio,
+                rollout_active=False,
+                chosen_primitive=None,
+                handback_count=0,
+            )
+
+        if self.blocked_since is None:
+            self.blocked_since = now
+        timed_out = (now - self.blocked_since) >= self.blocked_timeout_s
+        return SafetyDecision(
+            action="BLOCKED",
+            active_layer="P2_BLOCKED",
+            mode="LOCAL_BLOCKED",
+            cmd=ZERO,
+            lightnav_safe=False,
+            min_clearance_m=spin_clr,
+            occupied_cells=grid.occupied_cells,
+            free_ratio=grid.free_ratio,
+            unknown_ratio=grid.unknown_ratio,
+            rollout_active=True,
+            chosen_primitive="standstill",
+            handback_count=0,
+            timed_out=timed_out,
+            finish_reason="LOCAL_PATH_BLOCKED" if timed_out else None,
+        )
