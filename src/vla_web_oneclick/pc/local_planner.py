@@ -45,7 +45,9 @@ ENTRY_DEBOUNCE_TICKS = 2
 STANDSTILL_GHOST_PURGE_S = 1.0
 STANDSTILL_GHOST_MAX_AGE_S = 1.2
 TERRAIN_EXIT_VX_MM_S = 60
-TERRAIN_EXIT_CHECK_DIST_M = 0.12
+TERRAIN_EXIT_CHECK_DIST_M = 0.16
+TERRAIN_EXIT_GUARD_DIST_M = 0.036
+TERRAIN_EXIT_HARD_STOP_CLEARANCE_M = -0.05
 SIDE_COMMIT_FLIP_WEIGHT = 0.35
 LOCAL_BLOCKED_TIMEOUT_S = 8.0
 UNKNOWN_NEAR_SPEED_SCALE = 0.65
@@ -821,19 +823,38 @@ class LocalPlanner:
         capture_pose: tuple[float, float, float] | None = None,
         vx_mm_s: int = TERRAIN_EXIT_VX_MM_S,
         check_dist_m: float = TERRAIN_EXIT_CHECK_DIST_M,
+        locked_sign: int = 0,
+        hard_stop_clearance_m: float = TERRAIN_EXIT_HARD_STOP_CLEARANCE_M,
     ) -> SafetyDecision:
-        """Check short straight forward clearance (vy=0, wz=0) for Hub TURN_BIND -> TERRAIN_EXIT.
+        """Check short straight clearance (vy=0, wz=0) for Hub TURN_BIND -> TERRAIN_EXIT.
 
-        Returns (+60, 0, 0) when forward clearance >= 0 on merged_occupied_xy, or slow
-        straight reverse (-60, 0, 0) when blocked ahead (clearance < 0).
+        - locked_sign == 0 (initial decision tick): returns (+speed, 0, 0) when forward
+          clearance >= 0 over check_dist_m (0.16 m), else (-speed, 0, 0).
+        - locked_sign > 0 (Hub TERRAIN_AXIS locked forward): never flips negative; holds
+          ZERO ("terrain_exit_hold") if near-field clearance < hard_stop_clearance_m (-0.05 m),
+          else (+speed, 0, 0).
+        - locked_sign < 0 (Hub TERRAIN_AXIS locked reverse): never flips positive; keeps
+          (-speed, 0, 0).
         """
         speed = abs(int(vx_mm_s))
         mem_snap = self.memory.update(grid, robot_pose, now, capture_pose=capture_pose)
         fwd_dist = max((speed / 1000.0) * self.horizon_s, float(check_dist_m))
         fwd_clr = twist_clearance(mem_snap.occupied_xy, self.footprint, fwd_dist, 0.0, 0.0)
         front_clear = fwd_clr >= 0.0
-        cmd: tuple[int, int, int] = (speed, 0, 0) if front_clear else (-speed, 0, 0)
-        prim_name = "terrain_exit_fwd" if front_clear else "terrain_exit_rev"
+
+        if locked_sign > 0:
+            if fwd_clr < float(hard_stop_clearance_m):
+                cmd: tuple[int, int, int] = ZERO
+                prim_name = "terrain_exit_hold"
+            else:
+                cmd = (speed, 0, 0)
+                prim_name = "terrain_exit_fwd"
+        elif locked_sign < 0:
+            cmd = (-speed, 0, 0)
+            prim_name = "terrain_exit_rev"
+        else:
+            cmd = (speed, 0, 0) if front_clear else (-speed, 0, 0)
+            prim_name = "terrain_exit_fwd" if front_clear else "terrain_exit_rev"
 
         return SafetyDecision(
             action="TERRAIN_EXIT",

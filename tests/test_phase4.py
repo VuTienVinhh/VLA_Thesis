@@ -1,4 +1,4 @@
-"""Phase 4 / Phase 4.1 automated unit & mock integration tests.
+"""Phase 4 / Phase 4.1 / Phase 4.2 automated unit & mock integration tests.
 
 Covers:
 1. LocalObstacleMemory: 2-consecutive-frame promotion filter (1-frame floor noise rejected from
@@ -7,13 +7,14 @@ Covers:
    and rear-pass pruning.
 2. Entry debounce (-0.03 <= min_clearance_m < 0.0 requires 2 ticks; < -0.03 enters P2_ROLLOUT on
    tick 1) and standstill ghost purge (> 1.0 s standstill with occupied_cells == 0 purges > 1.2 s).
-3. Hub R17_DIRECTIONAL_EXIT lifecycle: TURN_BIND -> 1 tick TERRAIN_ARM ([0,0,0]) -> TERRAIN_EXIT
-   ([60,0,0] when front clear, [-60,0,0] when front blocked, vy=0, wz=0) -> TERRAIN_CLEAR ->
-   WAIT_NEW_VIEW -> resume, plus 4.0 s terrain_exit_timeout safety escape.
-4. Target-aware SEARCH_SPIN direction (turning right wz < 0 after left avoidance, turning left
-   wz > 0 after right avoidance, preserving default when target never seen) & motion_stall_watchdog.
+3. Hub R17_DIRECTIONAL_EXIT sign lock (Phase 4.2): TURN_BIND -> 1 tick TERRAIN_ARM ([0,0,0]) ->
+   TERRAIN_EXIT sign locked once (0.16 m check, TERRAIN_AXIS sync, 0.036 m / -0.05 m near-collision
+   hold without sign reversal) -> TERRAIN_CLEAR -> WAIT_NEW_VIEW -> resume, plus 4.0 s timeout.
+4. Search clock pause during Hub unlock (TERRAIN_ARM / TERRAIN_EXIT / WAIT_NEW_VIEW) and Active
+   Exploration (`SEARCH_SPIN` <-> `EXPLORE_MOVE`, 320 deg / 30 s, 1.1 m / 12 s / 3 s blocked,
+   3 cycles, 105 s total, 25 s spin_stuck guard, `explore_phase_change` JSONL).
 5. Side Commitment (w_flip = 0.35, 4-tick handback), 610 mm corridor PASS_THROUGH, 2-obstacle
-   closed-loop slalom with zero collisions, and VLA_DEV_PHASE4_1 end-to-end verification.
+   closed-loop slalom with zero collisions, and VLA_DEV_PHASE4_2 end-to-end verification.
 
 Note: Offline unit/mock tests verify software logic only; real-robot acceptance runs separately.
 """
@@ -57,11 +58,23 @@ from pc.local_planner import (  # noqa: E402
     SIDE_COMMIT_FLIP_WEIGHT,
     STANDSTILL_GHOST_MAX_AGE_S,
     STANDSTILL_GHOST_PURGE_S,
+    TERRAIN_EXIT_CHECK_DIST_M,
+    TERRAIN_EXIT_GUARD_DIST_M,
+    TERRAIN_EXIT_HARD_STOP_CLEARANCE_M,
     LocalPlanner,
 )
 from pc.mecanum_tracker import (  # noqa: E402
     APOS_ROT_LEFT_ID,
     APOS_ROT_RIGHT_ID,
+    EXPLORE_BLOCKED_TIMEOUT_S,
+    EXPLORE_MAX_CYCLES,
+    EXPLORE_MOVE_MAX_DURATION_S,
+    EXPLORE_MOVE_TARGET_DIST_M,
+    SEARCH_FULL_SWEEP_DEG,
+    SEARCH_SPIN_CYCLE_TIMEOUT_S,
+    SEARCH_STUCK_MIN_SWEEP_DEG,
+    SEARCH_TIMEOUT_S,
+    SEARCH_TOTAL_TIMEOUT_S,
     InPlaceSearchController,
     MecanumTracker,
     ZERO,
@@ -783,7 +796,10 @@ class TestPhase41DebounceGhostPurgeSearchAndTerrain(unittest.TestCase):
         )
         self.assertEqual(ctrl_never.spin_command(), (0, 0, -300))
 
-    def test_turn_bind_to_terrain_arm_terrain_exit_fwd_rev_and_terrain_clear_wait_new_view(self) -> None:
+    def test_turn_bind_terrain_exit_sign_locked_forward_hold_and_clear(self) -> None:
+        """Phase 4.2 (reproduces 8271bb): forward sign locked on tick 1; mild obstacle keeps +60;
+        hard near obstacle (< -0.05 on 0.036 m guard) holds [0,0,0] and NEVER flips to [-60,0,0].
+        """
         self.assertIn("TERRAIN_EXIT", velocity_stream.STATUS)
         self.assertAlmostEqual(velocity_stream.TERRAIN_EXIT_TIMEOUT_S, 4.0, places=6)
 
@@ -799,28 +815,47 @@ class TestPhase41DebounceGhostPurgeSearchAndTerrain(unittest.TestCase):
         def driver() -> None:
             frame = 1
             bind_sent = False
-            blocked_front_tested = False
+            axis_sent = False
+            mild_front_tested = False
+            deep_front_tested = False
             clear_sent = False
             clear_at = 0.0
             terrain_fwd_seen = 0
-            terrain_rev_seen = 0
+            terrain_mild_fwd_seen = 0
+            terrain_hold_seen = 0
             wait_new_view_seen = 0
 
             while not done.is_set():
                 now = time.monotonic()
                 cmds = list(mock_pi.velocity_cmds)
+                cur_ticks = tuple(mock_pi.ticks)
+                avg_ticks = sum(cur_ticks) / 4.0
+                est_x = (avg_ticks / 360.0) * (geo.circumference_mm / 1000.0)
 
-                # Feed initial visible prediction; after TERRAIN_CLEAR, hold old capture_mono briefly
-                # so WAIT_NEW_VIEW is exercised for several ticks before sending a fresh post-clear view!
                 if not clear_sent:
-                    freespace.set_grid_for_test(
-                        make_fov_grid_from_world_obstacles(
-                            (0.0, 0.0, 0.0),
-                            [(0.22, -0.02), (0.22, 0.0), (0.22, 0.02)] if blocked_front_tested else [],
-                            now=now,
-                            frame_count=frame,
+                    if deep_front_tested:
+                        # Deep near-bumper obstacle inside 0.036 m guard (< -0.05 clearance)
+                        obs_odom = [(est_x + 0.13, -0.02), (est_x + 0.13, 0.0), (est_x + 0.13, 0.02)]
+                        freespace.set_grid_for_test(
+                            make_grid_from_occupied_points(
+                                [(0.13, -0.02), (0.13, 0.0), (0.13, 0.02)], now=now
+                            )
                         )
-                    )
+                    elif mild_front_tested:
+                        # Mild obstacle (~0.24 m ahead: would have flipped to -60 in Phase 4.1,
+                        # but clearance > -0.05 on 0.036 m guard -> keeps +60!)
+                        obs_odom = [(est_x + 0.24, -0.02), (est_x + 0.24, 0.0), (est_x + 0.24, 0.02)]
+                        freespace.set_grid_for_test(
+                            make_fov_grid_from_world_obstacles(
+                                (est_x, 0.0, 0.0), obs_odom, now=now, frame_count=frame
+                            )
+                        )
+                    else:
+                        freespace.set_grid_for_test(
+                            make_fov_grid_from_world_obstacles(
+                                (est_x, 0.0, 0.0), [], now=now, frame_count=frame
+                            )
+                        )
                     client.set_snapshot_for_test(
                         now,
                         make_http_state(
@@ -834,13 +869,11 @@ class TestPhase41DebounceGhostPurgeSearchAndTerrain(unittest.TestCase):
                         ),
                     )
                 elif wait_new_view_seen < 3:
-                    # Keep plan older than clear_at so ControlLoop holds WAIT_NEW_VIEW ([0, 0, 0])
                     wait_new_view_seen += 1
-                elif wait_new_view_seen < 7:
-                    # Deliver fresh view captured AFTER TERRAIN_CLEAR -> resumes FOLLOW!
-                    freespace.set_grid_for_test(
-                        make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), [], now=now, frame_count=frame)
-                    )
+                elif wait_new_view_seen < 9:
+                    # make_grid_from_occupied_points([]) fills observed CELL_FREE down to x=0.13 m so
+                    # the close test obstacle is immediately cleared from LocalObstacleMemory!
+                    freespace.set_grid_for_test(make_grid_from_occupied_points([], now=now))
                     client.set_snapshot_for_test(
                         now,
                         make_http_state(
@@ -874,14 +907,22 @@ class TestPhase41DebounceGhostPurgeSearchAndTerrain(unittest.TestCase):
                     bind_sent = True
                     mock_pi._emit_line(f"TURN_BIND,{cmds[-1][1]},RR,456,50")
                 elif bind_sent and not clear_sent:
-                    for _, _, vx, vy, wz in cmds[-2:]:
+                    for _, seq_no, vx, vy, wz in cmds[-2:]:
                         if (vx, vy, wz) == (60, 0, 0):
-                            terrain_fwd_seen += 1
-                        elif (vx, vy, wz) == (-60, 0, 0):
-                            terrain_rev_seen += 1
-                    if terrain_fwd_seen >= 2 and not blocked_front_tested:
-                        blocked_front_tested = True
-                    if blocked_front_tested and terrain_rev_seen >= 2:
+                            if not axis_sent:
+                                axis_sent = True
+                                mock_pi._emit_line(f"TERRAIN_AXIS,{seq_no},60,0")
+                            if not mild_front_tested:
+                                terrain_fwd_seen += 1
+                            elif not deep_front_tested:
+                                terrain_mild_fwd_seen += 1
+                        elif deep_front_tested and (vx, vy, wz) == (0, 0, 0):
+                            terrain_hold_seen += 1
+                    if terrain_fwd_seen >= 2 and not mild_front_tested:
+                        mild_front_tested = True
+                    if mild_front_tested and terrain_mild_fwd_seen >= 2 and not deep_front_tested:
+                        deep_front_tested = True
+                    if deep_front_tested and terrain_hold_seen >= 2:
                         clear_sent = True
                         clear_at = time.monotonic()
                         mock_pi._emit_line(f"TERRAIN_CLEAR,{cmds[-1][1]},86")
@@ -924,14 +965,19 @@ class TestPhase41DebounceGhostPurgeSearchAndTerrain(unittest.TestCase):
         self.assertEqual(ticks[arm_indices[0]]["cmd_sent"], [0, 0, 0])
 
         exit_ticks = [t for t in ticks if t["mode"] == "TERRAIN_EXIT"]
-        self.assertGreaterEqual(len(exit_ticks), 2)
+        self.assertGreaterEqual(len(exit_ticks), 3)
         for et in exit_ticks:
             self.assertEqual(et["cmd_sent"][1], 0, msg=f"TERRAIN_EXIT must enforce vy == 0: {et}")
             self.assertEqual(et["cmd_sent"][2], 0, msg=f"TERRAIN_EXIT must enforce wz == 0: {et}")
-        self.assertTrue(any(et["cmd_sent"] == [60, 0, 0] for et in exit_ticks), msg="Expected [60, 0, 0] when clear")
+            self.assertGreaterEqual(
+                et["cmd_sent"][0],
+                0,
+                msg=f"Forward-locked TERRAIN_EXIT must NEVER flip negative: {et}",
+            )
+        self.assertTrue(any(et["cmd_sent"] == [60, 0, 0] for et in exit_ticks), msg="Expected [60, 0, 0]")
         self.assertTrue(
-            any(et["cmd_sent"] == [-60, 0, 0] for et in exit_ticks),
-            msg="Expected [-60, 0, 0] when front blocked",
+            any(et["cmd_sent"] == [0, 0, 0] for et in exit_ticks),
+            msg="Expected safe [0, 0, 0] hold on deep front intrusion (< -0.05 m)",
         )
 
         # Verify ordering: TERRAIN_ARM -> TERRAIN_EXIT -> WAIT_NEW_VIEW -> FOLLOW -> AI_STOP_CHECK
@@ -1118,7 +1164,7 @@ class TestPhase4EndToEndAndR22Cleanup(unittest.TestCase):
                 self.assertNotIn(stem, content, msg=f"Found legacy reference '{stem}' in {py_file}")
 
     def test_end_to_end_vla_dev_phase4_logs_memory_cells_and_resets_on_ai_stop(self) -> None:
-        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE4_1")
+        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE4_2")
         geo = load_geometry(SRC_ROOT / "robot_geometry.json")
         client = HttpLegacyAdapter(auto_start=False)
         proj = FloorProjection.uncalibrated(half_length_m=geo.body_length_mm / 2000.0)
@@ -1215,7 +1261,7 @@ class TestPhase4EndToEndAndR22Cleanup(unittest.TestCase):
             t_feed.join(timeout=1.0)
 
         start_rec = [r for r in records if r["event"] == "session_start"][0]
-        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE4_1")
+        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE4_2")
 
         safety_recs = [r for r in records if r["event"] == "safety_eval"]
         self.assertGreaterEqual(len(safety_recs), 5)
@@ -1240,6 +1286,619 @@ class TestPhase4EndToEndAndR22Cleanup(unittest.TestCase):
         self.assertTrue(end_rec["stop_confirmed"])
         self.assertEqual(end_rec["nonzero_cmds_after_stop"], 0)
         self.assertEqual(mock_pi.velocity_cmds[-1][2:5], ZERO)
+
+
+class TestPhase42TerrainSignPauseClockAndExplore(unittest.TestCase):
+    def _make_pred(
+        self,
+        job_id: str,
+        *,
+        visible: bool | None = False,
+        stop: bool = False,
+        opos_id: int | None = 0,
+        apos_id: int | None = APOS_ROT_LEFT_ID,
+        waypoints: tuple[tuple[float, float, float], ...] = ((0.25, 0.0, 0.0),),
+    ) -> LightNavPrediction:
+        return LightNavPrediction(
+            source="http_legacy",
+            job_id=job_id,
+            frame_seq=1,
+            capture_mono=10.0,
+            received_mono=10.05,
+            stop=stop,
+            visible=visible,
+            opos_id=opos_id,
+            apos_id=apos_id,
+            waypoints=() if stop else waypoints,
+        )
+
+    def test_phase42_constants_and_terrain_exit_planner_sign_matrix(self) -> None:
+        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE4_2")
+        self.assertIn("EXPLORE_MOVE", velocity_stream.STATUS)
+        self.assertEqual(
+            velocity_stream.STATUS["EXPLORE_MOVE"],
+            "Đang di chuyển thăm dò sang góc nhìn mới để tìm mục tiêu",
+        )
+        self.assertAlmostEqual(TERRAIN_EXIT_CHECK_DIST_M, 0.16, places=6)
+        self.assertAlmostEqual(TERRAIN_EXIT_GUARD_DIST_M, 0.036, places=6)
+        self.assertAlmostEqual(TERRAIN_EXIT_HARD_STOP_CLEARANCE_M, -0.05, places=6)
+        self.assertAlmostEqual(SEARCH_FULL_SWEEP_DEG, 320.0, places=6)
+        self.assertAlmostEqual(SEARCH_SPIN_CYCLE_TIMEOUT_S, 30.0, places=6)
+        self.assertAlmostEqual(EXPLORE_MOVE_TARGET_DIST_M, 1.1, places=6)
+        self.assertAlmostEqual(EXPLORE_MOVE_MAX_DURATION_S, 12.0, places=6)
+        self.assertEqual(EXPLORE_MAX_CYCLES, 3)
+        self.assertAlmostEqual(SEARCH_TOTAL_TIMEOUT_S, 105.0, places=6)
+        self.assertAlmostEqual(EXPLORE_BLOCKED_TIMEOUT_S, 3.0, places=6)
+        self.assertAlmostEqual(SEARCH_TIMEOUT_S, 25.0, places=6)
+        self.assertAlmostEqual(SEARCH_STUCK_MIN_SWEEP_DEG, 90.0, places=6)
+
+        geo = load_geometry(SRC_ROOT / "robot_geometry.json")
+        planner = LocalPlanner(geo)
+
+        # Obstacle at x = 0.30 m: old 0.12 m check was clear (+0.015 m), new 0.16 m check detects it (-0.025 m) -> chooses -60!
+        grid_30cm = make_grid_from_occupied_points([(0.30, 0.0)], now=10.0)
+        dec_old12 = planner.evaluate_terrain_exit(grid_30cm, now=10.0, check_dist_m=0.12, locked_sign=0)
+        self.assertEqual(dec_old12.cmd, (60, 0, 0))
+        planner.reset()
+        dec_new16 = planner.evaluate_terrain_exit(grid_30cm, now=10.0, check_dist_m=0.16, locked_sign=0)
+        self.assertEqual(dec_new16.cmd, (-60, 0, 0))
+        self.assertEqual(dec_new16.chosen_primitive, "terrain_exit_rev")
+
+        # locked_sign = +1: mild intrusion keeps +60; deep intrusion (< -0.05 on 0.036 m guard) holds ZERO, never -60!
+        planner.reset()
+        grid_mild = make_grid_from_occupied_points([(0.18, 0.0)], now=11.0)  # clr(0.036) ~ -0.016 m > -0.05 m
+        dec_fwd_mild = planner.evaluate_terrain_exit(
+            grid_mild, now=11.0, check_dist_m=TERRAIN_EXIT_GUARD_DIST_M, locked_sign=1
+        )
+        self.assertEqual(dec_fwd_mild.cmd, (60, 0, 0))
+        self.assertEqual(dec_fwd_mild.chosen_primitive, "terrain_exit_fwd")
+
+        planner.reset()
+        grid_deep = make_grid_from_occupied_points([(0.13, 0.0)], now=12.0)  # clr(0.036) ~ -0.066 m < -0.05 m
+        dec_fwd_deep = planner.evaluate_terrain_exit(
+            grid_deep, now=12.0, check_dist_m=TERRAIN_EXIT_GUARD_DIST_M, locked_sign=1
+        )
+        self.assertEqual(dec_fwd_deep.cmd, ZERO)
+        self.assertEqual(dec_fwd_deep.chosen_primitive, "terrain_exit_hold")
+
+        # locked_sign = -1: even when front clears completely, keeps (-60, 0, 0), never flips to +60!
+        planner.reset()
+        dec_rev_clear = planner.evaluate_terrain_exit(
+            make_grid_from_occupied_points([], now=13.0),
+            now=13.0,
+            check_dist_m=TERRAIN_EXIT_GUARD_DIST_M,
+            locked_sign=-1,
+        )
+        self.assertEqual(dec_rev_clear.cmd, (-60, 0, 0))
+        self.assertEqual(dec_rev_clear.chosen_primitive, "terrain_exit_rev")
+
+    def test_terrain_axis_receive_sync_and_reverse_locked_e2e(self) -> None:
+        from queue import SimpleQueue
+
+        geo = load_geometry(SRC_ROOT / "robot_geometry.json")
+        client = HttpLegacyAdapter(auto_start=False)
+        proj = FloorProjection.uncalibrated(half_length_m=geo.body_length_mm / 2000.0)
+        freespace = LocalFreeSpaceEstimator(proj)
+
+        # 1. Unit check on ControlLoop.receive() for TERRAIN_AXIS / TURN_BIND / TERRAIN_CLEAR
+        inbox: SimpleQueue = SimpleQueue()
+        mock_unit = MockPiProcess(odom_period_s=0.05)
+        try:
+            loop = velocity_stream.ControlLoop(
+                mock_unit,
+                inbox,
+                client,
+                geo,
+                IDENTITY,
+                io.StringIO(),
+                lambda: None,
+                freespace=freespace,
+                projection=proj,
+            )
+            self.assertEqual(loop.terrain_exit_sign, 0)
+
+            inbox.put((1.0, "TURN_BIND,5,RL,456,48"))
+            with redirect_stdout(io.StringIO()):
+                loop.receive()
+            self.assertEqual(loop.terrain_exit_sign, 0)
+            self.assertTrue(loop.terrain_exit_active)
+
+            inbox.put((1.1, "TERRAIN_AXIS,6,60,0"))
+            with redirect_stdout(io.StringIO()):
+                loop.receive()
+            self.assertEqual(loop.terrain_exit_sign, 1)
+
+            inbox.put((1.2, "TERRAIN_AXIS,7,-60,0"))
+            with redirect_stdout(io.StringIO()):
+                loop.receive()
+            self.assertEqual(loop.terrain_exit_sign, -1)
+
+            # vx == 0 or malformed line must NOT overwrite or crash
+            inbox.put((1.3, "TERRAIN_AXIS,8,0,0"))
+            inbox.put((1.4, "TERRAIN_AXIS,bad,not_int"))
+            with redirect_stdout(io.StringIO()):
+                loop.receive()
+            self.assertEqual(loop.terrain_exit_sign, -1)
+
+            inbox.put((1.5, "TERRAIN_CLEAR,9,90,82"))
+            with redirect_stdout(io.StringIO()):
+                loop.receive()
+            self.assertEqual(loop.terrain_exit_sign, 0)
+            self.assertFalse(loop.terrain_exit_active)
+        finally:
+            mock_unit.stdin.close()
+            mock_unit.stdout.close()
+            mock_unit.kill()
+
+        # 2. End-to-end reverse sign lock: blocked at 0.30 m on decision tick -> locks -60;
+        # even after front obstacle disappears, stays -60 until TERRAIN_CLEAR (never flips to +60).
+        freespace.set_grid_for_test(make_grid_from_occupied_points([(0.30, 0.0)], now=time.monotonic()))
+        mock_pi = MockPiProcess(odom_period_s=0.012)
+        done = Event()
+
+        def driver() -> None:
+            frame = 1
+            bind_sent = False
+            front_cleared = False
+            clear_sent = False
+            clear_at = 0.0
+            rev_before_clear = 0
+            rev_after_front_clear = 0
+
+            last_counted_seq = 0
+
+            while not done.is_set():
+                now = time.monotonic()
+                cmds = list(mock_pi.velocity_cmds)
+                if not clear_sent:
+                    pts = [] if front_cleared else [(0.30, -0.02), (0.30, 0.0), (0.30, 0.02)]
+                    freespace.set_grid_for_test(make_grid_from_occupied_points(pts, now=now))
+                    client.set_snapshot_for_test(
+                        now,
+                        make_http_state(
+                            now,
+                            job_id=f"rev_{frame}",
+                            frame_seq=frame,
+                            capture_mono=now - 0.02,
+                            visible=True,
+                            opos_id=412,
+                            waypoints=[[0.30, 0.0, 0.0]],
+                        ),
+                    )
+                else:
+                    client.set_snapshot_for_test(
+                        now,
+                        make_http_state(
+                            now,
+                            job_id="rev_stop",
+                            frame_seq=frame,
+                            capture_mono=max(now - 0.01, clear_at + 0.02),
+                            stop=True,
+                            visible=True,
+                            opos_id=412,
+                            apos_id=1299,
+                        ),
+                    )
+                    break
+
+                if not bind_sent and len(cmds) >= 2:
+                    bind_sent = True
+                    last_counted_seq = cmds[-1][1]
+                    mock_pi._emit_line(f"TURN_BIND,{cmds[-1][1]},FL,456,50")
+                elif bind_sent and not clear_sent:
+                    for _, seq_no, vx, vy, wz in cmds:
+                        if seq_no <= last_counted_seq:
+                            continue
+                        last_counted_seq = seq_no
+                        if (vx, vy, wz) == (-60, 0, 0):
+                            if not front_cleared:
+                                rev_before_clear += 1
+                            else:
+                                rev_after_front_clear += 1
+                    if rev_before_clear >= 2 and not front_cleared:
+                        front_cleared = True
+                    if front_cleared and rev_after_front_clear >= 2:
+                        clear_sent = True
+                        clear_at = time.monotonic()
+                        mock_pi._emit_line(f"TERRAIN_CLEAR,{cmds[-1][1]},90")
+                frame += 1
+                time.sleep(0.02)
+
+        t_drv = Thread(target=driver, daemon=True)
+        t_drv.start()
+        try:
+            with tempfile.TemporaryDirectory() as td, redirect_stdout(io.StringIO()):
+                logpath = velocity_stream._run_stream(
+                    lambda cmd: ["mock", cmd],
+                    geo,
+                    IDENTITY,
+                    lambda: None,
+                    client=client,
+                    freespace=freespace,
+                    projection=proj,
+                    log_dir=Path(td),
+                    ready_timeout_s=3.0,
+                    shutdown_timeout_s=2.0,
+                    process_factory=lambda _cmd: mock_pi,
+                    loop_kwargs={"period_s": 0.02},
+                )
+                records = read_jsonl(logpath)
+        finally:
+            done.set()
+            t_drv.join(timeout=1.5)
+
+        exit_ticks = [r for r in records if r["event"] == "control_tick" and r["mode"] == "TERRAIN_EXIT"]
+        self.assertGreaterEqual(len(exit_ticks), 3)
+        for et in exit_ticks:
+            self.assertEqual(
+                et["cmd_sent"],
+                [-60, 0, 0],
+                msg=f"Reverse-locked TERRAIN_EXIT must keep [-60,0,0] and never flip to +60: {et}",
+            )
+
+    def test_search_clock_pauses_during_hub_unlock_fixing_ed9a5a(self) -> None:
+        """Reproduces ed9a5a: 3.47 s spent in TERRAIN_ARM/EXIT/WAIT_NEW_VIEW must NOT eat search budget."""
+        ctrl = InPlaceSearchController()
+        self.assertTrue(ctrl.on_prediction(self._make_pred("ed_1", visible=False), current_yaw=0.0, now=100.0))
+
+        # Spin 0.5 s (~7 deg), then Hub unlock holds for 3.5 s (t=100.5 .. 104.0) with slight yaw drift
+        yaw = math.radians(7.0)
+        ctrl.update_odometry(yaw, now=100.5, pose_xy=(0.0, 0.0))
+        swept_before_pause = ctrl.swept_rad
+
+        t = 100.5
+        while t <= 104.0 + 1e-9:
+            yaw_unlock = yaw + math.radians(4.5) * ((t - 100.5) / 3.5)
+            x_unlock = 0.095 * ((t - 100.5) / 3.5)
+            ctrl.hold_stall_window(yaw_unlock, now=t, pose_xy=(x_unlock, 0.0))
+            ctrl.update_odometry(yaw_unlock, now=t + 0.02, pose_xy=(x_unlock, 0.0))
+            t += 0.08
+
+        # Unlock motion must NOT count as search sweep, and clock must shift by ~3.5 s on resume
+        self.assertAlmostEqual(ctrl.swept_rad, swept_before_pause, places=6)
+        resumed_delta = ctrl.resume_clock(now=104.0)
+        self.assertAlmostEqual(resumed_delta, 3.5, places=3)
+        self.assertAlmostEqual(ctrl.paused_total_s, 3.5, places=3)
+
+        # Continue spinning at real-robot rate (~13.9 deg/s): at wall t=125.5 (25.5 s wall > 25 s old timeout,
+        # 22.0 s effective), robot reaches ~305 deg WITHOUT premature SEARCH_TIMEOUT, then completes 320 deg
+        # at wall t=127.0 -> transitions cleanly into EXPLORE_MOVE!
+        cur_yaw = yaw + math.radians(4.5)
+        wall_t = 104.0
+        while wall_t < 128.0 and ctrl.active:
+            wall_t += 0.20
+            cur_yaw += math.radians(13.9 * 0.20)
+            ctrl.update_odometry(cur_yaw, now=wall_t, pose_xy=(0.095, 0.0))
+            if abs(wall_t - 125.4) < 0.11:
+                self.assertFalse(ctrl.timed_out, msg="Must NOT SEARCH_TIMEOUT at 25.4 s wall time after 3.5 s pause!")
+
+        self.assertFalse(ctrl.timed_out)
+        self.assertFalse(ctrl.active)
+        self.assertTrue(ctrl.explore_active)
+        self.assertEqual(ctrl.phase, "EXPLORE_MOVE")
+        transitions = ctrl.pop_transitions()
+        self.assertEqual(len(transitions), 1)
+        self.assertEqual(transitions[0]["from"], "SEARCH_SPIN")
+        self.assertEqual(transitions[0]["to"], "EXPLORE_MOVE")
+        self.assertEqual(transitions[0]["reason"], "sweep_done")
+        self.assertAlmostEqual(transitions[0]["paused_total_s"], 3.5, places=2)
+
+    def test_active_exploration_state_machine_all_transitions_and_timeouts(self) -> None:
+        ctrl = InPlaceSearchController()
+        ctrl.on_prediction(self._make_pred("ex0", visible=False), current_yaw=0.0, now=0.0)
+        self.assertEqual(ctrl.phase, "SEARCH_SPIN")
+
+        # Cycle 0: sweep >= 320 deg -> EXPLORE_MOVE (reason=sweep_done), then >= 1.1 m -> SEARCH_SPIN (cycle=1)
+        yaw = 0.0
+        t = 0.0
+        for _ in range(11):
+            yaw += math.radians(30.0)  # 330 deg >= 320 deg
+            t += 1.0
+            ctrl.update_odometry(yaw, now=t, pose_xy=(0.0, 0.0))
+        self.assertTrue(ctrl.explore_active)
+        self.assertEqual(ctrl.explore_cycles_done, 0)
+
+        x = 0.0
+        for _ in range(12):
+            x += 0.10  # 1.2 m >= 1.1 m
+            t += 0.5
+            ctrl.update_odometry(yaw, now=t, pose_xy=(x, 0.0))
+        self.assertTrue(ctrl.active)
+        self.assertFalse(ctrl.explore_active)
+        self.assertEqual(ctrl.explore_cycles_done, 1)
+
+        # Cycle 1: spin reaches 30 s cycle timeout (with >= 90 deg swept so not spin_stuck) -> EXPLORE_MOVE,
+        # then explore reaches 12 s max duration -> SEARCH_SPIN (cycle=2)
+        for _ in range(6):
+            yaw += math.radians(20.0)  # 120 deg >= 90 deg, < 320 deg
+            t += 5.1                   # 30.6 s >= 30.0 s
+            ctrl.update_odometry(yaw, now=t, pose_xy=(x, 0.0))
+        self.assertTrue(ctrl.explore_active)
+
+        t += 12.1
+        ctrl.update_odometry(yaw, now=t, pose_xy=(x + 0.20, 0.0))
+        self.assertTrue(ctrl.active)
+        self.assertEqual(ctrl.explore_cycles_done, 2)
+
+        # Cycle 2: sweep 320 deg -> EXPLORE_MOVE, then continuous LOCAL_BLOCKED:
+        # 2.5 s blocked then cleared resets timer; 3.0 s continuous blocked -> SEARCH_SPIN (cycle=3)
+        for _ in range(11):
+            yaw += math.radians(30.0)
+            t += 0.5
+            ctrl.update_odometry(yaw, now=t, pose_xy=(x + 0.20, 0.0))
+        self.assertTrue(ctrl.explore_active)
+
+        self.assertFalse(ctrl.report_explore_blocked(True, now=t))
+        self.assertFalse(ctrl.report_explore_blocked(True, now=t + 2.5))
+        self.assertFalse(ctrl.report_explore_blocked(False, now=t + 2.6))  # clears block timer!
+        self.assertFalse(ctrl.report_explore_blocked(True, now=t + 3.0))
+        self.assertFalse(ctrl.report_explore_blocked(True, now=t + 5.9))
+        self.assertTrue(ctrl.report_explore_blocked(True, now=t + 6.05))   # >= 3.0 s continuous
+        t += 6.05
+        self.assertTrue(ctrl.active)
+        self.assertEqual(ctrl.explore_cycles_done, 3)
+
+        # Cycle 3 (already completed 3 explore moves == EXPLORE_MAX_CYCLES): finishing spin -> SEARCH_TIMEOUT!
+        for _ in range(11):
+            yaw += math.radians(30.0)
+            t += 0.5
+            ctrl.update_odometry(yaw, now=t, pose_xy=(x + 0.20, 0.0))
+        self.assertTrue(ctrl.timed_out)
+        self.assertFalse(ctrl.active)
+        self.assertFalse(ctrl.explore_active)
+        reasons = [tr["reason"] for tr in ctrl.pop_transitions()]
+        self.assertEqual(
+            reasons,
+            [
+                "sweep_done",
+                "dist_reached",
+                "spin_cycle_timeout",
+                "explore_duration",
+                "sweep_done",
+                "explore_blocked",
+                "max_cycles",
+            ],
+        )
+
+        # Verify visible=True mid-EXPLORE_MOVE immediately exits to IDLE & resets cycle counter
+        ctrl_vis = InPlaceSearchController()
+        ctrl_vis.on_prediction(self._make_pred("v0", visible=False), current_yaw=0.0, now=1.0)
+        for k in range(11):
+            ctrl_vis.update_odometry(math.radians(30.0 * (k + 1)), now=1.5 + 0.2 * k)
+        self.assertTrue(ctrl_vis.explore_active)
+        self.assertFalse(
+            ctrl_vis.on_prediction(
+                self._make_pred("v_found", visible=True, opos_id=412), current_yaw=0.2, now=5.0
+            )
+        )
+        self.assertFalse(ctrl_vis.active)
+        self.assertFalse(ctrl_vis.explore_active)
+        self.assertEqual(ctrl_vis.phase, "IDLE")
+        self.assertEqual(ctrl_vis.explore_cycles_done, 0)
+        self.assertEqual(ctrl_vis.pop_transitions()[-1]["reason"], "visible")
+
+        # Verify total_timeout_s = 105.0 s terminates even during EXPLORE_MOVE
+        ctrl_tot = InPlaceSearchController(total_timeout_s=15.0)
+        ctrl_tot.on_prediction(self._make_pred("tot0", visible=False), current_yaw=0.0, now=0.0)
+        for k in range(11):
+            ctrl_tot.update_odometry(math.radians(30.0 * (k + 1)), now=1.0 * (k + 1))
+        self.assertTrue(ctrl_tot.explore_active)
+        ctrl_tot.update_odometry(0.0, now=15.1, pose_xy=(0.2, 0.0))
+        self.assertTrue(ctrl_tot.timed_out)
+        self.assertEqual(ctrl_tot.pop_transitions()[-1]["reason"], "total_timeout")
+
+        # Verify on_stop() during EXPLORE_MOVE cancels explore and allows re-entering search if STOP was unverified
+        ctrl_stp = InPlaceSearchController()
+        ctrl_stp.on_prediction(self._make_pred("st0", visible=False), current_yaw=0.0, now=0.0)
+        for k in range(11):
+            ctrl_stp.update_odometry(math.radians(30.0 * (k + 1)), now=0.2 * (k + 1))
+        self.assertTrue(ctrl_stp.explore_active)
+        ctrl_stp.on_stop()
+        self.assertFalse(ctrl_stp.explore_active)
+        self.assertFalse(ctrl_stp.sweep_completed)
+        self.assertTrue(ctrl_stp.on_prediction(self._make_pred("st_resume", visible=False), current_yaw=0.0, now=4.0))
+
+    def test_explore_move_closed_loop_avoids_obstacles_with_stationary_waypoint_fallback(self) -> None:
+        """During EXPLORE_MOVE with near-zero LightNav waypoints, fallback straight goal passes through
+        LocalPlanner P2 rollout to smoothly avoid cones/table legs for >= 1.1 m with zero collisions.
+        """
+        geo = load_geometry(SRC_ROOT / "robot_geometry.json")
+        planner = LocalPlanner(geo)
+        tracker = MecanumTracker()
+        ctrl = InPlaceSearchController()
+        ctrl.on_prediction(
+            self._make_pred("cl0", visible=False, waypoints=((0.02, 0.0, 0.0),)),
+            current_yaw=0.0,
+            now=0.0,
+        )
+        for k in range(11):
+            ctrl.update_odometry(math.radians(30.0 * (k + 1)), now=0.1 * (k + 1), pose_xy=(0.0, 0.0))
+        self.assertTrue(ctrl.explore_active)
+
+        # Cone cluster blocking straight-ahead path during exploration
+        cone_obs = [(x, y) for x in (0.48, 0.50, 0.52) for y in (-0.16, -0.10, -0.04, 0.02)]
+        pose = (0.0, 0.0, 0.0)
+        now = 2.0
+        dt = 0.08
+        saw_p2_rollout = False
+
+        for step in range(1, 220):
+            now += dt
+            ctrl.update_odometry(pose[2], now=now, pose_xy=(pose[0], pose[1]))
+            if not ctrl.explore_active:
+                break
+            # Stationary LightNav waypoint (0.02 m < 0.08 m) -> fallback straight-ahead explore trajectory
+            explore_traj = world_trajectory(pose, velocity_stream.EXPLORE_FALLBACK_WAYPOINTS_BODY)
+            grid = make_fov_grid_from_world_obstacles(pose, cone_obs, now=now, frame_count=step)
+            dec = planner.evaluate(explore_traj, pose, grid, now=now)
+            self.assertNotEqual(dec.action, "BLOCKED")
+            if dec.action == "ROLLOUT" and dec.cmd is not None:
+                saw_p2_rollout = True
+                cmd = dec.cmd
+            else:
+                cmd = tracker.compute(explore_traj, pose, apos_id=None)
+            pose = integrate_pose(pose, cmd, dt)
+
+            body_obs = _odom_to_body_xy(np.asarray(cone_obs, dtype=np.float64), pose)
+            true_clr = twist_clearance(body_obs, planner.footprint, 0.0, 0.0, 0.0)
+            self.assertGreaterEqual(true_clr, 0.0, msg=f"Explore collision at step={step}, pose={pose}")
+
+        self.assertTrue(saw_p2_rollout, msg="Expected EXPLORE_MOVE to avoid cone via P2_ROLLOUT")
+        self.assertTrue(ctrl.active, msg="Expected transition back to SEARCH_SPIN after >= 1.1 m explore")
+        self.assertEqual(ctrl.explore_cycles_done, 1)
+
+    def test_end_to_end_explore_move_cycle_unverified_stop_guard_and_target_recovery(self) -> None:
+        """End-to-end _run_stream: SEARCH_SPIN -> EXPLORE_MOVE -> SEARCH_SPIN (logged via
+        explore_phase_change), rejects stop=True+visible=False (never AI_STOP), then sees target
+        (visible=True) -> FOLLOW -> valid AI_STOP.
+        """
+        geo = load_geometry(SRC_ROOT / "robot_geometry.json")
+        client = HttpLegacyAdapter(auto_start=False)
+        proj = FloorProjection.uncalibrated(half_length_m=geo.body_length_mm / 2000.0)
+        freespace = LocalFreeSpaceEstimator(proj)
+        freespace.set_grid_for_test(make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), [], now=time.monotonic()))
+
+        fast_search = InPlaceSearchController(
+            spin_cycle_timeout_s=0.18,
+            explore_target_dist_m=0.02,
+            explore_max_duration_s=0.35,
+            search_timeout_s=10.0,
+            total_timeout_s=20.0,
+        )
+        mock_pi = MockPiProcess(odom_period_s=0.012)
+        done = Event()
+
+        def driver() -> None:
+            frame = 1
+            stage = "search_and_explore"
+            stage_since = time.monotonic()
+
+            while not done.is_set():
+                now = time.monotonic()
+                freespace.set_grid_for_test(
+                    make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), [], now=now, frame_count=frame)
+                )
+
+                if stage == "search_and_explore":
+                    # Stationary invisible waypoints -> tests straight fallback during EXPLORE_MOVE
+                    client.set_snapshot_for_test(
+                        now,
+                        make_http_state(
+                            now,
+                            job_id=f"exp_{frame}",
+                            frame_seq=frame,
+                            capture_mono=now - 0.02,
+                            stop=False,
+                            visible=False,
+                            opos_id=0,
+                            apos_id=APOS_ROT_LEFT_ID,
+                            waypoints=[[0.01, 0.0, 0.0]],
+                        ),
+                    )
+                    if fast_search.explore_cycles_done >= 1 and fast_search.active:
+                        stage = "unverified_stop"
+                        stage_since = now
+                elif stage == "unverified_stop":
+                    # stop=True while visible=False MUST NOT trigger AI_STOP!
+                    client.set_snapshot_for_test(
+                        now,
+                        make_http_state(
+                            now,
+                            job_id="exp_bad_stop",
+                            frame_seq=frame,
+                            capture_mono=now - 0.01,
+                            stop=True,
+                            visible=False,
+                            opos_id=0,
+                            apos_id=1299,
+                        ),
+                    )
+                    if (now - stage_since) >= 0.08:
+                        stage = "target_found"
+                        stage_since = now
+                elif stage == "target_found":
+                    client.set_snapshot_for_test(
+                        now,
+                        make_http_state(
+                            now,
+                            job_id=f"exp_vis_{frame}",
+                            frame_seq=frame,
+                            capture_mono=now - 0.01,
+                            stop=False,
+                            visible=True,
+                            opos_id=412,
+                            waypoints=[[0.30, 0.0, 0.0]],
+                        ),
+                    )
+                    if (now - stage_since) >= 0.10:
+                        stage = "valid_stop"
+                else:
+                    client.set_snapshot_for_test(
+                        now,
+                        make_http_state(
+                            now,
+                            job_id="exp_final_stop",
+                            frame_seq=frame,
+                            capture_mono=now - 0.01,
+                            stop=True,
+                            visible=True,
+                            opos_id=412,
+                            apos_id=1299,
+                        ),
+                    )
+                    break
+
+                frame += 1
+                time.sleep(0.02)
+
+        t_drv = Thread(target=driver, daemon=True)
+        t_drv.start()
+        stdout_buf = io.StringIO()
+        try:
+            with tempfile.TemporaryDirectory() as td, redirect_stdout(stdout_buf):
+                logpath = velocity_stream._run_stream(
+                    lambda cmd: ["mock", cmd],
+                    geo,
+                    IDENTITY,
+                    lambda: None,
+                    client=client,
+                    freespace=freespace,
+                    projection=proj,
+                    log_dir=Path(td),
+                    ready_timeout_s=3.0,
+                    shutdown_timeout_s=2.0,
+                    process_factory=lambda _cmd: mock_pi,
+                    loop_kwargs={"period_s": 0.02, "search_controller": fast_search},
+                )
+                records = read_jsonl(logpath)
+        finally:
+            done.set()
+            t_drv.join(timeout=1.5)
+
+        ticks = [r for r in records if r["event"] == "control_tick"]
+        modes = [t["mode"] for t in ticks]
+        self.assertIn("SEARCH_SPIN", modes)
+        self.assertIn("EXPLORE_MOVE", modes)
+        self.assertIn("STOP_UNVERIFIED", modes)
+        self.assertIn("FOLLOW", modes)
+        self.assertIn(velocity_stream.STATUS["EXPLORE_MOVE"], stdout_buf.getvalue())
+
+        explore_ticks = [t for t in ticks if t["mode"] == "EXPLORE_MOVE"]
+        self.assertTrue(any(t["cmd_sent"][0] > 0 for t in explore_ticks), msg="Expected forward motion in EXPLORE_MOVE")
+
+        phase_events = [r for r in records if r["event"] == "explore_phase_change"]
+        self.assertTrue(
+            any(e["from"] == "SEARCH_SPIN" and e["to"] == "EXPLORE_MOVE" for e in phase_events),
+            msg=f"Missing SEARCH_SPIN -> EXPLORE_MOVE event: {phase_events}",
+        )
+        self.assertTrue(
+            any(e["from"] == "EXPLORE_MOVE" and e["to"] == "SEARCH_SPIN" for e in phase_events),
+            msg=f"Missing EXPLORE_MOVE -> SEARCH_SPIN event: {phase_events}",
+        )
+
+        end_rec = [r for r in records if r["event"] == "session_end"][-1]
+        self.assertEqual(end_rec["reason"], "AI_STOP")
+        self.assertEqual(end_rec["nonzero_cmds_after_stop"], 0)
 
 
 if __name__ == "__main__":
