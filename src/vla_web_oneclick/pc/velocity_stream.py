@@ -1,11 +1,12 @@
 """Track LightNav waypoint chunks (H=1..10) over one persistent SSH/USB session.
 
-Phase 3 full clean control architecture:
+Phase 4 clean control architecture:
 - Single Command Arbitrator with strict priority: P0 > P1 > P2 > P3.
-- Layer P2: FloorProjection + 3-state LocalFreeSpaceEstimator + Single-Margin
-  Swept-Footprint Checker + 19-primitive Local Mecanum Rollout + Immediate Handback.
-- Clean in-place SEARCH_SPIN when target is not visible (with 2-frame flicker guard
-  after target has been seen, and rotation-only footprint check during in-place spin).
+- Layer P2: FloorProjection + 3-state LocalFreeSpaceEstimator + LocalObstacleMemory
+  (odom-aligned 3.5 s TTL, 1.2 m radius, free-space clearing) + Single-Margin
+  Swept-Footprint Checker + 13 smooth-roll primitives + Side Commitment + 4-tick Handback.
+- Clean in-place SEARCH_SPIN when target is not visible (with flicker guard,
+  spin-stall rolling-turn recovery, SEARCH_TIMEOUT, and rotation-only footprint check).
 - Preserves VLA_VELOCITY_V1 / HUB_BUILD / STOP->STOPPED,QUIT protocol and Web UI stdout.
 """
 from __future__ import annotations
@@ -54,7 +55,7 @@ LINK_LOST_S = 1.10
 STOPPED = ("STOPPED,", "HUB_STOP_UNCONFIRMED", "BRIDGE_EOF")
 PROTOCOL = "VLA_VELOCITY_V1"
 HUB_BUILD = "R17_DIRECTIONAL_EXIT"
-PC_BUILD = "VLA_DEV_PHASE3_2"
+PC_BUILD = "VLA_DEV_PHASE4"
 
 BLOCKED_TEXT = {
     "TARGET_STOP_NOT_VERIFIED": "Xe đã dừng vì chưa xác nhận được mục tiêu tại vị trí AI báo STOP.",
@@ -391,6 +392,7 @@ class ControlLoop:
 
     def run(self) -> str:
         self.wait_ready()
+        self.planner.reset()
         started = time.monotonic()
         next_tick = started
         started_plan = False
@@ -582,6 +584,11 @@ class ControlLoop:
                         elif self.plan is not None and self.trajectory_odom is not None and not waiting_for_plan:
                             self.view_after = None
                             grid = self.freespace.latest_grid(now) if self.freespace is not None else None
+                            grid_capture_pose = (
+                                (self.odom.at(grid.timestamp_mono) or pose)
+                                if grid is not None
+                                else None
+                            )
                             remaining = min(1.0, max(0.0, (MOTION_PLAN_MAX_AGE - age) / PLAN_SLOWDOWN_S))
 
                             if self.search_ctrl.active:
@@ -589,7 +596,12 @@ class ControlLoop:
                                     rolling_cmd = self.search_ctrl.spin_command(front_clear=True)
                                     assert rolling_cmd is not None
                                     rolling_safety = self.planner.evaluate_rolling_turn(
-                                        rolling_cmd[0], rolling_cmd[2], grid, now
+                                        rolling_cmd[0],
+                                        rolling_cmd[2],
+                                        grid,
+                                        now,
+                                        robot_pose=pose,
+                                        capture_pose=grid_capture_pose,
                                     )
                                     if rolling_safety.action == "PASS_THROUGH":
                                         spin_cmd = rolling_cmd
@@ -597,11 +609,23 @@ class ControlLoop:
                                     else:
                                         spin_cmd = self.search_ctrl.spin_command(front_clear=False)
                                         assert spin_cmd is not None
-                                        safety = self.planner.evaluate_in_place_spin(spin_cmd[2], grid, now)
+                                        safety = self.planner.evaluate_in_place_spin(
+                                            spin_cmd[2],
+                                            grid,
+                                            now,
+                                            robot_pose=pose,
+                                            capture_pose=grid_capture_pose,
+                                        )
                                 else:
                                     spin_cmd = self.search_ctrl.spin_command(front_clear=False)
                                     assert spin_cmd is not None
-                                    safety = self.planner.evaluate_in_place_spin(spin_cmd[2], grid, now)
+                                    safety = self.planner.evaluate_in_place_spin(
+                                        spin_cmd[2],
+                                        grid,
+                                        now,
+                                        robot_pose=pose,
+                                        capture_pose=grid_capture_pose,
+                                    )
 
                                 self._log_safety_eval(safety, now)
                                 if safety.action == "BLOCKED":
@@ -631,8 +655,14 @@ class ControlLoop:
                                     mode = "SEARCH_SPIN"
                                     allow_ramp = True
                             else:
-                                # P2: Single-Margin Swept-Footprint + Local Mecanum Rollout
-                                safety = self.planner.evaluate(self.trajectory_odom, pose, grid, now)
+                                # P2: Single-Margin Swept-Footprint + Obstacle Memory + Rollout
+                                safety = self.planner.evaluate(
+                                    self.trajectory_odom,
+                                    pose,
+                                    grid,
+                                    now,
+                                    capture_pose=grid_capture_pose,
+                                )
                                 self._log_safety_eval(safety, now)
 
                                 if safety.action == "BLOCKED":
@@ -695,6 +725,7 @@ class ControlLoop:
 
                 time.sleep(0.012)
         except KeyboardInterrupt:
+            self.planner.reset()
             self._emergency_zero(time.monotonic(), active_layer="P0_FAULT", mode="USER_STOP")
             raise
 

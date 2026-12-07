@@ -815,7 +815,7 @@ class TestInPlaceSearchAndP1Invariants(unittest.TestCase):
             t_feed.join(timeout=1.0)
 
         start_rec = [r for r in records if r["event"] == "session_start"][0]
-        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE3_2")
+        self.assertEqual(start_rec["pc_build"], velocity_stream.PC_BUILD)
         self.assertEqual(start_rec["calibration"]["mode"], "uncalibrated")
 
         safety_recs = [r for r in records if r["event"] == "safety_eval"]

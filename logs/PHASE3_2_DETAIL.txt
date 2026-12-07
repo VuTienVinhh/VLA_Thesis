@@ -1,0 +1,766 @@
+Tong so ZIP moi: 7 (nguon: D:\VLA-PROJECT\logs)
+
+==================== VLA_DEBUG_20261207_094150_fd51b1 ====================
+[console.txt] 124 dong | 12 dong cuoi:
+  MOTION_MODE,LOCAL_AVOID,frame=3738
+  PHASE,Đang bám quỹ đạo LightNav
+  MOTION_MODE,FOLLOW,frame=3738
+  PHASE,Đang né vật cản cục bộ (Mecanum rollout)
+  MOTION_MODE,LOCAL_AVOID,frame=3738
+  STREAM_PLAN,frame=3747,yaw_deg=-0.0,predict_ms=755.0107999704778
+  STREAM_PLAN,frame=3755,yaw_deg=-0.0,predict_ms=711.9429999729618
+  STREAM_PLAN,frame=3763,yaw_deg=-0.0,predict_ms=772.3653000430204
+  PHASE,Đã nhận STOP hợp lệ từ LightNav, dừng xe
+  MOTION_MODE,AI_STOP_CHECK,frame=None
+  FINISHED,AI_STOP
+  STARTER_ENDED. Camera/web that were already open remain open.
+[jsonl: velocity_20261207_024130_336439.jsonl] build=VLA_DEV_PHASE3_2 | end=AI_STOP | dur=17.454s | stop_ok=True | post_stop_nz=0 | rollout=0.3141
+  calib={'mode': 'homography', 'reproj_err_mm': 14.423, 'calibrated': True, 'z_max_m': 1.6} | geo={'circumference_mm': 188, 'arm_mm': 185, 'body_width_mm': 233, 'body_length_mm': 230, 'safety_margin_mm': 35, 'geometry_estimated': False}
+  [relay_warns (15)]:
+    t=24 WHEEL_ASSIST,FL,22,101,0
+    t=24 WHEEL_ASSIST,FR,22,101,0
+    t=24 WHEEL_ASSIST,RL,22,101,0
+    t=24 WHEEL_ASSIST,RR,22,101,0
+    t=24 WHEEL_LAG_LIMIT,FL/FR/RL/RR
+    t=24 WHEEL_DRIVE,24,FL:14.4/0.0/38,FR:14.4/1.1/38,RL:14.4/0.9/38,RR:14.4/1.9/38
+    t=25 WHEEL_RECOVERY,RL,28,8.8
+    t=25 WHEEL_RECOVERY,RR,28,13.9
+    t=25 WHEEL_LAG_LIMIT,FL/FR/RL
+    t=25 WHEEL_RECOVERY,FL,36,17.6
+    t=25 WHEEL_RECOVERY,FR,34,24.3
+    t=26 WHEEL_LAG_LIMIT,RL
+    t=26 WHEEL_LAG_LIMIT,CLEAR
+    t=179 STOPPED,COMMAND
+    t=179 STOPPED,QUIT
+  [timeline]:
+    t=   0 PRED f=3602 stop=False vis=True apos=840 opos=408 wp0=[0.1511, 0.0, 0.0]
+    t=   1 TICK P3_TRACKER/WAIT cmd=[0, 0, 0] pose=[0.0, 0.0, 0.0] | safe=None clr=None occ=None free=None prim=None
+    t=  10 PRED f=3612 stop=False vis=True apos=840 opos=408 wp0=[0.1511, 0.0, 0.0]
+    t=  22 PRED f=3622 stop=False vis=True apos=888 opos=408 wp0=[0.1511, 0.0, 0.0]
+    t=  23 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[23, 0, 0] pose=[0.0, 0.0, 0.0] | safe=False clr=-0.0964 occ=5 free=0.2777 prim=straight_100
+    t=  25 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[68, 0, 0] pose=[0.0002, 0.0, 0.0004] | safe=True clr=0.2001 occ=7 free=0.2778 prim=straight_100
+    t=  26 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[90, 0, 0] pose=[0.0038, -0.0003, 0.006] | safe=False clr=-0.114 occ=7 free=0.2782 prim=straight_100
+    t=  27 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.0136, -0.0007, 0.0203] | safe=True clr=1.221 occ=3 free=0.2785 prim=straight_100
+    t=  28 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[94, -2, -5] pose=[0.0229, -0.0, 0.0203] | safe=True clr=0.9423 occ=3 free=0.2785 prim=None
+    t=  30 PRED f=3633 stop=False vis=True apos=840 opos=408 wp0=[0.1511, 0.0, 0.0]
+    t=  31 TICK P3_TRACKER/FOLLOW cmd=[72, -1, -22] pose=[0.0419, 0.0001, 0.0199] | safe=True clr=0.4935 occ=4 free=0.2783 prim=None
+    t=  39 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[98, 0, -2] pose=[0.1193, 0.0003, 0.0244] | safe=False clr=-0.0048 occ=1 free=0.2798 prim=straight_100
+    t=  39 PRED f=3641 stop=False vis=True apos=1273 opos=409 wp0=[0.1514, 0.0, 0.0001]
+    t=  41 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.1374, 0.0008, 0.0218] | safe=True clr=0.066 occ=4 free=0.2778 prim=straight_100
+    t=  42 TICK P3_TRACKER/FOLLOW cmd=[120, 0, 0] pose=[0.1471, 0.0007, 0.026] | safe=True clr=None occ=0 free=0.2787 prim=None
+    t=  48 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[108, 0, 0] pose=[0.2141, 0.0028, 0.029] | safe=True clr=0.4837 occ=3 free=0.2788 prim=None
+    t=  48 PRED f=3649 stop=False vis=True apos=889 opos=409 wp0=[0.1511, 0.0, 0.0]
+    t=  49 TICK P3_TRACKER/FOLLOW cmd=[120, -2, 0] pose=[0.2267, 0.0034, 0.0286] | safe=True clr=0.932 occ=1 free=0.2795 prim=None
+    t=  51 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.2499, 0.0042, 0.0312] | safe=False clr=-0.0051 occ=5 free=0.2778 prim=straight_100
+    t=  53 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.2725, 0.0048, 0.0361] | safe=True clr=0.0855 occ=4 free=0.2783 prim=straight_100
+    t=  54 TICK P3_TRACKER/FOLLOW cmd=[120, -2, 0] pose=[0.2775, 0.005, 0.0371] | safe=True clr=None occ=0 free=0.2785 prim=None
+    t=  56 PRED f=3657 stop=False vis=True apos=985 opos=409 wp0=[0.1511, 0.0, 0.0]
+    t=  57 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.311, 0.0064, 0.0396] | safe=False clr=-0.0051 occ=1 free=0.2776 prim=straight_100
+    t=  58 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.3236, 0.0071, 0.0409] | safe=True clr=0.525 occ=1 free=0.2779 prim=straight_100
+    t=  59 TICK P3_TRACKER/FOLLOW cmd=[120, -3, 0] pose=[0.3288, 0.0075, 0.0394] | safe=True clr=0.1349 occ=1 free=0.2779 prim=None
+    t=  60 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.3385, 0.0076, 0.0432] | safe=False clr=-0.1492 occ=4 free=0.2779 prim=straight_100
+    t=  61 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.3498, 0.0084, 0.0416] | safe=True clr=1.3145 occ=2 free=0.2789 prim=straight_100
+    t=  62 TICK P3_TRACKER/FOLLOW cmd=[120, -2, -5] pose=[0.3613, 0.0087, 0.0445] | safe=True clr=0.5955 occ=3 free=0.2768 prim=None
+    t=  65 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[97, -3, -6] pose=[0.3931, 0.0107, 0.0455] | safe=True clr=0.5352 occ=6 free=0.2777 prim=None
+    t=  66 PRED f=3665 stop=False vis=True apos=890 opos=410 wp0=[0.1511, 0.0, 0.0]
+    t=  67 TICK P3_TRACKER/FOLLOW cmd=[98, -2, 0] pose=[0.4104, 0.0117, 0.0469] | safe=True clr=0.475 occ=6 free=0.2768 prim=None
+    t=  73 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[117, -2, -6] pose=[0.4657, 0.0139, 0.0562] | safe=True clr=None occ=0 free=0.2787 prim=None
+    t=  73 PRED f=3673 stop=False vis=True apos=841 opos=410 wp0=[0.1511, 0.0, 0.0]
+    t=  74 TICK P3_TRACKER/FOLLOW cmd=[120, -2, 0] pose=[0.4785, 0.0147, 0.0558] | safe=True clr=None occ=0 free=0.2788 prim=None
+    t=  82 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[103, -2, -10] pose=[0.5739, 0.0199, 0.0623] | safe=True clr=None occ=0 free=0.2797 prim=None
+    t=  82 PRED f=3681 stop=False vis=True apos=1273 opos=362 wp0=[0.1511, 0.0, 0.0]
+    t=  83 TICK P3_TRACKER/FOLLOW cmd=[120, -1, 0] pose=[0.5872, 0.0209, 0.0619] | safe=True clr=None occ=0 free=0.2797 prim=None
+    t=  91 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[97, -2, -11] pose=[0.6792, 0.0262, 0.0733] | safe=True clr=1.0278 occ=3 free=0.2775 prim=None
+    t=  91 PRED f=3689 stop=False vis=True apos=1035 opos=363 wp0=[0.0385, -0.0022, -0.1765]
+    t=  92 TICK P3_TRACKER/FOLLOW cmd=[102, -24, -82] pose=[0.6858, 0.0267, 0.0733] | safe=True clr=None occ=0 free=0.2789 prim=None
+    t=  99 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[110, -25, -40] pose=[0.7455, 0.0198, -0.0106] | safe=True clr=1.1886 occ=2 free=0.278 prim=None
+    t=  99 PRED f=3698 stop=False vis=True apos=1085 opos=316 wp0=[0.0385, -0.0022, -0.1765]
+    t= 100 TICK P3_TRACKER/FOLLOW cmd=[89, -16, -45] pose=[0.7547, 0.0178, -0.0231] | safe=True clr=0.8334 occ=5 free=0.2776 prim=None
+    t= 109 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[97, -12, -20] pose=[0.8469, 0.0074, -0.0723] | safe=True clr=0.9639 occ=7 free=0.2777 prim=None
+    t= 109 PRED f=3706 stop=False vis=True apos=1225 opos=360 wp0=[0.1502, -0.0, -0.0]
+    t= 110 TICK P3_TRACKER/FOLLOW cmd=[113, 4, 23] pose=[0.8587, 0.0052, -0.074] | safe=True clr=0.5214 occ=4 free=0.2768 prim=None
+    t= 117 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[97, 10, 15] pose=[0.9292, 0.0014, -0.0605] | safe=True clr=0.1054 occ=12 free=0.2756 prim=None
+    t= 117 PRED f=3714 stop=False vis=True apos=1176 opos=311 wp0=[0.1518, 0.0002, -0.0007]
+    t= 118 TICK P3_TRACKER/FOLLOW cmd=[117, 1, 0] pose=[0.9476, 0.0007, -0.055] | safe=True clr=0.514 occ=6 free=0.2772 prim=None
+    t= 125 PRED f=3722 stop=False vis=True apos=1128 opos=312 wp0=[0.1497, -0.0002, -0.0026]
+    t= 134 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[117, 0, -10] pose=[1.1234, -0.0125, -0.0505] | safe=True clr=0.2949 occ=14 free=0.2711 prim=None
+    t= 135 PRED f=3730 stop=False vis=True apos=1225 opos=313 wp0=[0.1497, -0.0002, -0.0026]
+    t= 136 TICK P3_TRACKER/FOLLOW cmd=[117, 1, 0] pose=[1.1386, -0.0131, -0.0518] | safe=True clr=0.1554 occ=12 free=0.2719 prim=None
+    t= 139 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[97, 1, 0] pose=[1.1719, -0.0149, -0.0511] | safe=False clr=-0.0986 occ=17 free=0.2694 prim=straight_060
+    t= 140 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[1.1841, -0.0156, -0.0509] | safe=True clr=0.485 occ=16 free=0.27 prim=straight_100
+    t= 141 TICK P3_TRACKER/FOLLOW cmd=[120, 1, 0] pose=[1.1937, -0.0162, -0.048] | safe=True clr=0.1324 occ=16 free=0.27 prim=None
+    t= 143 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[103, 1, 0] pose=[1.2088, -0.0169, -0.049] | safe=True clr=0.0825 occ=19 free=0.2668 prim=None
+    t= 144 PRED f=3738 stop=False vis=True apos=1273 opos=265 wp0=[0.151, 0.0001, -0.0]
+    t= 145 TICK P3_TRACKER/FOLLOW cmd=[103, 0, 0] pose=[1.2299, -0.0181, -0.0487] | safe=True clr=0.0552 occ=20 free=0.2676 prim=None
+    t= 146 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[1.2388, -0.0188, -0.0467] | safe=False clr=-0.0757 occ=23 free=0.267 prim=straight_100
+    t= 147 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[77, 0, 0] pose=[1.2481, -0.0192, -0.0477] | safe=False clr=-0.0162 occ=18 free=0.2671 prim=straight_060
+    t= 149 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[83, 0, 0] pose=[1.2615, -0.0199, -0.0474] | safe=True clr=0.465 occ=20 free=0.267 prim=straight_100
+    t= 150 TICK P3_TRACKER/FOLLOW cmd=[105, 0, 0] pose=[1.268, -0.0203, -0.0481] | safe=True clr=0.0152 occ=24 free=0.2656 prim=None
+    t= 151 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[98, 0, 0] pose=[1.2728, -0.0204, -0.0504] | safe=False clr=-0.0047 occ=14 free=0.2675 prim=straight_100
+    t= 152 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[75, 0, 0] pose=[1.2796, -0.0209, -0.0493] | safe=True clr=0.385 occ=14 free=0.2675 prim=straight_100
+    t= 152 PRED f=3747 stop=False vis=True apos=1273 opos=265 wp0=[0.151, 0.0001, -0.0]
+    t= 153 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[98, 0, 0] pose=[1.2898, -0.0214, -0.051] | safe=False clr=-0.0042 occ=16 free=0.2667 prim=straight_100
+    t= 161 PRED f=3755 stop=False vis=True apos=1273 opos=265 wp0=[0.151, 0.0001, -0.0]
+    t= 170 PRED f=3763 stop=False vis=True apos=1273 opos=169 wp0=[0.1502, -0.0, -0.0]
+    t= 178 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[86, 0, 0] pose=[1.5181, -0.0329, -0.0584] | safe=False clr=-0.093 occ=30 free=0.2427 prim=straight_100
+    t= 178 PRED f=3771 stop=True vis=True apos=1299 opos=169 wp0=[]
+    t= 178 STOP state=LATCHED_AI_STOP reason=MODEL_TARGET_STOP vis=True opos=169
+    t= 179 TICK P1_STOP/AI_STOP_CHECK cmd=[0, 0, 0] pose=[1.5283, -0.0336, -0.0578] | safe=False clr=-0.093 occ=30 free=0.2427 prim=straight_100
+
+==================== VLA_DEBUG_20261207_094249_4ac140 ====================
+[console.txt] 106 dong | 12 dong cuoi:
+  PI: WHEEL_DRIVE,88,FL:15.8/0.0/38,FR:41.8/41.9/24,RL:15.8/0.0/18,RR:39.9/45.9/18
+  PHASE,Đang né vật cản cục bộ (Mecanum rollout)
+  MOTION_MODE,LOCAL_AVOID,frame=4341
+  PI: WHEEL_LAG_LIMIT,RL
+  PI: WHEEL_RECOVERY,FL,0,25.4
+  PI: WHEEL_LAG_LIMIT,CLEAR
+  PHASE,Đang bám quỹ đạo LightNav
+  MOTION_MODE,FOLLOW,frame=4341
+  PHASE,Đã nhận STOP hợp lệ từ LightNav, dừng xe
+  MOTION_MODE,AI_STOP_CHECK,frame=None
+  FINISHED,AI_STOP
+  STARTER_ENDED. Camera/web that were already open remain open.
+[jsonl: velocity_20261207_024236_185070.jsonl] build=VLA_DEV_PHASE3_2 | end=AI_STOP | dur=9.391s | stop_ok=True | post_stop_nz=0 | rollout=0.2208
+  calib={'mode': 'homography', 'reproj_err_mm': 14.423, 'calibrated': True, 'z_max_m': 1.6} | geo={'circumference_mm': 188, 'arm_mm': 185, 'body_width_mm': 233, 'body_length_mm': 230, 'safety_margin_mm': 35, 'geometry_estimated': False}
+  [relay_warns (46)]:
+    t=16 WHEEL_DRIVE,16,FL:-4.2/0.0/-6,FR:4.2/0.0/6,RL:-4.2/0.0/-6,RR:4.2/0.0/6
+    t=17 WHEEL_ASSIST,FL,-28,102,0
+    t=17 WHEEL_ASSIST,FR,28,102,0
+    t=17 WHEEL_ASSIST,RL,-28,102,0
+    t=17 WHEEL_ASSIST,RR,28,102,0
+    t=18 WHEEL_LAG_LIMIT,FL/FR
+    t=18 WHEEL_RECOVERY,RL,-26,-5.1
+    t=18 WHEEL_RECOVERY,RR,26,4.6
+    t=18 WHEEL_RECOVERY,FL,-34,-6.4
+    t=18 WHEEL_RECOVERY,FR,34,6.4
+    t=19 WHEEL_LAG_LIMIT,CLEAR
+    t=22 WHEEL_DRIVE,21,FL:-17.7/-4.3/-26,FR:17.7/15.1/23,RL:-17.7/-2.8/-30,RR:17.7/11.6/26
+    t=24 WHEEL_ASSIST,RL,-44,101,0
+    t=25 WHEEL_RECOVERY,RL,-34,-12.5
+    t=27 WHEEL_DRIVE,27,FL:-17.7/-26.4/-5,FR:17.7/27.6/4,RL:-17.7/-17.5/-27,RR:17.7/11.8/28
+    t=33 WHEEL_DRIVE,32,FL:-13.8/-14.0/-14,FR:13.8/13.0/18,RL:-13.8/-7.9/-28,RR:13.8/2.3/28
+    t=38 WHEEL_DRIVE,38,FL:-17.7/-15.4/-24,FR:17.7/26.5/9,RL:-17.7/-1.4/-32,RR:17.7/9.9/28
+    t=43 WHEEL_ASSIST,FL,23,102,0
+    t=43 WHEEL_LAG_LIMIT,FL
+    t=43 WHEEL_ASSIST,RL,22,102,0
+  [timeline]:
+    t=   0 PRED f=4261 stop=False vis=True apos=932 opos=452 wp0=[0.1457, 0.039, 0.2618]
+    t=   1 TICK P3_TRACKER/WAIT cmd=[0, 0, 0] pose=[0.0, 0.0, 0.0] | safe=None clr=None occ=None free=None prim=None
+    t=   6 PRED f=4268 stop=False vis=False apos=1297 opos=0 wp0=[0.0026, 0.0023, 0.312]
+    t=  15 PRED f=4276 stop=False vis=False apos=1297 opos=0 wp0=[0.0026, 0.0023, 0.312]
+    t=  16 TICK P3_TRACKER/SEARCH_SPIN cmd=[0, 0, 71] pose=[0.0, 0.0, 0.0] | safe=True clr=0.3814 occ=36 free=0.2485 prim=None
+    t=  23 PRED f=4284 stop=False vis=False apos=1297 opos=0 wp0=[0.0026, 0.0023, 0.312]
+    t=  32 PRED f=4291 stop=False vis=False apos=1249 opos=0 wp0=[0.0234, 0.006, 0.3009]
+    t=  40 PRED f=4300 stop=False vis=True apos=985 opos=505 wp0=[0.1502, -0.0, -0.0]
+    t=  41 TICK P3_TRACKER/FOLLOW cmd=[22, -5, 117] pose=[0.0009, 0.0247, 0.4831] | safe=True clr=0.1502 occ=44 free=0.248 prim=None
+    t=  49 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[95, -25, -62] pose=[0.0374, 0.0408, 0.4759] | safe=True clr=0.2845 occ=44 free=0.2469 prim=None
+    t=  49 PRED f=4308 stop=False vis=True apos=1185 opos=417 wp0=[0.0229, -0.0078, -0.3163]
+    t=  50 TICK P3_TRACKER/FOLLOW cmd=[76, -13, -129] pose=[0.0472, 0.0444, 0.4696] | safe=True clr=0.3339 occ=61 free=0.2449 prim=None
+    t=  57 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[68, 0, -176] pose=[0.0968, 0.0637, 0.3878] | safe=True clr=0.3784 occ=48 free=0.242 prim=None
+    t=  57 PRED f=4316 stop=False vis=True apos=994 opos=515 wp0=[0.0231, -0.0074, -0.3139]
+    t=  58 TICK P3_TRACKER/FOLLOW cmd=[90, 0, -201] pose=[0.1007, 0.0649, 0.3804] | safe=True clr=0.369 occ=50 free=0.2475 prim=None
+    t=  66 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[95, -27, -63] pose=[0.1678, 0.085, 0.2749] | safe=True clr=0.2406 occ=40 free=0.2386 prim=None
+    t=  66 PRED f=4324 stop=False vis=True apos=1041 opos=417 wp0=[0.0229, -0.0078, -0.3163]
+    t=  67 TICK P3_TRACKER/FOLLOW cmd=[101, -5, -134] pose=[0.1784, 0.0863, 0.2672] | safe=True clr=0.2509 occ=40 free=0.2386 prim=None
+    t=  70 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[74, 0, -265] pose=[0.208, 0.0914, 0.2299] | safe=False clr=-0.0251 occ=47 free=0.2337 prim=arc_050_r320
+    t=  72 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[74, 0, -350] pose=[0.222, 0.0926, 0.2047] | safe=True clr=0.5663 occ=46 free=0.2301 prim=arc_080_r350
+    t=  73 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[51, 0, -320] pose=[0.2288, 0.0925, 0.1853] | safe=False clr=-0.026 occ=48 free=0.232 prim=arc_050_r320
+    t=  74 PRED f=4332 stop=False vis=False apos=1249 opos=0 wp0=[0.0365, 0.0074, 0.3035]
+    t=  76 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[50, 0, -320] pose=[0.2451, 0.0933, 0.0975] | safe=True clr=0.5504 occ=45 free=0.2267 prim=arc_050_r320
+    t=  77 TICK P3_TRACKER/FOLLOW cmd=[29, 0, -249] pose=[0.2475, 0.0937, 0.0816] | safe=True clr=0.0072 occ=54 free=0.2291 prim=None
+    t=  79 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[49, 0, -106] pose=[0.2568, 0.094, 0.0247] | safe=False clr=-0.0303 occ=56 free=0.2219 prim=arc_050_l320
+    t=  81 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[50, 0, 36] pose=[0.2593, 0.092, 0.0111] | safe=True clr=0.5021 occ=57 free=0.2169 prim=arc_050_l320
+    t=  82 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[50, 0, 107] pose=[0.2618, 0.0907, 0.0103] | safe=False clr=-0.0612 occ=68 free=0.2197 prim=arc_050_l320
+    t=  83 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[41, 0, 179] pose=[0.2639, 0.0908, 0.0174] | safe=True clr=0.4619 occ=58 free=0.2184 prim=arc_050_l320
+    t=  84 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[18, 0, 150] pose=[0.2686, 0.0911, 0.0279] | safe=True clr=0.208 occ=58 free=0.2184 prim=None
+    t=  84 PRED f=4341 stop=False vis=True apos=1080 opos=457 wp0=[0.1502, -0.0, -0.0]
+    t=  85 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[41, 0, 221] pose=[0.2719, 0.0911, 0.029] | safe=False clr=-0.0893 occ=55 free=0.2218 prim=arc_050_l320
+    t=  87 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[73, 0, 250] pose=[0.2772, 0.0921, 0.0569] | safe=True clr=0.4876 occ=46 free=0.2225 prim=arc_080_l250
+    t=  88 TICK P3_TRACKER/FOLLOW cmd=[95, 3, 179] pose=[0.2824, 0.0925, 0.085] | safe=True clr=0.1192 occ=46 free=0.2225 prim=None
+    t=  89 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[72, 1, 107] pose=[0.2897, 0.0929, 0.122] | safe=False clr=-0.0843 occ=68 free=0.2148 prim=straight_060
+    t=  90 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[95, 0, 36] pose=[0.2998, 0.0928, 0.1374] | safe=True clr=0.2963 occ=52 free=0.222 prim=straight_100
+    t=  91 TICK P3_TRACKER/FOLLOW cmd=[117, 2, 0] pose=[0.3041, 0.0935, 0.1381] | safe=True clr=0.0974 occ=64 free=0.2153 prim=None
+    t=  92 PRED f=4349 stop=True vis=True apos=1299 opos=504 wp0=[]
+    t=  92 STOP state=LATCHED_AI_STOP reason=MODEL_TARGET_STOP vis=True opos=504
+    t=  93 TICK P1_STOP/AI_STOP_CHECK cmd=[0, 0, 0] pose=[0.3146, 0.0956, 0.1477] | safe=True clr=0.0954 occ=64 free=0.2153 prim=None
+
+==================== VLA_DEBUG_20261207_094342_50517f ====================
+[console.txt] 129 dong | 12 dong cuoi:
+  PI: WHEEL_ASSIST,RL,38,102,0
+  PI: WHEEL_LAG_LIMIT,FL/RL
+  PI: WHEEL_RECOVERY,FL,35,8.6
+  PI: WHEEL_RECOVERY,RL,34,12.0
+  PI: WHEEL_LAG_LIMIT,CLEAR
+  PI: WHEEL_DRIVE,140,FL:22.3/31.9/10,FR:-19.1/-21.0/-17,RL:22.3/22.2/27,RR:-19.1/-16.1/-13
+  PHASE,Đang giảm tốc chờ cập nhật LightNav
+  MOTION_MODE,FOLLOW_SLOWDOWN,frame=4862
+  PHASE,Đã nhận STOP hợp lệ từ LightNav, dừng xe
+  MOTION_MODE,AI_STOP_CHECK,frame=None
+  FINISHED,AI_STOP
+  STARTER_ENDED. Camera/web that were already open remain open.
+[jsonl: velocity_20261207_024323_503577.jsonl] build=VLA_DEV_PHASE3_2 | end=AI_STOP | dur=14.172s | stop_ok=True | post_stop_nz=0 | rollout=0.2481
+  calib={'mode': 'homography', 'reproj_err_mm': 14.423, 'calibrated': True, 'z_max_m': 1.6} | geo={'circumference_mm': 188, 'arm_mm': 185, 'body_width_mm': 233, 'body_length_mm': 230, 'safety_margin_mm': 35, 'geometry_estimated': False}
+  [relay_warns (57)]:
+    t=16 WHEEL_DRIVE,16,FL:-4.2/0.0/-6,FR:4.2/0.0/6,RL:-4.2/0.0/-6,RR:4.2/0.0/6
+    t=17 WHEEL_ASSIST,FL,-34,103,0
+    t=17 WHEEL_ASSIST,FR,34,103,0
+    t=17 WHEEL_ASSIST,RL,-34,103,0
+    t=17 WHEEL_ASSIST,RR,34,103,0
+    t=18 WHEEL_LAG_LIMIT,FR
+    t=18 WHEEL_RECOVERY,RR,25,8.3
+    t=18 WHEEL_RECOVERY,FL,-1,-19.4
+    t=18 WHEEL_RECOVERY,FR,35,5.4
+    t=18 WHEEL_RECOVERY,RL,0,-26.9
+    t=19 WHEEL_LAG_LIMIT,CLEAR
+    t=21 WHEEL_LAG_LIMIT,RL
+    t=21 WHEEL_DRIVE,21,FL:-17.7/-4.4/-24,FR:17.7/5.5/18,RL:-17.7/-0.9/-24,RR:17.7/1.9/28
+    t=23 WHEEL_LAG_LIMIT,CLEAR
+    t=27 WHEEL_DRIVE,26,FL:-17.7/-22.7/-14,FR:17.7/17.3/22,RL:-17.7/-18.5/-27,RR:17.7/11.6/28
+    t=29 WHEEL_ASSIST,RL,-44,102,-1
+    t=30 WHEEL_RECOVERY,RL,-34,-12.0
+    t=32 WHEEL_DRIVE,32,FL:-13.9/-16.5/-17,FR:13.9/21.0/5,RL:-13.9/-9.0/-26,RR:13.9/11.3/24
+    t=36 WHEEL_ASSIST,RL,-44,101,0
+    t=37 WHEEL_RECOVERY,RL,-34,-6.5
+  [timeline]:
+    t=   0 PRED f=4735 stop=False vis=False apos=1249 opos=0 wp0=[0.0877, 0.022, 0.3011]
+    t=   1 TICK P3_TRACKER/WAIT cmd=[0, 0, 0] pose=[0.0, 0.0, 0.0] | safe=None clr=None occ=None free=None prim=None
+    t=   6 PRED f=4742 stop=False vis=False apos=1249 opos=0 wp0=[0.0871, 0.0228, 0.3069]
+    t=  15 PRED f=4750 stop=False vis=False apos=1297 opos=0 wp0=[0.0026, 0.0023, 0.312]
+    t=  16 TICK P3_TRACKER/SEARCH_SPIN cmd=[0, 0, 71] pose=[0.0, 0.0, 0.0] | safe=True clr=0.791 occ=35 free=0.2567 prim=None
+    t=  23 PRED f=4757 stop=False vis=False apos=1249 opos=0 wp0=[0.0877, 0.022, 0.3011]
+    t=  32 PRED f=4766 stop=False vis=False apos=1297 opos=0 wp0=[0.0026, 0.0023, 0.312]
+    t=  41 TICK P3_TRACKER/SEARCH_SPIN cmd=[0, 0, 270] pose=[-0.0025, 0.0279, 0.5143] | safe=True clr=0.6805 occ=57 free=0.24 prim=None
+    t=  41 PRED f=4773 stop=False vis=True apos=1081 opos=314 wp0=[0.1505, 0.0001, -0.0022]
+    t=  42 TICK P3_TRACKER/FOLLOW cmd=[22, -6, 199] pose=[-0.0032, 0.0297, 0.5407] | safe=True clr=0.1767 occ=50 free=0.2429 prim=None
+    t=  49 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[93, -33, -87] pose=[0.0246, 0.0426, 0.5825] | safe=True clr=0.2265 occ=59 free=0.2394 prim=None
+    t=  49 PRED f=4782 stop=False vis=True apos=994 opos=514 wp0=[0.0229, -0.0078, -0.3163]
+    t=  50 TICK P3_TRACKER/FOLLOW cmd=[76, -19, -132] pose=[0.033, 0.0458, 0.5686] | safe=True clr=0.3172 occ=53 free=0.2394 prim=None
+    t=  58 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[66, 0, -179] pose=[0.0833, 0.0709, 0.4657] | safe=True clr=0.3233 occ=64 free=0.2386 prim=None
+    t=  58 PRED f=4790 stop=False vis=True apos=998 opos=374 wp0=[0.0231, -0.0074, -0.3139]
+    t=  59 TICK P3_TRACKER/FOLLOW cmd=[89, 0, -193] pose=[0.0871, 0.0726, 0.4591] | safe=True clr=0.2701 occ=64 free=0.2386 prim=None
+    t=  66 PRED f=4798 stop=False vis=True apos=996 opos=515 wp0=[0.0231, -0.0074, -0.3139]
+    t=  69 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[74, 0, -270] pose=[0.1789, 0.1044, 0.3366] | safe=False clr=-0.0568 occ=55 free=0.2378 prim=arc_050_r320
+    t=  70 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, -342] pose=[0.1889, 0.107, 0.3202] | safe=True clr=0.4755 occ=49 free=0.2392 prim=arc_080_r350
+    t=  71 TICK P3_TRACKER/FOLLOW cmd=[96, -16, -270] pose=[0.1966, 0.1086, 0.3006] | safe=True clr=0.2714 occ=49 free=0.2392 prim=None
+    t=  75 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[105, -22, -57] pose=[0.2252, 0.1092, 0.2111] | safe=True clr=0.4179 occ=44 free=0.2364 prim=None
+    t=  75 PRED f=4806 stop=False vis=True apos=1041 opos=466 wp0=[0.0229, -0.0078, -0.3163]
+    t=  76 TICK P3_TRACKER/FOLLOW cmd=[113, -1, -128] pose=[0.2386, 0.1113, 0.2145] | safe=True clr=0.2776 occ=50 free=0.236 prim=None
+    t=  81 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[93, -15, -220] pose=[0.289, 0.1175, 0.162] | safe=False clr=-0.0485 occ=58 free=0.2227 prim=arc_050_r320
+    t=  83 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[51, 0, -320] pose=[0.3097, 0.1174, 0.1238] | safe=True clr=0.5542 occ=61 free=0.2245 prim=arc_050_r320
+    t=  83 PRED f=4814 stop=False vis=True apos=1131 opos=460 wp0=[0.0385, -0.0022, -0.1765]
+    t=  84 TICK P3_TRACKER/FOLLOW cmd=[72, -6, -249] pose=[0.3138, 0.1173, 0.1087] | safe=True clr=0.1531 occ=59 free=0.2211 prim=None
+    t=  92 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[117, -8, -12] pose=[0.3833, 0.1149, 0.0094] | safe=True clr=0.2834 occ=52 free=0.2182 prim=None
+    t=  92 PRED f=4822 stop=False vis=False apos=1249 opos=0 wp0=[0.033, 0.0057, 0.3043]
+    t=  93 TICK P3_TRACKER/FOLLOW cmd=[95, -6, 59] pose=[0.396, 0.1149, 0.0104] | safe=True clr=0.263 occ=59 free=0.2157 prim=None
+    t= 100 PRED f=4830 stop=False vis=True apos=1273 opos=457 wp0=[0.1502, -0.0, -0.0]
+    t= 101 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[62, 0, 103] pose=[0.4411, 0.1166, 0.1007] | safe=False clr=-0.0298 occ=50 free=0.2099 prim=arc_080_r150
+    t= 104 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[60, 0, 0] pose=[0.4546, 0.1197, 0.1248] | safe=False clr=-0.0638 occ=54 free=0.2064 prim=straight_060
+    t= 105 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[83, 0, 0] pose=[0.4648, 0.1205, 0.12] | safe=False clr=-0.0031 occ=50 free=0.2064 prim=straight_100
+    t= 109 PRED f=4838 stop=False vis=False apos=1273 opos=0 wp0=[0.1502, -0.0, -0.0]
+    t= 118 PRED f=4846 stop=False vis=True apos=1273 opos=268 wp0=[0.1502, -0.0, -0.0]
+    t= 126 PRED f=4854 stop=False vis=False apos=1298 opos=0 wp0=[0.0038, -0.0018, -0.3111]
+    t= 127 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[75, 0, 0] pose=[0.661, 0.1477, 0.144] | safe=True clr=0.1495 occ=64 free=0.1698 prim=straight_060
+    t= 128 TICK P3_TRACKER/FOLLOW cmd=[53, 0, -71] pose=[0.6706, 0.1491, 0.1449] | safe=True clr=0.166 occ=65 free=0.1549 prim=None
+    t= 135 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[-48, 0, -300] pose=[0.6754, 0.1478, 0.0353] | safe=True clr=0.0922 occ=80 free=0.1472 prim=None
+    t= 136 PRED f=4862 stop=False vis=False apos=1298 opos=0 wp0=[0.0038, -0.0018, -0.3111]
+    t= 137 TICK P3_TRACKER/FOLLOW cmd=[-11, 0, -301] pose=[0.6673, 0.1476, -0.0088] | safe=True clr=0.1144 occ=66 free=0.1469 prim=None
+    t= 144 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[3, 0, -279] pose=[0.6597, 0.1427, -0.2064] | safe=True clr=0.089 occ=63 free=0.1583 prim=None
+    t= 144 PRED f=4871 stop=True vis=True apos=1299 opos=457 wp0=[]
+    t= 144 STOP state=LATCHED_AI_STOP reason=MODEL_TARGET_STOP vis=True opos=457
+    t= 145 TICK P1_STOP/AI_STOP_CHECK cmd=[0, 0, 0] pose=[0.6596, 0.1428, -0.2269] | safe=True clr=0.089 occ=63 free=0.1583 prim=None
+
+==================== VLA_DEBUG_20261207_094506_963935 ====================
+[console.txt] 201 dong | 12 dong cuoi:
+  MOTION_MODE,LOCAL_AVOID,frame=5413
+  PHASE,Đang bám quỹ đạo LightNav
+  MOTION_MODE,FOLLOW,frame=5413
+  PHASE,Đang né vật cản cục bộ (Mecanum rollout)
+  MOTION_MODE,LOCAL_AVOID,frame=5413
+  STREAM_PLAN,frame=5421,yaw_deg=-0.0,predict_ms=721.3963000103831
+  STREAM_PLAN,frame=5428,yaw_deg=-0.0,predict_ms=743.0323999724351
+  STREAM_PLAN,frame=5437,yaw_deg=-0.0,predict_ms=722.7573999552988
+  PHASE,Đã nhận STOP hợp lệ từ LightNav, dừng xe
+  MOTION_MODE,AI_STOP_CHECK,frame=None
+  FINISHED,AI_STOP
+  STARTER_ENDED. Camera/web that were already open remain open.
+[jsonl: velocity_20261207_024409_172824.jsonl] build=VLA_DEV_PHASE3_2 | end=AI_STOP | dur=26.875s | stop_ok=True | post_stop_nz=0 | rollout=0.2159
+  calib={'mode': 'homography', 'reproj_err_mm': 14.423, 'calibrated': True, 'z_max_m': 1.6} | geo={'circumference_mm': 188, 'arm_mm': 185, 'body_width_mm': 233, 'body_length_mm': 230, 'safety_margin_mm': 35, 'geometry_estimated': False}
+  [relay_warns (71)]:
+    t=16 WHEEL_DRIVE,16,FL:-4.2/0.0/-6,FR:4.2/0.0/6,RL:-4.2/0.0/-6,RR:4.2/0.0/6
+    t=18 WHEEL_ASSIST,FL,-34,101,0
+    t=18 WHEEL_ASSIST,FR,34,101,0
+    t=18 WHEEL_ASSIST,RL,-34,101,0
+    t=18 WHEEL_ASSIST,RR,34,101,1
+    t=18 WHEEL_RECOVERY,RR,26,6.1
+    t=19 WHEEL_RECOVERY,FL,-32,-19.8
+    t=19 WHEEL_RECOVERY,FR,17,23.2
+    t=19 WHEEL_RECOVERY,RL,-18,-22.7
+    t=22 WHEEL_DRIVE,21,FL:-17.7/-5.5/-18,FR:17.7/3.3/18,RL:-17.7/-2.4/-29,RR:17.7/3.3/24
+    t=23 WHEEL_LAG_LIMIT,FR
+    t=24 WHEEL_LAG_LIMIT,FR/RR
+    t=24 WHEEL_ASSIST,FR,40,203,0
+    t=24 WHEEL_ASSIST,RR,44,152,0
+    t=24 WHEEL_RECOVERY,FR,30,7.4
+    t=25 WHEEL_LAG_LIMIT,RR
+    t=25 WHEEL_RECOVERY,RR,34,12.3
+    t=25 WHEEL_LAG_LIMIT,CLEAR
+    t=27 WHEEL_DRIVE,27,FL:-17.7/-16.5/-23,FR:17.7/8.8/18,RL:-17.7/-7.6/-28,RR:17.7/0.5/12
+    t=28 WHEEL_LAG_LIMIT,RR
+  [timeline]:
+    t=   0 PRED f=5191 stop=False vis=False apos=1273 opos=0 wp0=[0.1502, -0.0, -0.0]
+    t=   1 TICK P3_TRACKER/WAIT cmd=[0, 0, 0] pose=[0.0, 0.0, 0.0] | safe=None clr=None occ=None free=None prim=None
+    t=   7 PRED f=5199 stop=False vis=False apos=1273 opos=0 wp0=[0.1502, -0.0, -0.0]
+    t=  15 PRED f=5207 stop=False vis=False apos=1273 opos=0 wp0=[0.1502, -0.0, -0.0]
+    t=  16 TICK P3_TRACKER/SEARCH_SPIN cmd=[0, 0, 71] pose=[0.0, 0.0, 0.0] | safe=True clr=1.1015 occ=20 free=0.2715 prim=None
+    t=  24 PRED f=5215 stop=False vis=False apos=1273 opos=0 wp0=[0.1502, -0.0, -0.0]
+    t=  32 PRED f=5223 stop=False vis=False apos=1297 opos=0 wp0=[0.0026, 0.0023, 0.312]
+    t=  41 TICK P3_TRACKER/SEARCH_SPIN cmd=[0, 0, 270] pose=[-0.0055, 0.028, 0.4866] | safe=True clr=0.9945 occ=31 free=0.2667 prim=None
+    t=  41 PRED f=5231 stop=False vis=False apos=1297 opos=0 wp0=[0.0026, 0.0023, 0.312]
+    t=  49 PRED f=5239 stop=False vis=False apos=1249 opos=0 wp0=[0.0365, 0.0074, 0.3035]
+    t=  57 PRED f=5247 stop=False vis=False apos=1249 opos=0 wp0=[0.0365, 0.0074, 0.3035]
+    t=  66 TICK P3_TRACKER/SEARCH_SPIN cmd=[0, 0, 300] pose=[-0.0221, 0.0484, 1.1461] | safe=True clr=0.7427 occ=38 free=0.2629 prim=None
+    t=  66 PRED f=5255 stop=False vis=False apos=1105 opos=0 wp0=[0.1508, 0.0216, 0.202]
+    t=  75 PRED f=5263 stop=False vis=False apos=1249 opos=0 wp0=[0.0365, 0.0074, 0.3035]
+    t=  83 PRED f=5271 stop=False vis=False apos=1249 opos=0 wp0=[0.0365, 0.0074, 0.3035]
+    t=  91 TICK P3_TRACKER/SEARCH_SPIN cmd=[0, 0, 300] pose=[-0.0385, 0.0591, 1.8123] | safe=True clr=0.9324 occ=18 free=0.2664 prim=None
+    t=  92 PRED f=5279 stop=False vis=False apos=1249 opos=0 wp0=[0.0365, 0.0074, 0.3035]
+    t= 101 PRED f=5287 stop=False vis=False apos=1249 opos=0 wp0=[0.0365, 0.0074, 0.3035]
+    t= 109 PRED f=5295 stop=False vis=False apos=913 opos=0 wp0=[0.0242, 0.0098, 0.3243]
+    t= 116 TICK P3_TRACKER/SEARCH_SPIN cmd=[0, 0, 300] pose=[-0.0514, 0.0528, 2.4533] | safe=True clr=1.0796 occ=6 free=0.2777 prim=None
+    t= 118 PRED f=5303 stop=False vis=False apos=817 opos=0 wp0=[0.0242, 0.0098, 0.3243]
+    t= 126 PRED f=5311 stop=False vis=True apos=868 opos=388 wp0=[0.0256, 0.0082, 0.3137]
+    t= 127 TICK P3_TRACKER/FOLLOW cmd=[23, 0, 350] pose=[-0.0574, 0.046, 2.7255] | safe=True clr=0.8587 occ=3 free=0.2782 prim=None
+    t= 128 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[45, 0, 320] pose=[-0.0576, 0.0456, 2.7357] | safe=False clr=-0.1092 occ=6 free=0.2768 prim=arc_050_l320
+    t= 129 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[67, 0, 350] pose=[-0.0594, 0.0447, 2.759] | safe=True clr=0.9285 occ=6 free=0.2775 prim=arc_080_l350
+    t= 130 TICK P3_TRACKER/FOLLOW cmd=[90, 5, 279] pose=[-0.064, 0.0453, 2.7883] | safe=True clr=0.6134 occ=6 free=0.2775 prim=None
+    t= 135 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[97, -5, 10] pose=[-0.107, 0.0575, 2.8898] | safe=True clr=0.6845 occ=2 free=0.2769 prim=None
+    t= 135 PRED f=5319 stop=False vis=True apos=922 opos=346 wp0=[0.0242, 0.0098, 0.3243]
+    t= 136 TICK P3_TRACKER/FOLLOW cmd=[116, 0, 81] pose=[-0.1181, 0.0598, 2.8921] | safe=True clr=0.331 occ=5 free=0.2766 prim=None
+    t= 140 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[91, 0, 121] pose=[-0.1549, 0.0682, 2.9146] | safe=False clr=-0.0387 occ=8 free=0.2759 prim=arc_050_r320
+    t= 142 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, -22] pose=[-0.1783, 0.0719, 2.9476] | safe=True clr=0.84 occ=5 free=0.2763 prim=arc_080_r250
+    t= 143 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[97, 15, 50] pose=[-0.1859, 0.0733, 2.9556] | safe=True clr=0.7596 occ=10 free=0.2745 prim=None
+    t= 143 PRED f=5327 stop=False vis=True apos=880 opos=400 wp0=[0.1457, 0.039, 0.2618]
+    t= 144 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[75, 8, -22] pose=[-0.1906, 0.0737, 2.9547] | safe=False clr=-0.0154 occ=9 free=0.2751 prim=arc_050_r320
+    t= 145 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, -92] pose=[-0.1972, 0.075, 2.9519] | safe=True clr=0.8719 occ=5 free=0.2761 prim=arc_080_r250
+    t= 146 TICK P3_TRACKER/FOLLOW cmd=[97, 15, -21] pose=[-0.2048, 0.0765, 2.9509] | safe=True clr=0.7104 occ=5 free=0.2761 prim=None
+    t= 148 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[97, 15, 122] pose=[-0.2154, 0.0785, 2.9453] | safe=False clr=-0.0068 occ=15 free=0.2739 prim=arc_080_l350
+    t= 149 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, 193] pose=[-0.2256, 0.08, 2.9521] | safe=True clr=0.6712 occ=5 free=0.2761 prim=arc_080_l350
+    t= 150 TICK P3_TRACKER/FOLLOW cmd=[97, 15, 121] pose=[-0.2367, 0.0803, 2.9696] | safe=True clr=0.2788 occ=5 free=0.2761 prim=None
+    t= 152 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[99, 27, 68] pose=[-0.2545, 0.0831, 3.0073] | safe=True clr=0.6868 occ=3 free=0.2771 prim=None
+    t= 152 PRED f=5335 stop=False vis=True apos=929 opos=402 wp0=[0.1457, 0.039, 0.2618]
+    t= 153 TICK P3_TRACKER/FOLLOW cmd=[117, 28, 77] pose=[-0.2621, 0.0836, 3.0251] | safe=True clr=0.2611 occ=8 free=0.2746 prim=None
+    t= 155 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[99, 14, 147] pose=[-0.2776, 0.0822, 3.0444] | safe=False clr=-0.0736 occ=1 free=0.2794 prim=arc_080_l250
+    t= 159 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[60, 0, 179] pose=[-0.317, 0.0837, 3.1333] | safe=False clr=-0.0124 occ=3 free=0.2792 prim=straight_060
+    t= 160 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[83, 0, 107] pose=[-0.3216, 0.0839, 3.1456] | safe=True clr=None occ=0 free=0.2789 prim=straight_100
+    t= 160 PRED f=5343 stop=False vis=True apos=835 opos=403 wp0=[0.1457, 0.039, 0.2618]
+    t= 161 TICK P3_TRACKER/FOLLOW cmd=[105, 0, 155] pose=[-0.329, 0.0837, 3.1647] | safe=True clr=None occ=0 free=0.2789 prim=None
+    t= 162 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[82, 0, 84] pose=[-0.3363, 0.0834, 3.1772] | safe=False clr=-0.0062 occ=3 free=0.2795 prim=arc_050_r320
+    t= 164 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[50, 0, -59] pose=[-0.3542, 0.0829, 3.1961] | safe=True clr=0.1387 occ=7 free=0.2774 prim=arc_050_r320
+    t= 165 TICK P3_TRACKER/FOLLOW cmd=[72, 4, 11] pose=[-0.361, 0.0822, 3.1987] | safe=True clr=None occ=0 free=0.2791 prim=None
+    t= 168 PRED f=5350 stop=False vis=True apos=932 opos=357 wp0=[0.1457, 0.039, 0.2618]
+    t= 176 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[115, 22, 61] pose=[-0.4541, 0.0674, 3.2703] | safe=True clr=0.0486 occ=6 free=0.277 prim=None
+    t= 177 PRED f=5358 stop=False vis=True apos=985 opos=408 wp0=[0.1502, -0.0, -0.0]
+    t= 178 TICK P3_TRACKER/FOLLOW cmd=[106, 0, -24] pose=[-0.4788, 0.0617, 3.2949] | safe=True clr=None occ=0 free=0.2788 prim=None
+    t= 184 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[99, -11, -134] pose=[-0.5318, 0.0554, 3.3005] | safe=False clr=-0.0954 occ=1 free=0.2783 prim=arc_080_r150
+    t= 185 PRED f=5365 stop=False vis=True apos=1083 opos=362 wp0=[0.0385, -0.0022, -0.1765]
+    t= 186 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, -150] pose=[-0.5553, 0.0541, 3.2851] | safe=True clr=0.3975 occ=6 free=0.2776 prim=arc_080_r150
+    t= 187 TICK P3_TRACKER/FOLLOW cmd=[94, -17, -134] pose=[-0.5657, 0.0533, 3.2722] | safe=True clr=0.8553 occ=4 free=0.2779 prim=None
+    t= 188 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[73, -9, -205] pose=[-0.574, 0.0533, 3.2617] | safe=False clr=-0.0448 occ=7 free=0.2778 prim=arc_050_r320
+    t= 190 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[75, 0, -348] pose=[-0.5863, 0.0532, 3.2471] | safe=True clr=1.2934 occ=3 free=0.2783 prim=arc_080_r350
+    t= 191 TICK P3_TRACKER/FOLLOW cmd=[91, -17, -276] pose=[-0.5863, 0.0532, 3.2471] | safe=True clr=0.9159 occ=5 free=0.2782 prim=None
+    t= 194 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[98, -21, -63] pose=[-0.6206, 0.059, 3.1472] | safe=True clr=0.8496 occ=4 free=0.2778 prim=None
+    t= 194 PRED f=5371 stop=False vis=True apos=988 opos=364 wp0=[0.1445, -0.0394, -0.2626]
+    t= 195 TICK P3_TRACKER/FOLLOW cmd=[114, -5, -134] pose=[-0.6251, 0.0608, 3.1437] | safe=True clr=0.0055 occ=5 free=0.2778 prim=None
+    t= 202 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[108, -4, -159] pose=[-0.6877, 0.0725, 3.0694] | safe=True clr=0.4714 occ=7 free=0.2759 prim=None
+    t= 202 PRED f=5377 stop=False vis=True apos=1129 opos=361 wp0=[0.1502, -0.0, -0.0]
+    t= 203 TICK P3_TRACKER/FOLLOW cmd=[116, 17, -87] pose=[-0.7034, 0.0757, 3.0365] | safe=True clr=0.4903 occ=7 free=0.2759 prim=None
+    t= 211 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[105, 25, 64] pose=[-0.7735, 0.0827, 3.03] | safe=True clr=0.539 occ=8 free=0.2758 prim=None
+    t= 211 PRED f=5383 stop=False vis=True apos=1080 opos=311 wp0=[0.1501, 0.0002, 0.0012]
+    t= 212 TICK P3_TRACKER/FOLLOW cmd=[119, 11, 51] pose=[-0.791, 0.0827, 3.047] | safe=True clr=0.5344 occ=5 free=0.2765 prim=None
+    t= 218 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[108, 4, 0] pose=[-0.8711, 0.0857, 3.0836] | safe=True clr=0.4685 occ=9 free=0.2738 prim=None
+    t= 220 PRED f=5390 stop=False vis=True apos=1173 opos=309 wp0=[0.0141, 0.0041, 0.1683]
+    t= 221 TICK P3_TRACKER/FOLLOW cmd=[82, 15, 71] pose=[-0.9035, 0.0867, 3.0889] | safe=True clr=0.0739 occ=11 free=0.2741 prim=None
+    t= 228 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[97, 18, 29] pose=[-0.9545, 0.0832, 3.1441] | safe=True clr=0.7817 occ=12 free=0.2748 prim=None
+    t= 228 PRED f=5397 stop=False vis=True apos=1225 opos=312 wp0=[0.1497, -0.0002, -0.0026]
+    t= 229 TICK P3_TRACKER/FOLLOW cmd=[107, -2, -42] pose=[-0.967, 0.0825, 3.1521] | safe=True clr=0.3677 occ=10 free=0.2731 prim=None
+    t= 236 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[-1.0398, 0.0835, 3.1278] | safe=False clr=-0.0216 occ=16 free=0.2704 prim=straight_100
+    t= 236 PRED f=5405 stop=False vis=True apos=1176 opos=312 wp0=[0.15, 0.0, 0.0]
+    t= 237 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[-1.0518, 0.0841, 3.1279] | safe=True clr=0.545 occ=15 free=0.2704 prim=straight_100
+    t= 238 TICK P3_TRACKER/FOLLOW cmd=[120, 5, 48] pose=[-1.0619, 0.0838, 3.1279] | safe=True clr=0.1577 occ=18 free=0.2674 prim=None
+    t= 245 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[98, 1, 0] pose=[-1.1332, 0.0833, 3.1393] | safe=True clr=0.0895 occ=24 free=0.268 prim=None
+    t= 245 PRED f=5413 stop=False vis=True apos=1273 opos=312 wp0=[0.1502, -0.0, -0.0]
+    t= 246 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[-1.1455, 0.0834, 3.1402] | safe=False clr=-0.0284 occ=22 free=0.2648 prim=straight_100
+    t= 248 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[-1.1658, 0.0834, 3.142] | safe=True clr=0.4454 occ=27 free=0.2654 prim=straight_100
+    t= 249 TICK P3_TRACKER/FOLLOW cmd=[120, -3, 0] pose=[-1.1756, 0.0832, 3.1407] | safe=True clr=0.0148 occ=25 free=0.2653 prim=None
+    t= 252 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[-1.2035, 0.0834, 3.1404] | safe=False clr=-0.0064 occ=36 free=0.2617 prim=straight_100
+    t= 253 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[-1.2167, 0.0833, 3.1417] | safe=True clr=0.365 occ=26 free=0.2633 prim=straight_100
+    t= 253 PRED f=5421 stop=False vis=True apos=1273 opos=264 wp0=[0.151, 0.0001, -0.0]
+    t= 254 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[-1.2278, 0.0834, 3.1419] | safe=False clr=-0.0248 occ=26 free=0.2633 prim=straight_100
+    t= 255 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[-1.2373, 0.0835, 3.1443] | safe=True clr=0.3854 occ=19 free=0.2631 prim=straight_100
+    t= 256 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[-1.2465, 0.0832, 3.1423] | safe=False clr=-0.0249 occ=18 free=0.2631 prim=straight_100
+    t= 262 PRED f=5428 stop=False vis=True apos=1273 opos=265 wp0=[0.151, 0.0001, -0.0]
+    t= 271 PRED f=5437 stop=False vis=True apos=1273 opos=265 wp0=[0.1502, -0.0, -0.0002]
+    t= 279 PRED f=5445 stop=True vis=True apos=1299 opos=169 wp0=[]
+    t= 279 STOP state=LATCHED_AI_STOP reason=MODEL_TARGET_STOP vis=True opos=169
+    t= 280 TICK P1_STOP/AI_STOP_CHECK cmd=[0, 0, 0] pose=[-1.4533, 0.0817, 3.1354] | safe=False clr=-0.0575 occ=18 free=0.2452 prim=straight_100
+
+==================== VLA_DEBUG_20261207_094550_0d28c4 ====================
+[console.txt] 190 dong | 12 dong cuoi:
+  PI: WHEEL_LAG_LIMIT,RR
+  PHASE,Đang né vật cản cục bộ (Mecanum rollout)
+  MOTION_MODE,LOCAL_AVOID,frame=6137
+  PI: WHEEL_DRIVE,146,FL:30.0/13.8/20,FR:33.9/10.6/22,RL:32.6/0.0/26,RR:30.0/0.0/28
+  PI: WHEEL_LAG_LIMIT,RL/RR
+  PI: WHEEL_ASSIST,RL,43,154,0
+  PI: STALL_CONTEXT,RR,147,557,50
+  PI: STALL_DETAIL,RR,28,23.3,0.0,0
+  PI: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RR
+  VELOCITY_PI_EXIT,1
+  STARTER_ENDED. Camera/web that were already open remain open.
+  ERROR: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RR
+[jsonl: velocity_20261207_024531_034032.jsonl] build=VLA_DEV_PHASE3_2 | end=STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RR | dur=14.546s | stop_ok=True | post_stop_nz=0 | rollout=0.5267
+  calib={'mode': 'homography', 'reproj_err_mm': 14.423, 'calibrated': True, 'z_max_m': 1.6} | geo={'circumference_mm': 188, 'arm_mm': 185, 'body_width_mm': 233, 'body_length_mm': 230, 'safety_margin_mm': 35, 'geometry_estimated': False}
+  [relay_warns (71)]:
+    t=18 WHEEL_ASSIST,FL,22,100,0
+    t=18 WHEEL_ASSIST,FR,22,100,0
+    t=18 WHEEL_ASSIST,RL,22,100,0
+    t=18 WHEEL_ASSIST,RR,22,100,0
+    t=18 WHEEL_LAG_LIMIT,FL/FR/RL/RR
+    t=18 WHEEL_DRIVE,18,FL:14.4/0.0/38,FR:14.4/1.1/38,RL:14.4/0.5/38,RR:14.4/0.5/38
+    t=19 WHEEL_RECOVERY,RL,28,8.0
+    t=19 WHEEL_RECOVERY,RR,28,9.0
+    t=19 WHEEL_LAG_LIMIT,FL/FR
+    t=19 WHEEL_RECOVERY,FL,36,9.9
+    t=19 WHEEL_RECOVERY,FR,36,23.2
+    t=20 WHEEL_LAG_LIMIT,CLEAR
+    t=106 WHEEL_DRIVE,106,FL:3.3/13.0/0,FR:28.6/27.0/21,RL:3.3/11.1/2,RR:28.6/24.6/20
+    t=112 WHEEL_DRIVE,111,FL:-2.9/0.0/-15,FR:34.9/23.8/17,RL:-2.9/0.0/-16,RR:34.9/27.3/18
+    t=113 WHEEL_ASSIST,FL,22,102,0
+    t=113 WHEEL_ASSIST,RL,22,102,0
+    t=114 WHEEL_LAG_LIMIT,FL
+    t=114 WHEEL_RECOVERY,FL,30,6.6
+    t=114 WHEEL_RECOVERY,RL,2,22.7
+    t=115 WHEEL_LAG_LIMIT,CLEAR
+  [timeline]:
+    t=   0 PRED f=6000 stop=False vis=True apos=792 opos=408 wp0=[0.1513, 0.0, -0.0]
+    t=   1 TICK P3_TRACKER/WAIT cmd=[0, 0, 0] pose=[0.0, 0.0, 0.0] | safe=None clr=None occ=None free=None prim=None
+    t=   7 PRED f=6008 stop=False vis=True apos=792 opos=456 wp0=[0.1513, 0.0, -0.0]
+    t=  16 PRED f=6016 stop=False vis=True apos=792 opos=456 wp0=[0.1514, 0.0, 0.0001]
+    t=  17 TICK P3_TRACKER/FOLLOW cmd=[23, 0, 0] pose=[0.0, 0.0, 0.0] | safe=True clr=0.651 occ=6 free=0.2767 prim=None
+    t=  21 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.0131, 0.0006, 0.0148] | safe=False clr=-0.0057 occ=11 free=0.2771 prim=straight_100
+    t=  24 PRED f=6024 stop=False vis=True apos=792 opos=456 wp0=[0.1511, 0.0, 0.0]
+    t=  26 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.0592, 0.001, 0.0167] | safe=True clr=0.605 occ=6 free=0.2772 prim=straight_100
+    t=  27 TICK P3_TRACKER/FOLLOW cmd=[120, -4, -23] pose=[0.0694, 0.0012, 0.0157] | safe=True clr=0.2141 occ=6 free=0.2772 prim=None
+    t=  32 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[117, -4, -25] pose=[0.1257, 0.0016, 0.016] | safe=True clr=1.0036 occ=5 free=0.2787 prim=None
+    t=  32 PRED f=6032 stop=False vis=True apos=792 opos=408 wp0=[0.1514, 0.0, 0.0001]
+    t=  33 TICK P3_TRACKER/FOLLOW cmd=[120, 0, 0] pose=[0.139, 0.0014, 0.0146] | safe=True clr=0.495 occ=11 free=0.2763 prim=None
+    t=  34 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.1517, 0.0016, 0.0159] | safe=False clr=-0.0248 occ=11 free=0.2773 prim=straight_100
+    t=  36 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.17, 0.0018, 0.0218] | safe=True clr=0.405 occ=9 free=0.2778 prim=straight_100
+    t=  37 TICK P3_TRACKER/FOLLOW cmd=[120, -1, 0] pose=[0.1797, 0.0016, 0.0234] | safe=True clr=0.176 occ=8 free=0.2775 prim=None
+    t=  41 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[103, -1, 0] pose=[0.228, 0.0024, 0.0276] | safe=True clr=0.575 occ=11 free=0.2773 prim=None
+    t=  41 PRED f=6040 stop=False vis=True apos=792 opos=408 wp0=[0.1511, 0.0, 0.0]
+    t=  42 TICK P3_TRACKER/FOLLOW cmd=[120, 0, 0] pose=[0.2336, 0.0027, 0.0277] | safe=True clr=0.4946 occ=8 free=0.2774 prim=None
+    t=  45 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.266, 0.0035, 0.0299] | safe=False clr=-0.125 occ=4 free=0.2773 prim=straight_100
+    t=  48 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.2946, 0.0043, 0.0347] | safe=True clr=0.685 occ=4 free=0.2782 prim=straight_100
+    t=  49 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[77, -1, -8] pose=[0.3052, 0.0047, 0.0359] | safe=True clr=0.8759 occ=5 free=0.2779 prim=None
+    t=  50 PRED f=6048 stop=False vis=True apos=984 opos=408 wp0=[0.1502, -0.0, -0.0]
+    t=  51 TICK P3_TRACKER/FOLLOW cmd=[112, -2, 0] pose=[0.3248, 0.0053, 0.0373] | safe=True clr=0.8415 occ=5 free=0.2775 prim=None
+    t=  58 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[98, -2, -7] pose=[0.4008, 0.0076, 0.0442] | safe=True clr=0.8418 occ=3 free=0.2779 prim=None
+    t=  58 PRED f=6056 stop=False vis=True apos=888 opos=408 wp0=[0.1511, 0.0, 0.0]
+    t=  59 TICK P3_TRACKER/FOLLOW cmd=[120, 0, 0] pose=[0.4142, 0.0083, 0.0447] | safe=True clr=0.7743 occ=1 free=0.2791 prim=None
+    t=  61 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[97, 0, 71] pose=[0.4296, 0.0086, 0.0473] | safe=False clr=-0.0251 occ=5 free=0.2775 prim=arc_080_l250
+    t=  63 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, 214] pose=[0.4527, 0.01, 0.0516] | safe=True clr=0.142 occ=3 free=0.2785 prim=arc_080_l250
+    t=  64 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, 250] pose=[0.4625, 0.0107, 0.0636] | safe=False clr=-0.0401 occ=8 free=0.2752 prim=arc_080_l250
+    t=  65 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, 250] pose=[0.4707, 0.012, 0.082] | safe=True clr=0.4086 occ=4 free=0.2775 prim=arc_080_l250
+    t=  66 TICK P3_TRACKER/FOLLOW cmd=[102, -4, 179] pose=[0.475, 0.013, 0.0954] | safe=True clr=0.0454 occ=4 free=0.2775 prim=None
+    t=  67 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[93, -9, 108] pose=[0.4832, 0.0146, 0.1242] | safe=True clr=0.021 occ=1 free=0.2789 prim=None
+    t=  67 PRED f=6064 stop=False vis=True apos=888 opos=409 wp0=[0.1511, 0.0, 0.0]
+    t=  68 TICK P3_TRACKER/FOLLOW cmd=[114, -1, 36] pose=[0.4918, 0.0148, 0.1542] | safe=True clr=0.1538 occ=1 free=0.2793 prim=None
+    t=  69 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[92, 0, -35] pose=[0.5007, 0.0138, 0.1789] | safe=False clr=-0.0405 occ=2 free=0.2779 prim=arc_080_r250
+    t=  71 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, -177] pose=[0.5208, 0.0167, 0.1801] | safe=True clr=0.5422 occ=6 free=0.2773 prim=arc_080_r250
+    t=  72 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, -249] pose=[0.5293, 0.0176, 0.1754] | safe=False clr=-0.0968 occ=7 free=0.2782 prim=arc_080_r250
+    t=  73 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, -250] pose=[0.5368, 0.0186, 0.1568] | safe=True clr=1.3318 occ=4 free=0.2781 prim=arc_080_r250
+    t=  74 TICK P3_TRACKER/FOLLOW cmd=[101, -8, -179] pose=[0.5406, 0.0185, 0.1461] | safe=True clr=1.094 occ=4 free=0.2781 prim=None
+    t=  75 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[79, -2, -129] pose=[0.5489, 0.0182, 0.1239] | safe=False clr=-0.0301 occ=8 free=0.278 prim=arc_080_r150
+    t=  75 PRED f=6072 stop=False vis=True apos=1273 opos=361 wp0=[0.1502, -0.0, -0.0]
+    t=  76 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, -150] pose=[0.5579, 0.0184, 0.0997] | safe=True clr=0.8049 occ=7 free=0.2777 prim=arc_080_r150
+    t=  77 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, -150] pose=[0.5672, 0.0186, 0.0842] | safe=False clr=-0.1005 occ=3 free=0.2789 prim=arc_080_r150
+    t=  84 PRED f=6080 stop=False vis=True apos=889 opos=411 wp0=[0.1511, 0.0, 0.0]
+    t=  85 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, -150] pose=[0.6292, 0.0203, 0.0075] | safe=True clr=0.5315 occ=2 free=0.278 prim=arc_080_r150
+    t=  86 TICK P3_TRACKER/FOLLOW cmd=[102, 0, -79] pose=[0.6327, 0.02, 0.0044] | safe=True clr=0.1316 occ=2 free=0.278 prim=None
+    t=  87 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, -8] pose=[0.6398, 0.0193, -0.0081] | safe=False clr=-0.1337 occ=3 free=0.279 prim=arc_080_l250
+    t=  89 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, 135] pose=[0.6573, 0.018, -0.0212] | safe=True clr=1.178 occ=7 free=0.2775 prim=arc_080_l250
+    t=  90 TICK P3_TRACKER/FOLLOW cmd=[100, 11, 64] pose=[0.6642, 0.0182, -0.013] | safe=True clr=0.9527 occ=3 free=0.2785 prim=None
+    t=  92 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[98, 11, 131] pose=[0.6821, 0.0191, 0.0004] | safe=False clr=-0.1391 occ=4 free=0.275 prim=arc_080_l150
+    t=  92 PRED f=6088 stop=False vis=True apos=888 opos=408 wp0=[0.1511, 0.0, 0.0]
+    t=  93 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, 150] pose=[0.6875, 0.0198, 0.0048] | safe=True clr=0.1258 occ=8 free=0.2765 prim=arc_080_l150
+    t=  94 TICK P3_TRACKER/FOLLOW cmd=[102, 1, 79] pose=[0.6997, 0.0211, 0.0182] | safe=True clr=0.0459 occ=8 free=0.2765 prim=None
+    t=  96 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[97, 0, 0] pose=[0.7159, 0.0216, 0.0544] | safe=False clr=-0.1473 occ=8 free=0.2766 prim=straight_060
+    t= 101 PRED f=6096 stop=False vis=True apos=933 opos=406 wp0=[0.1457, 0.039, 0.2618]
+    t= 104 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, 71] pose=[0.7625, 0.0248, 0.0513] | safe=False clr=-0.0343 occ=4 free=0.2763 prim=arc_080_l150
+    t= 105 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[57, 0, 143] pose=[0.7657, 0.0248, 0.0521] | safe=False clr=-0.0841 occ=6 free=0.2766 prim=arc_050_l320
+    t= 110 PRED f=6104 stop=False vis=True apos=888 opos=408 wp0=[0.1511, 0.0, 0.0]
+    t= 112 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[73, 0, 250] pose=[0.8053, 0.0297, 0.1913] | safe=True clr=1.3563 occ=1 free=0.2792 prim=arc_080_l250
+    t= 113 TICK P3_TRACKER/FOLLOW cmd=[95, 0, 179] pose=[0.8093, 0.0301, 0.213] | safe=True clr=0.0713 occ=6 free=0.2791 prim=None
+    t= 114 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[73, 0, 108] pose=[0.813, 0.0315, 0.2343] | safe=False clr=-0.1622 occ=8 free=0.2775 prim=arc_050_r320
+    t= 116 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[73, 0, -35] pose=[0.8288, 0.0368, 0.2664] | safe=True clr=1.1334 occ=9 free=0.2785 prim=arc_080_r350
+    t= 117 TICK P3_TRACKER/FOLLOW cmd=[92, -12, -92] pose=[0.8345, 0.0379, 0.2716] | safe=True clr=0.194 occ=10 free=0.2768 prim=None
+    t= 118 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[96, -23, -76] pose=[0.8365, 0.0386, 0.272] | safe=True clr=0.1939 occ=10 free=0.2768 prim=None
+    t= 118 PRED f=6112 stop=False vis=False apos=1249 opos=0 wp0=[0.033, 0.0057, 0.3043]
+    t= 119 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[76, -13, -147] pose=[0.841, 0.0399, 0.2687] | safe=False clr=-0.029 occ=6 free=0.2781 prim=arc_050_r320
+    t= 120 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, -219] pose=[0.8485, 0.0413, 0.2634] | safe=True clr=0.4265 occ=15 free=0.2768 prim=arc_080_r250
+    t= 121 TICK P3_TRACKER/FOLLOW cmd=[103, 0, -147] pose=[0.8577, 0.0426, 0.2515] | safe=True clr=0.2592 occ=10 free=0.2775 prim=None
+    t= 124 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[75, 0, -77] pose=[0.8751, 0.0462, 0.1848] | safe=False clr=-0.0011 occ=6 free=0.2784 prim=arc_050_r320
+    t= 125 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, -148] pose=[0.8775, 0.0456, 0.1726] | safe=True clr=0.5949 occ=9 free=0.2788 prim=arc_080_r250
+    t= 126 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[79, 0, -78] pose=[0.8795, 0.0457, 0.1705] | safe=True clr=0.5902 occ=9 free=0.2788 prim=None
+    t= 127 PRED f=6120 stop=False vis=True apos=893 opos=366 wp0=[0.1451, 0.0401, 0.2645]
+    t= 128 TICK P3_TRACKER/FOLLOW cmd=[74, 17, 65] pose=[0.8845, 0.0465, 0.1595] | safe=True clr=0.6235 occ=5 free=0.2792 prim=None
+    t= 135 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[73, 33, 85] pose=[0.8878, 0.0443, 0.144] | safe=True clr=0.9915 occ=4 free=0.2791 prim=None
+    t= 135 PRED f=6129 stop=False vis=True apos=892 opos=317 wp0=[0.1506, 0.0001, 0.0029]
+    t= 136 TICK P3_TRACKER/FOLLOW cmd=[92, 21, 14] pose=[0.8881, 0.0445, 0.1431] | safe=True clr=0.9523 occ=5 free=0.2789 prim=None
+    t= 137 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[72, 11, -58] pose=[0.8883, 0.0444, 0.1424] | safe=False clr=-0.0863 occ=5 free=0.2784 prim=arc_050_r320
+    t= 140 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[50, 0, -271] pose=[0.8917, 0.0418, 0.1259] | safe=True clr=0.0814 occ=6 free=0.2789 prim=arc_050_r320
+    t= 141 TICK P3_TRACKER/FOLLOW cmd=[72, 2, -200] pose=[0.8917, 0.0418, 0.1259] | safe=True clr=0.1666 occ=5 free=0.2785 prim=None
+    t= 144 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[117, 9, 14] pose=[0.8947, 0.041, 0.1108] | safe=True clr=0.4398 occ=8 free=0.2775 prim=None
+    t= 144 PRED f=6137 stop=False vis=True apos=988 opos=364 wp0=[0.1505, -0.0001, 0.0]
+    t= 145 TICK P3_TRACKER/FOLLOW cmd=[120, 7, 16] pose=[0.8988, 0.0411, 0.0986] | safe=True clr=0.4378 occ=8 free=0.2775 prim=None
+    t= 146 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[98, 4, 0] pose=[0.9022, 0.0421, 0.1008] | safe=False clr=-0.118 occ=4 free=0.2781 prim=straight_060
+    t= 147 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[75, 2, 0] pose=[0.9039, 0.0419, 0.0985] | safe=True clr=0.2438 occ=6 free=0.2765 prim=straight_060
+
+==================== VLA_DEBUG_20261207_094650_d8296e ====================
+[console.txt] 122 dong | 12 dong cuoi:
+  PI: WHEEL_ASSIST,RL,22,100,0
+  PI: WHEEL_LAG_LIMIT,FL/RL
+  PI: WHEEL_DRIVE,103,FL:34.9/1.1/36,FR:-2.9/0.0/-12,RL:34.9/0.0/50,RR:-2.9/0.0/-12
+  PI: WHEEL_ASSIST,FL,40,405,0
+  PI: WHEEL_RECOVERY,FL,36,18.3
+  PI: WHEEL_LAG_LIMIT,RL
+  PI: STALL_CONTEXT,RL,106,556,50
+  PI: STALL_DETAIL,RL,31,34.9,0.0,0
+  PI: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RL
+  VELOCITY_PI_EXIT,1
+  STARTER_ENDED. Camera/web that were already open remain open.
+  ERROR: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RL
+[jsonl: velocity_20261207_024636_241573.jsonl] build=VLA_DEV_PHASE3_2 | end=STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RL | dur=10.734s | stop_ok=True | post_stop_nz=0 | rollout=0.75
+  calib={'mode': 'homography', 'reproj_err_mm': 14.423, 'calibrated': True, 'z_max_m': 1.6} | geo={'circumference_mm': 188, 'arm_mm': 185, 'body_width_mm': 233, 'body_length_mm': 230, 'safety_margin_mm': 35, 'geometry_estimated': False}
+  [relay_warns (48)]:
+    t=16 WHEEL_ASSIST,FL,22,102,0
+    t=16 WHEEL_ASSIST,FR,22,102,0
+    t=16 WHEEL_ASSIST,RL,22,102,0
+    t=16 WHEEL_ASSIST,RR,22,102,0
+    t=16 WHEEL_LAG_LIMIT,FL/FR/RL/RR
+    t=16 WHEEL_DRIVE,16,FL:14.4/1.1/38,FR:14.4/1.1/38,RL:14.4/0.9/38,RR:14.4/1.9/38
+    t=17 WHEEL_RECOVERY,FR,29,5.4
+    t=17 WHEEL_RECOVERY,RL,28,10.7
+    t=17 WHEEL_RECOVERY,RR,25,17.1
+    t=17 WHEEL_LAG_LIMIT,FL
+    t=17 WHEEL_RECOVERY,FL,36,22.0
+    t=18 WHEEL_LAG_LIMIT,CLEAR
+    t=77 WHEEL_ASSIST,RL,32,100,0
+    t=77 WHEEL_RECOVERY,RL,23,5.6
+    t=87 WHEEL_DRIVE,87,FL:5.4/15.4/0,FR:29.2/34.2/13,RL:7.9/20.3/0,RR:29.2/31.7/18
+    t=92 WHEEL_ASSIST,RR,41,101,0
+    t=92 WHEEL_LAG_LIMIT,RR
+    t=93 WHEEL_LAG_LIMIT,FR/RR
+    t=93 WHEEL_ASSIST,FL,28,101,0
+    t=93 WHEEL_ASSIST,RL,28,101,0
+  [timeline]:
+    t=   0 PRED f=6651 stop=False vis=True apos=887 opos=407 wp0=[0.1457, 0.039, 0.2618]
+    t=   1 TICK P3_TRACKER/WAIT cmd=[0, 0, 0] pose=[0.0, 0.0, 0.0] | safe=None clr=None occ=None free=None prim=None
+    t=   5 PRED f=6659 stop=False vis=True apos=888 opos=407 wp0=[0.1511, 0.0, 0.0]
+    t=  14 PRED f=6667 stop=False vis=True apos=888 opos=407 wp0=[0.1511, 0.0, 0.0]
+    t=  15 TICK P3_TRACKER/FOLLOW cmd=[22, 0, 0] pose=[0.0, 0.0, 0.0] | safe=True clr=0.0436 occ=13 free=0.2759 prim=None
+    t=  19 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.0145, -0.0013, 0.0033] | safe=False clr=-0.0847 occ=11 free=0.2754 prim=straight_100
+    t=  21 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[77, 0, 0] pose=[0.0288, -0.0005, 0.0088] | safe=True clr=0.0779 occ=9 free=0.2771 prim=straight_060
+    t=  22 TICK P3_TRACKER/FOLLOW cmd=[100, -1, -16] pose=[0.0383, -0.0011, 0.0151] | safe=True clr=0.0141 occ=12 free=0.2762 prim=None
+    t=  23 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[103, -1, 0] pose=[0.0476, -0.0008, 0.0142] | safe=True clr=0.0412 occ=8 free=0.2782 prim=None
+    t=  23 PRED f=6675 stop=False vis=True apos=840 opos=407 wp0=[0.1513, 0.0, -0.0]
+    t=  24 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.056, -0.0006, 0.0166] | safe=False clr=-0.0235 occ=7 free=0.2762 prim=straight_100
+    t=  26 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.0769, -0.0007, 0.0185] | safe=True clr=0.625 occ=3 free=0.2779 prim=straight_100
+    t=  27 TICK P3_TRACKER/FOLLOW cmd=[120, -2, -39] pose=[0.0876, -0.0002, 0.0205] | safe=True clr=0.2339 occ=7 free=0.2763 prim=None
+    t=  31 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[117, -2, -5] pose=[0.1319, 0.0008, 0.0155] | safe=True clr=None occ=0 free=0.2792 prim=None
+    t=  31 PRED f=6682 stop=False vis=True apos=888 opos=407 wp0=[0.1511, 0.0, 0.0]
+    t=  32 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.145, 0.0005, 0.0148] | safe=False clr=-0.1362 occ=4 free=0.2781 prim=straight_100
+    t=  34 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.167, 0.0011, 0.0186] | safe=True clr=0.485 occ=4 free=0.2777 prim=straight_100
+    t=  35 TICK P3_TRACKER/FOLLOW cmd=[120, -1, 0] pose=[0.172, 0.0012, 0.0191] | safe=True clr=0.155 occ=2 free=0.2768 prim=None
+    t=  36 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.1824, 0.0014, 0.0196] | safe=False clr=-0.1335 occ=5 free=0.2765 prim=straight_100
+    t=  38 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[77, 0, 0] pose=[0.2053, 0.0021, 0.0223] | safe=True clr=0.0779 occ=7 free=0.2766 prim=straight_060
+    t=  39 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[67, -1, 0] pose=[0.2151, 0.0024, 0.0236] | safe=True clr=0.0494 occ=3 free=0.2775 prim=None
+    t=  39 PRED f=6690 stop=False vis=True apos=888 opos=408 wp0=[0.1511, 0.0, 0.0]
+    t=  40 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[90, 0, 0] pose=[0.2191, 0.0025, 0.024] | safe=False clr=-0.025 occ=5 free=0.2766 prim=straight_100
+    t=  48 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[75, 0, 0] pose=[0.2896, 0.0046, 0.0287] | safe=True clr=0.0587 occ=7 free=0.2738 prim=straight_060
+    t=  48 PRED f=6699 stop=False vis=True apos=888 opos=408 wp0=[0.1511, 0.0, 0.0]
+    t=  49 TICK P3_TRACKER/FOLLOW cmd=[98, -1, 0] pose=[0.2995, 0.0048, 0.03] | safe=True clr=0.0419 occ=7 free=0.2738 prim=None
+    t=  51 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.3169, 0.0055, 0.0323] | safe=False clr=-0.1317 occ=4 free=0.2781 prim=straight_100
+    t=  52 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.3281, 0.006, 0.0325] | safe=True clr=0.1185 occ=2 free=0.2772 prim=straight_100
+    t=  53 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[100, 0, 0] pose=[0.3333, 0.006, 0.0328] | safe=False clr=-0.1316 occ=6 free=0.2749 prim=straight_100
+    t=  56 PRED f=6706 stop=False vis=True apos=888 opos=408 wp0=[0.1511, 0.0, 0.0]
+    t=  58 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[77, 0, 0] pose=[0.386, 0.0081, 0.0364] | safe=False clr=-0.0253 occ=6 free=0.2773 prim=straight_060
+    t=  59 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[60, 0, 0] pose=[0.3958, 0.008, 0.0372] | safe=True clr=0.0879 occ=2 free=0.2787 prim=straight_060
+    t=  60 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[60, 0, 0] pose=[0.3998, 0.0083, 0.0377] | safe=False clr=-0.1525 occ=6 free=0.2758 prim=straight_060
+    t=  62 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[83, 0, 0] pose=[0.4099, 0.0086, 0.0343] | safe=True clr=0.7652 occ=1 free=0.278 prim=straight_100
+    t=  63 TICK P3_TRACKER/FOLLOW cmd=[105, -1, 0] pose=[0.4139, 0.0087, 0.036] | safe=True clr=None occ=0 free=0.279 prim=None
+    t=  64 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[117, -1, 0] pose=[0.4214, 0.009, 0.0366] | safe=True clr=0.0413 occ=3 free=0.2782 prim=None
+    t=  65 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[94, -1, 71] pose=[0.4324, 0.0093, 0.0357] | safe=False clr=-0.1191 occ=6 free=0.2767 prim=arc_080_l250
+    t=  65 PRED f=6715 stop=False vis=True apos=1273 opos=360 wp0=[0.15, 0.0, 0.0]
+    t=  73 PRED f=6723 stop=False vis=True apos=1273 opos=359 wp0=[0.15, 0.0, 0.0]
+    t=  75 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, 250] pose=[0.5177, 0.0214, 0.2116] | safe=True clr=0.1049 occ=2 free=0.2782 prim=arc_080_l250
+    t=  76 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[60, 0, 179] pose=[0.5266, 0.0233, 0.2396] | safe=False clr=-0.1346 occ=1 free=0.2792 prim=straight_060
+    t=  78 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[83, 0, 36] pose=[0.5409, 0.0244, 0.2913] | safe=True clr=None occ=0 free=0.2792 prim=straight_100
+    t=  79 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[60, 0, -35] pose=[0.5465, 0.0255, 0.2955] | safe=False clr=-0.1525 occ=3 free=0.2778 prim=arc_050_r320
+    t=  80 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, -106] pose=[0.5496, 0.0264, 0.2941] | safe=True clr=None occ=0 free=0.2795 prim=arc_080_r350
+    t=  81 TICK P3_TRACKER/FOLLOW cmd=[96, -16, -127] pose=[0.5567, 0.0287, 0.2913] | safe=True clr=0.9855 occ=2 free=0.2789 prim=None
+    t=  82 PRED f=6730 stop=False vis=True apos=1028 opos=314 wp0=[0.1457, 0.039, 0.2618]
+    t=  85 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[94, 8, 83] pose=[0.5878, 0.0342, 0.2643] | safe=False clr=-0.0255 occ=5 free=0.2785 prim=arc_050_l320
+    t=  90 PRED f=6738 stop=False vis=True apos=940 opos=317 wp0=[0.1443, 0.0391, 0.2559]
+    t=  91 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[50, 0, 229] pose=[0.632, 0.0488, 0.3563] | safe=False clr=-0.0305 occ=6 free=0.2759 prim=arc_050_r320
+    t=  93 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[50, 0, 86] pose=[0.6338, 0.0483, 0.3709] | safe=True clr=0.0721 occ=10 free=0.2754 prim=arc_050_r320
+    t=  94 TICK P3_TRACKER/FOLLOW cmd=[71, 8, 52] pose=[0.6338, 0.0483, 0.37] | safe=True clr=0.0068 occ=10 free=0.2754 prim=None
+    t=  95 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[50, 0, -19] pose=[0.6361, 0.0485, 0.3598] | safe=False clr=-0.012 occ=10 free=0.2763 prim=arc_050_r320
+    t=  96 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[50, 0, -90] pose=[0.6388, 0.0481, 0.3542] | safe=True clr=0.0525 occ=14 free=0.2723 prim=arc_050_r320
+    t=  97 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[50, 0, -162] pose=[0.6394, 0.0491, 0.3579] | safe=False clr=-0.0137 occ=10 free=0.2766 prim=arc_050_r320
+    t=  99 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[39, 0, -250] pose=[0.6394, 0.0489, 0.357] | safe=True clr=0.0918 occ=8 free=0.2767 prim=arc_050_r320
+    t= 100 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[58, 13, -179] pose=[0.64, 0.0486, 0.3544] | safe=True clr=0.017 occ=9 free=0.2762 prim=None
+    t= 100 PRED f=6747 stop=False vis=True apos=1087 opos=319 wp0=[0.1503, 0.0, 0.0007]
+    t= 101 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[50, 0, -249] pose=[0.64, 0.0486, 0.3544] | safe=False clr=-0.0531 occ=15 free=0.2736 prim=arc_050_r320
+
+==================== VLA_DEBUG_20261207_094846_8d52fc ====================
+[console.txt] 254 dong | 12 dong cuoi:
+  MOTION_MODE,FOLLOW_SLOWDOWN,frame=7894
+  STREAM_PLAN,frame=7902,yaw_deg=-14.7,predict_ms=710.2144999662414
+  PHASE,Đang bám quỹ đạo LightNav
+  MOTION_MODE,FOLLOW,frame=7902
+  PHASE,Đang né vật cản cục bộ (Mecanum rollout)
+  MOTION_MODE,LOCAL_AVOID,frame=7902
+  STREAM_PLAN,frame=7910,yaw_deg=0.2,predict_ms=742.893600021489
+  PI: WHEEL_DRIVE,329,FL:5.6/8.6/12,FR:45.5/40.0/28,RL:5.6/13.9/3,RR:45.5/36.2/31
+  PHASE,Đã nhận STOP hợp lệ từ LightNav, dừng xe
+  MOTION_MODE,AI_STOP_CHECK,frame=None
+  FINISHED,AI_STOP
+  STARTER_ENDED. Camera/web that were already open remain open.
+[jsonl: velocity_20261207_024811_372966.jsonl] build=VLA_DEV_PHASE3_2 | end=AI_STOP | dur=31.968s | stop_ok=True | post_stop_nz=0 | rollout=0.1411
+  calib={'mode': 'homography', 'reproj_err_mm': 14.423, 'calibrated': True, 'z_max_m': 1.6} | geo={'circumference_mm': 188, 'arm_mm': 185, 'body_width_mm': 233, 'body_length_mm': 230, 'safety_margin_mm': 35, 'geometry_estimated': False}
+  [relay_warns (104)]:
+    t=16 WHEEL_ASSIST,FR,22,100,0
+    t=16 WHEEL_ASSIST,RR,22,100,0
+    t=16 WHEEL_LAG_LIMIT,FR/RR
+    t=16 WHEEL_DRIVE,16,FL:6.0/0.0/15,FR:18.9/1.1/38,RL:6.0/0.0/16,RR:18.9/1.4/38
+    t=17 WHEEL_RECOVERY,RR,29,14.8
+    t=17 WHEEL_LAG_LIMIT,CLEAR
+    t=17 WHEEL_RECOVERY,FR,36,28.1
+    t=18 WHEEL_ASSIST,FL,35,102,0
+    t=18 WHEEL_ASSIST,RL,35,102,0
+    t=18 WHEEL_LAG_LIMIT,FL
+    t=19 WHEEL_RECOVERY,RL,29,25.5
+    t=19 WHEEL_RECOVERY,FL,12,34.1
+    t=20 WHEEL_LAG_LIMIT,CLEAR
+    t=57 WHEEL_DRIVE,57,FL:4.4/13.0/1,FR:41.6/45.4/21,RL:9.9/21.3/0,RR:41.6/41.3/23
+    t=62 WHEEL_DRIVE,62,FL:4.9/8.6/9,FR:46.2/50.8/22,RL:4.9/0.0/17,RR:46.2/50.1/20
+    t=68 WHEEL_DRIVE,68,FL:4.9/8.6/9,FR:46.2/46.5/24,RL:4.9/0.0/17,RR:46.2/52.4/17
+    t=73 WHEEL_DRIVE,73,FL:4.9/5.5/13,FR:46.2/50.7/21,RL:4.9/7.1/15,RR:46.2/44.4/21
+    t=79 WHEEL_DRIVE,78,FL:4.9/5.4/12,FR:46.2/50.8/20,RL:4.9/13.9/0,RR:46.2/44.5/24
+    t=85 WHEEL_ASSIST,FL,28,101,0
+    t=85 WHEEL_ASSIST,RL,28,101,0
+  [timeline]:
+    t=   0 PRED f=7604 stop=False vis=True apos=832 opos=401 wp0=[0.1503, -0.0005, -0.0074]
+    t=   1 TICK P3_TRACKER/WAIT cmd=[0, 0, 0] pose=[0.0, 0.0, 0.0] | safe=None clr=None occ=None free=None prim=None
+    t=   6 PRED f=7611 stop=False vis=True apos=832 opos=401 wp0=[0.1457, 0.039, 0.2618]
+    t=  14 PRED f=7619 stop=False vis=True apos=832 opos=449 wp0=[0.1457, 0.039, 0.2618]
+    t=  15 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[23, 0, 71] pose=[0.0, 0.0, 0.0] | safe=False clr=-0.1522 occ=26 free=0.2652 prim=arc_080_l350
+    t=  16 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[45, 0, 142] pose=[0.0, 0.0, 0.0] | safe=True clr=0.5953 occ=29 free=0.2663 prim=arc_080_l350
+    t=  17 TICK P3_TRACKER/FOLLOW cmd=[66, 8, 83] pose=[0.0001, -0.0, 0.0005] | safe=True clr=0.3957 occ=23 free=0.2667 prim=None
+    t=  23 PRED f=7626 stop=False vis=True apos=832 opos=449 wp0=[0.1457, 0.039, 0.2618]
+    t=  24 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[95, 0, 250] pose=[0.0583, 0.0081, 0.0962] | safe=False clr=-0.1132 occ=24 free=0.2655 prim=arc_080_l250
+    t=  25 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, 250] pose=[0.0709, 0.0098, 0.117] | safe=True clr=0.7915 occ=26 free=0.2649 prim=arc_080_l250
+    t=  26 TICK P3_TRACKER/FOLLOW cmd=[103, 0, 214] pose=[0.0827, 0.0121, 0.1399] | safe=True clr=0.3469 occ=25 free=0.2628 prim=None
+    t=  31 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[112, 8, 8] pose=[0.1298, 0.0234, 0.2445] | safe=True clr=0.316 occ=22 free=0.2605 prim=None
+    t=  31 PRED f=7634 stop=False vis=True apos=783 opos=402 wp0=[0.1457, 0.039, 0.2618]
+    t=  32 TICK P3_TRACKER/FOLLOW cmd=[114, 0, 79] pose=[0.143, 0.0279, 0.249] | safe=True clr=0.3155 occ=22 free=0.2603 prim=None
+    t=  40 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[102, 11, 22] pose=[0.2323, 0.0585, 0.3015] | safe=True clr=0.3254 occ=27 free=0.2574 prim=None
+    t=  40 PRED f=7643 stop=False vis=True apos=888 opos=407 wp0=[0.15, 0.0, 0.0]
+    t=  41 TICK P3_TRACKER/FOLLOW cmd=[114, -8, -49] pose=[0.2442, 0.0627, 0.307] | safe=True clr=0.0732 occ=31 free=0.2535 prim=None
+    t=  49 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[112, -13, -33] pose=[0.3231, 0.0855, 0.3001] | safe=True clr=0.2019 occ=31 free=0.2511 prim=None
+    t=  49 PRED f=7650 stop=False vis=True apos=932 opos=409 wp0=[0.1457, 0.039, 0.2618]
+    t=  50 TICK P3_TRACKER/FOLLOW cmd=[110, 9, 38] pose=[0.3339, 0.0884, 0.299] | safe=True clr=0.0836 occ=31 free=0.2423 prim=None
+    t=  55 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[91, 20, 184] pose=[0.3744, 0.1077, 0.3485] | safe=False clr=-0.0098 occ=33 free=0.2388 prim=arc_080_l350
+    t=  57 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[72, 0, 315] pose=[0.392, 0.1188, 0.3807] | safe=True clr=0.3187 occ=25 free=0.2413 prim=arc_080_l350
+    t=  57 PRED f=7659 stop=False vis=True apos=841 opos=361 wp0=[0.1513, 0.0, -0.0]
+    t=  58 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, 350] pose=[0.4006, 0.1232, 0.4056] | safe=False clr=-0.1011 occ=28 free=0.2375 prim=arc_080_l350
+    t=  66 PRED f=7667 stop=False vis=True apos=889 opos=363 wp0=[0.1511, 0.0, 0.0]
+    t=  75 PRED f=7675 stop=False vis=True apos=992 opos=419 wp0=[0.1503, -0.0004, -0.0024]
+    t=  78 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, 350] pose=[0.5141, 0.2225, 1.0916] | safe=True clr=0.3466 occ=10 free=0.2727 prim=arc_080_l350
+    t=  79 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, 350] pose=[0.517, 0.2306, 1.1253] | safe=False clr=-0.0046 occ=10 free=0.2727 prim=arc_080_l350
+    t=  80 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, 350] pose=[0.5203, 0.2395, 1.1593] | safe=True clr=1.283 occ=8 free=0.2776 prim=arc_080_l350
+    t=  81 TICK P3_TRACKER/FOLLOW cmd=[57, 0, 279] pose=[0.5236, 0.2478, 1.1917] | safe=True clr=0.5625 occ=5 free=0.2783 prim=None
+    t=  83 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[40, 0, 136] pose=[0.5251, 0.2636, 1.2514] | safe=True clr=0.8932 occ=4 free=0.2773 prim=None
+    t=  83 PRED f=7682 stop=False vis=True apos=1048 opos=379 wp0=[0.1504, 0.0028, -0.0052]
+    t=  84 TICK P3_TRACKER/FOLLOW cmd=[58, -13, 65] pose=[0.5248, 0.2685, 1.2693] | safe=True clr=0.8108 occ=8 free=0.2763 prim=None
+    t=  89 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[88, -19, -216] pose=[0.5348, 0.2868, 1.2515] | safe=False clr=-0.0686 occ=13 free=0.2735 prim=arc_080_r350
+    t=  90 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[80, 0, -288] pose=[0.54, 0.2942, 1.2336] | safe=True clr=1.1496 occ=10 free=0.2775 prim=arc_080_r350
+    t=  91 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[96, 0, -216] pose=[0.5448, 0.3019, 1.2171] | safe=True clr=0.7883 occ=10 free=0.2775 prim=None
+    t=  91 PRED f=7691 stop=False vis=False apos=1296 opos=0 wp0=[0.0443, -0.0084, -0.3116]
+    t=  92 TICK P3_TRACKER/FOLLOW cmd=[107, 0, -217] pose=[0.5462, 0.3058, 1.2053] | safe=True clr=0.7631 occ=7 free=0.2769 prim=None
+    t= 100 PRED f=7698 stop=False vis=False apos=864 opos=0 wp0=[0.1433, -0.0389, -0.2764]
+    t= 108 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[111, -19, -70] pose=[0.6193, 0.4377, 0.9699] | safe=True clr=0.1783 occ=13 free=0.2729 prim=None
+    t= 108 PRED f=7707 stop=False vis=False apos=1249 opos=0 wp0=[0.0365, 0.0074, 0.3035]
+    t= 109 TICK P3_TRACKER/FOLLOW cmd=[89, -14, 1] pose=[0.6266, 0.4464, 0.9607] | safe=True clr=0.5103 occ=21 free=0.2698 prim=None
+    t= 117 PRED f=7715 stop=False vis=False apos=1249 opos=0 wp0=[0.0365, 0.0074, 0.3035]
+    t= 118 TICK P3_TRACKER/SEARCH_SPIN cmd=[14, 0, 244] pose=[0.6506, 0.4764, 1.0286] | safe=True clr=0.7113 occ=20 free=0.2679 prim=None
+    t= 126 PRED f=7723 stop=False vis=False apos=1249 opos=0 wp0=[0.0365, 0.0074, 0.3035]
+    t= 134 PRED f=7731 stop=False vis=True apos=1091 opos=372 wp0=[0.1497, -0.0247, -0.2173]
+    t= 135 TICK P3_TRACKER/FOLLOW cmd=[23, 0, 229] pose=[0.644, 0.4894, 1.4202] | safe=True clr=0.5029 occ=16 free=0.2689 prim=None
+    t= 143 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[59, 0, -261] pose=[0.6451, 0.5173, 1.4585] | safe=True clr=0.4555 occ=23 free=0.2643 prim=None
+    t= 143 PRED f=7739 stop=False vis=True apos=1001 opos=379 wp0=[0.0294, -0.0015, -0.3088]
+    t= 144 TICK P3_TRACKER/FOLLOW cmd=[44, 0, -190] pose=[0.6475, 0.524, 1.433] | safe=True clr=0.4381 occ=25 free=0.2669 prim=None
+    t= 151 PRED f=7747 stop=False vis=False apos=1249 opos=0 wp0=[0.0183, 0.0082, 0.3036]
+    t= 160 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[42, 0, 206] pose=[0.6626, 0.584, 1.4117] | safe=True clr=0.2719 occ=24 free=0.2664 prim=None
+    t= 162 PRED f=7755 stop=False vis=False apos=1249 opos=0 wp0=[0.033, 0.0057, 0.3043]
+    t= 163 TICK P3_TRACKER/FOLLOW cmd=[47, 0, 158] pose=[0.6643, 0.5941, 1.467] | safe=True clr=0.4244 occ=21 free=0.2686 prim=None
+    t= 169 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[97, 0, 163] pose=[0.6649, 0.6305, 1.536] | safe=True clr=0.4792 occ=20 free=0.2677 prim=None
+    t= 170 PRED f=7765 stop=False vis=False apos=1249 opos=0 wp0=[0.0365, 0.0074, 0.3035]
+    t= 171 TICK P3_TRACKER/FOLLOW cmd=[73, 0, 134] pose=[0.6637, 0.6465, 1.5599] | safe=True clr=0.184 occ=19 free=0.2674 prim=None
+    t= 177 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[81, 0, 273] pose=[0.6606, 0.6953, 1.6301] | safe=False clr=-0.0258 occ=21 free=0.2638 prim=arc_080_l350
+    t= 179 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[78, 0, 341] pose=[0.6578, 0.717, 1.6696] | safe=True clr=0.4928 occ=13 free=0.2653 prim=arc_080_l350
+    t= 179 PRED f=7773 stop=False vis=False apos=1296 opos=0 wp0=[0.0301, -0.0096, -0.3168]
+    t= 180 TICK P3_TRACKER/SEARCH_SPIN cmd=[56, 0, 270] pose=[0.6554, 0.7256, 1.6997] | safe=True clr=0.4516 occ=29 free=0.2604 prim=None
+    t= 188 PRED f=7781 stop=False vis=False apos=1249 opos=0 wp0=[0.0183, 0.0082, 0.3036]
+    t= 196 PRED f=7789 stop=False vis=False apos=1297 opos=0 wp0=[-0.0002, 0.0, 0.3142]
+    t= 204 PRED f=7797 stop=False vis=False apos=1273 opos=0 wp0=[0.148, 0.0218, 0.196]
+    t= 205 TICK P3_TRACKER/SEARCH_SPIN cmd=[0, 0, -300] pose=[0.6741, 0.7363, 1.3754] | safe=True clr=0.458 occ=29 free=0.255 prim=None
+    t= 214 PRED f=7805 stop=False vis=False apos=1153 opos=0 wp0=[0.1391, 0.0265, 0.2438]
+    t= 222 PRED f=7813 stop=False vis=False apos=1249 opos=0 wp0=[0.0365, 0.0074, 0.3035]
+    t= 230 TICK P3_TRACKER/SEARCH_SPIN cmd=[0, 0, -300] pose=[0.6938, 0.73, 0.7663] | safe=True clr=0.6199 occ=18 free=0.2642 prim=None
+    t= 231 PRED f=7821 stop=False vis=True apos=1091 opos=419 wp0=[0.023, -0.0074, -0.3148]
+    t= 232 TICK P3_TRACKER/FOLLOW cmd=[22, -3, -163] pose=[0.6978, 0.7289, 0.7212] | safe=True clr=0.295 occ=30 free=0.2615 prim=None
+    t= 239 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[117, -7, -46] pose=[0.7307, 0.7506, 0.6198] | safe=True clr=0.4434 occ=32 free=0.2625 prim=None
+    t= 240 PRED f=7829 stop=False vis=True apos=1088 opos=367 wp0=[0.0229, -0.0078, -0.3163]
+    t= 241 TICK P3_TRACKER/FOLLOW cmd=[115, 0, -96] pose=[0.7508, 0.7645, 0.6126] | safe=True clr=0.1403 occ=31 free=0.2592 prim=None
+    t= 248 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[95, -25, -63] pose=[0.8136, 0.8029, 0.5504] | safe=True clr=0.6881 occ=31 free=0.2641 prim=None
+    t= 248 PRED f=7837 stop=False vis=True apos=1087 opos=367 wp0=[0.1445, -0.0394, -0.2626]
+    t= 249 TICK P3_TRACKER/FOLLOW cmd=[116, -29, -83] pose=[0.8185, 0.8048, 0.5471] | safe=True clr=0.5948 occ=31 free=0.2641 prim=None
+    t= 256 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[73, -19, -48] pose=[0.883, 0.833, 0.4858] | safe=True clr=0.6272 occ=17 free=0.2635 prim=None
+    t= 257 PRED f=7845 stop=False vis=True apos=1195 opos=332 wp0=[0.0294, -0.0015, -0.3088]
+    t= 258 TICK P3_TRACKER/FOLLOW cmd=[67, -2, -125] pose=[0.9005, 0.8401, 0.471] | safe=True clr=0.6446 occ=34 free=0.2593 prim=None
+    t= 265 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[46, 0, -151] pose=[0.9399, 0.8546, 0.3827] | safe=True clr=0.766 occ=27 free=0.2672 prim=None
+    t= 266 PRED f=7853 stop=False vis=True apos=1098 opos=332 wp0=[0.0294, -0.0015, -0.3088]
+    t= 267 TICK P3_TRACKER/FOLLOW cmd=[54, 0, -179] pose=[0.9498, 0.8566, 0.3604] | safe=True clr=0.7967 occ=16 free=0.2723 prim=None
+    t= 273 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[83, 0, -174] pose=[0.9889, 0.8652, 0.2863] | safe=True clr=1.168 occ=9 free=0.2774 prim=None
+    t= 274 PRED f=7862 stop=False vis=True apos=1098 opos=331 wp0=[0.0294, -0.0015, -0.3088]
+    t= 275 TICK P3_TRACKER/FOLLOW cmd=[83, 0, -192] pose=[1.0019, 0.8683, 0.2645] | safe=True clr=0.9927 occ=6 free=0.2781 prim=None
+    t= 283 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[67, 0, -150] pose=[1.0645, 0.8787, 0.1573] | safe=True clr=1.0196 occ=7 free=0.2777 prim=None
+    t= 283 PRED f=7870 stop=False vis=True apos=1191 opos=328 wp0=[-0.0001, 0.0, -0.3138]
+    t= 284 TICK P3_TRACKER/FOLLOW cmd=[58, 0, -172] pose=[1.0732, 0.8797, 0.1428] | safe=True clr=0.9884 occ=8 free=0.2777 prim=None
+    t= 291 PRED f=7878 stop=False vis=True apos=1188 opos=325 wp0=[0.1471, -0.0385, -0.2843]
+    t= 300 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[106, 0, -206] pose=[1.1902, 0.875, -0.0757] | safe=True clr=0.6277 occ=8 free=0.2771 prim=None
+    t= 300 PRED f=7886 stop=False vis=True apos=1185 opos=323 wp0=[0.1519, -0.0103, -0.0958]
+    t= 301 TICK P3_TRACKER/FOLLOW cmd=[120, -1, -135] pose=[1.2019, 0.8732, -0.091] | safe=True clr=0.6288 occ=13 free=0.2775 prim=None
+    t= 308 PRED f=7894 stop=False vis=True apos=1281 opos=368 wp0=[0.1484, -0.0417, -0.3005]
+    t= 317 TICK P3_TRACKER/FOLLOW_SLOWDOWN cmd=[89, -23, -90] pose=[1.3661, 0.8411, -0.234] | safe=True clr=0.1645 occ=9 free=0.2689 prim=None
+    t= 317 PRED f=7902 stop=False vis=True apos=1278 opos=318 wp0=[0.145, -0.0383, -0.2563]
+    t= 318 TICK P3_TRACKER/FOLLOW cmd=[106, -8, -161] pose=[1.3766, 0.8374, -0.2457] | safe=True clr=0.1338 occ=18 free=0.269 prim=None
+    t= 324 TICK P2_ROLLOUT/LOCAL_AVOID cmd=[98, -6, -19] pose=[1.4233, 0.8183, -0.3289] | safe=False clr=-0.0219 occ=30 free=0.2631 prim=arc_080_l350
+    t= 325 PRED f=7910 stop=False vis=True apos=1273 opos=316 wp0=[0.1502, 0.0004, 0.0035]
+    t= 333 PRED f=7917 stop=True vis=True apos=1299 opos=312 wp0=[]
+    t= 333 STOP state=LATCHED_AI_STOP reason=MODEL_TARGET_STOP vis=True opos=312
+    t= 334 TICK P1_STOP/AI_STOP_CHECK cmd=[0, 0, 0] pose=[1.5048, 0.7972, -0.1724] | safe=False clr=-0.0586 occ=19 free=0.2636 prim=arc_080_l350
