@@ -1,6 +1,7 @@
 """Layer P3: Holonomic Mecanum Trajectory Tracker (NumPy SQP/Gauss-Newton) + CommandRamp."""
 from __future__ import annotations
 
+from collections import deque
 import math
 import time
 from typing import Sequence
@@ -35,11 +36,13 @@ SEARCH_TIMEOUT_S = 25.0
 SEARCH_STUCK_MIN_SWEEP_DEG = 90.0
 SEARCH_FULL_SWEEP_DEG = 320.0
 SEARCH_SPIN_CYCLE_TIMEOUT_S = 30.0
-EXPLORE_MOVE_TARGET_DIST_M = 1.1
-EXPLORE_MOVE_MAX_DURATION_S = 12.0
+EXPLORE_MOVE_TARGET_DIST_M = 1.6
+EXPLORE_MOVE_MAX_DURATION_S = 16.0
 EXPLORE_MAX_CYCLES = 3
-SEARCH_TOTAL_TIMEOUT_S = 105.0
+SEARCH_TOTAL_TIMEOUT_S = 120.0
 EXPLORE_BLOCKED_TIMEOUT_S = 3.0
+EXPLORE_NO_PROGRESS_TIMEOUT_S = 4.0
+EXPLORE_NO_PROGRESS_MIN_DIST_M = 0.08
 SEARCH_LOST_CONFIRM_PREDS = 4
 SEARCH_TARGET_YAW_DEADBAND_RAD = 0.08
 NEAR_ZERO_DIST_M = 0.03
@@ -376,7 +379,7 @@ def _waypoint_target_yaw_offset(waypoints: Sequence[tuple[float, float, float]])
 class InPlaceSearchController:
     """Active search & exploration controller when target is not visible (visible=False).
 
-    Phase 4.2 behavior:
+    Phase 4.3 behavior:
     - Never activates on STOP (Layer P1 has strict priority).
     - If target has never been seen in the session (ever_seen_target=False):
       enters SEARCH_SPIN immediately on visible=False.
@@ -385,9 +388,9 @@ class InPlaceSearchController:
     - Pauses search & cycle timers via hold_stall_window() / resume_clock() while Hub
       unlocks TERRAIN_ARM / TERRAIN_EXIT / WAIT_NEW_VIEW so terrain unlock does not eat
       the search budget.
-    - Alternates SEARCH_SPIN (>= 320 deg or 30 s cycle) <-> EXPLORE_MOVE (1.1 m odom,
-      12 s max duration, or 3.0 s continuous LOCAL_BLOCKED) up to EXPLORE_MAX_CYCLES = 3
-      within SEARCH_TOTAL_TIMEOUT_S = 105.0 s.
+    - Alternates SEARCH_SPIN (>= 320 deg or 30 s cycle) <-> EXPLORE_MOVE (1.6 m odom,
+      16 s max duration, 3.0 s continuous LOCAL_BLOCKED, or 4.0 s < 0.08 m no-progress
+      dither guard) up to EXPLORE_MAX_CYCLES = 3 within SEARCH_TOTAL_TIMEOUT_S = 120.0 s.
     - Spin-stuck guard: if a single SEARCH_SPIN cycle runs >= search_timeout_s (25.0 s
       effective) while sweeping < stuck_min_sweep_deg (90.0 deg), raises SEARCH_TIMEOUT.
     """
@@ -409,6 +412,8 @@ class InPlaceSearchController:
         explore_max_cycles: int = EXPLORE_MAX_CYCLES,
         total_timeout_s: float = SEARCH_TOTAL_TIMEOUT_S,
         explore_blocked_timeout_s: float = EXPLORE_BLOCKED_TIMEOUT_S,
+        explore_no_progress_timeout_s: float = EXPLORE_NO_PROGRESS_TIMEOUT_S,
+        explore_no_progress_min_dist_m: float = EXPLORE_NO_PROGRESS_MIN_DIST_M,
         lost_confirm_preds: int = SEARCH_LOST_CONFIRM_PREDS,
     ) -> None:
         self.spin_rate_mrad_s = abs(int(spin_rate_mrad_s))
@@ -425,6 +430,8 @@ class InPlaceSearchController:
         self.explore_max_cycles = max(0, int(explore_max_cycles))
         self.total_timeout_s = max(0.2, float(total_timeout_s))
         self.explore_blocked_timeout_s = max(0.1, float(explore_blocked_timeout_s))
+        self.explore_no_progress_timeout_s = max(0.1, float(explore_no_progress_timeout_s))
+        self.explore_no_progress_min_dist_m = max(0.0, float(explore_no_progress_min_dist_m))
         self.lost_confirm_preds = max(1, int(lost_confirm_preds))
         self.reset()
 
@@ -446,6 +453,7 @@ class InPlaceSearchController:
         self.explore_since: float | None = None
         self.explore_dist_m: float = 0.0
         self.explore_blocked_since: float | None = None
+        self._explore_dist_history: deque[tuple[float, float]] = deque()
         self.explore_cycles_done: int = 0
         self.paused_at: float | None = None
         self.paused_total_s: float = 0.0
@@ -504,6 +512,7 @@ class InPlaceSearchController:
         self.explore_since = None
         self.explore_dist_m = 0.0
         self.explore_blocked_since = None
+        self._explore_dist_history.clear()
         self.paused_at = None
         self.last_avoid_side = 0
         if prev_phase != "IDLE":
@@ -599,6 +608,8 @@ class InPlaceSearchController:
         self.explore_since = t_eff
         self.explore_dist_m = 0.0
         self.explore_blocked_since = None
+        self._explore_dist_history.clear()
+        self._explore_dist_history.append((0.0, 0.0))
         self._push_transition("SEARCH_SPIN", "EXPLORE_MOVE", reason, t_eff)
 
     def _enter_next_spin_cycle(self, t_eff: float, yaw: float | None, reason: str) -> None:
@@ -611,6 +622,7 @@ class InPlaceSearchController:
         self.active_since = t_eff
         self.explore_since = None
         self.explore_blocked_since = None
+        self._explore_dist_history.clear()
         self.spin_stalled = False
         self.rolling_turn_active = False
         self.stall_recoveries = 0
@@ -628,6 +640,7 @@ class InPlaceSearchController:
         self.rolling_turn_active = False
         self.spin_stalled = False
         self.explore_blocked_since = None
+        self._explore_dist_history.clear()
         self._push_transition(from_phase, "SEARCH_TIMEOUT", reason, t_eff)
 
     def on_prediction(
@@ -678,6 +691,7 @@ class InPlaceSearchController:
             self.explore_since = None
             self.explore_dist_m = 0.0
             self.explore_blocked_since = None
+            self._explore_dist_history.clear()
             self.explore_cycles_done = 0
             self.paused_at = None
             self.paused_total_s = 0.0
@@ -832,6 +846,8 @@ class InPlaceSearchController:
                 self.explore_since = t_eff
             if self.search_started_at is None:
                 self.search_started_at = self.explore_since
+            if not self._explore_dist_history:
+                self._explore_dist_history.append((0.0, self.explore_dist_m))
 
             self.explore_dist_m += step_dist
             total_elapsed = self._search_elapsed_s(t_eff)
@@ -839,13 +855,26 @@ class InPlaceSearchController:
                 self._trigger_timeout("EXPLORE_MOVE", "total_timeout", t_eff)
                 return
 
-            explore_elapsed = t_eff - self.explore_since
+            explore_elapsed = max(0.0, t_eff - self.explore_since)
+            self._explore_dist_history.append((explore_elapsed, self.explore_dist_m))
+            cutoff = explore_elapsed - self.explore_no_progress_timeout_s
+            while (
+                len(self._explore_dist_history) >= 2
+                and self._explore_dist_history[1][0] <= cutoff + 1e-9
+            ):
+                self._explore_dist_history.popleft()
+
             if self.explore_dist_m >= self.explore_target_dist_m:
                 self._enter_next_spin_cycle(t_eff, yaw, "dist_reached")
                 return
             if explore_elapsed >= self.explore_max_duration_s:
                 self._enter_next_spin_cycle(t_eff, yaw, "explore_duration")
                 return
+            if explore_elapsed >= self.explore_no_progress_timeout_s:
+                dist_gain = self.explore_dist_m - self._explore_dist_history[0][1]
+                if dist_gain < self.explore_no_progress_min_dist_m:
+                    self._enter_next_spin_cycle(t_eff, yaw, "explore_no_progress")
+                    return
         else:
             self.last_yaw = yaw
 
