@@ -1,13 +1,15 @@
 """Short-term odometry-referenced local obstacle memory for Layer P2.
 
 Classical geometry + wheel odometry only (no external AI, no object/color heuristics):
-- Stores observed OCCUPIED points in the odom frame (20 mm voxel keyed) with a short
-  TTL = 3.5 s and radius <= 1.2 m around the robot to bound wheel-odometry drift.
+- Promotes observed OCCUPIED voxels into long-term odom memory (20 mm voxel keyed,
+  TTL = 3.5 s, radius <= 1.2 m) ONLY when confirmed across 2 consecutive fresh camera
+  frames within a 1-voxel (3x3) neighborhood, blocking 1-frame floor noise from turning
+  into 3.5 s ghosts while keeping current-frame points active with zero latency.
 - Clears stored points that fall inside directly observed CELL_FREE cells of a fresh
   frame (prevents ghost obstacles), while PRESERVING points in CELL_UNKNOWN or outside
   the camera FOV / lateral blind zones until TTL expires or the robot rear clears them.
-- Projects retained memory points back into the current robot body frame and merges
-  them with the current frame's OCCUPIED points via a 20 mm voxel filter.
+- Supports targeted TTL shortening (`purge_older_than`) when stuck in `standstill`
+  with an empty live camera view (`occupied_cells == 0`).
 """
 from __future__ import annotations
 
@@ -18,7 +20,6 @@ import numpy as np
 
 from .local_freespace import (
     CELL_FREE,
-    CELL_OCCUPIED,
     CELL_SIZE_M,
     GRID_CELLS,
     GRID_X_MIN_M,
@@ -142,8 +143,11 @@ class LocalObstacleMemory:
             else -(fp.corner_radius_m + fp.cell_radius_m + REAR_CLEAR_BUFFER_M)
         )
 
-        # (ix_odom, iy_odom) -> (ox_m, oy_m, seen_mono)
+        # Long-term confirmed memory: (ix_odom, iy_odom) -> (ox_m, oy_m, seen_mono)
         self._voxels: dict[tuple[int, int], tuple[float, float, float]] = {}
+        # 1-frame candidate buffer from the immediately preceding fresh camera frame
+        self._pending_voxels: dict[tuple[int, int], tuple[float, float]] = {}
+        self._pending_ts: float | None = None
         self._last_ingest_token: tuple | None = None
 
     @property
@@ -151,9 +155,25 @@ class LocalObstacleMemory:
         return len(self._voxels)
 
     def reset(self) -> None:
-        """Clear all remembered obstacle voxels (called on STOP or session start)."""
+        """Clear all remembered and pending obstacle voxels (called on STOP or session start)."""
         self._voxels.clear()
+        self._pending_voxels.clear()
+        self._pending_ts = None
         self._last_ingest_token = None
+
+    def purge_older_than(self, now: float, max_age_s: float = 1.2) -> int:
+        """Evict remembered voxels older than `max_age_s` (used to clear ghosts during standstill)."""
+        cutoff = float(max_age_s)
+        now_f = float(now)
+        if self._pending_ts is not None and (now_f - self._pending_ts) > cutoff:
+            self._pending_voxels.clear()
+            self._pending_ts = None
+        if not self._voxels:
+            return 0
+        stale_keys = [k for k, v in self._voxels.items() if (now_f - v[2]) > cutoff]
+        for k in stale_keys:
+            self._voxels.pop(k, None)
+        return len(stale_keys)
 
     def _prune_at_pose(
         self,
@@ -184,25 +204,23 @@ class LocalObstacleMemory:
         grid: FreeSpaceGrid,
         obs_pose: tuple[float, float, float],
     ) -> None:
-        """Delete stored voxels that project into directly observed open CELL_FREE cells.
+        """Delete stored voxels that project into interior directly observed CELL_FREE floor.
 
-        A 1-cell neighborhood guard around current-frame CELL_OCCUPIED cells prevents
-        sub-cell quantization jitter from eroding active obstacle contact edges, while
-        vanished obstacles in open floor are cleared immediately.
+        Requiring a full 3x3 CELL_FREE neighborhood around (r, c) prevents sub-cell (<=10 mm)
+        quantization jitter from eroding active obstacle edges (adjacent to CELL_OCCUPIED) or
+        lateral/near FOV boundary corners (adjacent to CELL_UNKNOWN), while vanished obstacles
+        in open floor are cleared immediately.
         """
         if not self._voxels or grid.free_cells == 0:
             return
 
-        occ = grid.grid == CELL_OCCUPIED
-        if np.any(occ):
-            padded = np.pad(occ, 1, mode="constant", constant_values=False)
-            near_occ = (
-                padded[:-2, :-2] | padded[:-2, 1:-1] | padded[:-2, 2:]
-                | padded[1:-1, :-2] | padded[1:-1, 1:-1] | padded[1:-1, 2:]
-                | padded[2:, :-2] | padded[2:, 1:-1] | padded[2:, 2:]
-            )
-        else:
-            near_occ = occ
+        is_free = grid.grid == CELL_FREE
+        padded_free = np.pad(is_free, 1, mode="constant", constant_values=False)
+        interior_free = (
+            padded_free[:-2, :-2] & padded_free[:-2, 1:-1] & padded_free[:-2, 2:]
+            & padded_free[1:-1, :-2] & padded_free[1:-1, 1:-1] & padded_free[1:-1, 2:]
+            & padded_free[2:, :-2] & padded_free[2:, 1:-1] & padded_free[2:, 2:]
+        )
 
         keys = list(self._voxels.keys())
         odom_pts = np.asarray([[self._voxels[k][0], self._voxels[k][1]] for k in keys], dtype=np.float64)
@@ -210,13 +228,13 @@ class LocalObstacleMemory:
 
         ix = np.floor((obs_local[:, 0] - GRID_X_MIN_M) / CELL_SIZE_M).astype(np.int64)
         iy = np.floor((obs_local[:, 1] - GRID_Y_MIN_M) / CELL_SIZE_M).astype(np.int64)
-        in_bounds = (ix >= 0) & (ix < GRID_CELLS) & (iy >= 0) & (iy >= GRID_CELLS - GRID_CELLS) & (iy < GRID_CELLS)
+        in_bounds = (ix >= 0) & (ix < GRID_CELLS) & (iy >= 0) & (iy < GRID_CELLS)
         if not np.any(in_bounds):
             return
 
         for idx in np.nonzero(in_bounds)[0]:
             r, c = int(ix[idx]), int(iy[idx])
-            if int(grid.grid[r, c]) == CELL_FREE and not bool(near_occ[r, c]):
+            if bool(interior_free[r, c]):
                 self._voxels.pop(keys[idx], None)
 
     def _insert_occupied(
@@ -226,8 +244,13 @@ class LocalObstacleMemory:
         robot_pose: tuple[float, float, float],
         obs_ts: float,
     ) -> None:
-        """Project newly observed OCCUPIED cells into odom and store within <= 1.2 m."""
+        """Promote newly observed OCCUPIED cells into 3.5 s odom memory only if seen across
+        2 consecutive fresh camera frames (1-voxel 3x3 neighborhood tolerance for odom drift).
+        """
+        ts_f = float(obs_ts)
         if occupied_body_xy.size == 0:
+            self._pending_voxels.clear()
+            self._pending_ts = ts_f
             return
 
         odom_pts = _body_to_odom_xy(occupied_body_xy, obs_pose)
@@ -235,18 +258,47 @@ class LocalObstacleMemory:
         r_sq = cur_local[:, 0] * cur_local[:, 0] + cur_local[:, 1] * cur_local[:, 1]
         valid = (r_sq <= self.max_radius_m * self.max_radius_m) & (cur_local[:, 0] >= self.rear_clear_x_m)
         if not np.any(valid):
+            self._pending_voxels.clear()
+            self._pending_ts = ts_f
             return
 
         inv_v = 1.0 / self.voxel_m
         kept_odom = odom_pts[valid]
         vxs = np.floor(kept_odom[:, 0] * inv_v).astype(np.int64)
         vys = np.floor(kept_odom[:, 1] * inv_v).astype(np.int64)
+
+        frame_voxels: dict[tuple[int, int], tuple[float, float]] = {}
         for i in range(len(kept_odom)):
-            self._voxels[(int(vxs[i]), int(vys[i]))] = (
+            frame_voxels[(int(vxs[i]), int(vys[i]))] = (
                 float(kept_odom[i, 0]),
                 float(kept_odom[i, 1]),
-                float(obs_ts),
             )
+
+        prev_confirmed = set(self._voxels.keys())
+        pending_fresh = (
+            bool(self._pending_voxels)
+            and self._pending_ts is not None
+            and (-1e-6 <= (ts_f - self._pending_ts) <= self.ttl_s)
+        )
+        prev_pending = set(self._pending_voxels.keys()) if pending_fresh else set()
+
+        if prev_confirmed or prev_pending:
+            for (kx, ky), (ox, oy) in frame_voxels.items():
+                matched = False
+                for dx in (-1, 0, 1):
+                    nx = kx + dx
+                    for dy in (-1, 0, 1):
+                        nk = (nx, ky + dy)
+                        if nk in prev_confirmed or nk in prev_pending:
+                            matched = True
+                            break
+                    if matched:
+                        break
+                if matched:
+                    self._voxels[(kx, ky)] = (ox, oy, ts_f)
+
+        self._pending_voxels = frame_voxels
+        self._pending_ts = ts_f
 
     def update(
         self,
@@ -274,20 +326,8 @@ class LocalObstacleMemory:
         obs_ts = float(grid.timestamp_mono) if (0.0 <= dt_grid <= self.ttl_s) else now_f
 
         if not grid.stale:
-            if capture_pose is not None:
-                # Async camera stream: ingest each distinct camera snapshot once
-                token: tuple = ("async", id(grid), grid.timestamp_mono, grid.frame_count)
-            else:
-                # Direct synchronous call: re-evaluate whenever grid or pose changes
-                token = (
-                    "sync",
-                    id(grid),
-                    grid.timestamp_mono,
-                    grid.frame_count,
-                    round(float(robot_pose[0]), 4),
-                    round(float(robot_pose[1]), 4),
-                    round(float(robot_pose[2]), 4),
-                )
+            # Ingest each distinct camera frame snapshot at most once (even when P2 ticks faster than camera FPS)
+            token: tuple = (id(grid), grid.timestamp_mono, grid.frame_count)
             if token != self._last_ingest_token:
                 self._last_ingest_token = token
                 self._clear_observed_free_space(grid, obs_pose)

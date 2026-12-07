@@ -38,7 +38,7 @@ from .mecanum_tracker import (
     ZERO,
 )
 from .stop_supervisor import StopSupervisor
-from .velocity_geometry import Odometry, world_trajectory
+from .velocity_geometry import Odometry, world_trajectory, wrap
 
 PERIOD = 0.08
 MAX_PLAN_AGE = 1.65
@@ -46,6 +46,21 @@ MOTION_PLAN_MAX_AGE = 2.0
 PLAN_SLOWDOWN_S = 0.40
 PLAN_REFRESH_GRACE = 2.0
 NO_WAYPOINT_TIMEOUT_S = 4.0
+TERRAIN_EXIT_VX_MM_S = 60
+TERRAIN_EXIT_TIMEOUT_S = 4.0
+
+MOTION_STALL_MIN_VX_MM_S = 40
+MOTION_STALL_MIN_WZ_MRAD_S = 150
+MOTION_STALL_WINDOW_S = 3.5
+MOTION_STALL_MAX_POS_M = 0.005
+MOTION_STALL_MAX_YAW_RAD = 0.03
+MOTION_STALL_EXCLUDED_MODES = (
+    "WAIT",
+    "WAIT_NEW_VIEW",
+    "AI_STOP",
+    "AI_STOP_CHECK",
+    "STOP_UNVERIFIED",
+)
 
 # Receipt times on the PC include USB, the Pi relay, and Wi-Fi.
 ODOM_HOLD_S = 0.30
@@ -55,7 +70,7 @@ LINK_LOST_S = 1.10
 STOPPED = ("STOPPED,", "HUB_STOP_UNCONFIRMED", "BRIDGE_EOF")
 PROTOCOL = "VLA_VELOCITY_V1"
 HUB_BUILD = "R17_DIRECTIONAL_EXIT"
-PC_BUILD = "VLA_DEV_PHASE4"
+PC_BUILD = "VLA_DEV_PHASE4_1"
 
 BLOCKED_TEXT = {
     "TARGET_STOP_NOT_VERIFIED": "Xe đã dừng vì chưa xác nhận được mục tiêu tại vị trí AI báo STOP.",
@@ -75,6 +90,7 @@ STATUS = {
     "AI_STOP_CHECK": "Đã nhận STOP hợp lệ từ LightNav, dừng xe",
     "HUB_FEEDBACK_WAIT": "Đang chờ phản hồi ổn định từ Hub",
     "TERRAIN_ARM": "Hub phát hiện bánh bị ghì, đang xác nhận dừng",
+    "TERRAIN_EXIT": "Đang tiến/lùi thẳng chậm để mở khóa hướng từ Hub",
     "WAIT_NEW_VIEW": "Đang chờ ảnh mới sau chuyển động",
     "WAIT": "Xe đang chờ dự đoán mới",
     "USER_STOP": "Người dùng yêu cầu dừng xe",
@@ -116,6 +132,8 @@ class ControlLoop:
         odom_hold_s: float = ODOM_HOLD_S,
         ack_hold_s: float = ACK_HOLD_S,
         link_lost_s: float = LINK_LOST_S,
+        terrain_exit_timeout_s: float = TERRAIN_EXIT_TIMEOUT_S,
+        motion_stall_window_s: float = MOTION_STALL_WINDOW_S,
     ) -> None:
         self.process = process
         self.inbox = inbox
@@ -150,6 +168,8 @@ class ControlLoop:
         self.odom_hold_s = float(odom_hold_s)
         self.ack_hold_s = float(ack_hold_s)
         self.link_lost_s = float(link_lost_s)
+        self.terrain_exit_timeout_s = float(terrain_exit_timeout_s)
+        self.motion_stall_window_s = float(motion_stall_window_s)
 
         self.ready = False
         self.hub_build: str | None = None
@@ -159,7 +179,14 @@ class ControlLoop:
         self.last_ack_at: float | None = None
         self.link_zero_seq: int | None = None
         self.terrain_zero_seq: int | None = None
+        self.terrain_exit_active: bool = False
+        self.terrain_exit_since: float = 0.0
         self.view_after: float | None = None
+
+        self.last_target_yaw_odom: float | None = None
+        self.last_avoid_side: int = 0
+        self.stall_watch_since: float | None = None
+        self.stall_watch_pose: tuple[float, float, float] | None = None
 
         self.plan: LightNavPrediction | None = None
         self.trajectory_odom: tuple[tuple[float, float, float], ...] | None = None
@@ -258,8 +285,11 @@ class ControlLoop:
                     raise RuntimeError(line)
                 if line.startswith("TURN_BIND,"):
                     self.terrain_zero_seq = self.sent + 1
+                    self.terrain_exit_active = True
+                    self.terrain_exit_since = at
                 elif line.startswith("TERRAIN_CLEAR,"):
                     self.terrain_zero_seq = None
+                    self.terrain_exit_active = False
                     self.view_after = at
 
     def hold_for_feedback(self, now: float) -> bool:
@@ -390,9 +420,65 @@ class ControlLoop:
     def _log_safety_eval(self, safety: SafetyDecision, now: float) -> None:
         self.event("safety_eval", at=now, **safety.safety_eval_fields())
 
+    def _check_motion_stall_watchdog(
+        self,
+        command: tuple[int, int, int],
+        pose: tuple[float, float, float],
+        mode: str,
+        now: float,
+    ) -> None:
+        """Log `motion_stall_watchdog` if non-zero motion is commanded > 3.5 s without odom progress."""
+        moving_cmd = mode not in MOTION_STALL_EXCLUDED_MODES and (
+            abs(int(command[0])) >= MOTION_STALL_MIN_VX_MM_S
+            or abs(int(command[2])) >= MOTION_STALL_MIN_WZ_MRAD_S
+        )
+        if not moving_cmd:
+            self.stall_watch_since = None
+            self.stall_watch_pose = None
+            return
+
+        cur_pose = (float(pose[0]), float(pose[1]), float(pose[2]))
+        if self.stall_watch_since is None or self.stall_watch_pose is None:
+            self.stall_watch_since = now
+            self.stall_watch_pose = cur_pose
+            return
+
+        delta_pos = math.hypot(
+            cur_pose[0] - self.stall_watch_pose[0],
+            cur_pose[1] - self.stall_watch_pose[1],
+        )
+        delta_yaw = abs(wrap(cur_pose[2] - self.stall_watch_pose[2]))
+        if delta_pos >= MOTION_STALL_MAX_POS_M or delta_yaw >= MOTION_STALL_MAX_YAW_RAD:
+            self.stall_watch_since = now
+            self.stall_watch_pose = cur_pose
+            return
+
+        if (now - self.stall_watch_since) > self.motion_stall_window_s:
+            self.event(
+                "motion_stall_watchdog",
+                at=now,
+                mode=mode,
+                cmd_sent=list(command),
+                terrain_exit_active=self.terrain_exit_active,
+                elapsed_s=round(now - self.stall_watch_since, 3),
+                delta_pos_m=round(delta_pos, 5),
+                delta_yaw_rad=round(delta_yaw, 5),
+                pose_odom=[round(v, 4) for v in cur_pose],
+            )
+            self.stall_watch_since = now
+            self.stall_watch_pose = cur_pose
+
     def run(self) -> str:
         self.wait_ready()
         self.planner.reset()
+        self.search_ctrl.reset()
+        self.terrain_zero_seq = None
+        self.terrain_exit_active = False
+        self.terrain_exit_since = 0.0
+        self.last_target_yaw_odom = None
+        self.last_avoid_side = 0
+        self.stall_watch_since = None
+        self.stall_watch_pose = None
         started = time.monotonic()
         next_tick = started
         started_plan = False
@@ -459,6 +545,11 @@ class ControlLoop:
                                 self.trajectory_odom = None
                                 self.planner.reset()
                                 self.search_ctrl.on_stop()
+                                self.terrain_zero_seq = None
+                                self.terrain_exit_active = False
+                                self.last_avoid_side = 0
+                                self.stall_watch_since = None
+                                self.stall_watch_pose = None
                                 waiting_for_plan = False
                                 if stop_dec.changed or stop_dec.terminal:
                                     self.latest_observation_at = now
@@ -484,7 +575,16 @@ class ControlLoop:
                                             capture_pose, pred.waypoints
                                         )
                                         cur_yaw = self.odom.history[-1][1][2]
-                                        self.search_ctrl.on_prediction(pred, current_yaw=cur_yaw, now=now)
+                                        self.search_ctrl.on_prediction(
+                                            pred,
+                                            current_yaw=cur_yaw,
+                                            now=now,
+                                            capture_yaw=capture_pose[2],
+                                            avoid_side=self.last_avoid_side,
+                                            clear_avoid_on_visible=(not self.planner.rollout_active),
+                                        )
+                                        self.last_target_yaw_odom = self.search_ctrl.last_target_yaw_odom
+                                        self.last_avoid_side = self.search_ctrl.last_avoid_side
                                         started_plan = True
                                         print(
                                             "STREAM_PLAN,frame={},yaw_deg={:.1f},predict_ms={}".format(
@@ -528,6 +628,7 @@ class ControlLoop:
                     mode = "WAIT"
                     target: tuple[int, int, int] = ZERO
                     allow_ramp = False
+                    bypass_ramp_terrain = False
 
                     # P0: Link hold or Hub terrain arm
                     if link_held:
@@ -536,6 +637,7 @@ class ControlLoop:
                         target = ZERO
                         allow_ramp = False
                     elif self.terrain_zero_seq is not None and self.ack < self.terrain_zero_seq:
+                        self.search_ctrl.hold_stall_window(pose[2], now=now)
                         active_layer = "P0_FAULT"
                         mode = "TERRAIN_ARM"
                         target = ZERO
@@ -548,6 +650,11 @@ class ControlLoop:
                                 self._log_stop_decision(stop_tick, now)
                             self.planner.reset()
                             self.search_ctrl.on_stop()
+                            self.terrain_zero_seq = None
+                            self.terrain_exit_active = False
+                            self.last_avoid_side = 0
+                            self.stall_watch_since = None
+                            self.stall_watch_pose = None
                             active_layer = "P1_STOP"
                             mode = stop_tick.mode or "STOP_UNVERIFIED"
                             target = ZERO
@@ -563,6 +670,51 @@ class ControlLoop:
                                     mode=mode,
                                 )
                                 return stop_tick.finish_reason or "TARGET_STOP_NOT_VERIFIED"
+                        elif self.terrain_exit_active:
+                            # Hub R17_DIRECTIONAL_EXIT unlock: straight creep (vy=0, wz=0) until TERRAIN_CLEAR
+                            self.search_ctrl.hold_stall_window(pose[2], now=now)
+                            if (now - self.terrain_exit_since) >= self.terrain_exit_timeout_s:
+                                self.event(
+                                    "terrain_exit_timeout",
+                                    at=now,
+                                    elapsed_s=round(now - self.terrain_exit_since, 3),
+                                    pose_odom=[round(v, 4) for v in pose],
+                                )
+                                self.terrain_exit_active = False
+                                self.terrain_zero_seq = None
+                                active_layer = "P2_TERRAIN"
+                                mode = "TERRAIN_EXIT"
+                                target = ZERO
+                                allow_ramp = False
+                            else:
+                                grid = (
+                                    self.freespace.latest_grid(now)
+                                    if self.freespace is not None
+                                    else None
+                                )
+                                grid_capture_pose = (
+                                    (self.odom.at(grid.timestamp_mono) or pose)
+                                    if grid is not None
+                                    else None
+                                )
+                                terrain_safety = self.planner.evaluate_terrain_exit(
+                                    grid,
+                                    now,
+                                    robot_pose=pose,
+                                    capture_pose=grid_capture_pose,
+                                    vx_mm_s=TERRAIN_EXIT_VX_MM_S,
+                                )
+                                self._log_safety_eval(terrain_safety, now)
+                                exit_vx = (
+                                    terrain_safety.cmd[0]
+                                    if terrain_safety.cmd is not None
+                                    else TERRAIN_EXIT_VX_MM_S
+                                )
+                                target = (int(exit_vx), 0, 0)
+                                active_layer = "P2_TERRAIN"
+                                mode = "TERRAIN_EXIT"
+                                allow_ramp = True
+                                bypass_ramp_terrain = True
                         elif self.search_ctrl.timed_out:
                             self.ramp.update(ZERO, now, False)
                             self._emit_mode_change("SEARCH_TIMEOUT")
@@ -577,6 +729,7 @@ class ControlLoop:
                         elif self.view_after is not None and not (
                             self.plan is not None and self.plan.capture_mono >= self.view_after
                         ):
+                            self.search_ctrl.hold_stall_window(pose[2], now=now)
                             active_layer = "P3_TRACKER"
                             mode = "WAIT_NEW_VIEW"
                             target = ZERO
@@ -684,6 +837,9 @@ class ControlLoop:
                                 elif safety.action == "ROLLOUT" and safety.cmd is not None:
                                     self.total_motion_ticks += 1
                                     self.rollout_ticks += 1
+                                    if safety.avoid_side != 0:
+                                        self.last_avoid_side = safety.avoid_side
+                                        self.search_ctrl.record_avoid_side(safety.avoid_side)
                                     target = (
                                         tuple(round(v * remaining) for v in safety.cmd)  # type: ignore[assignment]
                                         if remaining < 1.0
@@ -711,7 +867,13 @@ class ControlLoop:
                     target = self.stop_sup.gate_command(target)
                     if self.stop_sup.is_blocking_motion:
                         allow_ramp = False
-                    command = self.ramp.update(target, now, allow_ramp)
+                        bypass_ramp_terrain = False
+                    if bypass_ramp_terrain and allow_ramp:
+                        self.ramp.axes = (float(target[0]), 0.0, 0.0)
+                        self.ramp.at = now
+                        command: tuple[int, int, int] = (int(target[0]), 0, 0)
+                    else:
+                        command = self.ramp.update(target, now, allow_ramp)
                     command = self.stop_sup.gate_command(command)
 
                     self._emit_mode_change(mode)
@@ -722,6 +884,7 @@ class ControlLoop:
                         active_layer=active_layer,
                         mode=mode,
                     )
+                    self._check_motion_stall_watchdog(command, pose, mode, now)
 
                 time.sleep(0.012)
         except KeyboardInterrupt:

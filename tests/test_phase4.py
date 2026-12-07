@@ -1,16 +1,19 @@
-"""Phase 4 automated unit & mock integration tests.
+"""Phase 4 / Phase 4.1 automated unit & mock integration tests.
 
 Covers:
-1. LocalObstacleMemory: out-of-FOV / lateral blind-spot retention (TTL = 3.5 s, radius <= 1.2 m)
-   preventing reverse right-turn collisions (reproducing 094550 & 094650), plus rear-pass pruning.
-2. Free-space clearing when an obstacle disappears in directly observed CELL_FREE floor (no ghost
-   obstacles), automatic TTL expiration after 3.5 s, 1.2 m radius bound, and reset() clearing.
-3. Side Commitment (avoid_side + w_flip = 0.35) preventing left-right oscillation across intermediate
-   straight ticks, and 4-tick handback hysteresis (HANDBACK_HYSTERESIS_TICKS = 4).
-4. Closed-loop multi-obstacle slalom (2 staggered obstacles on opposite sides with realistic FOV)
-   and regression verification that the 610 mm corridor still PASSES.
-5. End-to-end velocity_stream Phase 4 verification (PC_BUILD == "VLA_DEV_PHASE4", memory_cells in
-   safety_eval JSONL, P1 AI_STOP immediate zeroing & memory reset, and 7 legacy R22 files removed).
+1. LocalObstacleMemory: 2-consecutive-frame promotion filter (1-frame floor noise rejected from
+   3.5 s memory while active on current tick; 2 consecutive frames with 1-voxel drift promoted),
+   out-of-FOV / lateral blind-spot retention (TTL = 3.5 s, radius <= 1.2 m), free-space clearing,
+   and rear-pass pruning.
+2. Entry debounce (-0.03 <= min_clearance_m < 0.0 requires 2 ticks; < -0.03 enters P2_ROLLOUT on
+   tick 1) and standstill ghost purge (> 1.0 s standstill with occupied_cells == 0 purges > 1.2 s).
+3. Hub R17_DIRECTIONAL_EXIT lifecycle: TURN_BIND -> 1 tick TERRAIN_ARM ([0,0,0]) -> TERRAIN_EXIT
+   ([60,0,0] when front clear, [-60,0,0] when front blocked, vy=0, wz=0) -> TERRAIN_CLEAR ->
+   WAIT_NEW_VIEW -> resume, plus 4.0 s terrain_exit_timeout safety escape.
+4. Target-aware SEARCH_SPIN direction (turning right wz < 0 after left avoidance, turning left
+   wz > 0 after right avoidance, preserving default when target never seen) & motion_stall_watchdog.
+5. Side Commitment (w_flip = 0.35, 4-tick handback), 610 mm corridor PASS_THROUGH, 2-obstacle
+   closed-loop slalom with zero collisions, and VLA_DEV_PHASE4_1 end-to-end verification.
 
 Note: Offline unit/mock tests verify software logic only; real-robot acceptance runs separately.
 """
@@ -34,7 +37,7 @@ if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
 
 from pc.floor_projection import FloorProjection  # noqa: E402
-from pc.lightnav_client import HttpLegacyAdapter  # noqa: E402
+from pc.lightnav_client import HttpLegacyAdapter, LightNavPrediction  # noqa: E402
 from pc.local_freespace import (  # noqa: E402
     CELL_FREE,
     CELL_OCCUPIED,
@@ -48,11 +51,21 @@ from pc.local_freespace import (  # noqa: E402
 )
 from pc.local_planner import (  # noqa: E402
     DEFAULT_PRIMITIVES,
+    ENTRY_DEBOUNCE_CLEARANCE_M,
+    ENTRY_DEBOUNCE_TICKS,
     HANDBACK_HYSTERESIS_TICKS,
     SIDE_COMMIT_FLIP_WEIGHT,
+    STANDSTILL_GHOST_MAX_AGE_S,
+    STANDSTILL_GHOST_PURGE_S,
     LocalPlanner,
 )
-from pc.mecanum_tracker import MecanumTracker, ZERO  # noqa: E402
+from pc.mecanum_tracker import (  # noqa: E402
+    APOS_ROT_LEFT_ID,
+    APOS_ROT_RIGHT_ID,
+    InPlaceSearchController,
+    MecanumTracker,
+    ZERO,
+)
 from pc.obstacle_memory import (  # noqa: E402
     MEMORY_MAX_RADIUS_M,
     MEMORY_TTL_S,
@@ -200,18 +213,24 @@ class TestLocalObstacleMemoryAndBlindSpot(unittest.TestCase):
         ]
         traj_odom = [(0.15 * i, 0.0, 0.0) for i in range(1, 10)]
 
-        # Step 1 (t=10.0s): Obstacle is visible in FOV -> triggers left avoidance & stores in memory
+        # Step 1 (t=10.0s & 10.12s): Obstacle is visible across 2 consecutive camera frames ->
+        # Frame 1 triggers left avoidance immediately (0 latency); Frame 2 promotes to 3.5s memory!
         pose0 = (0.0, 0.0, 0.0)
-        grid0 = make_fov_grid_from_world_obstacles(pose0, right_obs_odom, now=10.0, frame_count=1)
-        self.assertGreater(grid0.occupied_cells, 0)
+        grid0_f1 = make_fov_grid_from_world_obstacles(pose0, right_obs_odom, now=10.0, frame_count=1)
+        self.assertGreater(grid0_f1.occupied_cells, 0)
 
-        dec0 = planner.evaluate_local([(0.35, 0.0, 0.0)], grid0, now=10.0, robot_pose=pose0)
+        dec0 = planner.evaluate_local([(0.35, 0.0, 0.0)], grid0_f1, now=10.0, robot_pose=pose0)
         self.assertEqual(dec0.action, "ROLLOUT")
         self.assertIsNotNone(dec0.cmd)
         assert dec0.cmd is not None
         self.assertGreater(dec0.cmd[2], 0, msg="Must steer left (wz > 0) around right-center obstacle")
         self.assertEqual(planner.avoid_side, 1)
-        self.assertGreater(dec0.memory_cells, 0)
+        self.assertEqual(dec0.memory_cells, 0, msg="1st frame alone must stay pending, not yet 3.5s memory")
+
+        grid0_f2 = make_fov_grid_from_world_obstacles(pose0, right_obs_odom, now=10.12, frame_count=2)
+        dec0_confirm = planner.evaluate_local([(0.35, 0.0, 0.0)], grid0_f2, now=10.12, robot_pose=pose0)
+        self.assertEqual(dec0_confirm.action, "ROLLOUT")
+        self.assertGreater(dec0_confirm.memory_cells, 0, msg="2nd consecutive frame must promote to memory")
 
         # Step 2 (t=11.2s, within 3.5s TTL): Robot avoided left & yawed left to pose=(0.24, 0.12, +0.28).
         # The obstacle at (0.38..0.46, -0.16..-0.02) is now beside the right flank outside the right
@@ -221,7 +240,7 @@ class TestLocalObstacleMemoryAndBlindSpot(unittest.TestCase):
             pose_blind,
             right_obs_odom,
             now=11.2,
-            frame_count=2,
+            frame_count=3,
             extra_body_occupied=[(0.30, -0.02), (0.30, 0.0)],
         )
         # Single-frame grid only sees the 2 specks; right-flank obstacle is completely invisible!
@@ -250,7 +269,7 @@ class TestLocalObstacleMemoryAndBlindSpot(unittest.TestCase):
         )
 
         # Verify ground-truth clearance against the observed obstacle voxels from Step 1
-        seen_odom_obs = _odom_to_body_xy(grid0.occupied_xy, (0.0, 0.0, 0.0))  # identity at pose0
+        seen_odom_obs = _odom_to_body_xy(grid0_f2.occupied_xy, (0.0, 0.0, 0.0))  # identity at pose0
         seen_in_blind_body = _odom_to_body_xy(seen_odom_obs, pose_blind)
         chosen_prim = next(p for p in DEFAULT_PRIMITIVES if p.name == dec_blind.chosen_primitive)
         true_clr = twist_clearance(
@@ -265,28 +284,84 @@ class TestLocalObstacleMemoryAndBlindSpot(unittest.TestCase):
         # Step 3 (t=12.5s, still < 3.5s TTL): Robot advances to x=0.86 m so all remembered obstacles
         # (including the speck at x_odom~0.54 m) are at lx <= -0.31 m (past rear envelope) -> pruned!
         pose_past = (0.86, 0.05, 0.0)
-        grid_past = make_fov_grid_from_world_obstacles(pose_past, [], now=12.5, frame_count=3)
+        grid_past = make_fov_grid_from_world_obstacles(pose_past, [], now=12.5, frame_count=4)
         dec_past = planner.evaluate(traj_odom, pose_past, grid_past, now=12.5)
         self.assertEqual(dec_past.memory_cells, 0)
+
+    def test_one_frame_noise_rejected_from_memory_while_two_frames_with_drift_promoted(self) -> None:
+        """Phase 4.1: 1-frame floor noise must not become a 3.5 s ghost; 2 consecutive frames promote."""
+        geo = self._real_geometry()
+        mem = LocalObstacleMemory(geo)
+
+        def unknown_grid(now_t: float, frame_no: int) -> FreeSpaceGrid:
+            return FreeSpaceGrid(
+                grid=np.full((GRID_CELLS, GRID_CELLS), CELL_UNKNOWN, dtype=np.uint8),
+                occupied_xy=np.empty((0, 2), dtype=np.float64),
+                occupied_cells=0,
+                free_cells=0,
+                unknown_cells=GRID_CELLS * GRID_CELLS,
+                free_ratio=0.0,
+                unknown_ratio=1.0,
+                timestamp_mono=now_t,
+                frame_count=frame_no,
+                calibration_mode="homography",
+                stale=False,
+            )
+
+        # 1. Single-frame noise speck at (0.44, 0.02), even if read on 2 control ticks (same camera frame)
+        grid_noise = make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), [(0.44, 0.02)], now=5.0, frame_count=1)
+        snap_tick1 = mem.update(grid_noise, (0.0, 0.0, 0.0), now=5.0)
+        snap_tick2_same_frame = mem.update(grid_noise, (0.01, 0.0, 0.0), now=5.08)
+        self.assertGreater(len(snap_tick1.occupied_xy), 0, msg="Current-frame points must still be active")
+        self.assertEqual(snap_tick1.memory_cells, 0)
+        self.assertEqual(snap_tick2_same_frame.memory_cells, 0, msg="Same camera frame must not self-promote")
+
+        # Next camera frame is UNKNOWN (blind spot, no FREE clearing) -> 1-frame noise leaves 0 ghost!
+        snap_after_noise = mem.update(unknown_grid(5.20, 2), (0.01, 0.0, 0.0), now=5.20)
+        self.assertEqual(snap_after_noise.memory_cells, 0)
+        self.assertEqual(len(snap_after_noise.occupied_xy), 0)
+
+        # 2. Real obstacle seen in 2 consecutive camera frames with ~20 mm (1-voxel) odom drift -> promoted!
+        g_real_1 = make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), [(0.50, 0.04)], now=6.0, frame_count=3)
+        g_real_2 = make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), [(0.519, 0.058)], now=6.12, frame_count=4)
+        self.assertEqual(mem.update(g_real_1, (0.0, 0.0, 0.0), now=6.0).memory_cells, 0)
+        snap_promoted = mem.update(g_real_2, (0.0, 0.0, 0.0), now=6.12)
+        self.assertGreaterEqual(snap_promoted.memory_cells, 1)
+
+        # Retained across UNKNOWN blind-spot frames up to 3.5 s TTL
+        snap_blind = mem.update(unknown_grid(8.50, 5), (0.0, 0.0, 0.0), now=8.50)
+        self.assertGreaterEqual(snap_blind.memory_cells, 1)
+        self.assertGreaterEqual(len(snap_blind.occupied_xy), 1)
 
     def test_free_space_clearing_no_ghost_and_ttl_radius_and_reset(self) -> None:
         geo = self._real_geometry()
         mem = LocalObstacleMemory(geo)
 
         obs_pts = [(0.50, 0.0), (0.50, 0.02), (0.52, 0.0)]
-        grid_obs = make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), obs_pts, now=20.0, frame_count=1)
-        snap1 = mem.update(grid_obs, (0.0, 0.0, 0.0), now=20.0)
+        grid_obs1 = make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), obs_pts, now=20.0, frame_count=1)
+        grid_obs2 = make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), obs_pts, now=20.12, frame_count=2)
+        mem.update(grid_obs1, (0.0, 0.0, 0.0), now=20.0)
+        snap1 = mem.update(grid_obs2, (0.0, 0.0, 0.0), now=20.12)
         self.assertGreaterEqual(snap1.memory_cells, 2)
 
         # 1. Obstacle disappears in directly observed CELL_FREE floor -> immediately cleared (no ghost)
-        grid_free = make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), [], now=20.1, frame_count=2)
+        grid_free = make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), [], now=20.24, frame_count=3)
         self.assertEqual(grid_free.cell_state_at(0.50, 0.0), CELL_FREE)
-        snap_cleared = mem.update(grid_free, (0.0, 0.0, 0.0), now=20.1)
+        snap_cleared = mem.update(grid_free, (0.0, 0.0, 0.0), now=20.24)
         self.assertEqual(snap_cleared.memory_cells, 0)
         self.assertEqual(len(snap_cleared.occupied_xy), 0)
 
         # 2. Obstacle enters UNKNOWN blind spot -> kept up to TTL=3.5s, evicted right after 3.5s
-        snap2 = mem.update(grid_obs, (0.0, 0.0, 0.0), now=30.0)
+        mem.update(
+            make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), obs_pts, now=29.88, frame_count=4),
+            (0.0, 0.0, 0.0),
+            now=29.88,
+        )
+        snap2 = mem.update(
+            make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), obs_pts, now=30.0, frame_count=5),
+            (0.0, 0.0, 0.0),
+            now=30.0,
+        )
         self.assertGreaterEqual(snap2.memory_cells, 2)
 
         grid_all_unknown = FreeSpaceGrid(
@@ -298,7 +373,7 @@ class TestLocalObstacleMemoryAndBlindSpot(unittest.TestCase):
             free_ratio=0.0,
             unknown_ratio=1.0,
             timestamp_mono=33.49,
-            frame_count=3,
+            frame_count=6,
             calibration_mode="homography",
             stale=False,
         )
@@ -313,14 +388,32 @@ class TestLocalObstacleMemoryAndBlindSpot(unittest.TestCase):
         self.assertAlmostEqual(MEMORY_MAX_RADIUS_M, 1.2, places=6)
 
         # 3. Radius > 1.2 m bound evicts distant obstacles when robot moves away
-        mem.update(grid_obs, (0.0, 0.0, 0.0), now=40.0)
+        mem.update(
+            make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), obs_pts, now=39.88, frame_count=7),
+            (0.0, 0.0, 0.0),
+            now=39.88,
+        )
+        mem.update(
+            make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), obs_pts, now=40.0, frame_count=8),
+            (0.0, 0.0, 0.0),
+            now=40.0,
+        )
         self.assertGreater(mem.cell_count, 0)
         # Robot at (-0.80, 0, 0) -> obstacle at x_odom=0.50 is 1.30 m away (> 1.2 m)
         snap_far = mem.update(grid_all_unknown, (-0.80, 0.0, 0.0), now=40.2)
         self.assertEqual(snap_far.memory_cells, 0)
 
         # 4. reset() clears everything immediately
-        mem.update(grid_obs, (0.0, 0.0, 0.0), now=50.0)
+        mem.update(
+            make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), obs_pts, now=49.88, frame_count=9),
+            (0.0, 0.0, 0.0),
+            now=49.88,
+        )
+        mem.update(
+            make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), obs_pts, now=50.0, frame_count=10),
+            (0.0, 0.0, 0.0),
+            now=50.0,
+        )
         self.assertGreater(mem.cell_count, 0)
         mem.reset()
         self.assertEqual(mem.cell_count, 0)
@@ -493,14 +586,520 @@ class TestMultiObstacleSlalomAnd610mmCorridor(unittest.TestCase):
         fwd_path = [(0.15, 0.0, 0.0), (0.30, 0.0, 0.0), (0.45, 0.0, 0.0)]
 
         for idx, offset in enumerate((0.0, -0.040, 0.040), start=1):
-            grid_610 = make_corridor_grid(0.610, y_offset_m=offset)
-            dec = planner.evaluate_local(fwd_path, grid_610, now=float(idx))
+            grid_610_f1 = make_corridor_grid(0.610, y_offset_m=offset)
+            grid_610_f2 = make_corridor_grid(0.610, y_offset_m=offset)
+            planner.evaluate_local(fwd_path, grid_610_f1, now=float(idx))
+            dec = planner.evaluate_local(fwd_path, grid_610_f2, now=float(idx) + 0.12)
             self.assertEqual(dec.action, "PASS_THROUGH")
             self.assertTrue(dec.lightnav_safe)
             self.assertFalse(dec.rollout_active)
             self.assertGreater(dec.memory_cells, 0)
-            clr = polyline_clearance(fwd_path, grid_610.occupied_xy, fp)
+            clr = polyline_clearance(fwd_path, grid_610_f2.occupied_xy, fp)
             self.assertGreater(clr, 0.055)
+
+
+class TestPhase41DebounceGhostPurgeSearchAndTerrain(unittest.TestCase):
+    def test_entry_debounce_mild_boundary_needs_2_ticks_while_deep_intrusion_triggers_immediately(
+        self,
+    ) -> None:
+        self.assertAlmostEqual(ENTRY_DEBOUNCE_CLEARANCE_M, -0.03, places=6)
+        self.assertEqual(ENTRY_DEBOUNCE_TICKS, 2)
+
+        # Conservative footprint: half_width_m = 0.1875, cell_radius = 0.010 -> y=0.190 gives ~ -0.0125 m
+        geo = Geometry(188, 185, 305, 265, 35, False)
+        planner = LocalPlanner(geo)
+        fwd_path = [(0.15, 0.0, 0.0), (0.30, 0.0, 0.0)]
+
+        grid_mild_1 = make_grid_from_occupied_points([(0.28, 0.185)], now=10.0)
+        dec_m1 = planner.evaluate_local(fwd_path, grid_mild_1, now=10.0)
+        self.assertFalse(dec_m1.lightnav_safe)
+        self.assertIsNotNone(dec_m1.min_clearance_m)
+        assert dec_m1.min_clearance_m is not None
+        self.assertGreaterEqual(dec_m1.min_clearance_m, -0.03)
+        self.assertLess(dec_m1.min_clearance_m, 0.0)
+        self.assertEqual(dec_m1.action, "PASS_THROUGH", msg="1st mild tick must debounce in P3_TRACKER")
+        self.assertFalse(dec_m1.rollout_active)
+
+        # Transient 1-tick noise clears on tick 2 -> counter resets, zero rollout triggered!
+        dec_clear = planner.evaluate_local(fwd_path, make_grid_from_occupied_points([], now=10.08), now=10.08)
+        self.assertTrue(dec_clear.lightnav_safe)
+        self.assertEqual(dec_clear.action, "PASS_THROUGH")
+        self.assertFalse(dec_clear.rollout_active)
+
+        # 2 consecutive mild ticks -> tick 1 holds P3, tick 2 activates P2_ROLLOUT!
+        dec_2a = planner.evaluate_local(
+            fwd_path, make_grid_from_occupied_points([(0.28, 0.185)], now=10.16), now=10.16
+        )
+        self.assertEqual(dec_2a.action, "PASS_THROUGH")
+        self.assertFalse(dec_2a.rollout_active)
+
+        dec_2b = planner.evaluate_local(
+            fwd_path, make_grid_from_occupied_points([(0.28, 0.185)], now=10.24), now=10.24
+        )
+        self.assertEqual(dec_2b.action, "ROLLOUT", msg="2nd consecutive mild unsafe tick must enter ROLLOUT")
+        self.assertTrue(dec_2b.rollout_active)
+
+        # Deep intrusion (min_clearance_m ~ -0.0525 < -0.03 m) -> enters P2_ROLLOUT on TICK 1!
+        planner.reset()
+        grid_deep = make_grid_from_occupied_points([(0.42, 0.0), (0.42, 0.02), (0.42, -0.02)], now=20.0)
+        dec_deep = planner.evaluate_local([(0.30, 0.0, 0.0)], grid_deep, now=20.0)
+        assert dec_deep.min_clearance_m is not None
+        self.assertLess(dec_deep.min_clearance_m, -0.03)
+        self.assertEqual(dec_deep.action, "ROLLOUT", msg="Close obstacle (< -0.03 m) must enter ROLLOUT on tick 1")
+        self.assertTrue(dec_deep.rollout_active)
+
+    def test_standstill_ghost_purge_after_1s_when_live_camera_sees_zero_occupied(self) -> None:
+        self.assertAlmostEqual(STANDSTILL_GHOST_PURGE_S, 1.0, places=6)
+        self.assertAlmostEqual(STANDSTILL_GHOST_MAX_AGE_S, 1.2, places=6)
+
+        geo = Geometry(188, 185, 305, 265, 35, False)
+        planner = LocalPlanner(geo)
+        fwd_path = [(0.25, 0.0, 0.0)]
+
+        # Surround robot across 2 frames so voxels enter 3.5 s memory (seen_mono = 10.08)
+        box_pts = [(0.21, iy * 0.02) for iy in range(-15, 16)] + [
+            (ix * 0.02, s * 0.21) for ix in range(20) for s in (-1, 1)
+        ]
+        planner.evaluate_local(fwd_path, make_grid_from_occupied_points(box_pts, now=10.0), now=10.0)
+        d_confirm = planner.evaluate_local(
+            fwd_path, make_grid_from_occupied_points(box_pts, now=10.08), now=10.08
+        )
+        self.assertEqual(d_confirm.action, "BLOCKED")
+        self.assertEqual(d_confirm.chosen_primitive, "standstill")
+        self.assertGreater(d_confirm.memory_cells, 10)
+
+        def empty_unknown_grid(now_t: float, frame_no: int) -> FreeSpaceGrid:
+            return FreeSpaceGrid(
+                grid=np.full((GRID_CELLS, GRID_CELLS), CELL_UNKNOWN, dtype=np.uint8),
+                occupied_xy=np.empty((0, 2), dtype=np.float64),
+                occupied_cells=0,
+                free_cells=0,
+                unknown_cells=GRID_CELLS * GRID_CELLS,
+                free_ratio=0.0,
+                unknown_ratio=1.0,
+                timestamp_mono=now_t,
+                frame_count=frame_no,
+                calibration_mode="homography",
+                stale=False,
+            )
+
+        # At t=10.80 (< 1.0 s in standstill): memory still holds ghost box
+        d_hold = planner.evaluate_local(fwd_path, empty_unknown_grid(10.80, 3), now=10.80)
+        self.assertEqual(d_hold.action, "BLOCKED")
+        self.assertGreater(d_hold.memory_cells, 10)
+
+        # At t=11.35 (> 1.0 s standstill AND ghost age > 1.2 s, occupied_cells == 0, not stale):
+        # Purges > 1.2 s ghost memory and immediately escapes LOCAL_BLOCKED (instead of waiting 3.5 s)!
+        d_escaped = planner.evaluate_local(fwd_path, empty_unknown_grid(11.35, 4), now=11.35)
+        self.assertEqual(d_escaped.memory_cells, 0)
+        self.assertNotEqual(d_escaped.action, "BLOCKED")
+        self.assertIsNotNone(d_escaped.cmd)
+        assert d_escaped.cmd is not None
+        self.assertGreater(d_escaped.cmd[0], 0)
+
+    def test_search_spin_direction_turns_back_to_target_after_left_or_right_avoidance(self) -> None:
+        def make_pred(
+            job_id: str,
+            *,
+            visible: bool,
+            apos_id: int | None = None,
+            waypoints: tuple[tuple[float, float, float], ...] = ((0.30, 0.0, 0.0),),
+        ) -> LightNavPrediction:
+            return LightNavPrediction(
+                source="http_legacy",
+                job_id=job_id,
+                frame_seq=1,
+                capture_mono=10.0,
+                received_mono=10.05,
+                stop=False,
+                visible=visible,
+                opos_id=410 if visible else 0,
+                apos_id=apos_id,
+                waypoints=waypoints,
+            )
+
+        # Case A (reproduces 07d620): Target seen at yaw=0.0, robot avoids LEFT (yaw=+0.57 rad,
+        # avoid_side=+1), then loses visible for 4 frames (even with left-biased invisible waypoints):
+        # Must spin RIGHT (wz < 0) back toward last_target_yaw_odom!
+        ctrl = InPlaceSearchController()
+        ctrl.on_prediction(make_pred("vis0", visible=True, waypoints=((0.30, 0.0, 0.0),)), current_yaw=0.0, now=1.0)
+        ctrl.record_avoid_side(+1)
+        for k in range(1, 5):
+            # Invisible predictions try to mislead left (+0.30 rad), as in 07d620 frame_seq=40044
+            ctrl.on_prediction(
+                make_pred(f"lost_l_{k}", visible=False, apos_id=1249, waypoints=((0.08, 0.02, 0.30),)),
+                current_yaw=0.57,
+                now=1.0 + 0.2 * k,
+            )
+        self.assertTrue(ctrl.active)
+        cmd_after_left = ctrl.spin_command()
+        self.assertIsNotNone(cmd_after_left)
+        assert cmd_after_left is not None
+        self.assertLess(cmd_after_left[2], 0, msg=f"Expected right spin (wz < 0) after left avoid, got {cmd_after_left}")
+
+        # Case A2: Small yaw delta (|delta_yaw| < 0.08 rad) right after left avoidance (last_avoid_side=+1)
+        # -> still spins RIGHT (-last_avoid_side -> wz < 0)!
+        ctrl_small_l = InPlaceSearchController()
+        ctrl_small_l.record_avoid_side(+1)
+        ctrl_small_l.on_prediction(
+            make_pred("vis_l_near", visible=True, waypoints=((0.30, 0.0, 0.0),)),
+            current_yaw=0.55,
+            now=2.0,
+        )
+        for k in range(1, 5):
+            ctrl_small_l.on_prediction(
+                make_pred(f"lost_ln_{k}", visible=False, apos_id=APOS_ROT_LEFT_ID),
+                current_yaw=0.58,
+                now=2.0 + 0.2 * k,
+            )
+        self.assertTrue(ctrl_small_l.active)
+        assert ctrl_small_l.spin_command() is not None
+        self.assertLess(ctrl_small_l.spin_command()[2], 0)  # type: ignore[index]
+
+        # Case B: After RIGHT avoidance (yaw=-0.52 rad, avoid_side=-1) -> spins LEFT (wz > 0)!
+        ctrl_r = InPlaceSearchController()
+        ctrl_r.on_prediction(make_pred("vis_r0", visible=True, waypoints=((0.30, 0.0, 0.0),)), current_yaw=0.0, now=5.0)
+        ctrl_r.record_avoid_side(-1)
+        for k in range(1, 5):
+            ctrl_r.on_prediction(
+                make_pred(f"lost_r_{k}", visible=False, apos_id=APOS_ROT_RIGHT_ID, waypoints=((0.08, -0.02, -0.30),)),
+                current_yaw=-0.52,
+                now=5.0 + 0.2 * k,
+            )
+        self.assertTrue(ctrl_r.active)
+        cmd_after_right = ctrl_r.spin_command()
+        self.assertIsNotNone(cmd_after_right)
+        assert cmd_after_right is not None
+        self.assertGreater(
+            cmd_after_right[2], 0, msg=f"Expected left spin (wz > 0) after right avoid, got {cmd_after_right}"
+        )
+
+        # Case C (reproduces ff769f): Target NEVER seen from session start -> preserves default direction
+        ctrl_never = InPlaceSearchController()
+        ctrl_never.on_prediction(
+            make_pred("never_1", visible=False, apos_id=APOS_ROT_RIGHT_ID),
+            current_yaw=0.0,
+            now=10.0,
+        )
+        self.assertEqual(ctrl_never.spin_command(), (0, 0, -300))
+
+    def test_turn_bind_to_terrain_arm_terrain_exit_fwd_rev_and_terrain_clear_wait_new_view(self) -> None:
+        self.assertIn("TERRAIN_EXIT", velocity_stream.STATUS)
+        self.assertAlmostEqual(velocity_stream.TERRAIN_EXIT_TIMEOUT_S, 4.0, places=6)
+
+        geo = load_geometry(SRC_ROOT / "robot_geometry.json")
+        client = HttpLegacyAdapter(auto_start=False)
+        proj = FloorProjection.uncalibrated(half_length_m=geo.body_length_mm / 2000.0)
+        freespace = LocalFreeSpaceEstimator(proj)
+        freespace.set_grid_for_test(make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), [], now=time.monotonic()))
+
+        mock_pi = MockPiProcess(odom_period_s=0.012)
+        done = Event()
+
+        def driver() -> None:
+            frame = 1
+            bind_sent = False
+            blocked_front_tested = False
+            clear_sent = False
+            clear_at = 0.0
+            terrain_fwd_seen = 0
+            terrain_rev_seen = 0
+            wait_new_view_seen = 0
+
+            while not done.is_set():
+                now = time.monotonic()
+                cmds = list(mock_pi.velocity_cmds)
+
+                # Feed initial visible prediction; after TERRAIN_CLEAR, hold old capture_mono briefly
+                # so WAIT_NEW_VIEW is exercised for several ticks before sending a fresh post-clear view!
+                if not clear_sent:
+                    freespace.set_grid_for_test(
+                        make_fov_grid_from_world_obstacles(
+                            (0.0, 0.0, 0.0),
+                            [(0.22, -0.02), (0.22, 0.0), (0.22, 0.02)] if blocked_front_tested else [],
+                            now=now,
+                            frame_count=frame,
+                        )
+                    )
+                    client.set_snapshot_for_test(
+                        now,
+                        make_http_state(
+                            now,
+                            job_id=f"tb_{frame}",
+                            frame_seq=frame,
+                            capture_mono=now - 0.02,
+                            visible=True,
+                            opos_id=412,
+                            waypoints=[[0.30, 0.0, 0.25]],
+                        ),
+                    )
+                elif wait_new_view_seen < 3:
+                    # Keep plan older than clear_at so ControlLoop holds WAIT_NEW_VIEW ([0, 0, 0])
+                    wait_new_view_seen += 1
+                elif wait_new_view_seen < 7:
+                    # Deliver fresh view captured AFTER TERRAIN_CLEAR -> resumes FOLLOW!
+                    freespace.set_grid_for_test(
+                        make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), [], now=now, frame_count=frame)
+                    )
+                    client.set_snapshot_for_test(
+                        now,
+                        make_http_state(
+                            now,
+                            job_id=f"post_clear_{frame}",
+                            frame_seq=frame,
+                            capture_mono=max(now - 0.01, clear_at + 0.02),
+                            visible=True,
+                            opos_id=412,
+                            waypoints=[[0.35, 0.0, 0.0]],
+                        ),
+                    )
+                    wait_new_view_seen += 1
+                else:
+                    client.set_snapshot_for_test(
+                        now,
+                        make_http_state(
+                            now,
+                            job_id="tb_stop",
+                            frame_seq=frame,
+                            capture_mono=now - 0.01,
+                            stop=True,
+                            visible=True,
+                            opos_id=412,
+                            apos_id=1299,
+                        ),
+                    )
+                    break
+
+                if not bind_sent and len(cmds) >= 3:
+                    bind_sent = True
+                    mock_pi._emit_line(f"TURN_BIND,{cmds[-1][1]},RR,456,50")
+                elif bind_sent and not clear_sent:
+                    for _, _, vx, vy, wz in cmds[-2:]:
+                        if (vx, vy, wz) == (60, 0, 0):
+                            terrain_fwd_seen += 1
+                        elif (vx, vy, wz) == (-60, 0, 0):
+                            terrain_rev_seen += 1
+                    if terrain_fwd_seen >= 2 and not blocked_front_tested:
+                        blocked_front_tested = True
+                    if blocked_front_tested and terrain_rev_seen >= 2:
+                        clear_sent = True
+                        clear_at = time.monotonic()
+                        mock_pi._emit_line(f"TERRAIN_CLEAR,{cmds[-1][1]},86")
+
+                frame += 1
+                time.sleep(0.02)
+
+        t_drv = Thread(target=driver, daemon=True)
+        t_drv.start()
+        stdout_buf = io.StringIO()
+        try:
+            with tempfile.TemporaryDirectory() as td, redirect_stdout(stdout_buf):
+                logpath = velocity_stream._run_stream(
+                    lambda cmd: ["mock", cmd],
+                    geo,
+                    IDENTITY,
+                    lambda: None,
+                    client=client,
+                    freespace=freespace,
+                    projection=proj,
+                    log_dir=Path(td),
+                    ready_timeout_s=3.0,
+                    shutdown_timeout_s=2.0,
+                    process_factory=lambda _cmd: mock_pi,
+                    loop_kwargs={"period_s": 0.02},
+                )
+                records = read_jsonl(logpath)
+        finally:
+            done.set()
+            t_drv.join(timeout=1.5)
+
+        ticks = [r for r in records if r["event"] == "control_tick"]
+        modes = [t["mode"] for t in ticks]
+        self.assertIn("TERRAIN_ARM", modes)
+        self.assertIn("TERRAIN_EXIT", modes)
+        self.assertIn("WAIT_NEW_VIEW", modes)
+
+        arm_indices = [i for i, t in enumerate(ticks) if t["mode"] == "TERRAIN_ARM"]
+        self.assertEqual(len(arm_indices), 1, msg=f"Expected 1 TERRAIN_ARM tick, got {len(arm_indices)}")
+        self.assertEqual(ticks[arm_indices[0]]["cmd_sent"], [0, 0, 0])
+
+        exit_ticks = [t for t in ticks if t["mode"] == "TERRAIN_EXIT"]
+        self.assertGreaterEqual(len(exit_ticks), 2)
+        for et in exit_ticks:
+            self.assertEqual(et["cmd_sent"][1], 0, msg=f"TERRAIN_EXIT must enforce vy == 0: {et}")
+            self.assertEqual(et["cmd_sent"][2], 0, msg=f"TERRAIN_EXIT must enforce wz == 0: {et}")
+        self.assertTrue(any(et["cmd_sent"] == [60, 0, 0] for et in exit_ticks), msg="Expected [60, 0, 0] when clear")
+        self.assertTrue(
+            any(et["cmd_sent"] == [-60, 0, 0] for et in exit_ticks),
+            msg="Expected [-60, 0, 0] when front blocked",
+        )
+
+        # Verify ordering: TERRAIN_ARM -> TERRAIN_EXIT -> WAIT_NEW_VIEW -> FOLLOW -> AI_STOP_CHECK
+        first_exit = next(i for i, t in enumerate(ticks) if t["mode"] == "TERRAIN_EXIT")
+        first_wait_view = next(i for i, t in enumerate(ticks) if i > first_exit and t["mode"] == "WAIT_NEW_VIEW")
+        resumed_follow = [i for i, t in enumerate(ticks) if i > first_wait_view and t["mode"].startswith("FOLLOW")]
+        self.assertGreater(first_exit, arm_indices[0])
+        self.assertGreater(first_wait_view, first_exit)
+        self.assertEqual(ticks[first_wait_view]["cmd_sent"], [0, 0, 0])
+        self.assertGreaterEqual(len(resumed_follow), 1, msg="Expected robot to resume FOLLOW after WAIT_NEW_VIEW")
+        self.assertIn(velocity_stream.STATUS["TERRAIN_EXIT"], stdout_buf.getvalue())
+
+    def test_terrain_exit_timeout_4s_and_motion_stall_watchdog_3_5s(self) -> None:
+        self.assertAlmostEqual(velocity_stream.TERRAIN_EXIT_TIMEOUT_S, 4.0, places=6)
+        self.assertAlmostEqual(velocity_stream.MOTION_STALL_WINDOW_S, 3.5, places=6)
+
+        geo = load_geometry(SRC_ROOT / "robot_geometry.json")
+        client = HttpLegacyAdapter(auto_start=False)
+        proj = FloorProjection.uncalibrated(half_length_m=geo.body_length_mm / 2000.0)
+        freespace = LocalFreeSpaceEstimator(proj)
+        freespace.set_grid_for_test(make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), [], now=time.monotonic()))
+
+        # 1. Verify exact > 3.5 s motion_stall_watchdog threshold directly on ControlLoop
+        log_buf = io.StringIO()
+        mock_pi_unit = MockPiProcess(odom_period_s=0.05)
+        try:
+            from queue import SimpleQueue
+
+            loop = velocity_stream.ControlLoop(
+                mock_pi_unit,
+                SimpleQueue(),
+                client,
+                geo,
+                IDENTITY,
+                log_buf,
+                lambda: None,
+                freespace=freespace,
+                projection=proj,
+            )
+            self.assertAlmostEqual(loop.terrain_exit_timeout_s, 4.0, places=6)
+            self.assertAlmostEqual(loop.motion_stall_window_s, 3.5, places=6)
+
+            # Excluded modes (WAIT / WAIT_NEW_VIEW / AI_STOP_CHECK) must never trigger stall watchdog
+            loop._check_motion_stall_watchdog((100, 0, 0), (0.0, 0.0, 0.0), "WAIT", 100.0)
+            loop._check_motion_stall_watchdog((100, 0, 0), (0.0, 0.0, 0.0), "WAIT", 105.0)
+            self.assertEqual(log_buf.getvalue(), "")
+
+            # Active FOLLOW command with frozen pose (< 5 mm, < 0.03 rad) for > 3.5 s logs event!
+            loop.terrain_exit_active = True
+            loop._check_motion_stall_watchdog((60, 0, 0), (0.10, 0.20, 0.30), "TERRAIN_EXIT", 200.0)
+            loop._check_motion_stall_watchdog((60, 0, 0), (0.101, 0.201, 0.305), "TERRAIN_EXIT", 203.4)
+            self.assertEqual(log_buf.getvalue(), "", msg="Must not fire before 3.5 s")
+
+            loop._check_motion_stall_watchdog((60, 0, 0), (0.102, 0.201, 0.310), "TERRAIN_EXIT", 203.6)
+            stall_events = [
+                velocity_stream.json.loads(line)
+                for line in log_buf.getvalue().splitlines()
+                if line.strip()
+            ]
+            self.assertEqual(len(stall_events), 1)
+            self.assertEqual(stall_events[0]["event"], "motion_stall_watchdog")
+            self.assertEqual(stall_events[0]["mode"], "TERRAIN_EXIT")
+            self.assertEqual(stall_events[0]["cmd_sent"], [60, 0, 0])
+            self.assertTrue(stall_events[0]["terrain_exit_active"])
+        finally:
+            mock_pi_unit.stdin.close()
+            mock_pi_unit.stdout.close()
+            mock_pi_unit.kill()
+
+        # 2. End-to-end _run_stream verification of terrain_exit_timeout + motion_stall_watchdog JSONL
+        mock_pi = MockPiProcess(odom_period_s=0.012)
+        done = Event()
+
+        def feeder() -> None:
+            frame = 1
+            bind_emitted = False
+            started_at = time.monotonic()
+            while not done.is_set():
+                now = time.monotonic()
+                freespace.set_grid_for_test(
+                    make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), [], now=now, frame_count=frame)
+                )
+                if not bind_emitted and len(mock_pi.velocity_cmds) >= 2:
+                    bind_emitted = True
+                    mock_pi._emit_line(f"TURN_BIND,{mock_pi.velocity_cmds[-1][1]},RR,456,50")
+
+                if (now - started_at) < 0.75:
+                    client.set_snapshot_for_test(
+                        now,
+                        make_http_state(
+                            now,
+                            job_id=f"to_{frame}",
+                            frame_seq=frame,
+                            capture_mono=now - 0.02,
+                            visible=True,
+                            opos_id=412,
+                            waypoints=[[0.35, 0.0, 0.0]],
+                        ),
+                    )
+                else:
+                    client.set_snapshot_for_test(
+                        now,
+                        make_http_state(
+                            now,
+                            job_id="to_stop",
+                            frame_seq=frame,
+                            capture_mono=now - 0.01,
+                            stop=True,
+                            visible=True,
+                            opos_id=412,
+                            apos_id=1299,
+                        ),
+                    )
+                    break
+                frame += 1
+                time.sleep(0.02)
+
+        t_feed = Thread(target=feeder, daemon=True)
+        t_feed.start()
+        try:
+            with tempfile.TemporaryDirectory() as td, redirect_stdout(io.StringIO()):
+                logpath = velocity_stream._run_stream(
+                    lambda cmd: ["mock", cmd],
+                    geo,
+                    IDENTITY,
+                    lambda: None,
+                    client=client,
+                    freespace=freespace,
+                    projection=proj,
+                    log_dir=Path(td),
+                    ready_timeout_s=3.0,
+                    shutdown_timeout_s=2.0,
+                    process_factory=lambda _cmd: mock_pi,
+                    loop_kwargs={
+                        "period_s": 0.02,
+                        "terrain_exit_timeout_s": 0.28,
+                        "motion_stall_window_s": 0.22,
+                    },
+                )
+                records = read_jsonl(logpath)
+        finally:
+            done.set()
+            t_feed.join(timeout=1.5)
+
+        to_events = [r for r in records if r["event"] == "terrain_exit_timeout"]
+        self.assertEqual(len(to_events), 1, msg="Expected terrain_exit_timeout JSONL event")
+
+        # Tick immediately coinciding with terrain_exit_timeout must emit [0, 0, 0] and release TERRAIN_EXIT
+        to_tick_no = to_events[0]["tick"]
+        timeout_ticks = [
+            r for r in records if r["event"] == "control_tick" and r["tick"] == to_tick_no
+        ]
+        self.assertEqual(len(timeout_ticks), 1)
+        self.assertEqual(timeout_ticks[0]["mode"], "TERRAIN_EXIT")
+        self.assertEqual(timeout_ticks[0]["cmd_sent"], [0, 0, 0])
+
+        after_to_modes = [
+            r["mode"]
+            for r in records
+            if r["event"] == "control_tick" and r["tick"] > to_tick_no
+        ]
+        self.assertTrue(any(m.startswith("FOLLOW") for m in after_to_modes))
+
+        watchdog_events = [r for r in records if r["event"] == "motion_stall_watchdog"]
+        self.assertGreaterEqual(len(watchdog_events), 1)
+        self.assertIn("mode", watchdog_events[0])
+        self.assertIn("cmd_sent", watchdog_events[0])
+        self.assertIn("terrain_exit_active", watchdog_events[0])
 
 
 class TestPhase4EndToEndAndR22Cleanup(unittest.TestCase):
@@ -519,7 +1118,7 @@ class TestPhase4EndToEndAndR22Cleanup(unittest.TestCase):
                 self.assertNotIn(stem, content, msg=f"Found legacy reference '{stem}' in {py_file}")
 
     def test_end_to_end_vla_dev_phase4_logs_memory_cells_and_resets_on_ai_stop(self) -> None:
-        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE4")
+        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE4_1")
         geo = load_geometry(SRC_ROOT / "robot_geometry.json")
         client = HttpLegacyAdapter(auto_start=False)
         proj = FloorProjection.uncalibrated(half_length_m=geo.body_length_mm / 2000.0)
@@ -616,7 +1215,7 @@ class TestPhase4EndToEndAndR22Cleanup(unittest.TestCase):
             t_feed.join(timeout=1.0)
 
         start_rec = [r for r in records if r["event"] == "session_start"][0]
-        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE4")
+        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE4_1")
 
         safety_recs = [r for r in records if r["event"] == "safety_eval"]
         self.assertGreaterEqual(len(safety_recs), 5)

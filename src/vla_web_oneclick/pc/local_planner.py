@@ -40,6 +40,12 @@ LOOKAHEAD_CHECK_M = 0.45
 ROLLOUT_HORIZON_S = 0.60
 ROLLOUT_LOOKAHEAD_M = 0.36
 HANDBACK_HYSTERESIS_TICKS = 4
+ENTRY_DEBOUNCE_CLEARANCE_M = -0.03
+ENTRY_DEBOUNCE_TICKS = 2
+STANDSTILL_GHOST_PURGE_S = 1.0
+STANDSTILL_GHOST_MAX_AGE_S = 1.2
+TERRAIN_EXIT_VX_MM_S = 60
+TERRAIN_EXIT_CHECK_DIST_M = 0.12
 SIDE_COMMIT_FLIP_WEIGHT = 0.35
 LOCAL_BLOCKED_TIMEOUT_S = 8.0
 UNKNOWN_NEAR_SPEED_SCALE = 0.65
@@ -208,6 +214,7 @@ class LocalPlanner:
 
         self.rollout_active: bool = False
         self.handback_count: int = 0
+        self.unsafe_entry_count: int = 0
         self.blocked_since: float | None = None
         self.prev_u: tuple[float, float, float] | None = None
         self.avoid_side: int = 0
@@ -216,6 +223,7 @@ class LocalPlanner:
         """Clear rollout, side commitment, memory, and block timers (on STOP or session reset)."""
         self.rollout_active = False
         self.handback_count = 0
+        self.unsafe_entry_count = 0
         self.blocked_since = None
         self.prev_u = None
         self.avoid_side = 0
@@ -395,7 +403,13 @@ class LocalPlanner:
         mem_snap = self.memory.update(grid, robot_pose, now, capture_pose=capture_pose)
         local_wps = odom_trajectory_to_local(trajectory_odom, robot_pose)
         return self._evaluate_with_occupied(
-            local_wps, grid, mem_snap.occupied_xy, mem_snap.memory_cells, now
+            local_wps,
+            grid,
+            mem_snap.occupied_xy,
+            mem_snap.memory_cells,
+            now,
+            robot_pose=robot_pose,
+            capture_pose=capture_pose,
         )
 
     def evaluate_local(
@@ -428,7 +442,13 @@ class LocalPlanner:
 
         mem_snap = self.memory.update(grid, robot_pose, now, capture_pose=capture_pose)
         return self._evaluate_with_occupied(
-            waypoints_local, grid, mem_snap.occupied_xy, mem_snap.memory_cells, now
+            waypoints_local,
+            grid,
+            mem_snap.occupied_xy,
+            mem_snap.memory_cells,
+            now,
+            robot_pose=robot_pose,
+            capture_pose=capture_pose,
         )
 
     def _evaluate_with_occupied(
@@ -438,6 +458,9 @@ class LocalPlanner:
         occ_xy: np.ndarray,
         memory_cells: int,
         now: float,
+        *,
+        robot_pose: tuple[float, float, float] = (0.0, 0.0, 0.0),
+        capture_pose: tuple[float, float, float] | None = None,
     ) -> SafetyDecision:
         clipped = clip_local_polyline(waypoints_local, max_length_m=self.lookahead_m)
         native_clr = polyline_clearance(
@@ -450,6 +473,7 @@ class LocalPlanner:
         if not self.rollout_active and lightnav_safe:
             self.blocked_since = None
             self.handback_count = 0
+            self.unsafe_entry_count = 0
             self.avoid_side = 0
             return SafetyDecision(
                 action="PASS_THROUGH",
@@ -469,8 +493,39 @@ class LocalPlanner:
                 speed_scale=speed_scale,
             )
 
-        # Case 2: Currently in rollout and native path became safe -> hysteresis handback
-        if self.rollout_active and lightnav_safe:
+        # Case 1b: Entry debounce for mild boundary noise (-0.03 <= min_clearance_m < 0.0)
+        if not self.rollout_active and not lightnav_safe:
+            self.unsafe_entry_count += 1
+            if (
+                native_clr >= ENTRY_DEBOUNCE_CLEARANCE_M
+                and self.unsafe_entry_count < ENTRY_DEBOUNCE_TICKS
+            ):
+                self.blocked_since = None
+                self.handback_count = 0
+                self.avoid_side = 0
+                return SafetyDecision(
+                    action="PASS_THROUGH",
+                    active_layer="P3_TRACKER",
+                    mode=None,
+                    cmd=None,
+                    lightnav_safe=False,
+                    min_clearance_m=native_clr,
+                    occupied_cells=grid.occupied_cells,
+                    free_ratio=grid.free_ratio,
+                    unknown_ratio=grid.unknown_ratio,
+                    rollout_active=False,
+                    chosen_primitive=None,
+                    handback_count=0,
+                    memory_cells=memory_cells,
+                    avoid_side=0,
+                    speed_scale=speed_scale,
+                )
+            self.rollout_active = True
+            self.handback_count = 0
+            self.unsafe_entry_count = 0
+        elif self.rollout_active and lightnav_safe:
+            # Case 2: Currently in rollout and native path became safe -> hysteresis handback
+            self.unsafe_entry_count = 0
             self.handback_count += 1
             if self.handback_count >= self.handback_cycles:
                 hb = self.handback_count
@@ -499,10 +554,56 @@ class LocalPlanner:
         else:
             self.rollout_active = True
             self.handback_count = 0
+            self.unsafe_entry_count = 0
 
         # Case 3: Native path unsafe (or awaiting safe handback ticks) -> Local Mecanum Rollout
         ref_point = clipped[-1] if clipped else (0.25, 0.0, 0.0)
         chosen, chosen_clr = self._select_primitive(ref_point, occ_xy)
+
+        # Escape stale blind-spot ghost obstacles if stuck in standstill > 1.0 s with clear live camera
+        if (
+            chosen.is_standstill
+            and self.blocked_since is not None
+            and (now - self.blocked_since) > STANDSTILL_GHOST_PURGE_S
+            and not grid.stale
+            and grid.occupied_cells == 0
+        ):
+            evicted = self.memory.purge_older_than(now, max_age_s=STANDSTILL_GHOST_MAX_AGE_S)
+            if evicted > 0:
+                mem_snap = self.memory.update(grid, robot_pose, now, capture_pose=capture_pose)
+                occ_xy = mem_snap.occupied_xy
+                memory_cells = mem_snap.memory_cells
+                native_clr = polyline_clearance(
+                    waypoints_local, occ_xy, self.footprint, lookahead_m=self.lookahead_m
+                )
+                lightnav_safe = native_clr >= 0.0
+                if lightnav_safe:
+                    self.handback_count += 1
+                    if self.handback_count >= self.handback_cycles:
+                        hb = self.handback_count
+                        self.rollout_active = False
+                        self.handback_count = 0
+                        self.blocked_since = None
+                        self.prev_u = None
+                        self.avoid_side = 0
+                        return SafetyDecision(
+                            action="PASS_THROUGH",
+                            active_layer="P3_TRACKER",
+                            mode=None,
+                            cmd=None,
+                            lightnav_safe=True,
+                            min_clearance_m=native_clr,
+                            occupied_cells=grid.occupied_cells,
+                            free_ratio=grid.free_ratio,
+                            unknown_ratio=grid.unknown_ratio,
+                            rollout_active=False,
+                            chosen_primitive=None,
+                            handback_count=hb,
+                            memory_cells=memory_cells,
+                            avoid_side=0,
+                            speed_scale=self._near_unknown_speed_scale(clipped, grid),
+                        )
+                chosen, chosen_clr = self._select_primitive(ref_point, occ_xy)
 
         if chosen.is_standstill:
             if self.blocked_since is None:
@@ -587,10 +688,22 @@ class LocalPlanner:
         spin_sign = 1.0 if wz_mrad_s >= 0 else -1.0
         angle_rad = spin_sign * max(abs(float(wz_mrad_s) / 1000.0) * self.horizon_s, math.pi * 0.5)
         spin_clr = turn_clearance(mem_snap.occupied_xy, self.footprint, angle_rad)
+        if (
+            spin_clr < 0.0
+            and self.blocked_since is not None
+            and (now - self.blocked_since) > STANDSTILL_GHOST_PURGE_S
+            and not grid.stale
+            and grid.occupied_cells == 0
+        ):
+            if self.memory.purge_older_than(now, max_age_s=STANDSTILL_GHOST_MAX_AGE_S) > 0:
+                mem_snap = self.memory.update(grid, robot_pose, now, capture_pose=capture_pose)
+                spin_clr = turn_clearance(mem_snap.occupied_xy, self.footprint, angle_rad)
+
         if spin_clr >= 0.0:
             self.blocked_since = None
             self.rollout_active = False
             self.handback_count = 0
+            self.unsafe_entry_count = 0
             self.avoid_side = 0
             return SafetyDecision(
                 action="PASS_THROUGH",
@@ -697,4 +810,44 @@ class LocalPlanner:
             chosen_primitive="standstill",
             handback_count=0,
             memory_cells=mem_snap.memory_cells,
+        )
+
+    def evaluate_terrain_exit(
+        self,
+        grid: FreeSpaceGrid | None,
+        now: float,
+        *,
+        robot_pose: tuple[float, float, float] = (0.0, 0.0, 0.0),
+        capture_pose: tuple[float, float, float] | None = None,
+        vx_mm_s: int = TERRAIN_EXIT_VX_MM_S,
+        check_dist_m: float = TERRAIN_EXIT_CHECK_DIST_M,
+    ) -> SafetyDecision:
+        """Check short straight forward clearance (vy=0, wz=0) for Hub TURN_BIND -> TERRAIN_EXIT.
+
+        Returns (+60, 0, 0) when forward clearance >= 0 on merged_occupied_xy, or slow
+        straight reverse (-60, 0, 0) when blocked ahead (clearance < 0).
+        """
+        speed = abs(int(vx_mm_s))
+        mem_snap = self.memory.update(grid, robot_pose, now, capture_pose=capture_pose)
+        fwd_dist = max((speed / 1000.0) * self.horizon_s, float(check_dist_m))
+        fwd_clr = twist_clearance(mem_snap.occupied_xy, self.footprint, fwd_dist, 0.0, 0.0)
+        front_clear = fwd_clr >= 0.0
+        cmd: tuple[int, int, int] = (speed, 0, 0) if front_clear else (-speed, 0, 0)
+        prim_name = "terrain_exit_fwd" if front_clear else "terrain_exit_rev"
+
+        return SafetyDecision(
+            action="TERRAIN_EXIT",
+            active_layer="P2_TERRAIN",
+            mode="TERRAIN_EXIT",
+            cmd=cmd,
+            lightnav_safe=front_clear,
+            min_clearance_m=None if (grid is None and mem_snap.occupied_xy.size == 0) else fwd_clr,
+            occupied_cells=0 if grid is None else grid.occupied_cells,
+            free_ratio=None if grid is None else grid.free_ratio,
+            unknown_ratio=None if grid is None else grid.unknown_ratio,
+            rollout_active=self.rollout_active,
+            chosen_primitive=prim_name,
+            handback_count=self.handback_count,
+            memory_cells=mem_snap.memory_cells,
+            avoid_side=self.avoid_side,
         )

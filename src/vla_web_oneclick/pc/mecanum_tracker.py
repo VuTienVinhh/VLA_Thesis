@@ -34,6 +34,7 @@ SEARCH_SPIN_STALL_MIN_YAW_RAD = 0.08
 SEARCH_TIMEOUT_S = 25.0
 SEARCH_FULL_SWEEP_DEG = 330.0
 SEARCH_LOST_CONFIRM_PREDS = 4
+SEARCH_TARGET_YAW_DEADBAND_RAD = 0.08
 NEAR_ZERO_DIST_M = 0.03
 NEAR_ZERO_YAW_RAD = 0.05
 
@@ -354,6 +355,17 @@ class MecanumTracker:
         return (round(1000.0 * vx), round(1000.0 * vy), round(1000.0 * wz))
 
 
+def _waypoint_target_yaw_offset(waypoints: Sequence[tuple[float, float, float]]) -> float:
+    """Extract body-frame angular offset toward the visible target from a LightNav chunk."""
+    if not waypoints:
+        return 0.0
+    wp = waypoints[min(4, len(waypoints) - 1)]
+    yaw_off = float(wp[2])
+    dist = math.hypot(float(wp[0]), float(wp[1]))
+    pos_bearing = math.atan2(float(wp[1]), float(wp[0])) if dist > 0.05 else 0.0
+    return yaw_off if abs(yaw_off) >= abs(pos_bearing) else pos_bearing
+
+
 class InPlaceSearchController:
     """Clean in-place spin search when target is not visible (visible=False).
 
@@ -412,6 +424,8 @@ class InPlaceSearchController:
         self.spin_stalled: bool = False
         self.rolling_turn_active: bool = False
         self.stall_recoveries: int = 0
+        self.last_target_yaw_odom: float | None = None
+        self.last_avoid_side: int = 0
 
     def on_stop(self) -> None:
         """Immediately cancel any search spin when P1 STOP triggers."""
@@ -419,6 +433,23 @@ class InPlaceSearchController:
         self.rolling_turn_active = False
         self.spin_stalled = False
         self.active_since = None
+        self.last_avoid_side = 0
+
+    def record_avoid_side(self, avoid_side: int) -> None:
+        """Record most recent P2 avoidance side (+1 = avoided left, -1 = avoided right)."""
+        if avoid_side > 0:
+            self.last_avoid_side = 1
+        elif avoid_side < 0:
+            self.last_avoid_side = -1
+
+    def hold_stall_window(self, current_yaw: float, *, now: float | None = None) -> None:
+        """Pause spin-stall detection while higher-priority modes enforce wz = 0 (e.g. TERRAIN_EXIT)."""
+        t = time.monotonic() if now is None else float(now)
+        yaw = float(current_yaw)
+        self.last_yaw = yaw
+        if self.active:
+            self.stall_window_start_at = t
+            self.stall_window_start_yaw = yaw
 
     def _pick_spin_sign(self, apos_id: int | None, waypoints: Sequence[tuple[float, float, float]]) -> int:
         if apos_id == APOS_ROT_LEFT_ID:
@@ -431,14 +462,39 @@ class InPlaceSearchController:
                 return 1 if wp_yaw > 0.0 else -1
         return self.spin_sign
 
+    def _select_initial_spin_sign(
+        self,
+        *,
+        current_yaw: float | None,
+        apos_id: int | None,
+        waypoints: Sequence[tuple[float, float, float]],
+    ) -> int:
+        """Pick initial SEARCH_SPIN direction: turn back toward last seen target yaw if ever seen."""
+        if self.ever_seen_target:
+            if self.last_target_yaw_odom is not None and current_yaw is not None:
+                delta_yaw = wrap(self.last_target_yaw_odom - float(current_yaw))
+                if abs(delta_yaw) >= SEARCH_TARGET_YAW_DEADBAND_RAD:
+                    return 1 if delta_yaw > 0.0 else -1
+                if self.last_avoid_side != 0:
+                    return -1 if self.last_avoid_side > 0 else 1
+            elif self.last_avoid_side != 0:
+                return -1 if self.last_avoid_side > 0 else 1
+        return self._pick_spin_sign(apos_id, waypoints)
+
     def on_prediction(
         self,
         pred,
         current_yaw: float | None = None,
         *,
         now: float | None = None,
+        capture_yaw: float | None = None,
+        avoid_side: int | None = None,
+        clear_avoid_on_visible: bool = False,
     ) -> bool:
         """Update search state on a newly received LightNavPrediction. Returns active flag."""
+        if avoid_side is not None and avoid_side != 0:
+            self.record_avoid_side(avoid_side)
+
         if getattr(pred, "job_id", None) == self.last_pred_job_id:
             return self.active
         self.last_pred_job_id = getattr(pred, "job_id", None)
@@ -451,6 +507,12 @@ class InPlaceSearchController:
         visible = getattr(pred, "visible", None)
         if visible is True:
             self.ever_seen_target = True
+            base_yaw = capture_yaw if capture_yaw is not None else current_yaw
+            if base_yaw is not None:
+                wp_off = _waypoint_target_yaw_offset(getattr(pred, "waypoints", ()))
+                self.last_target_yaw_odom = wrap(float(base_yaw) + wp_off)
+            if clear_avoid_on_visible:
+                self.last_avoid_side = 0
             self.consec_invisible_preds = 0
             self.active = False
             self.sweep_completed = False
@@ -475,9 +537,10 @@ class InPlaceSearchController:
                 and not self.timed_out
             ):
                 if not self.active:
-                    self.spin_sign = self._pick_spin_sign(
-                        getattr(pred, "apos_id", None),
-                        getattr(pred, "waypoints", ()),
+                    self.spin_sign = self._select_initial_spin_sign(
+                        current_yaw=current_yaw,
+                        apos_id=getattr(pred, "apos_id", None),
+                        waypoints=getattr(pred, "waypoints", ()),
                     )
                     self.active = True
                     self.swept_rad = 0.0
