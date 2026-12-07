@@ -55,6 +55,9 @@ from pc.mecanum_tracker import (  # noqa: E402
     APOS_ROT_RIGHT_ID,
     InPlaceSearchController,
     MecanumTracker,
+    SEARCH_LOST_CONFIRM_PREDS,
+    SEARCH_TIMEOUT_S,
+    VY_MAX_M_S,
     WZ_MAX_DEFAULT_RAD_S,
     ZERO,
 )
@@ -426,8 +429,14 @@ class TestSingleMarginAndLocalPlanner(unittest.TestCase):
         self.assertEqual(dec.action, "PASS_THROUGH")
         self.assertTrue(dec.lightnav_safe)
 
-    def test_19_primitives_midpath_avoidance_and_2_tick_handback(self) -> None:
-        self.assertEqual(len(DEFAULT_PRIMITIVES), 19)
+    def test_smooth_primitives_no_pure_strafe_midpath_avoidance_and_2_tick_handback(self) -> None:
+        # Phase 3.2: 13 smooth-roll primitives, zero pure-strafe or diagonal (all vy == 0)
+        self.assertEqual(len(DEFAULT_PRIMITIVES), 13)
+        for prim in DEFAULT_PRIMITIVES:
+            self.assertEqual(prim.vy_m_s, 0.0, msg=f"Primitive {prim.name} has non-zero vy")
+            self.assertFalse(prim.name.startswith("strafe"), msg=f"Pure strafe primitive found: {prim.name}")
+            self.assertFalse(prim.name.startswith("diag"), msg=f"Diagonal primitive found: {prim.name}")
+
         geo = self._conservative_geometry()
         planner = LocalPlanner(geo, handback_cycles=2)
         fwd_path = [(0.20, 0.0, 0.0), (0.40, 0.0, 0.0)]
@@ -440,7 +449,7 @@ class TestSingleMarginAndLocalPlanner(unittest.TestCase):
         ]
         grid_obs = make_grid_from_occupied_points(obs_pts)
 
-        # Native trajectory is unsafe -> P2 activates rollout with a safe Mecanum primitive
+        # Native trajectory is unsafe -> P2 activates rollout with a smooth arc (vx>0, vy=0, wz!=0)
         dec1 = planner.evaluate_local(fwd_path, grid_obs, now=10.0)
         self.assertEqual(dec1.action, "ROLLOUT")
         self.assertEqual(dec1.active_layer, "P2_ROLLOUT")
@@ -450,8 +459,11 @@ class TestSingleMarginAndLocalPlanner(unittest.TestCase):
         self.assertIsNotNone(dec1.cmd)
         assert dec1.cmd is not None
         self.assertNotEqual(dec1.cmd, ZERO)
+        self.assertEqual(dec1.cmd[1], 0)
+        self.assertGreater(dec1.cmd[0], 0)
         # Chosen primitive must itself be collision-free
         chosen_prim = next(p for p in DEFAULT_PRIMITIVES if p.name == dec1.chosen_primitive)
+        self.assertFalse(chosen_prim.is_in_place_turn)
         self.assertGreaterEqual(
             twist_clearance(
                 grid_obs.occupied_xy,
@@ -534,40 +546,171 @@ class TestInPlaceSearchAndP1Invariants(unittest.TestCase):
 
     def test_wz_default_lowered_and_search_spin_rules(self) -> None:
         self.assertAlmostEqual(WZ_MAX_DEFAULT_RAD_S, 0.35, places=6)
+        self.assertAlmostEqual(VY_MAX_M_S, 0.04, places=6)
+        self.assertEqual(SEARCH_LOST_CONFIRM_PREDS, 4)
+        self.assertAlmostEqual(SEARCH_TIMEOUT_S, 25.0, places=6)
         tracker = MecanumTracker()
         self.assertAlmostEqual(tracker.wz_max, 0.35, places=6)
+        self.assertAlmostEqual(tracker.vy_max, 0.04, places=6)
+
+        # Tracker suppresses vy to 0 when turning (|wz| > 0.15) or slow forward (|vx| < 0.04)
+        cmd_curve = tracker.compute([(0.20, 0.08, 0.40)], (0.0, 0.0, 0.0))
+        self.assertGreater(abs(cmd_curve[2]), 150)
+        self.assertEqual(cmd_curve[1], 0)
 
         ctrl = InPlaceSearchController()
 
         # 1. Target never seen (ever_seen_target=False) -> immediate SEARCH_SPIN on 1st visible=False
         p1 = self._make_pred("j1", visible=False, apos_id=APOS_ROT_RIGHT_ID, waypoints=((0.25, 0.0, 0.0),))
-        self.assertTrue(ctrl.on_prediction(p1, current_yaw=0.0))
+        self.assertTrue(ctrl.on_prediction(p1, current_yaw=0.0, now=10.0))
         self.assertEqual(ctrl.spin_command(), (0, 0, -300))
 
         # 2. Target becomes visible -> immediately exits SEARCH_SPIN and marks ever_seen_target=True
         p2 = self._make_pred("j2", visible=True, opos_id=400, waypoints=((0.25, 0.0, 0.0),))
-        self.assertFalse(ctrl.on_prediction(p2, current_yaw=-0.4))
+        self.assertFalse(ctrl.on_prediction(p2, current_yaw=-0.4, now=10.5))
         self.assertIsNone(ctrl.spin_command())
         self.assertTrue(ctrl.ever_seen_target)
 
-        # 3. Single-frame visible=False flicker after seeing target -> does NOT trigger SEARCH_SPIN
-        p3 = self._make_pred("j3", visible=False, apos_id=APOS_ROT_LEFT_ID, waypoints=((0.25, 0.0, 0.15),))
-        self.assertFalse(ctrl.on_prediction(p3, current_yaw=-0.4))
-        self.assertIsNone(ctrl.spin_command())
+        # 3. 1st, 2nd, 3rd consecutive visible=False after seeing target -> do NOT trigger SEARCH_SPIN
+        for idx in (3, 4, 5):
+            p_flicker = self._make_pred(
+                f"j{idx}", visible=False, apos_id=APOS_ROT_LEFT_ID, waypoints=((0.25, 0.0, 0.15),)
+            )
+            self.assertFalse(ctrl.on_prediction(p_flicker, current_yaw=-0.4, now=10.5 + 0.1 * idx))
+            self.assertIsNone(ctrl.spin_command())
 
-        # 4. 2nd consecutive visible=False -> activates SEARCH_SPIN cleanly using apos_id/yaw direction
-        p4 = self._make_pred("j4", visible=False, apos_id=APOS_ROT_LEFT_ID, waypoints=((0.25, 0.0, 0.15),))
-        self.assertTrue(ctrl.on_prediction(p4, current_yaw=-0.4))
+        # 4. 4th consecutive visible=False -> activates SEARCH_SPIN cleanly using apos_id/yaw direction
+        p6 = self._make_pred("j6", visible=False, apos_id=APOS_ROT_LEFT_ID, waypoints=((0.25, 0.0, 0.15),))
+        self.assertTrue(ctrl.on_prediction(p6, current_yaw=-0.4, now=11.2))
         self.assertEqual(ctrl.spin_command(), (0, 0, 300))
 
         # 5. Sweeping >= 330 deg via odometry releases SEARCH_SPIN for cautious forward exploration
         yaw = -0.4
+        t = 11.2
         for _ in range(12):
             yaw += math.radians(30.0)
-            ctrl.update_odometry(yaw)
+            t += 0.2
+            ctrl.update_odometry(yaw, now=t)
         self.assertFalse(ctrl.active)
         self.assertTrue(ctrl.sweep_completed)
         self.assertIsNone(ctrl.spin_command())
+
+    def test_spin_stall_fallback_to_rolling_turn_and_reverse_when_blocked(self) -> None:
+        ctrl = InPlaceSearchController()
+        p1 = self._make_pred("s1", visible=False, apos_id=APOS_ROT_LEFT_ID)
+        self.assertTrue(ctrl.on_prediction(p1, current_yaw=0.0, now=10.0))
+        self.assertEqual(ctrl.spin_command(front_clear=True), (0, 0, 300))
+
+        # Still under 2.0 s window -> remains normal in-place spin
+        ctrl.update_odometry(0.02, now=11.5)
+        self.assertFalse(ctrl.spin_stalled)
+        self.assertFalse(ctrl.rolling_turn_active)
+        self.assertEqual(ctrl.spin_command(front_clear=True), (0, 0, 300))
+
+        # >= 2.0 s elapsed with yaw change 0.03 < 0.08 rad -> spin-stall triggers rolling-turn
+        ctrl.update_odometry(0.03, now=12.1)
+        self.assertTrue(ctrl.spin_stalled)
+        self.assertTrue(ctrl.rolling_turn_active)
+        self.assertEqual(ctrl.spin_command(front_clear=True), (45, 0, 280))
+        # If P2 says front is not clear, falls back to reversed in-place spin
+        self.assertEqual(ctrl.spin_command(front_clear=False), (0, 0, -300))
+
+        # Verify P2 evaluate_rolling_turn approves clear floor and blocks close front obstacle
+        geo = load_geometry(SRC_ROOT / "robot_geometry.json")
+        planner = LocalPlanner(geo)
+        dec_clear = planner.evaluate_rolling_turn(45, 280, make_grid_from_occupied_points([]), now=12.1)
+        self.assertEqual(dec_clear.action, "PASS_THROUGH")
+        dec_blocked = planner.evaluate_rolling_turn(
+            45, 280, make_grid_from_occupied_points([(0.18, 0.0)]), now=12.1
+        )
+        self.assertEqual(dec_blocked.action, "BLOCKED")
+
+        # Once odometry shows yaw broke free (>= 0.08 rad), stall clears and returns to normal spin
+        ctrl.update_odometry(0.15, now=12.5)
+        self.assertFalse(ctrl.spin_stalled)
+        self.assertFalse(ctrl.rolling_turn_active)
+        self.assertEqual(ctrl.spin_command(front_clear=True), (0, 0, 300))
+
+    def test_search_timeout_25s_unit_and_end_to_end(self) -> None:
+        # Unit check: default 25.0 s hard timeout prevents infinite spinning
+        ctrl = InPlaceSearchController()
+        p1 = self._make_pred("t1", visible=False, apos_id=APOS_ROT_LEFT_ID)
+        self.assertTrue(ctrl.on_prediction(p1, current_yaw=0.0, now=100.0))
+        ctrl.update_odometry(0.0, now=124.9)
+        self.assertTrue(ctrl.active)
+        self.assertFalse(ctrl.timed_out)
+        ctrl.update_odometry(0.0, now=125.0)
+        self.assertFalse(ctrl.active)
+        self.assertTrue(ctrl.timed_out)
+        self.assertIsNone(ctrl.spin_command())
+
+        # End-to-end check: SEARCH_TIMEOUT stops cleanly, logs session_end, and raises BLOCKED_TEXT
+        geo = load_geometry(SRC_ROOT / "robot_geometry.json")
+        client = HttpLegacyAdapter(auto_start=False)
+        proj = FloorProjection.uncalibrated(half_length_m=geo.body_length_mm / 2000.0)
+        freespace = LocalFreeSpaceEstimator(proj)
+        freespace.set_grid_for_test(make_grid_from_occupied_points([], calibration_mode="uncalibrated"))
+
+        mock_pi = MockPiProcess(odom_period_s=0.015)
+        done = Event()
+
+        def feeder() -> None:
+            frame = 1
+            while not done.is_set():
+                now = time.monotonic()
+                freespace.set_grid_for_test(
+                    make_grid_from_occupied_points([], calibration_mode="uncalibrated", now=now)
+                )
+                client.set_snapshot_for_test(
+                    now,
+                    make_http_state(
+                        now,
+                        job_id=f"search_to_{frame}",
+                        frame_seq=frame,
+                        capture_mono=now - 0.02,
+                        visible=False,
+                        opos_id=0,
+                        apos_id=APOS_ROT_LEFT_ID,
+                        waypoints=[[0.25, 0.0, 0.0]],
+                    ),
+                )
+                frame += 1
+                time.sleep(0.025)
+
+        t_feed = Thread(target=feeder, daemon=True)
+        t_feed.start()
+        short_ctrl = InPlaceSearchController(search_timeout_s=1.0, spin_stall_window_s=0.25)
+        try:
+            with tempfile.TemporaryDirectory() as td, redirect_stdout(io.StringIO()):
+                with self.assertRaises(RuntimeError) as ctx:
+                    velocity_stream._run_stream(
+                        lambda cmd: ["mock", cmd],
+                        geo,
+                        IDENTITY,
+                        lambda: None,
+                        client=client,
+                        freespace=freespace,
+                        projection=proj,
+                        log_dir=Path(td),
+                        ready_timeout_s=3.0,
+                        shutdown_timeout_s=2.0,
+                        process_factory=lambda _cmd: mock_pi,
+                        loop_kwargs={"period_s": 0.025, "search_controller": short_ctrl},
+                    )
+                self.assertIn("SEARCH_TIMEOUT", str(ctx.exception))
+                log_files = list(Path(td).glob("velocity_*.jsonl"))
+                self.assertEqual(len(log_files), 1)
+                records = read_jsonl(log_files[0])
+        finally:
+            done.set()
+            t_feed.join(timeout=1.0)
+
+        end_rec = [r for r in records if r["event"] == "session_end"][-1]
+        self.assertEqual(end_rec["reason"], "SEARCH_TIMEOUT")
+        self.assertTrue(end_rec["stop_confirmed"])
+        self.assertEqual(mock_pi.velocity_cmds[-1][2:5], ZERO)
+        # Verify rolling-turn recovery was also attempted during the stalled spin
+        self.assertGreaterEqual(short_ctrl.stall_recoveries, 1)
 
     def test_in_place_spin_not_blocked_by_42cm_front_obstacle_but_blocked_by_20cm(self) -> None:
         geo = Geometry(
@@ -672,7 +815,7 @@ class TestInPlaceSearchAndP1Invariants(unittest.TestCase):
             t_feed.join(timeout=1.0)
 
         start_rec = [r for r in records if r["event"] == "session_start"][0]
-        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE3_1")
+        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE3_2")
         self.assertEqual(start_rec["calibration"]["mode"], "uncalibrated")
 
         safety_recs = [r for r in records if r["event"] == "safety_eval"]

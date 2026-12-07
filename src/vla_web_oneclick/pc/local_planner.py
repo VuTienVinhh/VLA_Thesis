@@ -1,13 +1,16 @@
 """Layer P2: Safety Checker & Local Mecanum Trajectory Rollout Planner.
 
-Follows docs/ARCHITECTURE.md §1.2 and §3.3:
+Follows docs/ARCHITECTURE.md §1.2 and §3.3 (Phase 3.2 smooth-roll primitives):
 - Evaluates the native LightNav trajectory first with Single-Margin Swept-Footprint.
 - Passes through to P3 whenever native clearance >= 0.
-- Activates 19 fixed Mecanum primitives (straight/strafe/diagonal/arc + standstill)
+- Activates 13 fixed smooth-roll primitives (vy = 0: straight, multi-radius arcs,
+  in-place turn fallback only when all straight/arcs are blocked, + standstill)
   ONLY when native clearance < 0.
+- Eliminates pure strafe / high-|vy| diagonals that caused wheel drag and Hub
+  ENCODER_STALL on real hardware.
 - Returns control to P3 immediately after 2 consecutive safe ticks (hysteresis).
 - Holds (0, 0, 0) in LOCAL_BLOCKED if all moving candidates are unsafe; never performs
-  blind reverse or blind spin.
+  blind reverse.
 - For in-place SEARCH_SPIN (vx=0, vy=0), checks only the in-place rotation footprint.
 """
 from __future__ import annotations
@@ -51,6 +54,10 @@ class MecanumPrimitive:
     def is_standstill(self) -> bool:
         return self.vx_m_s == 0.0 and self.vy_m_s == 0.0 and self.wz_rad_s == 0.0
 
+    @property
+    def is_in_place_turn(self) -> bool:
+        return self.vx_m_s == 0.0 and self.vy_m_s == 0.0 and self.wz_rad_s != 0.0
+
     def hub_cmd(self) -> tuple[int, int, int]:
         return (
             round(1000.0 * self.vx_m_s),
@@ -60,23 +67,31 @@ class MecanumPrimitive:
 
 
 def build_default_primitives() -> tuple[MecanumPrimitive, ...]:
-    """Build the 19 fixed Mecanum primitives specified in ARCHITECTURE.md §3.3."""
+    """Build the 13 smooth-roll primitives (vy = 0) for Phase 3.2.
+
+    Zero pure-strafe or diagonal primitives (prevents wheel drag & ENCODER_STALL):
+    - 2 Straight (reduced speed): (100, 0, 0), (60, 0, 0)
+    - 8 Multi-radius smooth arcs: (80, 0, +-150/+-250/+-350), (50, 0, +-320)
+    - 2 In-place turn fallbacks: (0, 0, +-280) (selected only if all arcs/straights blocked)
+    - 1 Standstill fallback: (0, 0, 0)
+    """
     primitives: list[MecanumPrimitive] = [
         # 2 Straight (reduced speed)
-        MecanumPrimitive("straight_060", 0.06, 0.0, 0.0),
         MecanumPrimitive("straight_100", 0.10, 0.0, 0.0),
+        MecanumPrimitive("straight_060", 0.06, 0.0, 0.0),
     ]
-    # 12 Strafe & Diagonal: vx in {0.0, 0.05, 0.09} x vy in {-0.07, -0.04, +0.04, +0.07}
-    for vx in (0.0, 0.05, 0.09):
-        for vy in (-0.07, -0.04, 0.04, 0.07):
-            tag_x = "strafe" if vx == 0.0 else f"diag_{round(vx * 1000):03d}"
-            side = "l" if vy > 0 else "r"
-            name = f"{tag_x}_{side}{round(abs(vy) * 1000):02d}"
-            primitives.append(MecanumPrimitive(name, vx, vy, 0.0))
-    # 4 Gentle Arcs: vx=0.08, vy=0, wz in {-0.35, -0.20, +0.20, +0.35}
-    for wz in (-0.35, -0.20, 0.20, 0.35):
+    # 6 Arcs at vx=0.08 m/s: wz in {-0.35, -0.25, -0.15, +0.15, +0.25, +0.35}
+    for wz in (-0.35, -0.25, -0.15, 0.15, 0.25, 0.35):
         side = "l" if wz > 0 else "r"
-        primitives.append(MecanumPrimitive(f"arc_{side}{round(abs(wz) * 1000):03d}", 0.08, 0.0, wz))
+        primitives.append(MecanumPrimitive(f"arc_080_{side}{round(abs(wz) * 1000):03d}", 0.08, 0.0, wz))
+    # 2 Tighter arcs at vx=0.05 m/s: wz in {-0.32, +0.32}
+    for wz in (-0.32, 0.32):
+        side = "l" if wz > 0 else "r"
+        primitives.append(MecanumPrimitive(f"arc_050_{side}{round(abs(wz) * 1000):03d}", 0.05, 0.0, wz))
+    # 2 In-place turn fallbacks: (0, 0, +-280 mrad/s)
+    for wz in (-0.28, 0.28):
+        side = "l" if wz > 0 else "r"
+        primitives.append(MecanumPrimitive(f"turn_{side}{round(abs(wz) * 1000):03d}", 0.0, 0.0, wz))
     # 1 Standstill fallback
     primitives.append(MecanumPrimitive("standstill", 0.0, 0.0, 0.0))
     return tuple(primitives)
@@ -204,20 +219,19 @@ class LocalPlanner:
             return UNKNOWN_NEAR_SPEED_SCALE
         return 1.0
 
-    def _select_primitive(
+    def _score_candidates(
         self,
+        candidates: Sequence[MecanumPrimitive],
         ref_point: tuple[float, float, float],
         occupied_xy: np.ndarray,
-    ) -> tuple[MecanumPrimitive, float]:
-        """Score all safe moving Mecanum primitives; fall back to standstill if all blocked."""
+    ) -> tuple[MecanumPrimitive | None, float]:
+        """Score a group of collision-free primitives and return the lowest-cost match."""
         ref_x, ref_y, ref_yaw = ref_point
         best_prim: MecanumPrimitive | None = None
         best_cost = math.inf
         best_clr = -math.inf
 
-        for prim in self.primitives:
-            if prim.is_standstill:
-                continue
+        for prim in candidates:
             fwd = prim.vx_m_s * self.horizon_s
             left = prim.vy_m_s * self.horizon_s
             yaw = prim.wz_rad_s * self.horizon_s
@@ -249,10 +263,31 @@ class LocalPlanner:
                 best_prim = prim
                 best_clr = clr
 
-        if best_prim is None:
-            standstill = next((p for p in self.primitives if p.is_standstill), MecanumPrimitive("standstill", 0.0, 0.0, 0.0))
-            return standstill, -math.inf
         return best_prim, best_clr
+
+    def _select_primitive(
+        self,
+        ref_point: tuple[float, float, float],
+        occupied_xy: np.ndarray,
+    ) -> tuple[MecanumPrimitive, float]:
+        """Score smooth forward/arc primitives first; use in-place turn only if all blocked."""
+        rolling = [
+            p for p in self.primitives if not p.is_standstill and not p.is_in_place_turn
+        ]
+        best_prim, best_clr = self._score_candidates(rolling, ref_point, occupied_xy)
+        if best_prim is not None:
+            return best_prim, best_clr
+
+        turns = [p for p in self.primitives if p.is_in_place_turn]
+        best_turn, best_turn_clr = self._score_candidates(turns, ref_point, occupied_xy)
+        if best_turn is not None:
+            return best_turn, best_turn_clr
+
+        standstill = next(
+            (p for p in self.primitives if p.is_standstill),
+            MecanumPrimitive("standstill", 0.0, 0.0, 0.0),
+        )
+        return standstill, -math.inf
 
     def evaluate(
         self,
@@ -474,4 +509,66 @@ class LocalPlanner:
             handback_count=0,
             timed_out=timed_out,
             finish_reason="LOCAL_PATH_BLOCKED" if timed_out else None,
+        )
+
+    def evaluate_rolling_turn(
+        self,
+        vx_mm_s: int,
+        wz_mrad_s: int,
+        grid: FreeSpaceGrid | None,
+        now: float,
+    ) -> SafetyDecision:
+        """Check whether a gentle rolling-turn (vx>0, vy=0, wz!=0) is clear ahead during spin-stall."""
+        if grid is None:
+            self.blocked_since = None
+            return SafetyDecision(
+                action="PASS_THROUGH",
+                active_layer="P3_TRACKER",
+                mode=None,
+                cmd=None,
+                lightnav_safe=True,
+                min_clearance_m=None,
+                occupied_cells=0,
+                free_ratio=None,
+                unknown_ratio=None,
+                rollout_active=False,
+                chosen_primitive="rolling_turn",
+                handback_count=0,
+            )
+
+        fwd = (float(vx_mm_s) / 1000.0) * self.horizon_s
+        yaw = (float(wz_mrad_s) / 1000.0) * self.horizon_s
+        clr = twist_clearance(grid.occupied_xy, self.footprint, fwd, 0.0, yaw)
+        if clr >= 0.0:
+            self.blocked_since = None
+            self.rollout_active = False
+            self.handback_count = 0
+            return SafetyDecision(
+                action="PASS_THROUGH",
+                active_layer="P3_TRACKER",
+                mode=None,
+                cmd=None,
+                lightnav_safe=True,
+                min_clearance_m=clr,
+                occupied_cells=grid.occupied_cells,
+                free_ratio=grid.free_ratio,
+                unknown_ratio=grid.unknown_ratio,
+                rollout_active=False,
+                chosen_primitive="rolling_turn",
+                handback_count=0,
+            )
+
+        return SafetyDecision(
+            action="BLOCKED",
+            active_layer="P2_BLOCKED",
+            mode="LOCAL_BLOCKED",
+            cmd=ZERO,
+            lightnav_safe=False,
+            min_clearance_m=clr,
+            occupied_cells=grid.occupied_cells,
+            free_ratio=grid.free_ratio,
+            unknown_ratio=grid.unknown_ratio,
+            rollout_active=True,
+            chosen_primitive="standstill",
+            handback_count=0,
         )

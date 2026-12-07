@@ -54,11 +54,12 @@ LINK_LOST_S = 1.10
 STOPPED = ("STOPPED,", "HUB_STOP_UNCONFIRMED", "BRIDGE_EOF")
 PROTOCOL = "VLA_VELOCITY_V1"
 HUB_BUILD = "R17_DIRECTIONAL_EXIT"
-PC_BUILD = "VLA_DEV_PHASE3_1"
+PC_BUILD = "VLA_DEV_PHASE3_2"
 
 BLOCKED_TEXT = {
     "TARGET_STOP_NOT_VERIFIED": "Xe đã dừng vì chưa xác nhận được mục tiêu tại vị trí AI báo STOP.",
     "LOCAL_PATH_BLOCKED": "Xe đã dừng vì lối đi phía trước bị chặn.",
+    "SEARCH_TIMEOUT": "Xe đã dừng vì hết thời gian xoay tìm mục tiêu mà không thấy đối tượng.",
 }
 
 # Surface PHASE lines in the existing Web UI status bar.
@@ -66,6 +67,7 @@ STATUS = {
     "FOLLOW": "Đang bám quỹ đạo LightNav",
     "FOLLOW_SLOWDOWN": "Đang giảm tốc chờ cập nhật LightNav",
     "SEARCH_SPIN": "Đang xoay tại chỗ tìm mục tiêu",
+    "SEARCH_TIMEOUT": "Hết thời gian xoay tìm mục tiêu, dừng xe an toàn",
     "LOCAL_AVOID": "Đang né vật cản cục bộ (Mecanum rollout)",
     "LOCAL_BLOCKED": "Lối đi phía trước bị chặn, đang chờ đường thoáng",
     "STOP_UNVERIFIED": "Xe đang chờ: AI báo STOP nhưng chưa xác nhận đúng mục tiêu",
@@ -240,7 +242,7 @@ class ControlLoop:
                 self.ack = seq
                 self.odom.add(at, (fl, fr, rl, rr))
                 pose = self.odom.history[-1][1]
-                self.search_ctrl.update_odometry(pose[2])
+                self.search_ctrl.update_odometry(pose[2], now=at)
                 self.event(
                     "odometry",
                     at=at,
@@ -480,7 +482,7 @@ class ControlLoop:
                                             capture_pose, pred.waypoints
                                         )
                                         cur_yaw = self.odom.history[-1][1][2]
-                                        self.search_ctrl.on_prediction(pred, current_yaw=cur_yaw)
+                                        self.search_ctrl.on_prediction(pred, current_yaw=cur_yaw, now=now)
                                         started_plan = True
                                         print(
                                             "STREAM_PLAN,frame={},yaw_deg={:.1f},predict_ms={}".format(
@@ -518,7 +520,7 @@ class ControlLoop:
                     next_tick = now + self.period_s
                     self.tick_count += 1
                     pose = self.odom.history[-1][1]
-                    self.search_ctrl.update_odometry(pose[2])
+                    self.search_ctrl.update_odometry(pose[2], now=now)
 
                     active_layer = "P3_TRACKER"
                     mode = "WAIT"
@@ -559,6 +561,17 @@ class ControlLoop:
                                     mode=mode,
                                 )
                                 return stop_tick.finish_reason or "TARGET_STOP_NOT_VERIFIED"
+                        elif self.search_ctrl.timed_out:
+                            self.ramp.update(ZERO, now, False)
+                            self._emit_mode_change("SEARCH_TIMEOUT")
+                            self.send_velocity(
+                                ZERO,
+                                now,
+                                target_axes=ZERO,
+                                active_layer="P3_TRACKER",
+                                mode="SEARCH_TIMEOUT",
+                            )
+                            return "SEARCH_TIMEOUT"
                         elif self.view_after is not None and not (
                             self.plan is not None and self.plan.capture_mono >= self.view_after
                         ):
@@ -570,11 +583,26 @@ class ControlLoop:
                             self.view_after = None
                             grid = self.freespace.latest_grid(now) if self.freespace is not None else None
                             remaining = min(1.0, max(0.0, (MOTION_PLAN_MAX_AGE - age) / PLAN_SLOWDOWN_S))
-                            spin_cmd = self.search_ctrl.spin_command()
 
-                            if spin_cmd is not None:
-                                # P2 (In-place rotation footprint only during SEARCH_SPIN)
-                                safety = self.planner.evaluate_in_place_spin(spin_cmd[2], grid, now)
+                            if self.search_ctrl.active:
+                                if self.search_ctrl.rolling_turn_active:
+                                    rolling_cmd = self.search_ctrl.spin_command(front_clear=True)
+                                    assert rolling_cmd is not None
+                                    rolling_safety = self.planner.evaluate_rolling_turn(
+                                        rolling_cmd[0], rolling_cmd[2], grid, now
+                                    )
+                                    if rolling_safety.action == "PASS_THROUGH":
+                                        spin_cmd = rolling_cmd
+                                        safety = rolling_safety
+                                    else:
+                                        spin_cmd = self.search_ctrl.spin_command(front_clear=False)
+                                        assert spin_cmd is not None
+                                        safety = self.planner.evaluate_in_place_spin(spin_cmd[2], grid, now)
+                                else:
+                                    spin_cmd = self.search_ctrl.spin_command(front_clear=False)
+                                    assert spin_cmd is not None
+                                    safety = self.planner.evaluate_in_place_spin(spin_cmd[2], grid, now)
+
                                 self._log_safety_eval(safety, now)
                                 if safety.action == "BLOCKED":
                                     active_layer = "P2_BLOCKED"

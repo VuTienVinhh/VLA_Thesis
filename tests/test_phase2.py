@@ -237,13 +237,35 @@ def read_jsonl(path: Path) -> list[dict]:
 
 class TestGeometryAndClients(unittest.TestCase):
     def test_load_geometry_backward_compat_3_keys(self) -> None:
-        geo = load_geometry(SRC_ROOT / "robot_geometry.json")
-        self.assertEqual(geo.circumference_mm, 188)
-        self.assertEqual(geo.arm_mm, 185)
-        self.assertEqual(geo.body_width_mm, DEFAULT_BODY_WIDTH_MM)
-        self.assertEqual(geo.body_length_mm, DEFAULT_BODY_LENGTH_MM)
-        self.assertEqual(geo.safety_margin_mm, DEFAULT_SAFETY_MARGIN_MM)
-        self.assertTrue(geo.geometry_estimated)
+        # Real robot_geometry.json now contains measured 6-key dimensions
+        real_geo = load_geometry(SRC_ROOT / "robot_geometry.json")
+        self.assertEqual(real_geo.circumference_mm, 188)
+        self.assertEqual(real_geo.arm_mm, 185)
+        self.assertEqual(real_geo.body_width_mm, 233)
+        self.assertEqual(real_geo.body_length_mm, 230)
+        self.assertEqual(real_geo.safety_margin_mm, 35)
+        self.assertFalse(real_geo.geometry_estimated)
+
+        # Legacy 3-key file still falls back to conservative defaults with geometry_estimated=True
+        with tempfile.TemporaryDirectory() as td:
+            legacy_cfg = Path(td) / "robot_geometry_3key.json"
+            legacy_cfg.write_text(
+                json.dumps(
+                    {
+                        "wheel_circumference_mm": 188.496,
+                        "wheelbase_mm": 155,
+                        "track_width_mm": 215,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            geo = load_geometry(legacy_cfg)
+            self.assertEqual(geo.circumference_mm, 188)
+            self.assertEqual(geo.arm_mm, 185)
+            self.assertEqual(geo.body_width_mm, DEFAULT_BODY_WIDTH_MM)
+            self.assertEqual(geo.body_length_mm, DEFAULT_BODY_LENGTH_MM)
+            self.assertEqual(geo.safety_margin_mm, DEFAULT_SAFETY_MARGIN_MM)
+            self.assertTrue(geo.geometry_estimated)
 
     def test_load_geometry_full_6_keys(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -451,7 +473,7 @@ class TestGroupA1HandshakeAndShutdown(unittest.TestCase):
         self.assertEqual(start_rec["pc_build"], velocity_stream.PC_BUILD)
         self.assertEqual(start_rec["hub_build"], "R17_DIRECTIONAL_EXIT")
         self.assertEqual(start_rec["backend"], "http_legacy")
-        self.assertTrue(start_rec["geometry"]["geometry_estimated"])
+        self.assertFalse(start_rec["geometry"]["geometry_estimated"])
 
         end_rec = by_event["session_end"][-1]
         self.assertEqual(end_rec["reason"], "AI_STOP")
@@ -470,19 +492,25 @@ class TestGroupA2MecanumTracker(unittest.TestCase):
         self.assertEqual(vy, 0)
         self.assertEqual(wz, 0)
 
-        # Pure left strafe K=1
+        # Pure left strafe K=1: Phase 3.2 suppresses vy to 0 when |vx| < 0.04 m/s (anti-drag)
         vx, vy, wz = tracker.compute([(0.0, 0.20, 0.0)], (0.0, 0.0, 0.0))
         self.assertEqual(vx, 0)
-        self.assertGreater(vy, 50)
-        self.assertLessEqual(vy, 80)
+        self.assertEqual(vy, 0)
         self.assertEqual(wz, 0)
 
-        # Diagonal saturation preserves vx:vy ratio and respects norm <= 0.12 m/s
+        # Gentle diagonal K=1 (|vx| >= 0.04, |wz| <= 0.15) allows light vy <= 40 mm/s
+        vx, vy, wz = tracker.compute([(0.20, 0.10, 0.0)], (0.0, 0.0, 0.0))
+        self.assertGreaterEqual(vx, 40)
+        self.assertGreater(vy, 0)
+        self.assertLessEqual(vy, 40)
+        self.assertEqual(wz, 0)
+
+        # Diagonal saturation preserves vx:vy ratio and respects vy_max=0.04 & norm <= 0.12 m/s
         svx, svy, swz = tracker.saturate(0.30, 0.15, 0.25)
-        self.assertAlmostEqual(math.hypot(svx, svy), 0.12, places=6)
+        self.assertLessEqual(math.hypot(svx, svy), 0.12 + 1e-9)
         self.assertAlmostEqual(svx / svy, 2.0, places=6)
-        self.assertLessEqual(abs(svy), 0.08 + 1e-9)
-        self.assertLessEqual(abs(swz), 0.50 + 1e-9)
+        self.assertAlmostEqual(abs(svy), 0.04, places=6)
+        self.assertLessEqual(abs(swz), 0.35 + 1e-9)
 
     def test_a2_k10_curved_trajectory_fast_and_smooth(self) -> None:
         tracker = MecanumTracker(horizon=5, dt_s=0.10)

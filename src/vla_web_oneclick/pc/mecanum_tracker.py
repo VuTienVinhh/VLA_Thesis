@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import time
 from typing import Sequence
 
 import numpy as np
@@ -13,7 +14,9 @@ ZERO: tuple[int, int, int] = (0, 0, 0)
 # Hub hardware velocity envelope (VLA_VELOCITY_V1)
 VX_MIN_M_S = -0.06
 VX_MAX_M_S = 0.12
-VY_MAX_M_S = 0.08
+VY_MAX_M_S = 0.04
+VY_SUPPRESS_WZ_RAD_S = 0.15
+VY_SUPPRESS_MIN_VX_M_S = 0.04
 V_NORM_MAX_M_S = 0.12
 WZ_MAX_DEFAULT_RAD_S = 0.35
 WZ_MAX_MIN_RAD_S = 0.35
@@ -24,8 +27,13 @@ APOS_ROT_LEFT_ID = 1297
 APOS_ROT_RIGHT_ID = 1298
 APOS_TURN_RATE_RAD_S = 0.30
 SEARCH_SPIN_MRAD_S = 300
+SEARCH_ROLLING_VX_MM_S = 45
+SEARCH_ROLLING_WZ_MRAD_S = 280
+SEARCH_SPIN_STALL_WINDOW_S = 2.0
+SEARCH_SPIN_STALL_MIN_YAW_RAD = 0.08
+SEARCH_TIMEOUT_S = 25.0
 SEARCH_FULL_SWEEP_DEG = 330.0
-SEARCH_LOST_CONFIRM_PREDS = 2
+SEARCH_LOST_CONFIRM_PREDS = 4
 NEAR_ZERO_DIST_M = 0.03
 NEAR_ZERO_YAW_RAD = 0.05
 
@@ -337,6 +345,11 @@ class MecanumTracker:
         if max_yaw < YAW_DEADBAND_RAD:
             wz = 0.0
 
+        # Phase 3.2: suppress lateral strafe during turns or near-zero forward speed
+        # to avoid wheel drag and Hub ENCODER_STALL on curved trajectories.
+        if abs(wz) > VY_SUPPRESS_WZ_RAD_S or abs(vx) < VY_SUPPRESS_MIN_VX_M_S:
+            vy = 0.0
+
         vx, vy, wz = self.saturate(vx, vy, wz)
         return (round(1000.0 * vx), round(1000.0 * vy), round(1000.0 * wz))
 
@@ -344,15 +357,20 @@ class MecanumTracker:
 class InPlaceSearchController:
     """Clean in-place spin search when target is not visible (visible=False).
 
-    Behavior:
+    Phase 3.2 behavior:
     - Never activates on STOP (Layer P1 has strict priority).
     - If target has never been seen in the session (ever_seen_target=False):
       enters SEARCH_SPIN immediately on visible=False.
-    - If target was already seen (ever_seen_target=True): requires >= 2 consecutive
-      visible=False predictions so 1-frame visibility flickers do not cause braking.
+    - If target was already seen (ever_seen_target=True): requires >= 4 consecutive
+      visible=False predictions so transient flickers do not abort target approach.
     - Rotates smoothly in place at (0, 0, +-300 mrad/s), picking direction from
       apos_id=1297/1298 or waypoint yaw sign and holding a steady scan direction.
-    - Releases to cautious forward exploration only after sweeping >= 330 deg
+    - Spin-stall escape: if active >= 2.0 s with < 0.08 rad yaw progress from odometry,
+      switches to a gentle rolling-turn (45 mm/s, 0, +-280 mrad/s) when P2 confirms
+      front clearance, or reverses spin direction when blocked/stalled again.
+    - Hard search timeout: stops safely with timed_out=True (SEARCH_TIMEOUT) after
+      25.0 s of continuous searching without finding the target.
+    - Releases to cautious forward exploration after sweeping >= 330 deg
       (which still passes through P2 safety checking).
     """
 
@@ -360,10 +378,20 @@ class InPlaceSearchController:
         self,
         *,
         spin_rate_mrad_s: int = SEARCH_SPIN_MRAD_S,
+        rolling_vx_mm_s: int = SEARCH_ROLLING_VX_MM_S,
+        rolling_wz_mrad_s: int = SEARCH_ROLLING_WZ_MRAD_S,
+        spin_stall_window_s: float = SEARCH_SPIN_STALL_WINDOW_S,
+        spin_stall_min_yaw_rad: float = SEARCH_SPIN_STALL_MIN_YAW_RAD,
+        search_timeout_s: float = SEARCH_TIMEOUT_S,
         full_sweep_deg: float = SEARCH_FULL_SWEEP_DEG,
         lost_confirm_preds: int = SEARCH_LOST_CONFIRM_PREDS,
     ) -> None:
         self.spin_rate_mrad_s = abs(int(spin_rate_mrad_s))
+        self.rolling_vx_mm_s = max(0, int(rolling_vx_mm_s))
+        self.rolling_wz_mrad_s = abs(int(rolling_wz_mrad_s))
+        self.spin_stall_window_s = max(0.2, float(spin_stall_window_s))
+        self.spin_stall_min_yaw_rad = max(0.01, float(spin_stall_min_yaw_rad))
+        self.search_timeout_s = max(1.0, float(search_timeout_s))
         self.full_sweep_rad = math.radians(float(full_sweep_deg))
         self.lost_confirm_preds = max(1, int(lost_confirm_preds))
         self.reset()
@@ -373,14 +401,24 @@ class InPlaceSearchController:
         self.consec_invisible_preds: int = 0
         self.active: bool = False
         self.sweep_completed: bool = False
+        self.timed_out: bool = False
         self.spin_sign: int = 1
         self.swept_rad: float = 0.0
         self.last_yaw: float | None = None
         self.last_pred_job_id: str | None = None
+        self.active_since: float | None = None
+        self.stall_window_start_at: float | None = None
+        self.stall_window_start_yaw: float | None = None
+        self.spin_stalled: bool = False
+        self.rolling_turn_active: bool = False
+        self.stall_recoveries: int = 0
 
     def on_stop(self) -> None:
         """Immediately cancel any search spin when P1 STOP triggers."""
         self.active = False
+        self.rolling_turn_active = False
+        self.spin_stalled = False
+        self.active_since = None
 
     def _pick_spin_sign(self, apos_id: int | None, waypoints: Sequence[tuple[float, float, float]]) -> int:
         if apos_id == APOS_ROT_LEFT_ID:
@@ -393,23 +431,37 @@ class InPlaceSearchController:
                 return 1 if wp_yaw > 0.0 else -1
         return self.spin_sign
 
-    def on_prediction(self, pred, current_yaw: float | None = None) -> bool:
+    def on_prediction(
+        self,
+        pred,
+        current_yaw: float | None = None,
+        *,
+        now: float | None = None,
+    ) -> bool:
         """Update search state on a newly received LightNavPrediction. Returns active flag."""
         if getattr(pred, "job_id", None) == self.last_pred_job_id:
             return self.active
         self.last_pred_job_id = getattr(pred, "job_id", None)
 
         if getattr(pred, "stop", False):
-            self.active = False
+            self.on_stop()
             return False
 
+        t = time.monotonic() if now is None else float(now)
         visible = getattr(pred, "visible", None)
         if visible is True:
             self.ever_seen_target = True
             self.consec_invisible_preds = 0
             self.active = False
             self.sweep_completed = False
+            self.timed_out = False
             self.swept_rad = 0.0
+            self.active_since = None
+            self.stall_window_start_at = None
+            self.stall_window_start_yaw = None
+            self.spin_stalled = False
+            self.rolling_turn_active = False
+            self.stall_recoveries = 0
             if current_yaw is not None:
                 self.last_yaw = float(current_yaw)
             return False
@@ -417,7 +469,11 @@ class InPlaceSearchController:
         if visible is False:
             self.consec_invisible_preds += 1
             threshold = 1 if not self.ever_seen_target else self.lost_confirm_preds
-            if self.consec_invisible_preds >= threshold and not self.sweep_completed:
+            if (
+                self.consec_invisible_preds >= threshold
+                and not self.sweep_completed
+                and not self.timed_out
+            ):
                 if not self.active:
                     self.spin_sign = self._pick_spin_sign(
                         getattr(pred, "apos_id", None),
@@ -425,28 +481,77 @@ class InPlaceSearchController:
                     )
                     self.active = True
                     self.swept_rad = 0.0
+                    self.active_since = t
+                    self.stall_window_start_at = t
+                    self.spin_stalled = False
+                    self.rolling_turn_active = False
+                    self.stall_recoveries = 0
                     if current_yaw is not None:
                         self.last_yaw = float(current_yaw)
+                    self.stall_window_start_yaw = self.last_yaw
             return self.active
 
         # visible is None -> do not override tracker
         return self.active
 
-    def update_odometry(self, current_yaw: float) -> None:
-        """Accumulate real swept yaw angle from wheel odometry during SEARCH_SPIN."""
+    def update_odometry(self, current_yaw: float, *, now: float | None = None) -> None:
+        """Accumulate real swept yaw angle, detect spin-stall, and enforce SEARCH_TIMEOUT."""
         yaw = float(current_yaw)
+        t = time.monotonic() if now is None else float(now)
         if self.active:
+            if self.active_since is None:
+                self.active_since = t
+            if (t - self.active_since) >= self.search_timeout_s:
+                self.active = False
+                self.timed_out = True
+                self.rolling_turn_active = False
+                self.last_yaw = yaw
+                return
+
             if self.last_yaw is not None:
                 self.swept_rad += abs(wrap(yaw - self.last_yaw))
             self.last_yaw = yaw
+
             if self.swept_rad >= self.full_sweep_rad:
                 self.active = False
                 self.sweep_completed = True
+                self.rolling_turn_active = False
+                self.spin_stalled = False
+                return
+
+            if self.stall_window_start_at is None or self.stall_window_start_yaw is None:
+                self.stall_window_start_at = t
+                self.stall_window_start_yaw = yaw
+            else:
+                yaw_delta = abs(wrap(yaw - self.stall_window_start_yaw))
+                if yaw_delta >= self.spin_stall_min_yaw_rad:
+                    self.stall_window_start_at = t
+                    self.stall_window_start_yaw = yaw
+                    self.spin_stalled = False
+                    self.rolling_turn_active = False
+                elif (t - self.stall_window_start_at) >= self.spin_stall_window_s:
+                    self.spin_stalled = True
+                    self.stall_recoveries += 1
+                    self.stall_window_start_at = t
+                    self.stall_window_start_yaw = yaw
+                    if not self.rolling_turn_active:
+                        self.rolling_turn_active = True
+                    else:
+                        self.spin_sign = -self.spin_sign
         else:
             self.last_yaw = yaw
 
-    def spin_command(self) -> tuple[int, int, int] | None:
-        """Return (0, 0, +-spin_rate_mrad_s) while active, else None."""
+    def spin_command(self, *, front_clear: bool = False) -> tuple[int, int, int] | None:
+        """Return search command while active, else None.
+
+        - Normal spin: (0, 0, +-300)
+        - Spin-stall with P2 front clear: gentle rolling-turn (45, 0, +-280)
+        - Spin-stall with front blocked: reversed in-place spin (0, 0, -+300)
+        """
         if not self.active:
             return None
+        if self.rolling_turn_active:
+            if front_clear:
+                return (self.rolling_vx_mm_s, 0, self.spin_sign * self.rolling_wz_mrad_s)
+            return (0, 0, -self.spin_sign * self.spin_rate_mrad_s)
         return (0, 0, self.spin_sign * self.spin_rate_mrad_s)

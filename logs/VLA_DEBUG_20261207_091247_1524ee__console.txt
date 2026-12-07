@@ -1,0 +1,730 @@
+SSH_OK
+Starting camera / web / AI. Closing this window requests STOP.
+PHASE,CAMERA
+SERVICES_READY,NO_MOTION
+PHASE,AI_PREFLIGHT
+AI_SETTINGS,history=8,controller=velocity_stream
+Checking AI: waiting for a fresh result. No motion yet.
+AI_RESULT,predict_ms=711.428500013426,age_s=0.8129999999655411,pass=True
+AI_READY_CHECK_OK
+VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_DEV_TEST\vla_web_oneclick\pc\logs\velocity_20261207_020418_513131.jsonl
+PI: READY,VLA_VELOCITY_V1
+PI: HUB_BUILD,R17_DIRECTIONAL_EXIT
+PI: STREAM_READY
+PHASE,VELOCITY_STREAM
+VLA_DEV_PHASE3_1,chunk=1..10,cal=homography
+PHASE,Xe đang chờ dự đoán mới
+MOTION_MODE,WAIT,frame=None
+STREAM_PLAN,frame=3232,yaw_deg=-15.0,predict_ms=763.1190000101924
+PHASE,Đang bám quỹ đạo LightNav
+MOTION_MODE,FOLLOW,frame=3232
+PI: WHEEL_ASSIST,FL,24,107,0
+PI: WHEEL_ASSIST,RL,24,107,0
+PI: WHEEL_LAG_LIMIT,FL/RL
+PI: WHEEL_ASSIST,RR,29,107,0
+PI: WHEEL_DRIVE,17,FL:22.5/0.0/40,FR:5.6/0.0/13,RL:15.4/0.5/40,RR:12.7/0.0/29
+PI: WHEEL_RECOVERY,RL,29,15.1
+PI: WHEEL_LAG_LIMIT,FL
+PI: WHEEL_ASSIST,FR,32,101,1
+PI: WHEEL_RECOVERY,RR,29,16.7
+PI: WHEEL_RECOVERY,FL,36,19.4
+PI: WHEEL_LAG_LIMIT,CLEAR
+PI: WHEEL_RECOVERY,FR,0,26.0
+PHASE,Đang giảm tốc chờ cập nhật LightNav
+MOTION_MODE,FOLLOW_SLOWDOWN,frame=3232
+STREAM_PLAN,frame=3240,yaw_deg=-15.0,predict_ms=746.4621000108309
+PHASE,Đang bám quỹ đạo LightNav
+MOTION_MODE,FOLLOW,frame=3240
+PHASE,Đang giảm tốc chờ cập nhật LightNav
+MOTION_MODE,FOLLOW_SLOWDOWN,frame=3240
+STREAM_PLAN,frame=3248,yaw_deg=-15.0,predict_ms=748.6894000321627
+PHASE,Đang bám quỹ đạo LightNav
+MOTION_MODE,FOLLOW,frame=3248
+PHASE,Đang giảm tốc chờ cập nhật LightNav
+MOTION_MODE,FOLLOW_SLOWDOWN,frame=3248
+STREAM_PLAN,frame=3257,yaw_deg=-17.9,predict_ms=745.337100001052
+PHASE,Đang bám quỹ đạo LightNav
+MOTION_MODE,FOLLOW,frame=3257
+PHASE,Đang giảm tốc chờ cập nhật LightNav
+MOTION_MODE,FOLLOW_SLOWDOWN,frame=3257
+STREAM_PLAN,frame=3265,yaw_deg=-15.0,predict_ms=743.5180000029504
+PHASE,Đang bám quỹ đạo LightNav
+MOTION_MODE,FOLLOW,frame=3265
+PI: WHEEL_ASSIST,FR,32,102,0
+PI: WHEEL_RECOVERY,FR,0,27.6
+PHASE,Đang giảm tốc chờ cập nhật LightNav
+MOTION_MODE,FOLLOW_SLOWDOWN,frame=3265
+STREAM_PLAN,frame=3273,yaw_deg=17.4,predict_ms=737.3759000329301
+PHASE,Đang bám quỹ đạo LightNav
+MOTION_MODE,FOLLOW,frame=3273
+PI: WHEEL_ASSIST,FL,-22,101,-1
+PI: WHEEL_LAG_LIMIT,FL
+PI: WHEEL_DRIVE,63,FL:-17.5/-1.1/-38,FR:48.0/49.6/19,RL:22.8/20.3/18,RR:7.7/30.7/0
+PI: WHEEL_RECOVERY,FL,-29,-11.9
+PI: WHEEL_LAG_LIMIT,CLEAR
+PI: WHEEL_ASSIST,RL,38,107,0
+PI: WHEEL_RECOVERY,RL,30,14.8
+PHASE,Đang giảm tốc chờ cập nhật LightNav
+MOTION_MODE,FOLLOW_SLOWDOWN,frame=3273
+STREAM_PLAN,frame=3281,yaw_deg=15.0,predict_ms=738.7202000245452
+PHASE,Đang bám quỹ đạo LightNav
+MOTION_MODE,FOLLOW,frame=3281
+PI: WHEEL_ASSIST,FL,22,100,0
+PI: WHEEL_LAG_LIMIT,FL
+PI: WHEEL_DRIVE,70,FL:21.9/1.1/38,FR:42.1/49.7/12,RL:33.8/17.6/27,RR:31.3/38.5/7
+PI: WHEEL_RECOVERY,FL,36,27.5
+PI: WHEEL_LAG_LIMIT,CLEAR
+PHASE,Đang né vật cản cục bộ (Mecanum rollout)
+MOTION_MODE,LOCAL_AVOID,frame=3281
+STREAM_PLAN,frame=3289,yaw_deg=17.4,predict_ms=744.6133999619633
+PHASE,Đang bám quỹ đạo LightNav
+MOTION_MODE,FOLLOW,frame=3289
+PHASE,Đang giảm tốc chờ cập nhật LightNav
+MOTION_MODE,FOLLOW_SLOWDOWN,frame=3289
+STREAM_PLAN,frame=3298,yaw_deg=-15.0,predict_ms=734.8003999795765
+PHASE,Đang bám quỹ đạo LightNav
+MOTION_MODE,FOLLOW,frame=3298
+PHASE,Đang né vật cản cục bộ (Mecanum rollout)
+MOTION_MODE,LOCAL_AVOID,frame=3298
+PI: WHEEL_ASSIST,FR,35,101,0
+PHASE,Đang giảm tốc chờ cập nhật LightNav
+MOTION_MODE,FOLLOW_SLOWDOWN,frame=3298
+STREAM_PLAN,frame=3306,yaw_deg=17.4,predict_ms=728.0843000044115
+PI: WHEEL_RECOVERY,FR,26,6.6
+PHASE,Đang bám quỹ đạo LightNav
+MOTION_MODE,FOLLOW,frame=3306
+PI: WHEEL_ASSIST,FL,-28,102,0
+PI: WHEEL_LAG_LIMIT,FL
+PI: WHEEL_DRIVE,100,FL:-8.1/0.0/-44,FR:48.0/54.0/15,RL:23.6/19.8/21,RR:16.3/35.9/0
+PI: WHEEL_RECOVERY,FL,-35,-5.4
+PI: WHEEL_LAG_LIMIT,CLEAR
+PHASE,Đang giảm tốc chờ cập nhật LightNav
+MOTION_MODE,FOLLOW_SLOWDOWN,frame=3306
+STREAM_PLAN,frame=3314,yaw_deg=17.4,predict_ms=744.6704999892972
+PHASE,Đang xoay tại chỗ tìm mục tiêu
+MOTION_MODE,SEARCH_SPIN,frame=3314
+PI: WHEEL_LAG_LIMIT,FL
+PI: WHEEL_ASSIST,FL,-40,310,0
+PI: WHEEL_DRIVE,105,FL:-15.5/0.0/-40,FR:34.0/33.5/6,RL:-1.4/2.3/0,RR:19.9/32.4/0
+PI: WHEEL_ASSIST,RL,-22,101,0
+PI: WHEEL_LAG_LIMIT,FL/RL
+PI: TURN_BIND,107,FL,461,48
+PHASE,Hub phát hiện bánh bị ghì, đang xác nhận dừng
+MOTION_MODE,TERRAIN_ARM,frame=3314
+PHASE,Đang xoay tại chỗ tìm mục tiêu
+MOTION_MODE,SEARCH_SPIN,frame=3314
+STREAM_PLAN,frame=3322,yaw_deg=17.4,predict_ms=741.0056999651715
+STREAM_PLAN,frame=3330,yaw_deg=17.4,predict_ms=718.0690999957733
+STREAM_PLAN,frame=3338,yaw_deg=17.3,predict_ms=739.4877999904566
+STREAM_PLAN,frame=3346,yaw_deg=17.3,predict_ms=734.737100021448
+STREAM_PLAN,frame=3355,yaw_deg=0.0,predict_ms=736.2853999948129
+STREAM_PLAN,frame=3363,yaw_deg=17.3,predict_ms=728.96259999834
+STREAM_PLAN,frame=3371,yaw_deg=17.3,predict_ms=727.7506000245921
+STREAM_PLAN,frame=3379,yaw_deg=17.3,predict_ms=733.3857999765314
+STREAM_PLAN,frame=3387,yaw_deg=17.3,predict_ms=742.0170000405051
+STREAM_PLAN,frame=3395,yaw_deg=17.3,predict_ms=752.2141999797896
+STREAM_PLAN,frame=3404,yaw_deg=-0.0,predict_ms=726.2062999652699
+STREAM_PLAN,frame=3412,yaw_deg=17.3,predict_ms=734.4350999919698
+STREAM_PLAN,frame=3420,yaw_deg=17.3,predict_ms=740.7868999871425
+STREAM_PLAN,frame=3428,yaw_deg=17.3,predict_ms=760.2715999819338
+STREAM_PLAN,frame=3436,yaw_deg=17.3,predict_ms=765.1089000282809
+STREAM_PLAN,frame=3445,yaw_deg=17.3,predict_ms=740.6510000000708
+STREAM_PLAN,frame=3453,yaw_deg=0.0,predict_ms=740.6023999792524
+STREAM_PLAN,frame=3462,yaw_deg=17.3,predict_ms=762.4165000161156
+STREAM_PLAN,frame=3470,yaw_deg=17.3,predict_ms=738.8674999820068
+STREAM_PLAN,frame=3478,yaw_deg=17.3,predict_ms=759.0894000022672
+STREAM_PLAN,frame=3486,yaw_deg=-0.0,predict_ms=733.9079999946989
+STREAM_PLAN,frame=3494,yaw_deg=0.0,predict_ms=756.8586000124924
+STREAM_PLAN,frame=3503,yaw_deg=0.0,predict_ms=976.6459999955259
+STREAM_PLAN,frame=3514,yaw_deg=0.0,predict_ms=737.5323999440297
+STREAM_PLAN,frame=3522,yaw_deg=17.3,predict_ms=757.3526999913156
+STREAM_PLAN,frame=3530,yaw_deg=-0.0,predict_ms=736.3056999747641
+STREAM_PLAN,frame=3539,yaw_deg=17.3,predict_ms=741.7498999857344
+STREAM_PLAN,frame=3546,yaw_deg=17.3,predict_ms=740.532300027553
+STREAM_PLAN,frame=3555,yaw_deg=17.3,predict_ms=741.0249999957159
+STREAM_PLAN,frame=3563,yaw_deg=17.3,predict_ms=745.9213000256568
+STREAM_PLAN,frame=3571,yaw_deg=17.3,predict_ms=739.425600040704
+STREAM_PLAN,frame=3579,yaw_deg=17.3,predict_ms=739.9316999944858
+STREAM_PLAN,frame=3587,yaw_deg=17.3,predict_ms=735.585100017488
+STREAM_PLAN,frame=3595,yaw_deg=17.3,predict_ms=730.9436000068672
+STREAM_PLAN,frame=3604,yaw_deg=17.3,predict_ms=740.26779999258
+STREAM_PLAN,frame=3612,yaw_deg=17.3,predict_ms=753.9164999616332
+STREAM_PLAN,frame=3620,yaw_deg=17.3,predict_ms=728.6936999880709
+STREAM_PLAN,frame=3628,yaw_deg=17.3,predict_ms=725.6383000058122
+STREAM_PLAN,frame=3636,yaw_deg=17.3,predict_ms=728.9418000145815
+STREAM_PLAN,frame=3644,yaw_deg=17.3,predict_ms=734.6470000338741
+STREAM_PLAN,frame=3652,yaw_deg=17.3,predict_ms=748.1652999995276
+STREAM_PLAN,frame=3661,yaw_deg=17.3,predict_ms=725.3923999960534
+STREAM_PLAN,frame=3669,yaw_deg=17.3,predict_ms=734.8604000289924
+STREAM_PLAN,frame=3677,yaw_deg=17.3,predict_ms=728.61400002148
+STREAM_PLAN,frame=3685,yaw_deg=17.3,predict_ms=731.9729999871925
+STREAM_PLAN,frame=3693,yaw_deg=17.3,predict_ms=773.0160999926738
+STREAM_PLAN,frame=3702,yaw_deg=17.3,predict_ms=748.1014999793842
+STREAM_PLAN,frame=3710,yaw_deg=17.3,predict_ms=741.7186999809928
+STREAM_PLAN,frame=3718,yaw_deg=17.3,predict_ms=745.0007000006735
+STREAM_PLAN,frame=3726,yaw_deg=17.3,predict_ms=768.8063000096008
+STREAM_PLAN,frame=3735,yaw_deg=17.3,predict_ms=779.2183000128716
+STREAM_PLAN,frame=3743,yaw_deg=17.3,predict_ms=735.2864000131376
+STREAM_PLAN,frame=3752,yaw_deg=17.3,predict_ms=738.1493999855593
+STREAM_PLAN,frame=3760,yaw_deg=17.3,predict_ms=755.2444000029936
+STREAM_PLAN,frame=3768,yaw_deg=17.3,predict_ms=733.4268999984488
+STREAM_PLAN,frame=3776,yaw_deg=17.3,predict_ms=756.1603999929503
+STREAM_PLAN,frame=3785,yaw_deg=17.3,predict_ms=738.7428999645635
+STREAM_PLAN,frame=3793,yaw_deg=17.3,predict_ms=747.7809999836609
+STREAM_PLAN,frame=3801,yaw_deg=17.3,predict_ms=740.308600012213
+STREAM_PLAN,frame=3809,yaw_deg=17.3,predict_ms=733.4607999655418
+STREAM_PLAN,frame=3817,yaw_deg=11.9,predict_ms=747.617100016214
+STREAM_PLAN,frame=3826,yaw_deg=0.0,predict_ms=752.4199999752454
+STREAM_PLAN,frame=3834,yaw_deg=17.3,predict_ms=742.8093999624252
+STREAM_PLAN,frame=3842,yaw_deg=17.3,predict_ms=735.1299999863841
+STREAM_PLAN,frame=3850,yaw_deg=17.3,predict_ms=735.4813000420108
+STREAM_PLAN,frame=3858,yaw_deg=17.3,predict_ms=733.215200016275
+STREAM_PLAN,frame=3866,yaw_deg=0.0,predict_ms=732.7575000235811
+STREAM_PLAN,frame=3875,yaw_deg=17.3,predict_ms=731.0702999820933
+STREAM_PLAN,frame=3882,yaw_deg=17.3,predict_ms=723.5852999729104
+STREAM_PLAN,frame=3890,yaw_deg=17.3,predict_ms=730.6562999729067
+STREAM_PLAN,frame=3899,yaw_deg=17.3,predict_ms=746.335000032559
+STREAM_PLAN,frame=3907,yaw_deg=17.3,predict_ms=737.4301999807358
+STREAM_PLAN,frame=3915,yaw_deg=17.3,predict_ms=730.0962000153959
+STREAM_PLAN,frame=3923,yaw_deg=17.3,predict_ms=722.1183000365272
+STREAM_PLAN,frame=3931,yaw_deg=0.0,predict_ms=727.3342999978922
+STREAM_PLAN,frame=3939,yaw_deg=-0.0,predict_ms=731.1547999852337
+STREAM_PLAN,frame=3947,yaw_deg=17.3,predict_ms=740.3538000071421
+STREAM_PLAN,frame=3955,yaw_deg=17.3,predict_ms=733.1436999957077
+STREAM_PLAN,frame=3963,yaw_deg=17.3,predict_ms=736.8691000156105
+STREAM_PLAN,frame=3972,yaw_deg=17.3,predict_ms=742.0312999747694
+STREAM_PLAN,frame=3980,yaw_deg=17.3,predict_ms=754.3300000252202
+STREAM_PLAN,frame=3988,yaw_deg=17.3,predict_ms=736.23579996638
+STREAM_PLAN,frame=3996,yaw_deg=0.0,predict_ms=738.6212999699637
+STREAM_PLAN,frame=4004,yaw_deg=17.3,predict_ms=742.745499999728
+STREAM_PLAN,frame=4013,yaw_deg=17.3,predict_ms=743.2837999658659
+STREAM_PLAN,frame=4021,yaw_deg=17.3,predict_ms=734.8695999826305
+STREAM_PLAN,frame=4029,yaw_deg=17.3,predict_ms=786.863400018774
+STREAM_PLAN,frame=4037,yaw_deg=0.0,predict_ms=753.0583000043407
+STREAM_PLAN,frame=4045,yaw_deg=0.0,predict_ms=722.1390000195242
+STREAM_PLAN,frame=4053,yaw_deg=0.0,predict_ms=717.6743000163697
+STREAM_PLAN,frame=4061,yaw_deg=17.3,predict_ms=729.721800016705
+STREAM_PLAN,frame=4070,yaw_deg=0.0,predict_ms=706.0979999951087
+STREAM_PLAN,frame=4077,yaw_deg=17.3,predict_ms=788.8714999426156
+STREAM_PLAN,frame=4086,yaw_deg=-0.0,predict_ms=705.3623999818228
+STREAM_PLAN,frame=4094,yaw_deg=17.3,predict_ms=719.1619999939576
+STREAM_PLAN,frame=4102,yaw_deg=17.3,predict_ms=699.858000036329
+STREAM_PLAN,frame=4110,yaw_deg=17.3,predict_ms=698.1881000101566
+STREAM_PLAN,frame=4118,yaw_deg=17.3,predict_ms=764.3590000225231
+STREAM_PLAN,frame=4126,yaw_deg=17.3,predict_ms=722.8980999789201
+STREAM_PLAN,frame=4134,yaw_deg=-0.0,predict_ms=728.6138999625109
+STREAM_PLAN,frame=4142,yaw_deg=0.0,predict_ms=725.9408000390977
+STREAM_PLAN,frame=4149,yaw_deg=17.3,predict_ms=728.634900006
+STREAM_PLAN,frame=4157,yaw_deg=17.3,predict_ms=705.0150000141002
+STREAM_PLAN,frame=4165,yaw_deg=17.3,predict_ms=700.8585999719799
+STREAM_PLAN,frame=4173,yaw_deg=17.3,predict_ms=750.946499989368
+STREAM_PLAN,frame=4181,yaw_deg=17.3,predict_ms=734.0942000155337
+STREAM_PLAN,frame=4189,yaw_deg=0.0,predict_ms=731.787999975495
+STREAM_PLAN,frame=4197,yaw_deg=17.3,predict_ms=729.0824999799952
+STREAM_PLAN,frame=4205,yaw_deg=17.3,predict_ms=712.9374999785796
+STREAM_PLAN,frame=4212,yaw_deg=17.3,predict_ms=724.28729996318
+STREAM_PLAN,frame=4221,yaw_deg=17.3,predict_ms=714.254799997434
+STREAM_PLAN,frame=4229,yaw_deg=-0.0,predict_ms=708.689899998717
+STREAM_PLAN,frame=4237,yaw_deg=-0.0,predict_ms=715.6080999993719
+STREAM_PLAN,frame=4244,yaw_deg=17.3,predict_ms=719.7824000031687
+STREAM_PLAN,frame=4252,yaw_deg=17.3,predict_ms=734.327599988319
+STREAM_PLAN,frame=4261,yaw_deg=17.3,predict_ms=717.7244999911636
+STREAM_PLAN,frame=4269,yaw_deg=-0.0,predict_ms=720.5333999590948
+STREAM_PLAN,frame=4277,yaw_deg=17.3,predict_ms=721.4851999888197
+STREAM_PLAN,frame=4285,yaw_deg=17.3,predict_ms=734.213899995666
+STREAM_PLAN,frame=4293,yaw_deg=17.3,predict_ms=736.4297999884002
+STREAM_PLAN,frame=4302,yaw_deg=0.0,predict_ms=708.6705999681726
+STREAM_PLAN,frame=4309,yaw_deg=17.3,predict_ms=728.1655999831855
+STREAM_PLAN,frame=4318,yaw_deg=17.3,predict_ms=714.3359999754466
+STREAM_PLAN,frame=4326,yaw_deg=17.3,predict_ms=731.3599000335671
+STREAM_PLAN,frame=4334,yaw_deg=0.0,predict_ms=756.8559999926947
+STREAM_PLAN,frame=4342,yaw_deg=17.3,predict_ms=717.4910000176169
+STREAM_PLAN,frame=4350,yaw_deg=17.3,predict_ms=728.9741999702528
+STREAM_PLAN,frame=4358,yaw_deg=17.3,predict_ms=724.1408000118099
+STREAM_PLAN,frame=4366,yaw_deg=-0.0,predict_ms=724.7865999815986
+STREAM_PLAN,frame=4374,yaw_deg=17.3,predict_ms=728.6961000063457
+STREAM_PLAN,frame=4382,yaw_deg=0.0,predict_ms=744.6294000255875
+STREAM_PLAN,frame=4390,yaw_deg=17.3,predict_ms=718.0506999720819
+STREAM_PLAN,frame=4398,yaw_deg=17.3,predict_ms=732.8087000059895
+STREAM_PLAN,frame=4406,yaw_deg=17.3,predict_ms=688.0975000094622
+STREAM_PLAN,frame=4414,yaw_deg=-0.0,predict_ms=719.2390999989584
+STREAM_PLAN,frame=4421,yaw_deg=0.0,predict_ms=748.4483000007458
+STREAM_PLAN,frame=4429,yaw_deg=17.3,predict_ms=723.5870999866165
+STREAM_PLAN,frame=4437,yaw_deg=17.3,predict_ms=719.6300000068732
+STREAM_PLAN,frame=4445,yaw_deg=17.3,predict_ms=721.6401000041515
+STREAM_PLAN,frame=4453,yaw_deg=0.0,predict_ms=718.3831000002101
+STREAM_PLAN,frame=4461,yaw_deg=-0.0,predict_ms=729.2087000096217
+STREAM_PLAN,frame=4469,yaw_deg=17.2,predict_ms=721.2627000408247
+STREAM_PLAN,frame=4476,yaw_deg=17.3,predict_ms=724.0763999870978
+STREAM_PLAN,frame=4485,yaw_deg=17.3,predict_ms=719.7526000090875
+STREAM_PLAN,frame=4493,yaw_deg=17.3,predict_ms=742.1945999958552
+STREAM_PLAN,frame=4501,yaw_deg=17.3,predict_ms=733.4780999808572
+STREAM_PLAN,frame=4509,yaw_deg=17.3,predict_ms=742.3903000308201
+STREAM_PLAN,frame=4517,yaw_deg=17.3,predict_ms=730.2233999944292
+STREAM_PLAN,frame=4525,yaw_deg=0.0,predict_ms=724.2158000008203
+STREAM_PLAN,frame=4533,yaw_deg=-0.0,predict_ms=740.0345000205562
+STREAM_PLAN,frame=4541,yaw_deg=17.3,predict_ms=722.6362000219524
+STREAM_PLAN,frame=4549,yaw_deg=17.3,predict_ms=747.9461999610066
+STREAM_PLAN,frame=4557,yaw_deg=17.3,predict_ms=716.2823000107892
+STREAM_PLAN,frame=4565,yaw_deg=17.3,predict_ms=787.5547999865375
+STREAM_PLAN,frame=4574,yaw_deg=17.3,predict_ms=761.9384999852628
+STREAM_PLAN,frame=4582,yaw_deg=17.3,predict_ms=721.144099952653
+STREAM_PLAN,frame=4590,yaw_deg=0.0,predict_ms=743.2237000321038
+STREAM_PLAN,frame=4598,yaw_deg=17.3,predict_ms=732.4123999569565
+STREAM_PLAN,frame=4607,yaw_deg=17.3,predict_ms=722.7561000036076
+STREAM_PLAN,frame=4615,yaw_deg=17.3,predict_ms=717.7112000063062
+STREAM_PLAN,frame=4622,yaw_deg=17.3,predict_ms=727.0866999751888
+STREAM_PLAN,frame=4630,yaw_deg=17.3,predict_ms=732.3302999720909
+STREAM_PLAN,frame=4638,yaw_deg=17.3,predict_ms=732.2229000274092
+STREAM_PLAN,frame=4647,yaw_deg=17.3,predict_ms=722.5948999985121
+STREAM_PLAN,frame=4654,yaw_deg=17.3,predict_ms=706.6417000023648
+STREAM_PLAN,frame=4662,yaw_deg=0.0,predict_ms=719.91360001266
+STREAM_PLAN,frame=4670,yaw_deg=-0.0,predict_ms=704.3747000279836
+STREAM_PLAN,frame=4678,yaw_deg=17.3,predict_ms=749.5902000227943
+STREAM_PLAN,frame=4686,yaw_deg=17.3,predict_ms=748.0582999996841
+STREAM_PLAN,frame=4695,yaw_deg=17.3,predict_ms=738.1430999957956
+STREAM_PLAN,frame=4702,yaw_deg=17.3,predict_ms=742.8613000083715
+STREAM_PLAN,frame=4711,yaw_deg=17.3,predict_ms=751.7271999968216
+STREAM_PLAN,frame=4719,yaw_deg=0.0,predict_ms=772.6696000318043
+STREAM_PLAN,frame=4728,yaw_deg=17.3,predict_ms=750.6572999991477
+STREAM_PLAN,frame=4736,yaw_deg=17.3,predict_ms=748.7581000314094
+STREAM_PLAN,frame=4744,yaw_deg=17.3,predict_ms=730.9396000346169
+STREAM_PLAN,frame=4752,yaw_deg=17.3,predict_ms=729.3828999972902
+STREAM_PLAN,frame=4760,yaw_deg=0.0,predict_ms=754.987699969206
+STREAM_PLAN,frame=4769,yaw_deg=-0.0,predict_ms=740.6164000276476
+STREAM_PLAN,frame=4777,yaw_deg=-0.0,predict_ms=735.8103000442497
+STREAM_PLAN,frame=4785,yaw_deg=-0.0,predict_ms=735.0228999857791
+STREAM_PLAN,frame=4793,yaw_deg=-0.0,predict_ms=726.3989999773912
+STREAM_PLAN,frame=4801,yaw_deg=17.3,predict_ms=726.8278000410646
+STREAM_PLAN,frame=4809,yaw_deg=17.3,predict_ms=758.7769000092521
+STREAM_PLAN,frame=4817,yaw_deg=17.3,predict_ms=727.5785999954678
+STREAM_PLAN,frame=4826,yaw_deg=17.3,predict_ms=722.08049998153
+STREAM_PLAN,frame=4833,yaw_deg=-0.0,predict_ms=712.7223999705166
+STREAM_PLAN,frame=4841,yaw_deg=0.0,predict_ms=741.0339000052772
+STREAM_PLAN,frame=4850,yaw_deg=0.0,predict_ms=777.0445000496693
+STREAM_PLAN,frame=4858,yaw_deg=17.3,predict_ms=742.7929999539629
+STREAM_PLAN,frame=4866,yaw_deg=17.3,predict_ms=739.1324000200257
+STREAM_PLAN,frame=4875,yaw_deg=17.3,predict_ms=764.5213000359945
+STREAM_PLAN,frame=4883,yaw_deg=17.3,predict_ms=713.7279000016861
+STREAM_PLAN,frame=4891,yaw_deg=17.3,predict_ms=736.9480000343174
+STREAM_PLAN,frame=4899,yaw_deg=17.3,predict_ms=714.6871000295505
+STREAM_PLAN,frame=4907,yaw_deg=17.2,predict_ms=712.0824999874458
+STREAM_PLAN,frame=4915,yaw_deg=0.0,predict_ms=704.8576000379398
+STREAM_PLAN,frame=4923,yaw_deg=17.3,predict_ms=728.6346000037156
+STREAM_PLAN,frame=4931,yaw_deg=-0.0,predict_ms=742.2942999983206
+STREAM_PLAN,frame=4939,yaw_deg=0.0,predict_ms=731.6986999940127
+STREAM_PLAN,frame=4947,yaw_deg=17.3,predict_ms=702.1194000262767
+STREAM_PLAN,frame=4955,yaw_deg=17.3,predict_ms=717.899099981878
+STREAM_PLAN,frame=4963,yaw_deg=17.3,predict_ms=736.6416999720968
+STREAM_PLAN,frame=4971,yaw_deg=17.3,predict_ms=722.1627999679185
+STREAM_PLAN,frame=4979,yaw_deg=17.3,predict_ms=742.4477000022307
+STREAM_PLAN,frame=4987,yaw_deg=17.3,predict_ms=730.4605999961495
+STREAM_PLAN,frame=4995,yaw_deg=17.3,predict_ms=761.8882000097074
+STREAM_PLAN,frame=5003,yaw_deg=17.3,predict_ms=736.3568000146188
+STREAM_PLAN,frame=5011,yaw_deg=17.3,predict_ms=749.8991999891587
+STREAM_PLAN,frame=5019,yaw_deg=17.3,predict_ms=763.6786000221036
+STREAM_PLAN,frame=5028,yaw_deg=17.3,predict_ms=728.232899971772
+STREAM_PLAN,frame=5036,yaw_deg=17.3,predict_ms=745.9109000046737
+STREAM_PLAN,frame=5044,yaw_deg=17.3,predict_ms=755.3727999911644
+STREAM_PLAN,frame=5052,yaw_deg=17.3,predict_ms=725.2480000024661
+STREAM_PLAN,frame=5060,yaw_deg=0.0,predict_ms=762.5211999984458
+STREAM_PLAN,frame=5068,yaw_deg=17.3,predict_ms=739.4271999946795
+STREAM_PLAN,frame=5077,yaw_deg=17.3,predict_ms=735.8164999750443
+STREAM_PLAN,frame=5085,yaw_deg=17.3,predict_ms=736.007800034713
+STREAM_PLAN,frame=5093,yaw_deg=17.3,predict_ms=709.4265000196174
+STREAM_PLAN,frame=5101,yaw_deg=17.3,predict_ms=713.9530000276864
+STREAM_PLAN,frame=5109,yaw_deg=17.3,predict_ms=744.1168999648653
+STREAM_PLAN,frame=5117,yaw_deg=17.3,predict_ms=720.5812000320293
+STREAM_PLAN,frame=5125,yaw_deg=-0.0,predict_ms=719.4922000053339
+STREAM_PLAN,frame=5133,yaw_deg=0.0,predict_ms=708.8483999832533
+STREAM_PLAN,frame=5141,yaw_deg=17.3,predict_ms=705.3264999995008
+STREAM_PLAN,frame=5149,yaw_deg=17.3,predict_ms=726.0911000194028
+STREAM_PLAN,frame=5157,yaw_deg=17.3,predict_ms=742.2354000154883
+STREAM_PLAN,frame=5165,yaw_deg=17.3,predict_ms=721.4790000580251
+STREAM_PLAN,frame=5173,yaw_deg=17.3,predict_ms=697.8170999791473
+STREAM_PLAN,frame=5181,yaw_deg=17.3,predict_ms=733.7962999590673
+STREAM_PLAN,frame=5189,yaw_deg=17.3,predict_ms=733.4676999598742
+STREAM_PLAN,frame=5197,yaw_deg=17.3,predict_ms=724.3383000022732
+STREAM_PLAN,frame=5205,yaw_deg=17.3,predict_ms=729.6043999958783
+STREAM_PLAN,frame=5212,yaw_deg=17.3,predict_ms=740.3483999660239
+STREAM_PLAN,frame=5221,yaw_deg=17.9,predict_ms=722.4284000112675
+STREAM_PLAN,frame=5227,yaw_deg=17.3,predict_ms=731.0633000452071
+STREAM_PLAN,frame=5233,yaw_deg=17.3,predict_ms=716.7411999544129
+STREAM_PLAN,frame=5239,yaw_deg=17.2,predict_ms=707.431800023187
+STREAM_PLAN,frame=5246,yaw_deg=17.3,predict_ms=712.1022999635898
+STREAM_PLAN,frame=5253,yaw_deg=17.3,predict_ms=719.5161999552511
+STREAM_PLAN,frame=5260,yaw_deg=17.3,predict_ms=729.196599975694
+STREAM_PLAN,frame=5268,yaw_deg=17.3,predict_ms=738.4709999896586
+STREAM_PLAN,frame=5277,yaw_deg=17.3,predict_ms=703.8464000215754
+STREAM_PLAN,frame=5284,yaw_deg=17.3,predict_ms=709.0242999838665
+STREAM_PLAN,frame=5292,yaw_deg=17.3,predict_ms=727.1574000478722
+STREAM_PLAN,frame=5301,yaw_deg=-0.0,predict_ms=897.4557999754325
+STREAM_PLAN,frame=5310,yaw_deg=0.0,predict_ms=726.5519999782555
+STREAM_PLAN,frame=5318,yaw_deg=0.0,predict_ms=716.2022999837063
+STREAM_PLAN,frame=5326,yaw_deg=0.0,predict_ms=681.8979000090621
+STREAM_PLAN,frame=5333,yaw_deg=0.0,predict_ms=727.1714999806136
+STREAM_PLAN,frame=5342,yaw_deg=0.0,predict_ms=719.6166999638081
+STREAM_PLAN,frame=5350,yaw_deg=-0.0,predict_ms=723.5721999895759
+STREAM_PLAN,frame=5358,yaw_deg=0.0,predict_ms=752.1312000462785
+STREAM_PLAN,frame=5366,yaw_deg=-0.0,predict_ms=726.6027000150643
+STREAM_PLAN,frame=5374,yaw_deg=17.3,predict_ms=717.8311999887228
+STREAM_PLAN,frame=5381,yaw_deg=0.0,predict_ms=727.0650999853387
+STREAM_PLAN,frame=5389,yaw_deg=17.3,predict_ms=722.4640999920666
+STREAM_PLAN,frame=5397,yaw_deg=-0.0,predict_ms=720.3275999636389
+STREAM_PLAN,frame=5405,yaw_deg=0.0,predict_ms=739.7025999962352
+STREAM_PLAN,frame=5414,yaw_deg=0.0,predict_ms=713.3583999820985
+STREAM_PLAN,frame=5421,yaw_deg=17.3,predict_ms=711.8413000134751
+STREAM_PLAN,frame=5429,yaw_deg=17.3,predict_ms=726.093600038439
+STREAM_PLAN,frame=5437,yaw_deg=0.0,predict_ms=718.891899974551
+STREAM_PLAN,frame=5445,yaw_deg=0.0,predict_ms=729.6532000182196
+STREAM_PLAN,frame=5453,yaw_deg=0.0,predict_ms=724.1112000192516
+STREAM_PLAN,frame=5461,yaw_deg=17.3,predict_ms=723.7297000247054
+STREAM_PLAN,frame=5469,yaw_deg=17.3,predict_ms=716.0416999831796
+STREAM_PLAN,frame=5477,yaw_deg=0.0,predict_ms=713.1837999913841
+STREAM_PLAN,frame=5485,yaw_deg=0.0,predict_ms=751.9419000018388
+STREAM_PLAN,frame=5493,yaw_deg=0.0,predict_ms=721.3723000022583
+STREAM_PLAN,frame=5501,yaw_deg=-0.0,predict_ms=723.6708999844268
+STREAM_PLAN,frame=5509,yaw_deg=0.0,predict_ms=733.0285000498407
+STREAM_PLAN,frame=5517,yaw_deg=17.3,predict_ms=723.0212999857031
+STREAM_PLAN,frame=5526,yaw_deg=0.0,predict_ms=747.0265000010841
+STREAM_PLAN,frame=5534,yaw_deg=17.2,predict_ms=738.2337999879383
+STREAM_PLAN,frame=5542,yaw_deg=17.3,predict_ms=727.0588000537828
+STREAM_PLAN,frame=5550,yaw_deg=17.3,predict_ms=722.2766000195406
+STREAM_PLAN,frame=5558,yaw_deg=17.3,predict_ms=728.6674999631941
+STREAM_PLAN,frame=5566,yaw_deg=17.3,predict_ms=730.7548000244424
+STREAM_PLAN,frame=5574,yaw_deg=0.0,predict_ms=724.6948999818414
+STREAM_PLAN,frame=5582,yaw_deg=0.0,predict_ms=725.454900006298
+STREAM_PLAN,frame=5590,yaw_deg=17.3,predict_ms=712.8813000163063
+STREAM_PLAN,frame=5598,yaw_deg=-0.0,predict_ms=725.9450999554247
+STREAM_PLAN,frame=5606,yaw_deg=0.0,predict_ms=713.1428000284359
+STREAM_PLAN,frame=5614,yaw_deg=17.3,predict_ms=719.6233000140637
+STREAM_PLAN,frame=5622,yaw_deg=0.0,predict_ms=657.7759000356309
+STREAM_PLAN,frame=5629,yaw_deg=17.3,predict_ms=721.1016999790445
+STREAM_PLAN,frame=5637,yaw_deg=17.3,predict_ms=729.5734000508673
+STREAM_PLAN,frame=5646,yaw_deg=0.0,predict_ms=719.373399973847
+STREAM_PLAN,frame=5654,yaw_deg=17.3,predict_ms=741.7367000016384
+STREAM_PLAN,frame=5662,yaw_deg=-0.0,predict_ms=772.8721000021324
+STREAM_PLAN,frame=5670,yaw_deg=17.3,predict_ms=751.4811000437476
+STREAM_PLAN,frame=5678,yaw_deg=0.0,predict_ms=706.6706999903545
+STREAM_PLAN,frame=5686,yaw_deg=0.0,predict_ms=740.5453000101261
+STREAM_PLAN,frame=5694,yaw_deg=0.0,predict_ms=755.4068000172265
+STREAM_PLAN,frame=5703,yaw_deg=0.0,predict_ms=757.6950000366196
+STREAM_PLAN,frame=5711,yaw_deg=17.3,predict_ms=734.4327999744564
+STREAM_PLAN,frame=5719,yaw_deg=-0.0,predict_ms=726.2293999665417
+STREAM_PLAN,frame=5727,yaw_deg=0.0,predict_ms=716.5946000022814
+STREAM_PLAN,frame=5735,yaw_deg=0.0,predict_ms=732.3693000362255
+STREAM_PLAN,frame=5743,yaw_deg=17.3,predict_ms=757.2201999719255
+STREAM_PLAN,frame=5751,yaw_deg=0.0,predict_ms=741.898600012064
+STREAM_PLAN,frame=5760,yaw_deg=0.0,predict_ms=720.6326000159606
+STREAM_PLAN,frame=5768,yaw_deg=0.0,predict_ms=729.5502999913879
+STREAM_PLAN,frame=5776,yaw_deg=0.0,predict_ms=702.0023000077344
+STREAM_PLAN,frame=5784,yaw_deg=0.0,predict_ms=749.2370000109076
+STREAM_PLAN,frame=5792,yaw_deg=17.3,predict_ms=712.1276999823749
+STREAM_PLAN,frame=5800,yaw_deg=0.0,predict_ms=736.580699973274
+STREAM_PLAN,frame=5809,yaw_deg=-0.0,predict_ms=736.5178000181913
+STREAM_PLAN,frame=5817,yaw_deg=0.0,predict_ms=739.651900017634
+STREAM_PLAN,frame=5825,yaw_deg=0.0,predict_ms=756.7192999995314
+STREAM_PLAN,frame=5833,yaw_deg=0.0,predict_ms=742.8822999936529
+STREAM_PLAN,frame=5842,yaw_deg=0.0,predict_ms=748.9209999912418
+STREAM_PLAN,frame=5850,yaw_deg=0.0,predict_ms=741.1246999981813
+STREAM_PLAN,frame=5858,yaw_deg=-0.0,predict_ms=767.8749999613501
+STREAM_PLAN,frame=5866,yaw_deg=0.0,predict_ms=758.4639000124298
+STREAM_PLAN,frame=5874,yaw_deg=0.0,predict_ms=747.2685999819078
+STREAM_PLAN,frame=5883,yaw_deg=17.3,predict_ms=733.1955999834463
+STREAM_PLAN,frame=5891,yaw_deg=-0.0,predict_ms=750.7286999607459
+STREAM_PLAN,frame=5899,yaw_deg=17.3,predict_ms=729.9805000075139
+STREAM_PLAN,frame=5908,yaw_deg=0.0,predict_ms=766.3131000008434
+STREAM_PLAN,frame=5916,yaw_deg=0.0,predict_ms=711.9689999963157
+STREAM_PLAN,frame=5924,yaw_deg=0.0,predict_ms=697.1658000256866
+STREAM_PLAN,frame=5932,yaw_deg=0.0,predict_ms=727.6313999900594
+STREAM_PLAN,frame=5940,yaw_deg=0.0,predict_ms=727.0625999663025
+STREAM_PLAN,frame=5948,yaw_deg=17.3,predict_ms=726.5206999727525
+STREAM_PLAN,frame=5956,yaw_deg=0.0,predict_ms=744.1500999848358
+STREAM_PLAN,frame=5964,yaw_deg=0.0,predict_ms=726.92059999099
+STREAM_PLAN,frame=5972,yaw_deg=17.3,predict_ms=718.3221000013873
+STREAM_PLAN,frame=5980,yaw_deg=0.0,predict_ms=728.7662000162527
+STREAM_PLAN,frame=5989,yaw_deg=17.3,predict_ms=724.8997999704443
+STREAM_PLAN,frame=5996,yaw_deg=0.0,predict_ms=720.2624999918044
+STREAM_PLAN,frame=6004,yaw_deg=0.0,predict_ms=731.5614999970421
+STREAM_PLAN,frame=6013,yaw_deg=0.0,predict_ms=716.7271000216715
+STREAM_PLAN,frame=6020,yaw_deg=0.0,predict_ms=718.9634999958798
+STREAM_PLAN,frame=6028,yaw_deg=0.0,predict_ms=719.0383999841288
+STREAM_PLAN,frame=6036,yaw_deg=17.3,predict_ms=729.7967000049539
+STREAM_PLAN,frame=6044,yaw_deg=17.3,predict_ms=739.5500999991782
+STREAM_PLAN,frame=6052,yaw_deg=17.3,predict_ms=724.3270999751985
+STREAM_PLAN,frame=6061,yaw_deg=17.3,predict_ms=716.7400000034831
+STREAM_PLAN,frame=6068,yaw_deg=0.0,predict_ms=713.3599999942817
+STREAM_PLAN,frame=6076,yaw_deg=0.0,predict_ms=727.7649000170641
+STREAM_PLAN,frame=6085,yaw_deg=0.0,predict_ms=752.3074999917299
+STREAM_PLAN,frame=6093,yaw_deg=0.0,predict_ms=728.7840000353754
+STREAM_PLAN,frame=6101,yaw_deg=17.3,predict_ms=729.9572000047192
+STREAM_PLAN,frame=6109,yaw_deg=-0.0,predict_ms=734.0384999988601
+STREAM_PLAN,frame=6117,yaw_deg=17.3,predict_ms=718.814600026235
+STREAM_PLAN,frame=6124,yaw_deg=0.0,predict_ms=735.3168000117876
+STREAM_PLAN,frame=6132,yaw_deg=0.0,predict_ms=701.6324000433087
+STREAM_PLAN,frame=6140,yaw_deg=17.3,predict_ms=718.1213000440039
+STREAM_PLAN,frame=6148,yaw_deg=17.3,predict_ms=724.8769999714568
+STREAM_PLAN,frame=6155,yaw_deg=0.0,predict_ms=735.6887999922037
+STREAM_PLAN,frame=6163,yaw_deg=0.0,predict_ms=711.2881999928504
+STREAM_PLAN,frame=6171,yaw_deg=17.3,predict_ms=692.1371000353247
+STREAM_PLAN,frame=6179,yaw_deg=17.3,predict_ms=708.2354000303894
+STREAM_PLAN,frame=6187,yaw_deg=17.3,predict_ms=714.8117999895476
+STREAM_PLAN,frame=6195,yaw_deg=17.3,predict_ms=717.7737000165507
+STREAM_PLAN,frame=6203,yaw_deg=0.0,predict_ms=721.8065999913961
+STREAM_PLAN,frame=6211,yaw_deg=0.0,predict_ms=744.0644000307657
+STREAM_PLAN,frame=6219,yaw_deg=0.0,predict_ms=723.0156000005081
+STREAM_PLAN,frame=6227,yaw_deg=17.3,predict_ms=730.8324000332505
+STREAM_PLAN,frame=6235,yaw_deg=17.3,predict_ms=738.2089999737218
+STREAM_PLAN,frame=6243,yaw_deg=0.0,predict_ms=745.9935999941081
+STREAM_PLAN,frame=6252,yaw_deg=0.0,predict_ms=752.9791999841109
+STREAM_PLAN,frame=6260,yaw_deg=0.0,predict_ms=728.7109000026248
+STREAM_PLAN,frame=6268,yaw_deg=-0.0,predict_ms=722.0688999514095
+STREAM_PLAN,frame=6276,yaw_deg=17.3,predict_ms=724.7201999998651
+STREAM_PLAN,frame=6284,yaw_deg=17.3,predict_ms=727.8990999911912
+STREAM_PLAN,frame=6293,yaw_deg=17.3,predict_ms=728.1025999691337
+STREAM_PLAN,frame=6300,yaw_deg=17.3,predict_ms=746.1609999882057
+STREAM_PLAN,frame=6309,yaw_deg=0.0,predict_ms=717.9768999922089
+STREAM_PLAN,frame=6317,yaw_deg=17.3,predict_ms=711.1686999560334
+STREAM_PLAN,frame=6324,yaw_deg=17.3,predict_ms=723.2421999797225
+STREAM_PLAN,frame=6332,yaw_deg=17.3,predict_ms=706.8679999792948
+STREAM_PLAN,frame=6340,yaw_deg=17.3,predict_ms=748.3552999910899
+STREAM_PLAN,frame=6348,yaw_deg=17.3,predict_ms=715.9728999831714
+STREAM_PLAN,frame=6357,yaw_deg=0.0,predict_ms=717.6808000076562
+STREAM_PLAN,frame=6365,yaw_deg=0.0,predict_ms=719.7139000054449
+STREAM_PLAN,frame=6373,yaw_deg=17.3,predict_ms=727.3635999881662
+STREAM_PLAN,frame=6381,yaw_deg=0.0,predict_ms=717.1365999965928
+STREAM_PLAN,frame=6389,yaw_deg=17.3,predict_ms=727.3386999731883
+STREAM_PLAN,frame=6397,yaw_deg=0.0,predict_ms=719.4015000131913
+STREAM_PLAN,frame=6405,yaw_deg=0.0,predict_ms=730.2961999666877
+STREAM_PLAN,frame=6414,yaw_deg=-0.0,predict_ms=723.7375000258908
+STREAM_PLAN,frame=6422,yaw_deg=17.3,predict_ms=759.7229999955744
+STREAM_PLAN,frame=6430,yaw_deg=0.0,predict_ms=743.8466000021435
+STREAM_PLAN,frame=6438,yaw_deg=17.3,predict_ms=718.6066000140272
+STREAM_PLAN,frame=6446,yaw_deg=-0.0,predict_ms=699.7830999898724
+STREAM_PLAN,frame=6454,yaw_deg=0.0,predict_ms=742.793100012932
+STREAM_PLAN,frame=6462,yaw_deg=17.2,predict_ms=725.8642999804579
+STREAM_PLAN,frame=6471,yaw_deg=17.3,predict_ms=770.2326999860816
+STREAM_PLAN,frame=6479,yaw_deg=0.0,predict_ms=747.3987999837846
+STREAM_PLAN,frame=6487,yaw_deg=0.0,predict_ms=738.5217999690212
+STREAM_PLAN,frame=6495,yaw_deg=17.3,predict_ms=738.1070000119507
+STREAM_PLAN,frame=6503,yaw_deg=0.0,predict_ms=728.9506000233814
+STREAM_PLAN,frame=6511,yaw_deg=17.3,predict_ms=757.9844000283629
+STREAM_PLAN,frame=6520,yaw_deg=17.3,predict_ms=748.3527000294998
+STREAM_PLAN,frame=6528,yaw_deg=17.3,predict_ms=717.3710000352003
+STREAM_PLAN,frame=6536,yaw_deg=17.3,predict_ms=712.6110999961384
+STREAM_PLAN,frame=6544,yaw_deg=17.3,predict_ms=708.7265999871306
+STREAM_PLAN,frame=6552,yaw_deg=17.3,predict_ms=740.2318999520503
+STREAM_PLAN,frame=6560,yaw_deg=17.3,predict_ms=715.1561999926344
+STREAM_PLAN,frame=6568,yaw_deg=-0.0,predict_ms=715.0340000516735
+STREAM_PLAN,frame=6576,yaw_deg=17.3,predict_ms=717.3600000096485
+STREAM_PLAN,frame=6584,yaw_deg=17.3,predict_ms=720.901100023184
+STREAM_PLAN,frame=6592,yaw_deg=17.3,predict_ms=713.2367999874987
+STREAM_PLAN,frame=6600,yaw_deg=0.0,predict_ms=738.7827999773435
+STREAM_PLAN,frame=6608,yaw_deg=17.3,predict_ms=718.0074999923818
+STREAM_PLAN,frame=6616,yaw_deg=17.3,predict_ms=733.163999975659
+STREAM_PLAN,frame=6624,yaw_deg=17.3,predict_ms=722.0839000074193
+STREAM_PLAN,frame=6631,yaw_deg=0.0,predict_ms=737.7587999799289
+STREAM_PLAN,frame=6639,yaw_deg=17.3,predict_ms=740.8125999500044
+STREAM_PLAN,frame=6648,yaw_deg=-0.0,predict_ms=727.1929000271484
+STREAM_PLAN,frame=6656,yaw_deg=0.0,predict_ms=728.7667999626137
+STREAM_PLAN,frame=6664,yaw_deg=0.0,predict_ms=730.9220000170171
+STREAM_PLAN,frame=6672,yaw_deg=17.3,predict_ms=734.7728000022471
+STREAM_PLAN,frame=6680,yaw_deg=0.0,predict_ms=721.2473000399768
+STREAM_PLAN,frame=6688,yaw_deg=0.0,predict_ms=724.5169000234455
+STREAM_PLAN,frame=6696,yaw_deg=0.0,predict_ms=716.4096999913454
+STREAM_PLAN,frame=6704,yaw_deg=0.0,predict_ms=719.4958999752998
+STREAM_PLAN,frame=6712,yaw_deg=17.3,predict_ms=717.5659000058658
+STREAM_PLAN,frame=6720,yaw_deg=0.0,predict_ms=725.1418000087142
+STREAM_PLAN,frame=6728,yaw_deg=0.0,predict_ms=727.7030000113882
+STREAM_PLAN,frame=6736,yaw_deg=-17.8,predict_ms=709.1460999799892
+STREAM_PLAN,frame=6744,yaw_deg=0.0,predict_ms=726.4621999929659
+STREAM_PLAN,frame=6752,yaw_deg=17.3,predict_ms=719.1140999784693
+STREAM_PLAN,frame=6760,yaw_deg=0.0,predict_ms=723.6422999994829
+STREAM_PLAN,frame=6768,yaw_deg=17.3,predict_ms=749.215199961327
+STREAM_PLAN,frame=6776,yaw_deg=17.3,predict_ms=716.7461999924853
+STREAM_PLAN,frame=6785,yaw_deg=-0.0,predict_ms=727.1610999596305
+STREAM_PLAN,frame=6793,yaw_deg=17.3,predict_ms=732.6975999749266
+STREAM_PLAN,frame=6801,yaw_deg=0.0,predict_ms=746.5346000390127
+STREAM_PLAN,frame=6809,yaw_deg=0.0,predict_ms=778.1516000395641
+STREAM_PLAN,frame=6818,yaw_deg=17.3,predict_ms=741.4427999756299
+STREAM_PLAN,frame=6826,yaw_deg=17.3,predict_ms=735.084599989932
+STREAM_PLAN,frame=6834,yaw_deg=0.0,predict_ms=719.8812999995425
+STREAM_PLAN,frame=6842,yaw_deg=0.0,predict_ms=721.7429000302218
+STREAM_PLAN,frame=6850,yaw_deg=0.0,predict_ms=748.3059999649413
+STREAM_PLAN,frame=6858,yaw_deg=0.0,predict_ms=733.0317000159994
+STREAM_PLAN,frame=6867,yaw_deg=17.3,predict_ms=729.2531999992207
+STREAM_PLAN,frame=6875,yaw_deg=0.0,predict_ms=719.4913999992423
+STREAM_PLAN,frame=6883,yaw_deg=0.0,predict_ms=719.724100024905
+STREAM_PLAN,frame=6891,yaw_deg=0.0,predict_ms=694.0515000023879
+STREAM_PLAN,frame=6898,yaw_deg=17.3,predict_ms=728.3125999965705
+STREAM_PLAN,frame=6906,yaw_deg=17.3,predict_ms=722.8513000300154
+STREAM_PLAN,frame=6914,yaw_deg=-0.0,predict_ms=728.7266000057571
+STREAM_PLAN,frame=6922,yaw_deg=17.3,predict_ms=703.6398999625817
+STREAM_PLAN,frame=6930,yaw_deg=0.0,predict_ms=748.7109999638051
+STREAM_PLAN,frame=6938,yaw_deg=17.3,predict_ms=721.4322999934666
+STREAM_PLAN,frame=6946,yaw_deg=17.3,predict_ms=724.1605999879539
+STREAM_PLAN,frame=6954,yaw_deg=17.3,predict_ms=726.4563000062481
+STREAM_PLAN,frame=6962,yaw_deg=0.0,predict_ms=729.2495999718085
+STREAM_PLAN,frame=6970,yaw_deg=17.3,predict_ms=723.195000027772
+STREAM_PLAN,frame=6978,yaw_deg=17.3,predict_ms=730.3227000520565
+STREAM_PLAN,frame=6986,yaw_deg=17.3,predict_ms=721.1375999613665
+STREAM_PLAN,frame=6994,yaw_deg=0.0,predict_ms=730.4548000101931
+STREAM_PLAN,frame=7002,yaw_deg=17.3,predict_ms=735.7933999737725
+STREAM_PLAN,frame=7010,yaw_deg=17.3,predict_ms=725.3566000144929
+STREAM_PLAN,frame=7019,yaw_deg=17.3,predict_ms=730.1412000088021
+STREAM_PLAN,frame=7026,yaw_deg=0.0,predict_ms=761.6631000419147
+STREAM_PLAN,frame=7035,yaw_deg=0.0,predict_ms=748.2334999949671
+STREAM_PLAN,frame=7043,yaw_deg=0.0,predict_ms=739.0348999761045
+STREAM_PLAN,frame=7052,yaw_deg=0.0,predict_ms=748.6522999824956
+STREAM_PLAN,frame=7060,yaw_deg=17.9,predict_ms=746.5423000394367
+STREAM_PLAN,frame=7068,yaw_deg=0.0,predict_ms=751.108700002078
+STREAM_PLAN,frame=7076,yaw_deg=-0.0,predict_ms=738.1033999845386
+STREAM_PLAN,frame=7084,yaw_deg=0.0,predict_ms=719.7510999976657
+STREAM_PLAN,frame=7092,yaw_deg=0.0,predict_ms=729.36060000211
+STREAM_PLAN,frame=7100,yaw_deg=17.3,predict_ms=920.1794000109658
+STREAM_PLAN,frame=7110,yaw_deg=0.0,predict_ms=725.9953999891877
+STREAM_PLAN,frame=7118,yaw_deg=0.0,predict_ms=720.5882999696769
+STREAM_PLAN,frame=7126,yaw_deg=0.0,predict_ms=725.2488999511115
+STREAM_PLAN,frame=7135,yaw_deg=0.0,predict_ms=726.8496999749914
+STREAM_PLAN,frame=7143,yaw_deg=-0.0,predict_ms=721.2996000307612
+STREAM_PLAN,frame=7151,yaw_deg=0.0,predict_ms=739.385399967432
+STREAM_PLAN,frame=7159,yaw_deg=-0.0,predict_ms=726.0338999913074
+STREAM_PLAN,frame=7167,yaw_deg=17.3,predict_ms=715.651499980595
+STREAM_PLAN,frame=7175,yaw_deg=0.0,predict_ms=718.833299994003
+STREAM_PLAN,frame=7183,yaw_deg=17.3,predict_ms=741.1482000024989
+STREAM_PLAN,frame=7191,yaw_deg=17.3,predict_ms=730.700199957937
+STREAM_PLAN,frame=7199,yaw_deg=-0.0,predict_ms=816.7266999953426
+STREAM_PLAN,frame=7208,yaw_deg=17.3,predict_ms=749.1857999702916
+STREAM_PLAN,frame=7217,yaw_deg=0.0,predict_ms=741.9971999479458
+STREAM_PLAN,frame=7225,yaw_deg=0.0,predict_ms=759.9425000371411
+STREAM_PLAN,frame=7233,yaw_deg=17.3,predict_ms=802.1893000113778
+STREAM_PLAN,frame=7242,yaw_deg=17.3,predict_ms=738.8308999943547
+STREAM_PLAN,frame=7250,yaw_deg=-0.0,predict_ms=743.3119000052102
+STREAM_PLAN,frame=7258,yaw_deg=17.3,predict_ms=735.5603000032715
+STREAM_PLAN,frame=7267,yaw_deg=0.0,predict_ms=731.4439999754541
+STREAM_PLAN,frame=7275,yaw_deg=0.0,predict_ms=722.9093000059947
+STREAM_PLAN,frame=7283,yaw_deg=-0.0,predict_ms=733.5317999823019
+STREAM_PLAN,frame=7291,yaw_deg=17.3,predict_ms=716.7919999919832
+STREAM_PLAN,frame=7299,yaw_deg=17.3,predict_ms=737.7054000389762
+STREAM_PLAN,frame=7307,yaw_deg=0.0,predict_ms=712.3926000203937
+STREAM_PLAN,frame=7315,yaw_deg=0.0,predict_ms=733.3060000091791
+STREAM_PLAN,frame=7323,yaw_deg=0.0,predict_ms=767.2257999656722
+STREAM_PLAN,frame=7332,yaw_deg=0.0,predict_ms=723.1407000217587
+STREAM_PLAN,frame=7340,yaw_deg=0.0,predict_ms=730.204799969215
+STREAM_PLAN,frame=7348,yaw_deg=0.0,predict_ms=723.7382000312209
+STREAM_PLAN,frame=7355,yaw_deg=0.0,predict_ms=731.8903999985196
+STREAM_PLAN,frame=7363,yaw_deg=0.0,predict_ms=742.0308999717236
+STREAM_PLAN,frame=7371,yaw_deg=-0.0,predict_ms=732.7013000031002
+STREAM_PLAN,frame=7379,yaw_deg=17.3,predict_ms=719.8040999937803
+STREAM_PLAN,frame=7387,yaw_deg=17.3,predict_ms=720.4064999823458
+STREAM_PLAN,frame=7395,yaw_deg=17.3,predict_ms=716.5619999868795
+STREAM_PLAN,frame=7403,yaw_deg=0.0,predict_ms=727.2643000469543
+STREAM_PLAN,frame=7412,yaw_deg=0.0,predict_ms=739.060599997174
+STREAM_PLAN,frame=7420,yaw_deg=17.3,predict_ms=717.653599975165
+STREAM_PLAN,frame=7427,yaw_deg=17.3,predict_ms=736.7966999881901
+STREAM_PLAN,frame=7436,yaw_deg=0.0,predict_ms=726.4874000102282
+STREAM_PLAN,frame=7444,yaw_deg=17.3,predict_ms=732.9707000171766
+STREAM_PLAN,frame=7452,yaw_deg=17.3,predict_ms=740.0549000012688
+STREAM_PLAN,frame=7460,yaw_deg=17.3,predict_ms=744.5979000185616
+STREAM_PLAN,frame=7468,yaw_deg=-0.0,predict_ms=728.5654000006616
+STREAM_PLAN,frame=7476,yaw_deg=0.0,predict_ms=729.202099959366
+STREAM_PLAN,frame=7484,yaw_deg=17.3,predict_ms=728.4678000141867
+STREAM_PLAN,frame=7492,yaw_deg=0.0,predict_ms=728.7249999935739
+STREAM_PLAN,frame=7500,yaw_deg=0.0,predict_ms=754.115300020203
+STREAM_PLAN,frame=7509,yaw_deg=17.3,predict_ms=738.1814999971539
+STREAM_PLAN,frame=7517,yaw_deg=17.3,predict_ms=736.460399988573
+STREAM_PLAN,frame=7525,yaw_deg=17.3,predict_ms=735.7775999698788
+STREAM_PLAN,frame=7533,yaw_deg=0.0,predict_ms=733.5634999908507
+STREAM_PLAN,frame=7541,yaw_deg=17.3,predict_ms=785.9315000241622
+STREAM_PLAN,frame=7549,yaw_deg=17.3,predict_ms=718.9224000321701
+STREAM_PLAN,frame=7557,yaw_deg=0.0,predict_ms=741.6351999854669
+STREAM_PLAN,frame=7566,yaw_deg=-0.0,predict_ms=842.8059999714606
+STREAM_PLAN,frame=7575,yaw_deg=17.3,predict_ms=766.8490000069141
+STREAM_PLAN,frame=7583,yaw_deg=-0.0,predict_ms=752.8155999607407
+STREAM_PLAN,frame=7591,yaw_deg=-0.0,predict_ms=726.9475000211969
+STREAM_PLAN,frame=7599,yaw_deg=0.0,predict_ms=786.2079000333324
+STREAM_PLAN,frame=7608,yaw_deg=17.3,predict_ms=760.1130999973975
+STREAM_PLAN,frame=7617,yaw_deg=-0.0,predict_ms=754.5210000243969
+STREAM_PLAN,frame=7625,yaw_deg=-0.0,predict_ms=802.282800024841
+STREAM_PLAN,frame=7634,yaw_deg=17.3,predict_ms=746.2202000315301
+STREAM_PLAN,frame=7642,yaw_deg=17.3,predict_ms=743.2501000002958
+STREAM_PLAN,frame=7650,yaw_deg=17.3,predict_ms=719.4447999936529
+STREAM_PLAN,frame=7658,yaw_deg=0.0,predict_ms=728.7891000160016
+STREAM_PLAN,frame=7667,yaw_deg=0.0,predict_ms=844.6591999963857
+STREAM_PLAN,frame=7676,yaw_deg=-0.0,predict_ms=751.4487999724224
+STREAM_PLAN,frame=7684,yaw_deg=0.0,predict_ms=743.1343999924138
+STREAM_PLAN,frame=7692,yaw_deg=17.3,predict_ms=746.0835999809206
+STREAM_PLAN,frame=7701,yaw_deg=0.0,predict_ms=742.1115000033751
+STREAM_PLAN,frame=7709,yaw_deg=0.0,predict_ms=751.5102999750525
+STREAM_PLAN,frame=7717,yaw_deg=17.3,predict_ms=720.7267000339925
+STREAM_PLAN,frame=7725,yaw_deg=-0.0,predict_ms=725.5545000080019
+STREAM_PLAN,frame=7733,yaw_deg=0.0,predict_ms=712.6757999649271
+STREAM_PLAN,frame=7741,yaw_deg=0.0,predict_ms=708.6609000107273
+STREAM_PLAN,frame=7749,yaw_deg=17.3,predict_ms=747.3417999572121
+STREAM_PLAN,frame=7757,yaw_deg=17.3,predict_ms=723.6662000068463
+STREAM_PLAN,frame=7765,yaw_deg=17.3,predict_ms=744.6097999927588
+STREAM_PLAN,frame=7773,yaw_deg=0.0,predict_ms=738.058099988848
+STREAM_PLAN,frame=7782,yaw_deg=0.0,predict_ms=748.5904000350274
+STREAM_PLAN,frame=7790,yaw_deg=0.0,predict_ms=733.5358999553137
+STREAM_PLAN,frame=7798,yaw_deg=0.0,predict_ms=760.008100012783
+STREAM_PLAN,frame=7807,yaw_deg=-0.0,predict_ms=733.0834000022151
+STREAM_PLAN,frame=7815,yaw_deg=0.0,predict_ms=731.3890000223182
+STREAM_PLAN,frame=7823,yaw_deg=0.0,predict_ms=716.508099983912
+STREAM_PLAN,frame=7831,yaw_deg=17.3,predict_ms=736.6106000263244
+STREAM_PLAN,frame=7839,yaw_deg=17.3,predict_ms=758.8010999606922
+STREAM_PLAN,frame=7847,yaw_deg=17.3,predict_ms=739.7226999746636
+STREAM_PLAN,frame=7855,yaw_deg=17.3,predict_ms=723.0834999936633
+STREAM_PLAN,frame=7864,yaw_deg=17.3,predict_ms=735.4656999814324
+STREAM_PLAN,frame=7872,yaw_deg=17.3,predict_ms=736.2075999844819
+STREAM_PLAN,frame=7880,yaw_deg=17.3,predict_ms=748.024600034114
+STREAM_PLAN,frame=7889,yaw_deg=17.3,predict_ms=734.8058999632485
+STREAM_PLAN,frame=7897,yaw_deg=0.0,predict_ms=747.076699975878
+STREAM_PLAN,frame=7905,yaw_deg=17.3,predict_ms=740.4807999846525
+STREAM_PLAN,frame=7913,yaw_deg=0.0,predict_ms=735.647700028494
+STREAM_PLAN,frame=7921,yaw_deg=17.3,predict_ms=733.7472999934107
+STREAM_PLAN,frame=7930,yaw_deg=17.3,predict_ms=744.0721999737434
+STREAM_PLAN,frame=7938,yaw_deg=17.3,predict_ms=721.3098999927752
+STREAM_PLAN,frame=7946,yaw_deg=17.3,predict_ms=734.6004999708384
+STREAM_PLAN,frame=7954,yaw_deg=0.0,predict_ms=714.6216999972239
+STREAM_PLAN,frame=7962,yaw_deg=0.0,predict_ms=730.8204000000842
+STREAM_PLAN,frame=7970,yaw_deg=0.0,predict_ms=736.0291000222787
+STREAM_PLAN,frame=7979,yaw_deg=17.3,predict_ms=719.9028000468388
+STREAM_PLAN,frame=7987,yaw_deg=0.0,predict_ms=715.9270000411198
+STREAM_PLAN,frame=7994,yaw_deg=0.0,predict_ms=716.18769998895
+STREAM_PLAN,frame=8002,yaw_deg=0.0,predict_ms=720.1883000088856
+STREAM_PLAN,frame=8010,yaw_deg=-0.0,predict_ms=741.5620000101626
+STREAM_PLAN,frame=8018,yaw_deg=17.3,predict_ms=723.0975999846123
+STREAM_PLAN,frame=8026,yaw_deg=-0.0,predict_ms=714.8303000140004
+STREAM_PLAN,frame=8034,yaw_deg=17.3,predict_ms=713.2542999461293
+STREAM_PLAN,frame=8042,yaw_deg=-0.0,predict_ms=724.4050999870524
+STREAM_PLAN,frame=8050,yaw_deg=-0.0,predict_ms=738.9088000054471
+STREAM_PLAN,frame=8059,yaw_deg=-0.0,predict_ms=714.2178000067361
+STREAM_PLAN,frame=8067,yaw_deg=0.0,predict_ms=732.0442000054754
+STREAM_PLAN,frame=8075,yaw_deg=17.3,predict_ms=718.6853000312112
+STREAM_PLAN,frame=8083,yaw_deg=17.3,predict_ms=723.2277000439353
+STREAM_PLAN,frame=8091,yaw_deg=0.0,predict_ms=716.996899980586
+STREAM_PLAN,frame=8099,yaw_deg=17.3,predict_ms=747.5240000057966
+STREAM_PLAN,frame=8107,yaw_deg=17.3,predict_ms=723.0737999780104
+STREAM_PLAN,frame=8115,yaw_deg=17.3,predict_ms=731.3737999647856
+STREAM_PLAN,frame=8123,yaw_deg=0.0,predict_ms=738.0812999908812
+STREAM_PLAN,frame=8131,yaw_deg=17.3,predict_ms=722.6937999948859
+STREAM_PLAN,frame=8139,yaw_deg=0.0,predict_ms=754.1719000437297
+STREAM_PLAN,frame=8148,yaw_deg=17.3,predict_ms=723.8922000396997
+STREAM_PLAN,frame=8156,yaw_deg=-0.0,predict_ms=730.3594999830239
+STREAM_PLAN,frame=8164,yaw_deg=17.3,predict_ms=717.7328999969177
+STREAM_PLAN,frame=8172,yaw_deg=17.3,predict_ms=738.2160000270233
+STREAM_PLAN,frame=8180,yaw_deg=17.3,predict_ms=738.0951999803074
+STREAM_PLAN,frame=8188,yaw_deg=17.3,predict_ms=725.5565000232309
+STREAM_PLAN,frame=8197,yaw_deg=0.0,predict_ms=719.9336999910884
+STREAM_PLAN,frame=8204,yaw_deg=17.3,predict_ms=749.6910999761894
+STREAM_PLAN,frame=8212,yaw_deg=0.0,predict_ms=712.9732000175864
+STREAM_PLAN,frame=8221,yaw_deg=0.0,predict_ms=707.1441999869421
+STREAM_PLAN,frame=8229,yaw_deg=0.0,predict_ms=751.7467000288889
+STREAM_PLAN,frame=8237,yaw_deg=0.0,predict_ms=715.0002000271343
+STREAM_PLAN,frame=8245,yaw_deg=0.0,predict_ms=715.9487000317313
+STREAM_PLAN,frame=8252,yaw_deg=-0.0,predict_ms=730.2052999730222
+STREAM_PLAN,frame=8259,yaw_deg=-0.0,predict_ms=734.8782000481151
+PHASE,Người dùng yêu cầu dừng xe
+MOTION_MODE,USER_STOP,frame=8259
+FINISHED,USER_STOP
+STARTER_ENDED. Camera/web that were already open remain open.

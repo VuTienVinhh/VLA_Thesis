@@ -1,4 +1,4 @@
-Tong so ZIP: 12 (nguon: D:\VLA-PROJECT\logs)
+Tong so ZIP: 16 (nguon: D:\VLA-PROJECT\logs)
 
 ================ VLA_DEBUG_20261206_221228_46264d ================
 [console.txt] 74 dong | 6 dong cuoi:
@@ -203,3 +203,71 @@ Tong so ZIP: 12 (nguon: D:\VLA-PROJECT\logs)
     safe_sample: {'at': 368872.921, 'tick': 22, 'event': 'safety_eval', 'lightnav_safe': False, 'min_clearance_m': -0.162, 'occupied_cells': 41, 'free_ratio': 0.0391, 'unknown_ratio': 0.9568, 'rollout_active': True, 'chosen_primitive': 'standstill', 'handback_count': 0}
     safe_sample: {'at': 368873.015, 'tick': 23, 'event': 'safety_eval', 'lightnav_safe': False, 'min_clearance_m': -0.162, 'occupied_cells': 36, 'free_ratio': 0.0259, 'unknown_ratio': 0.9705, 'rollout_active': True, 'chosen_primitive': 'standstill', 'handback_count': 0}
   max_abs_cmd=[0, 0, 0] | final_pose=[0.0, 0.0, 0.0]
+
+================ VLA_DEBUG_20261207_090112_bca799 ================
+[console.txt] 209 dong | 6 dong cuoi:
+  STREAM_PLAN,frame=1308,yaw_deg=-0.0,predict_ms=755.7132999645546
+  STREAM_PLAN,frame=1316,yaw_deg=-0.0,predict_ms=731.6542000044137
+  PHASE,Đã nhận STOP hợp lệ từ LightNav, dừng xe
+  MOTION_MODE,AI_STOP_CHECK,frame=None
+  FINISHED,AI_STOP
+  STARTER_ENDED. Camera/web that were already open remain open.
+[jsonl: velocity_20261207_020043_656047.jsonl] build=VLA_DEV_PHASE3_1 | end=AI_STOP | stop_ok=True | dur=25.234s | post_stop_nz=0 | rollout_ratio=0.1423
+  geometry={'circumference_mm': 188, 'arm_mm': 185, 'body_width_mm': 233, 'body_length_mm': 230, 'safety_margin_mm': 35, 'geometry_estimated': False} | calib={'mode': 'homography', 'reproj_err_mm': 14.423, 'calibrated': True, 'z_max_m': 1.6}
+  preds=31 | ticks=262 | modes=['AI_STOP_CHECK', 'FOLLOW', 'FOLLOW_SLOWDOWN', 'LOCAL_AVOID', 'SEARCH_SPIN', 'WAIT']
+  safety_eval(246): safe_true=212 | occ_cells(min/max)=1/41 | min_clr=-0.154..1.366 | free_ratio=0.25..0.28 | prims=['arc_r200', 'strafe_l40', 'straight_060', 'straight_100']
+    safe_sample: {'at': 398718.593, 'tick': 16, 'event': 'safety_eval', 'lightnav_safe': True, 'min_clearance_m': 1.3427, 'occupied_cells': 8, 'free_ratio': 0.2756, 'unknown_ratio': 0.7236, 'rollout_active': False, 'chosen_primitive': None, 'handback_count': 0}
+    safe_sample: {'at': 398718.687, 'tick': 17, 'event': 'safety_eval', 'lightnav_safe': True, 'min_clearance_m': 1.3245, 'occupied_cells': 17, 'free_ratio': 0.2749, 'unknown_ratio': 0.7234, 'rollout_active': False, 'chosen_primitive': None, 'handback_count': 0}
+    safe_sample: {'at': 398718.781, 'tick': 18, 'event': 'safety_eval', 'lightnav_safe': True, 'min_clearance_m': 1.3345, 'occupied_cells': 17, 'free_ratio': 0.2741, 'unknown_ratio': 0.7242, 'rollout_active': False, 'chosen_primitive': None, 'handback_count': 0}
+  max_abs_cmd=[120, 61, 300] | final_pose=[-1.1587, 0.1232, -3.3229]
+
+================ VLA_DEBUG_20261207_090213_331849 ================
+[console.txt] 158 dong | 6 dong cuoi:
+  PI: STALL_CONTEXT,FL,140,761,50
+  PI: STALL_DETAIL,FL,-19,-12.8,0.0,0
+  PI: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_FL
+  VELOCITY_PI_EXIT,1
+  STARTER_ENDED. Camera/web that were already open remain open.
+  ERROR: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_FL
+[jsonl: velocity_20261207_020155_719615.jsonl] build=VLA_DEV_PHASE3_1 | end=STOPPED,ENCODER_STALL_OR_WRONG_SIGN_FL | stop_ok=True | dur=13.875s | post_stop_nz=0 | rollout_ratio=0.7097
+  geometry={'circumference_mm': 188, 'arm_mm': 185, 'body_width_mm': 233, 'body_length_mm': 230, 'safety_margin_mm': 35, 'geometry_estimated': False} | calib={'mode': 'homography', 'reproj_err_mm': 14.423, 'calibrated': True, 'z_max_m': 1.6}
+  preds=16 | ticks=140 | modes=['FOLLOW', 'FOLLOW_SLOWDOWN', 'LOCAL_AVOID', 'WAIT']
+  safety_eval(124): safe_true=36 | occ_cells(min/max)=4/20 | min_clr=-0.165..0.435 | free_ratio=0.24..0.27 | prims=['arc_r200', 'arc_r350', 'diag_090_l40', 'strafe_l40', 'straight_100']
+    safe_sample: {'at': 398790.75, 'tick': 17, 'event': 'safety_eval', 'lightnav_safe': True, 'min_clearance_m': 0.4351, 'occupied_cells': 9, 'free_ratio': 0.2732, 'unknown_ratio': 0.7259, 'rollout_active': False, 'chosen_primitive': None, 'handback_count': 0}
+    safe_sample: {'at': 398790.843, 'tick': 18, 'event': 'safety_eval', 'lightnav_safe': True, 'min_clearance_m': 0.0436, 'occupied_cells': 10, 'free_ratio': 0.2743, 'unknown_ratio': 0.7247, 'rollout_active': False, 'chosen_primitive': None, 'handback_count': 0}
+    safe_sample: {'at': 398790.937, 'tick': 19, 'event': 'safety_eval', 'lightnav_safe': True, 'min_clearance_m': 0.0435, 'occupied_cells': 10, 'free_ratio': 0.2743, 'unknown_ratio': 0.7247, 'rollout_active': False, 'chosen_primitive': None, 'handback_count': 0}
+  max_abs_cmd=[120, 41, 350] | final_pose=[0.6975, 0.138, -0.0077]
+
+================ VLA_DEBUG_20261207_090331_fbdccb ================
+[console.txt] 94 dong | 6 dong cuoi:
+  PI: STALL_CONTEXT,FL,79,559,50
+  PI: STALL_DETAIL,FL,26,18.7,0.0,0
+  PI: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_FL
+  VELOCITY_PI_EXIT,1
+  STARTER_ENDED. Camera/web that were already open remain open.
+  ERROR: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_FL
+[jsonl: velocity_20261207_020316_281235.jsonl] build=VLA_DEV_PHASE3_1 | end=STOPPED,ENCODER_STALL_OR_WRONG_SIGN_FL | stop_ok=True | dur=8.218s | post_stop_nz=0 | rollout_ratio=0.0
+  geometry={'circumference_mm': 188, 'arm_mm': 185, 'body_width_mm': 233, 'body_length_mm': 230, 'safety_margin_mm': 35, 'geometry_estimated': False} | calib={'mode': 'homography', 'reproj_err_mm': 14.423, 'calibrated': True, 'z_max_m': 1.6}
+  preds=10 | ticks=80 | modes=['FOLLOW', 'FOLLOW_SLOWDOWN', 'SEARCH_SPIN', 'WAIT']
+  safety_eval(66): safe_true=66 | occ_cells(min/max)=0/11 | min_clr=0.214..1.252 | free_ratio=0.27..0.28 | prims=[]
+    safe_sample: {'at': 398871.125, 'tick': 15, 'event': 'safety_eval', 'lightnav_safe': True, 'min_clearance_m': 1.0207, 'occupied_cells': 10, 'free_ratio': 0.2772, 'unknown_ratio': 0.7218, 'rollout_active': False, 'chosen_primitive': None, 'handback_count': 0}
+    safe_sample: {'at': 398871.218, 'tick': 16, 'event': 'safety_eval', 'lightnav_safe': True, 'min_clearance_m': 0.9677, 'occupied_cells': 8, 'free_ratio': 0.2763, 'unknown_ratio': 0.7229, 'rollout_active': False, 'chosen_primitive': None, 'handback_count': 0}
+    safe_sample: {'at': 398871.312, 'tick': 17, 'event': 'safety_eval', 'lightnav_safe': True, 'min_clearance_m': 0.9596, 'occupied_cells': 8, 'free_ratio': 0.2769, 'unknown_ratio': 0.7223, 'rollout_active': False, 'chosen_primitive': None, 'handback_count': 0}
+  max_abs_cmd=[118, 75, 300] | final_pose=[0.0935, 0.1547, 1.0443]
+
+================ VLA_DEBUG_20261207_091247_1524ee ================
+[console.txt] 730 dong | 6 dong cuoi:
+  STREAM_PLAN,frame=8252,yaw_deg=-0.0,predict_ms=730.2052999730222
+  STREAM_PLAN,frame=8259,yaw_deg=-0.0,predict_ms=734.8782000481151
+  PHASE,Người dùng yêu cầu dừng xe
+  MOTION_MODE,USER_STOP,frame=8259
+  FINISHED,USER_STOP
+  STARTER_ENDED. Camera/web that were already open remain open.
+[jsonl: velocity_20261207_020418_513131.jsonl] build=VLA_DEV_PHASE3_1 | end=USER_STOP | stop_ok=True | dur=506.86s | post_stop_nz=0 | rollout_ratio=0.0009
+  geometry={'circumference_mm': 188, 'arm_mm': 185, 'body_width_mm': 233, 'body_length_mm': 230, 'safety_margin_mm': 35, 'geometry_estimated': False} | calib={'mode': 'homography', 'reproj_err_mm': 14.423, 'calibrated': True, 'z_max_m': 1.6}
+  preds=624 | ticks=5399 | modes=['FOLLOW', 'FOLLOW_SLOWDOWN', 'LOCAL_AVOID', 'SEARCH_SPIN', 'TERRAIN_ARM', 'USER_STOP', 'WAIT']
+  safety_eval(5382): safe_true=5379 | occ_cells(min/max)=0/22 | min_clr=-0.022..1.55 | free_ratio=0.26..0.28 | prims=['arc_r350', 'straight_100']
+    safe_sample: {'at': 398933.453, 'tick': 16, 'event': 'safety_eval', 'lightnav_safe': True, 'min_clearance_m': 0.4974, 'occupied_cells': 15, 'free_ratio': 0.2711, 'unknown_ratio': 0.7274, 'rollout_active': False, 'chosen_primitive': None, 'handback_count': 0}
+    safe_sample: {'at': 398933.546, 'tick': 17, 'event': 'safety_eval', 'lightnav_safe': True, 'min_clearance_m': 0.5203, 'occupied_cells': 18, 'free_ratio': 0.2697, 'unknown_ratio': 0.7285, 'rollout_active': False, 'chosen_primitive': None, 'handback_count': 0}
+    safe_sample: {'at': 398933.64, 'tick': 18, 'event': 'safety_eval', 'lightnav_safe': True, 'min_clearance_m': 0.5202, 'occupied_cells': 18, 'free_ratio': 0.2697, 'unknown_ratio': 0.7285, 'rollout_active': False, 'chosen_primitive': None, 'handback_count': 0}
+  max_abs_cmd=[120, 80, 350] | final_pose=[0.6772, -0.1482, 0.0584]

@@ -1,0 +1,800 @@
+{"at": 398789.171, "tick": 0, "event": "relay", "line": "READY,VLA_VELOCITY_V1"}
+{"at": 398789.187, "tick": 0, "event": "relay", "line": "HUB_BUILD,R17_DIRECTIONAL_EXIT"}
+{"at": 398789.187, "tick": 0, "event": "relay", "line": "STREAM_READY"}
+{"at": 398789.234, "tick": 0, "event": "odometry", "seq": 0, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398789.25, "tick": 0, "event": "session_start", "pc_build": "VLA_DEV_PHASE3_1", "hub_build": "R17_DIRECTIONAL_EXIT", "identity": ["af1cd5763d684f64bbeaef5dc8a18b07", 5, "Go to the chair and stop."], "backend": "http_legacy", "geometry": {"circumference_mm": 188, "arm_mm": 185, "body_width_mm": 233, "body_length_mm": 230, "safety_margin_mm": 35, "geometry_estimated": false}, "calibration": {"mode": "homography", "reproj_err_mm": 14.423, "calibrated": true, "z_max_m": 1.6}}
+{"at": 398789.25, "tick": 0, "event": "lightnav_pred", "source": "http_legacy", "job_id": "3bcc2ff1819647ad89f98495d12074b4", "frame_seq": 1798, "capture_mono": 398788.125, "predict_ms": 725.452899991069, "stop": false, "visible": true, "apos_id": 792, "opos_id": 455, "num_waypoints": 10, "waypoints_body": [[0.1513, 0.0, -0.0], [0.3024, -0.0, 0.0], [0.4533, -0.0, 0.0], [0.6035, -0.0, -0.0], [0.7536, -0.0, -0.0001], [0.9044, -0.0, -0.0001], [1.0552, -0.0, -0.0002], [1.206, -0.0001, 0.0], [1.3568, -0.0, 0.001], [1.5075, 0.0003, 0.0027]]}
+{"at": 398789.25, "tick": 1, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "WAIT", "pose_odom": [0.0, 0.0, 0.0], "cmd_target": [0, 0, 0], "cmd_sent": [0, 0, 0], "seq": 1, "ack_seq": 0, "odom_gap_ms": 16}
+{"at": 398789.281, "tick": 1, "event": "ack", "seq": 1, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398789.281, "tick": 1, "event": "odometry", "seq": 1, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398789.343, "tick": 1, "event": "odometry", "seq": 1, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398789.343, "tick": 2, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "WAIT", "pose_odom": [0.0, 0.0, 0.0], "cmd_target": [0, 0, 0], "cmd_sent": [0, 0, 0], "seq": 2, "ack_seq": 1, "odom_gap_ms": 0}
+{"at": 398789.39, "tick": 2, "event": "ack", "seq": 2, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398789.39, "tick": 2, "event": "odometry", "seq": 2, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398789.437, "tick": 3, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "WAIT", "pose_odom": [0.0, 0.0, 0.0], "cmd_target": [0, 0, 0], "cmd_sent": [0, 0, 0], "seq": 3, "ack_seq": 2, "odom_gap_ms": 47}
+{"at": 398789.437, "tick": 3, "event": "odometry", "seq": 2, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398789.5, "tick": 3, "event": "ack", "seq": 3, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398789.5, "tick": 3, "event": "odometry", "seq": 3, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398789.531, "tick": 4, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "WAIT", "pose_odom": [0.0, 0.0, 0.0], "cmd_target": [0, 0, 0], "cmd_sent": [0, 0, 0], "seq": 4, "ack_seq": 3, "odom_gap_ms": 31}
+{"at": 398789.546, "tick": 4, "event": "ack", "seq": 4, "round_trip_ms": 15.0, "superseded": 0}
+{"at": 398789.546, "tick": 4, "event": "odometry", "seq": 4, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398789.609, "tick": 4, "event": "odometry", "seq": 4, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398789.625, "tick": 5, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "WAIT", "pose_odom": [0.0, 0.0, 0.0], "cmd_target": [0, 0, 0], "cmd_sent": [0, 0, 0], "seq": 5, "ack_seq": 4, "odom_gap_ms": 16}
+{"at": 398789.656, "tick": 5, "event": "ack", "seq": 5, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398789.656, "tick": 5, "event": "odometry", "seq": 5, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398789.703, "tick": 5, "event": "odometry", "seq": 5, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398789.718, "tick": 6, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "WAIT", "pose_odom": [0.0, 0.0, 0.0], "cmd_target": [0, 0, 0], "cmd_sent": [0, 0, 0], "seq": 6, "ack_seq": 5, "odom_gap_ms": 15}
+{"at": 398789.75, "tick": 6, "event": "ack", "seq": 6, "round_trip_ms": 32.0, "superseded": 0}
+{"at": 398789.75, "tick": 6, "event": "odometry", "seq": 6, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398789.812, "tick": 6, "event": "odometry", "seq": 6, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398789.812, "tick": 7, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "WAIT", "pose_odom": [0.0, 0.0, 0.0], "cmd_target": [0, 0, 0], "cmd_sent": [0, 0, 0], "seq": 7, "ack_seq": 6, "odom_gap_ms": 0}
+{"at": 398789.859, "tick": 7, "event": "ack", "seq": 7, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398789.859, "tick": 7, "event": "odometry", "seq": 7, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398789.875, "tick": 7, "event": "lightnav_pred", "source": "http_legacy", "job_id": "b5013c504f1d4ffe89c7432211ff94e2", "frame_seq": 1806, "capture_mono": 398788.921, "predict_ms": 750.7101999945007, "stop": false, "visible": true, "apos_id": 839, "opos_id": 455, "num_waypoints": 10, "waypoints_body": [[0.1457, 0.039, 0.2618], [0.2913, 0.078, 0.2617], [0.4369, 0.1171, 0.2618], [0.5823, 0.156, 0.2618], [0.7274, 0.1949, 0.2618], [0.8727, 0.2338, 0.2618], [1.018, 0.2728, 0.2617], [1.1634, 0.3116, 0.2603], [1.3087, 0.3502, 0.2588], [1.454, 0.3884, 0.2555]]}
+{"at": 398789.906, "tick": 8, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "WAIT", "pose_odom": [0.0, 0.0, 0.0], "cmd_target": [0, 0, 0], "cmd_sent": [0, 0, 0], "seq": 8, "ack_seq": 7, "odom_gap_ms": 47}
+{"at": 398789.906, "tick": 8, "event": "odometry", "seq": 7, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398789.968, "tick": 8, "event": "ack", "seq": 8, "round_trip_ms": 62.0, "superseded": 0}
+{"at": 398789.968, "tick": 8, "event": "odometry", "seq": 8, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398790.0, "tick": 9, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "WAIT", "pose_odom": [0.0, 0.0, 0.0], "cmd_target": [0, 0, 0], "cmd_sent": [0, 0, 0], "seq": 9, "ack_seq": 8, "odom_gap_ms": 32}
+{"at": 398790.015, "tick": 9, "event": "ack", "seq": 9, "round_trip_ms": 15.0, "superseded": 0}
+{"at": 398790.015, "tick": 9, "event": "odometry", "seq": 9, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398790.062, "tick": 9, "event": "odometry", "seq": 9, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398790.093, "tick": 10, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "WAIT", "pose_odom": [0.0, 0.0, 0.0], "cmd_target": [0, 0, 0], "cmd_sent": [0, 0, 0], "seq": 10, "ack_seq": 9, "odom_gap_ms": 31}
+{"at": 398790.109, "tick": 10, "event": "ack", "seq": 10, "round_trip_ms": 16.0, "superseded": 0}
+{"at": 398790.109, "tick": 10, "event": "odometry", "seq": 10, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398790.171, "tick": 10, "event": "odometry", "seq": 10, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398790.187, "tick": 11, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "WAIT", "pose_odom": [0.0, 0.0, 0.0], "cmd_target": [0, 0, 0], "cmd_sent": [0, 0, 0], "seq": 11, "ack_seq": 10, "odom_gap_ms": 16}
+{"at": 398790.218, "tick": 11, "event": "ack", "seq": 11, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398790.218, "tick": 11, "event": "odometry", "seq": 11, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398790.265, "tick": 11, "event": "odometry", "seq": 11, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398790.281, "tick": 12, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "WAIT", "pose_odom": [0.0, 0.0, 0.0], "cmd_target": [0, 0, 0], "cmd_sent": [0, 0, 0], "seq": 12, "ack_seq": 11, "odom_gap_ms": 16}
+{"at": 398790.328, "tick": 12, "event": "ack", "seq": 12, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398790.328, "tick": 12, "event": "odometry", "seq": 12, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398790.375, "tick": 12, "event": "odometry", "seq": 12, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398790.375, "tick": 13, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "WAIT", "pose_odom": [0.0, 0.0, 0.0], "cmd_target": [0, 0, 0], "cmd_sent": [0, 0, 0], "seq": 13, "ack_seq": 12, "odom_gap_ms": 0}
+{"at": 398790.421, "tick": 13, "event": "ack", "seq": 13, "round_trip_ms": 46.0, "superseded": 0}
+{"at": 398790.421, "tick": 13, "event": "odometry", "seq": 13, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398790.468, "tick": 14, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "WAIT", "pose_odom": [0.0, 0.0, 0.0], "cmd_target": [0, 0, 0], "cmd_sent": [0, 0, 0], "seq": 14, "ack_seq": 13, "odom_gap_ms": 47}
+{"at": 398790.468, "tick": 14, "event": "odometry", "seq": 13, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398790.515, "tick": 14, "event": "ack", "seq": 14, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398790.515, "tick": 14, "event": "odometry", "seq": 14, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398790.562, "tick": 15, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "WAIT", "pose_odom": [0.0, 0.0, 0.0], "cmd_target": [0, 0, 0], "cmd_sent": [0, 0, 0], "seq": 15, "ack_seq": 14, "odom_gap_ms": 47}
+{"at": 398790.578, "tick": 15, "event": "odometry", "seq": 14, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398790.625, "tick": 15, "event": "ack", "seq": 15, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398790.625, "tick": 15, "event": "odometry", "seq": 15, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398790.656, "tick": 16, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "WAIT", "pose_odom": [0.0, 0.0, 0.0], "cmd_target": [0, 0, 0], "cmd_sent": [0, 0, 0], "seq": 16, "ack_seq": 15, "odom_gap_ms": 31}
+{"at": 398790.671, "tick": 16, "event": "ack", "seq": 16, "round_trip_ms": 15.0, "superseded": 0}
+{"at": 398790.671, "tick": 16, "event": "odometry", "seq": 16, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398790.687, "tick": 16, "event": "lightnav_pred", "source": "http_legacy", "job_id": "0a25c94125df4d3eb238dc23a598d80a", "frame_seq": 1814, "capture_mono": 398789.703, "predict_ms": 745.5060000065714, "stop": false, "visible": true, "apos_id": 792, "opos_id": 455, "num_waypoints": 10, "waypoints_body": [[0.1514, 0.0, 0.0001], [0.3025, 0.0, 0.0002], [0.4534, 0.0001, -0.0001], [0.6034, 0.0001, 0.0003], [0.7536, 0.0002, 0.0009], [0.9043, 0.0003, 0.0009], [1.0552, 0.0004, 0.0], [1.206, 0.0003, -0.0003], [1.3568, 0.0002, -0.0002], [1.5076, 0.0001, 0.0007]]}
+{"at": 398790.718, "tick": 16, "event": "odometry", "seq": 16, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398790.75, "tick": 17, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.4351, "occupied_cells": 9, "free_ratio": 0.2732, "unknown_ratio": 0.7259, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398790.75, "tick": 17, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.0, 0.0, 0.0], "cmd_target": [120, 0, 0], "cmd_sent": [23, 0, 0], "seq": 17, "ack_seq": 16, "odom_gap_ms": 32}
+{"at": 398790.781, "tick": 17, "event": "ack", "seq": 17, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398790.781, "tick": 17, "event": "odometry", "seq": 17, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398790.828, "tick": 17, "event": "relay", "line": "WHEEL_ASSIST,FL,22,101,0"}
+{"at": 398790.828, "tick": 17, "event": "relay", "line": "WHEEL_ASSIST,FR,22,101,0"}
+{"at": 398790.828, "tick": 17, "event": "relay", "line": "WHEEL_ASSIST,RL,22,101,0"}
+{"at": 398790.828, "tick": 17, "event": "relay", "line": "WHEEL_ASSIST,RR,22,101,0"}
+{"at": 398790.828, "tick": 17, "event": "odometry", "seq": 17, "ticks": [0, 0, 0, 0], "pose": [0.0, 0.0, 0.0]}
+{"at": 398790.843, "tick": 18, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.0436, "occupied_cells": 10, "free_ratio": 0.2743, "unknown_ratio": 0.7247, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398790.843, "tick": 18, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.0, 0.0, 0.0], "cmd_target": [120, 0, 0], "cmd_sent": [45, 0, 0], "seq": 18, "ack_seq": 17, "odom_gap_ms": 15}
+{"at": 398790.875, "tick": 18, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/FR/RL/RR"}
+{"at": 398790.875, "tick": 18, "event": "ack", "seq": 18, "round_trip_ms": 32.0, "superseded": 0}
+{"at": 398790.875, "tick": 18, "event": "odometry", "seq": 18, "ticks": [0, 1, 1, 3], "pose": [0.00011725521850568586, 6.1840060553923415e-06, 0.00043372151875176336]}
+{"at": 398790.89, "tick": 18, "event": "relay", "line": "WHEEL_DRIVE,18,FL:14.4/0.0/38,FR:14.4/1.1/38,RL:14.4/0.5/38,RR:14.4/1.4/38"}
+{"at": 398790.921, "tick": 18, "event": "relay", "line": "WHEEL_RECOVERY,FL,29,5.4"}
+{"at": 398790.937, "tick": 18, "event": "relay", "line": "WHEEL_RECOVERY,FR,29,5.4"}
+{"at": 398790.937, "tick": 19, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.0435, "occupied_cells": 10, "free_ratio": 0.2743, "unknown_ratio": 0.7247, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398790.937, "tick": 19, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.0001, 0.0, 0.0004], "cmd_target": [120, 0, 0], "cmd_sent": [67, 0, 0], "seq": 19, "ack_seq": 18, "odom_gap_ms": 62}
+{"at": 398790.937, "tick": 19, "event": "relay", "line": "WHEEL_RECOVERY,RL,28,8.8"}
+{"at": 398790.937, "tick": 19, "event": "relay", "line": "WHEEL_RECOVERY,RR,28,13.4"}
+{"at": 398790.937, "tick": 19, "event": "odometry", "seq": 18, "ticks": [5, 6, 20, 32], "pose": [0.00143766190268212, -0.00017748621852263762, 0.0014374953631578408]}
+{"at": 398790.984, "tick": 19, "event": "relay", "line": "WHEEL_LAG_LIMIT,CLEAR"}
+{"at": 398790.984, "tick": 19, "event": "ack", "seq": 19, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398790.984, "tick": 19, "event": "odometry", "seq": 19, "ticks": [23, 24, 48, 79], "pose": [0.004380733227390947, -0.0005210328984942147, 0.0033479882303190647]}
+{"at": 398791.031, "tick": 20, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.0232, "occupied_cells": 17, "free_ratio": 0.272, "unknown_ratio": 0.7263, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398791.031, "tick": 20, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.0044, -0.0005, 0.0033], "cmd_target": [120, 0, 0], "cmd_sent": [90, 0, 0], "seq": 20, "ack_seq": 19, "odom_gap_ms": 47}
+{"at": 398791.031, "tick": 20, "event": "odometry", "seq": 19, "ticks": [46, 51, 89, 144], "pose": [0.008502572926613355, -0.0007704108099504975, 0.006695599358602781]}
+{"at": 398791.078, "tick": 20, "event": "ack", "seq": 20, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398791.078, "tick": 20, "event": "odometry", "seq": 20, "ticks": [66, 76, 138, 207], "pose": [0.012518600528929343, -0.0007803505648029757, 0.009274863331734124]}
+{"at": 398791.125, "tick": 21, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.4346, "occupied_cells": 9, "free_ratio": 0.2744, "unknown_ratio": 0.7247, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398791.125, "tick": 21, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.0125, -0.0008, 0.0093], "cmd_target": [120, -1, 0], "cmd_sent": [113, -1, 0], "seq": 21, "ack_seq": 20, "odom_gap_ms": 47}
+{"at": 398791.14, "tick": 21, "event": "odometry", "seq": 20, "ticks": [90, 101, 199, 263], "pose": [0.016797957426641724, -0.0006039595974118636, 0.009020614720565045]}
+{"at": 398791.187, "tick": 21, "event": "ack", "seq": 21, "round_trip_ms": 62.0, "superseded": 0}
+{"at": 398791.187, "tick": 21, "event": "odometry", "seq": 21, "ticks": [119, 128, 275, 325], "pose": [0.021767899873486513, -0.00038914927237836843, 0.007167788480493469]}
+{"at": 398791.218, "tick": 22, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.4347, "occupied_cells": 10, "free_ratio": 0.2747, "unknown_ratio": 0.7243, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398791.218, "tick": 22, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.0218, -0.0004, 0.0072], "cmd_target": [120, -1, 0], "cmd_sent": [120, -1, 0], "seq": 22, "ack_seq": 21, "odom_gap_ms": 31}
+{"at": 398791.234, "tick": 22, "event": "odometry", "seq": 21, "ticks": [150, 157, 341, 393], "pose": [0.026838790989370094, -0.0004748947119565549, 0.006916837294011668]}
+{"at": 398791.281, "tick": 22, "event": "ack", "seq": 22, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398791.281, "tick": 22, "event": "odometry", "seq": 22, "ticks": [182, 191, 411, 474], "pose": [0.0324835336748974, -0.000546638172357372, 0.008501288902449182]}
+{"at": 398791.312, "tick": 23, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.4345, "occupied_cells": 10, "free_ratio": 0.2747, "unknown_ratio": 0.7243, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398791.312, "tick": 23, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW_SLOWDOWN", "pose_odom": [0.0325, -0.0005, 0.0085], "cmd_target": [117, 0, 0], "cmd_sent": [117, 0, 0], "seq": 23, "ack_seq": 22, "odom_gap_ms": 31}
+{"at": 398791.343, "tick": 23, "event": "ack", "seq": 23, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398791.343, "tick": 23, "event": "odometry", "seq": 23, "ticks": [216, 230, 504, 570], "pose": [0.039131453615666896, -0.00032271363738585235, 0.00998731451146085]}
+{"at": 398791.39, "tick": 23, "event": "odometry", "seq": 23, "ticks": [254, 270, 598, 664], "pose": [0.04597704544619122, -0.0001639469516431621, 0.01047431183730303]}
+{"at": 398791.406, "tick": 24, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.4343, "occupied_cells": 14, "free_ratio": 0.2727, "unknown_ratio": 0.7259, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398791.406, "tick": 24, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW_SLOWDOWN", "pose_odom": [0.046, -0.0002, 0.0105], "cmd_target": [89, -1, 0], "cmd_sent": [94, -1, 0], "seq": 24, "ack_seq": 23, "odom_gap_ms": 16}
+{"at": 398791.437, "tick": 24, "event": "ack", "seq": 24, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398791.437, "tick": 24, "event": "odometry", "seq": 24, "ticks": [291, 309, 679, 755], "pose": [0.05244209393595303, -0.00018785061524597023, 0.01196125100191287]}
+{"at": 398791.484, "tick": 24, "event": "odometry", "seq": 24, "ticks": [324, 346, 755, 845], "pose": [0.05853711436488462, -0.0001921532743081292, 0.014313643491867527]}
+{"at": 398791.5, "tick": 25, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.3347, "occupied_cells": 14, "free_ratio": 0.2722, "unknown_ratio": 0.7264, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398791.5, "tick": 25, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW_SLOWDOWN", "pose_odom": [0.0585, -0.0002, 0.0143], "cmd_target": [61, -1, 0], "cmd_sent": [72, -1, 0], "seq": 25, "ack_seq": 24, "odom_gap_ms": 16}
+{"at": 398791.546, "tick": 25, "event": "ack", "seq": 25, "round_trip_ms": 46.0, "superseded": 0}
+{"at": 398791.546, "tick": 25, "event": "odometry", "seq": 25, "ticks": [355, 379, 828, 925], "pose": [0.06413182320880954, -0.0001500519368657104, 0.015497431819465687]}
+{"at": 398791.562, "tick": 25, "event": "lightnav_pred", "source": "http_legacy", "job_id": "e82812381b954c789afe0883be112385", "frame_seq": 1823, "capture_mono": 398790.625, "predict_ms": 766.1336000310257, "stop": false, "visible": true, "apos_id": 1273, "opos_id": 455, "num_waypoints": 10, "waypoints_body": [[0.1511, 0.0, 0.0], [0.302, 0.0, 0.0], [0.4529, 0.0, 0.0], [0.6029, 0.0, 0.0001], [0.753, 0.0, 0.0], [0.9037, 0.0, 0.0001], [1.0546, 0.0, -0.0], [1.2054, 0.0, -0.0], [1.3563, 0.0, -0.0], [1.507, 0.0, 0.0001]]}
+{"at": 398791.593, "tick": 25, "event": "odometry", "seq": 25, "ticks": [380, 405, 890, 985], "pose": [0.06858970069722986, 9.134056242902965e-07, 0.015543915882572715]}
+{"at": 398791.593, "tick": 26, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.3347, "occupied_cells": 11, "free_ratio": 0.2728, "unknown_ratio": 0.7261, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398791.593, "tick": 26, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.0686, 0.0, 0.0155], "cmd_target": [120, -2, -23], "cmd_sent": [94, -1, -23], "seq": 26, "ack_seq": 25, "odom_gap_ms": 0}
+{"at": 398791.64, "tick": 26, "event": "ack", "seq": 26, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398791.64, "tick": 26, "event": "odometry", "seq": 26, "ticks": [399, 425, 940, 1030], "pose": [0.07202910448991724, 0.0001908756052992105, 0.015287091445895908]}
+{"at": 398791.687, "tick": 27, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.3345, "occupied_cells": 11, "free_ratio": 0.2728, "unknown_ratio": 0.7261, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398791.687, "tick": 27, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.072, 0.0002, 0.0153], "cmd_target": [120, -2, -23], "cmd_sent": [117, -2, -23], "seq": 27, "ack_seq": 26, "odom_gap_ms": 47}
+{"at": 398791.687, "tick": 27, "event": "odometry", "seq": 26, "ticks": [416, 443, 976, 1069], "pose": [0.07492799216709374, 0.00022471423481881434, 0.015829564443046056]}
+{"at": 398791.75, "tick": 27, "event": "ack", "seq": 27, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398791.75, "tick": 27, "event": "odometry", "seq": 27, "ticks": [435, 460, 1003, 1111], "pose": [0.07776461717493367, -9.178045226612604e-05, 0.01687308213897365]}
+{"at": 398791.781, "tick": 28, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.3346, "occupied_cells": 11, "free_ratio": 0.2729, "unknown_ratio": 0.726, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398791.781, "tick": 28, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.0778, -0.0001, 0.0169], "cmd_target": [120, -2, -28], "cmd_sent": [120, -2, -28], "seq": 28, "ack_seq": 27, "odom_gap_ms": 31}
+{"at": 398791.796, "tick": 28, "event": "odometry", "seq": 27, "ticks": [459, 482, 1051, 1167], "pose": [0.08167859847993454, -0.0002580654372996336, 0.017218951931991546]}
+{"at": 398791.843, "tick": 28, "event": "ack", "seq": 28, "round_trip_ms": 62.0, "superseded": 0}
+{"at": 398791.843, "tick": 28, "event": "odometry", "seq": 28, "ticks": [488, 508, 1128, 1230], "pose": [0.08664116913973967, -4.63974772820683e-05, 0.015132659543225093]}
+{"at": 398791.875, "tick": 29, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.3346, "occupied_cells": 11, "free_ratio": 0.2724, "unknown_ratio": 0.7265, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398791.875, "tick": 29, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.0866, -0.0, 0.0151], "cmd_target": [120, -2, -28], "cmd_sent": [120, -2, -28], "seq": 29, "ack_seq": 28, "odom_gap_ms": 32}
+{"at": 398791.906, "tick": 29, "event": "odometry", "seq": 28, "ticks": [527, 545, 1227, 1319], "pose": [0.09339935522006043, 0.0001521342024889374, 0.013685377447203629]}
+{"at": 398791.953, "tick": 29, "event": "ack", "seq": 29, "round_trip_ms": 78.0, "superseded": 0}
+{"at": 398791.953, "tick": 29, "event": "odometry", "seq": 29, "ticks": [562, 581, 1300, 1405], "pose": [0.09940943634646823, 4.3763623947836616e-05, 0.015237903628733725]}
+{"at": 398791.968, "tick": 30, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.2946, "occupied_cells": 15, "free_ratio": 0.272, "unknown_ratio": 0.7265, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398791.968, "tick": 30, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.0994, 0.0, 0.0152], "cmd_target": [120, -2, -35], "cmd_sent": [120, -2, -35], "seq": 30, "ack_seq": 29, "odom_gap_ms": 15}
+{"at": 398792.0, "tick": 30, "event": "ack", "seq": 30, "round_trip_ms": 32.0, "superseded": 0}
+{"at": 398792.0, "tick": 30, "event": "odometry", "seq": 30, "ticks": [601, 621, 1391, 1502], "pose": [0.10629961555451597, 8.622781346038712e-05, 0.016092235209698148]}
+{"at": 398792.046, "tick": 30, "event": "odometry", "seq": 30, "ticks": [643, 661, 1499, 1598], "pose": [0.11361214458574435, 0.0003362504445104686, 0.014446416667973808]}
+{"at": 398792.062, "tick": 31, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.2948, "occupied_cells": 15, "free_ratio": 0.272, "unknown_ratio": 0.7265, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398792.062, "tick": 31, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.1136, 0.0003, 0.0144], "cmd_target": [120, -3, 0], "cmd_sent": [120, -3, 0], "seq": 31, "ack_seq": 30, "odom_gap_ms": 16}
+{"at": 398792.109, "tick": 31, "event": "ack", "seq": 31, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398792.109, "tick": 31, "event": "odometry", "seq": 31, "ticks": [683, 700, 1589, 1690], "pose": [0.12039138909699407, 0.0003564251536639987, 0.014433773077704602]}
+{"at": 398792.156, "tick": 32, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.1343, "occupied_cells": 16, "free_ratio": 0.2714, "unknown_ratio": 0.727, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398792.156, "tick": 32, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.1204, 0.0004, 0.0144], "cmd_target": [120, -3, 0], "cmd_sent": [120, -3, 0], "seq": 32, "ack_seq": 31, "odom_gap_ms": 47}
+{"at": 398792.156, "tick": 32, "event": "odometry", "seq": 31, "ticks": [722, 739, 1675, 1779], "pose": [0.1269975849408959, 0.00039975204883185145, 0.014754137207809699]}
+{"at": 398792.203, "tick": 32, "event": "ack", "seq": 32, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398792.203, "tick": 32, "event": "odometry", "seq": 32, "ticks": [758, 776, 1759, 1865], "pose": [0.1332945550911842, 0.0005024976703815114, 0.015206554449850656]}
+{"at": 398792.25, "tick": 33, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.0382, "occupied_cells": 14, "free_ratio": 0.2719, "unknown_ratio": 0.7267, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398792.25, "tick": 33, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW_SLOWDOWN", "pose_odom": [0.1333, 0.0005, 0.0152], "cmd_target": [112, -2, -5], "cmd_sent": [112, -2, -5], "seq": 33, "ack_seq": 32, "odom_gap_ms": 47}
+{"at": 398792.25, "tick": 33, "event": "odometry", "seq": 32, "ticks": [794, 813, 1850, 1953], "pose": [0.13975667623911286, 0.0007015666010069936, 0.015158806255065873]}
+{"at": 398792.296, "tick": 33, "event": "ack", "seq": 33, "round_trip_ms": 46.0, "superseded": 0}
+{"at": 398792.296, "tick": 33, "event": "odometry", "seq": 33, "ticks": [830, 852, 1937, 2040], "pose": [0.14621209634272525, 0.0009335835713657234, 0.015878176334290978]}
+{"at": 398792.343, "tick": 34, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.2347, "occupied_cells": 14, "free_ratio": 0.2702, "unknown_ratio": 0.7284, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398792.343, "tick": 34, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW_SLOWDOWN", "pose_odom": [0.1462, 0.0009, 0.0159], "cmd_target": [85, -1, -4], "cmd_sent": [90, -1, -4], "seq": 34, "ack_seq": 33, "odom_gap_ms": 47}
+{"at": 398792.359, "tick": 34, "event": "odometry", "seq": 33, "ticks": [867, 889, 2025, 2124], "pose": [0.15258803921778963, 0.001109981176969869, 0.015497144509280613]}
+{"at": 398792.406, "tick": 34, "event": "ack", "seq": 34, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398792.406, "tick": 34, "event": "odometry", "seq": 34, "ticks": [903, 922, 2105, 2208], "pose": [0.15860436242949205, 0.0010009626865347871, 0.015215558369668548]}
+{"at": 398792.421, "tick": 34, "event": "lightnav_pred", "source": "http_legacy", "job_id": "a737ec8c09b7448680c8ef3b5104ff84", "frame_seq": 1832, "capture_mono": 398791.515, "predict_ms": 757.4380000005476, "stop": false, "visible": true, "apos_id": 839, "opos_id": 455, "num_waypoints": 10, "waypoints_body": [[0.1457, 0.039, 0.2618], [0.2913, 0.078, 0.2617], [0.4369, 0.1171, 0.2618], [0.5823, 0.156, 0.2618], [0.7274, 0.1949, 0.2618], [0.8727, 0.2338, 0.2618], [1.018, 0.2728, 0.2617], [1.1634, 0.3116, 0.2603], [1.3087, 0.3502, 0.2588], [1.454, 0.3884, 0.2555]]}
+{"at": 398792.437, "tick": 35, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.2281, "occupied_cells": 14, "free_ratio": 0.2702, "unknown_ratio": 0.7284, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398792.437, "tick": 35, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.1586, 0.001, 0.0152], "cmd_target": [114, 39, 113], "cmd_sent": [101, 18, 67], "seq": 35, "ack_seq": 34, "odom_gap_ms": 31}
+{"at": 398792.453, "tick": 35, "event": "odometry", "seq": 34, "ticks": [936, 956, 2180, 2287], "pose": [0.16434677016278212, 0.0010614113628726394, 0.01586651205741238]}
+{"at": 398792.5, "tick": 35, "event": "ack", "seq": 35, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398792.5, "tick": 35, "event": "odometry", "seq": 35, "ticks": [964, 985, 2241, 2351], "pose": [0.16912051221108837, 0.001127891834788189, 0.016414683403233963]}
+{"at": 398792.531, "tick": 36, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.2314, "occupied_cells": 6, "free_ratio": 0.2725, "unknown_ratio": 0.7269, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398792.531, "tick": 36, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.1691, 0.0011, 0.0164], "cmd_target": [113, 40, 117], "cmd_sent": [112, 38, 117], "seq": 36, "ack_seq": 35, "odom_gap_ms": 31}
+{"at": 398792.562, "tick": 36, "event": "ack", "seq": 36, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398792.562, "tick": 36, "event": "odometry", "seq": 36, "ticks": [988, 1011, 2300, 2404], "pose": [0.17334811541330392, 0.001396030934486594, 0.01629377325573132]}
+{"at": 398792.609, "tick": 36, "event": "odometry", "seq": 36, "ticks": [1006, 1037, 2354, 2461], "pose": [0.17729668600918108, 0.0017557914565053737, 0.018471923136648458]}
+{"at": 398792.625, "tick": 37, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.2337, "occupied_cells": 8, "free_ratio": 0.2716, "unknown_ratio": 0.7276, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398792.625, "tick": 37, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.1773, 0.0018, 0.0185], "cmd_target": [113, 41, 120], "cmd_sent": [113, 41, 120], "seq": 37, "ack_seq": 36, "odom_gap_ms": 16}
+{"at": 398792.656, "tick": 37, "event": "ack", "seq": 37, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398792.656, "tick": 37, "event": "odometry", "seq": 37, "ticks": [1019, 1069, 2400, 2526], "pose": [0.18128346532156114, 0.0023118646263150964, 0.02481758895677053]}
+{"at": 398792.703, "tick": 37, "event": "odometry", "seq": 37, "ticks": [1032, 1108, 2446, 2595], "pose": [0.1856357165462686, 0.0031364245160372768, 0.03319814680494964]}
+{"at": 398792.718, "tick": 38, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.0843, "occupied_cells": 10, "free_ratio": 0.2703, "unknown_ratio": 0.7287, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398792.718, "tick": 38, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.1856, 0.0031, 0.0332], "cmd_target": [113, 41, 117], "cmd_sent": [113, 41, 117], "seq": 38, "ack_seq": 37, "odom_gap_ms": 15}
+{"at": 398792.765, "tick": 38, "event": "ack", "seq": 38, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398792.765, "tick": 38, "event": "odometry", "seq": 38, "ticks": [1045, 1154, 2497, 2659], "pose": [0.1902643923670014, 0.00449737404963478, 0.04221255798895533]}
+{"at": 398792.812, "tick": 39, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.0841, "occupied_cells": 10, "free_ratio": 0.2703, "unknown_ratio": 0.7287, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398792.812, "tick": 39, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.1903, 0.0045, 0.0422], "cmd_target": [113, 40, 116], "cmd_sent": [113, 40, 116], "seq": 39, "ack_seq": 38, "odom_gap_ms": 47}
+{"at": 398792.812, "tick": 39, "event": "odometry", "seq": 38, "ticks": [1059, 1204, 2550, 2732], "pose": [0.1952987325986616, 0.005923162414709857, 0.05262861103343554]}
+{"at": 398792.859, "tick": 39, "event": "ack", "seq": 39, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398792.859, "tick": 39, "event": "odometry", "seq": 39, "ticks": [1072, 1251, 2609, 2825], "pose": [0.20064554653417674, 0.007076479293730008, 0.06397869676341693]}
+{"at": 398792.906, "tick": 40, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.0841, "occupied_cells": 7, "free_ratio": 0.2714, "unknown_ratio": 0.7279, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398792.906, "tick": 40, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.2006, 0.0071, 0.064], "cmd_target": [114, 39, 110], "cmd_sent": [114, 39, 110], "seq": 40, "ack_seq": 39, "odom_gap_ms": 47}
+{"at": 398792.906, "tick": 40, "event": "odometry", "seq": 39, "ticks": [1088, 1296, 2668, 2914], "pose": [0.20595859500606253, 0.00814273524598576, 0.0737621869458477]}
+{"at": 398792.968, "tick": 40, "event": "ack", "seq": 40, "round_trip_ms": 62.0, "superseded": 0}
+{"at": 398792.968, "tick": 40, "event": "odometry", "seq": 40, "ticks": [1104, 1342, 2729, 2991], "pose": [0.21109647728929085, 0.009548242002709505, 0.08237802575335681]}
+{"at": 398793.0, "tick": 41, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.0842, "occupied_cells": 6, "free_ratio": 0.2709, "unknown_ratio": 0.7285, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398793.0, "tick": 41, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.2111, 0.0095, 0.0824], "cmd_target": [114, 38, 105], "cmd_sent": [114, 38, 105], "seq": 41, "ack_seq": 40, "odom_gap_ms": 32}
+{"at": 398793.015, "tick": 41, "event": "odometry", "seq": 40, "ticks": [1120, 1389, 2795, 3076], "pose": [0.21650554976536257, 0.01101164409798188, 0.09152783201172526]}
+{"at": 398793.062, "tick": 41, "event": "ack", "seq": 41, "round_trip_ms": 62.0, "superseded": 0}
+{"at": 398793.062, "tick": 41, "event": "odometry", "seq": 41, "ticks": [1137, 1438, 2862, 3166], "pose": [0.22214298015271505, 0.012518698966541885, 0.10131196477809314]}
+{"at": 398793.093, "tick": 42, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.1629, "occupied_cells": 10, "free_ratio": 0.2709, "unknown_ratio": 0.7281, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398793.093, "tick": 42, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.2221, 0.0125, 0.1013], "cmd_target": [74, 25, 65], "cmd_sent": [93, 31, 65], "seq": 42, "ack_seq": 41, "odom_gap_ms": 31}
+{"at": 398793.109, "tick": 42, "event": "ack", "seq": 42, "round_trip_ms": 16.0, "superseded": 0}
+{"at": 398793.109, "tick": 42, "event": "odometry", "seq": 42, "ticks": [1155, 1484, 2913, 3247], "pose": [0.2272513989974819, 0.013721506929811758, 0.11086249097174539]}
+{"at": 398793.171, "tick": 42, "event": "odometry", "seq": 42, "ticks": [1168, 1528, 2978, 3329], "pose": [0.23228172738742317, 0.015336062866940703, 0.11981079592401941]}
+{"at": 398793.187, "tick": 43, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.1774, "occupied_cells": 10, "free_ratio": 0.2709, "unknown_ratio": 0.7281, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398793.187, "tick": 43, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW_SLOWDOWN", "pose_odom": [0.2323, 0.0153, 0.1198], "cmd_target": [61, 20, 51], "cmd_sent": [71, 24, 51], "seq": 43, "ack_seq": 42, "odom_gap_ms": 16}
+{"at": 398793.218, "tick": 43, "event": "ack", "seq": 43, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398793.218, "tick": 43, "event": "odometry", "seq": 43, "ticks": [1183, 1569, 3042, 3411], "pose": [0.23726582476647803, 0.01675270379173572, 0.12769247880914994]}
+{"at": 398793.234, "tick": 43, "event": "lightnav_pred", "source": "http_legacy", "job_id": "ecd4d44f44774335b965b728b700fa38", "frame_seq": 1840, "capture_mono": 398792.312, "predict_ms": 751.0645000147633, "stop": false, "visible": true, "apos_id": 792, "opos_id": 456, "num_waypoints": 10, "waypoints_body": [[0.1513, 0.0, -0.0], [0.3024, -0.0, 0.0], [0.4533, -0.0, 0.0], [0.6035, -0.0, -0.0], [0.7536, -0.0, -0.0001], [0.9044, -0.0, -0.0001], [1.0552, -0.0, -0.0002], [1.206, -0.0001, 0.0], [1.3568, -0.0, 0.001], [1.5075, 0.0003, 0.0027]]}
+{"at": 398793.265, "tick": 43, "event": "odometry", "seq": 43, "ticks": [1200, 1606, 3097, 3486], "pose": [0.24189867962791625, 0.017862126666139, 0.1343738070065401]}
+{"at": 398793.281, "tick": 44, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.1354, "occupied_cells": 4, "free_ratio": 0.272, "unknown_ratio": 0.7276, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398793.281, "tick": 44, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.2419, 0.0179, 0.1344], "cmd_target": [111, -45, -241], "cmd_sent": [83, 4, -20], "seq": 44, "ack_seq": 43, "odom_gap_ms": 16}
+{"at": 398793.328, "tick": 44, "event": "ack", "seq": 44, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398793.328, "tick": 44, "event": "odometry", "seq": 44, "ticks": [1216, 1637, 3151, 3548], "pose": [0.24596822544286404, 0.018926644872869998, 0.13868608028369597]}
+{"at": 398793.375, "tick": 44, "event": "odometry", "seq": 44, "ticks": [1229, 1663, 3183, 3602], "pose": [0.24918962402856734, 0.019541488759020117, 0.1439304257057942]}
+{"at": 398793.375, "tick": 45, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.0587, "occupied_cells": 15, "free_ratio": 0.2678, "unknown_ratio": 0.7307, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398793.375, "tick": 45, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.2492, 0.0195, 0.1439], "cmd_target": [108, -53, -293], "cmd_sent": [92, -17, -92], "seq": 45, "ack_seq": 44, "odom_gap_ms": 0}
+{"at": 398793.421, "tick": 45, "event": "ack", "seq": 45, "round_trip_ms": 46.0, "superseded": 0}
+{"at": 398793.421, "tick": 45, "event": "odometry", "seq": 45, "ticks": [1242, 1684, 3214, 3651], "pose": [0.2521052479744859, 0.019982770427842644, 0.1476068508129182]}
+{"at": 398793.468, "tick": 46, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.0616, "occupied_cells": 10, "free_ratio": 0.2687, "unknown_ratio": 0.7303, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398793.468, "tick": 46, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.2521, 0.02, 0.1476], "cmd_target": [106, -56, -317], "cmd_sent": [99, -38, -163], "seq": 46, "ack_seq": 45, "odom_gap_ms": 47}
+{"at": 398793.468, "tick": 46, "event": "odometry", "seq": 45, "ticks": [1260, 1700, 3253, 3702], "pose": [0.2552498411052364, 0.020140681304533614, 0.1483501482385792]}
+{"at": 398793.531, "tick": 46, "event": "ack", "seq": 46, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398793.531, "tick": 46, "event": "odometry", "seq": 46, "ticks": [1284, 1714, 3306, 3743], "pose": [0.2586238049664994, 0.020428306725089624, 0.14482640520825088]}
+{"at": 398793.562, "tick": 47, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.0624, "occupied_cells": 10, "free_ratio": 0.2687, "unknown_ratio": 0.7303, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398793.562, "tick": 47, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.2586, 0.0204, 0.1448], "cmd_target": [116, -32, -138], "cmd_sent": [116, -32, -138], "seq": 47, "ack_seq": 46, "odom_gap_ms": 31}
+{"at": 398793.578, "tick": 47, "event": "odometry", "seq": 46, "ticks": [1313, 1729, 3373, 3780], "pose": [0.2624158345614033, 0.020921295214075642, 0.1385697451449205]}
+{"at": 398793.625, "tick": 47, "event": "ack", "seq": 47, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398793.625, "tick": 47, "event": "odometry", "seq": 47, "ticks": [1349, 1741, 3439, 3826], "pose": [0.26661150731729555, 0.020820076224863895, 0.13098187186940993]}
+{"at": 398793.656, "tick": 48, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.046, "occupied_cells": 8, "free_ratio": 0.2707, "unknown_ratio": 0.7285, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398793.656, "tick": 48, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.2666, 0.0208, 0.131], "cmd_target": [118, -22, -55], "cmd_sent": [118, -22, -67], "seq": 48, "ack_seq": 47, "odom_gap_ms": 31}
+{"at": 398793.671, "tick": 48, "event": "ack", "seq": 48, "round_trip_ms": 15.0, "superseded": 0}
+{"at": 398793.671, "tick": 48, "event": "odometry", "seq": 48, "ticks": [1392, 1753, 3513, 3882], "pose": [0.27147894374190923, 0.020427908868423664, 0.12196295066143709]}
+{"at": 398793.734, "tick": 48, "event": "odometry", "seq": 48, "ticks": [1435, 1765, 3593, 3935], "pose": [0.2763781255702811, 0.02016161267556196, 0.11204347152360385]}
+{"at": 398793.75, "tick": 49, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.0246, "occupied_cells": 15, "free_ratio": 0.2683, "unknown_ratio": 0.7302, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398793.75, "tick": 49, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.2764, 0.0202, 0.112], "cmd_target": [118, -20, -48], "cmd_sent": [118, -20, -48], "seq": 49, "ack_seq": 48, "odom_gap_ms": 16}
+{"at": 398793.781, "tick": 49, "event": "ack", "seq": 49, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398793.781, "tick": 49, "event": "odometry", "seq": 49, "ticks": [1484, 1784, 3690, 4004], "pose": [0.2824331069131265, 0.020034122319620807, 0.10226065045106594]}
+{"at": 398793.828, "tick": 49, "event": "odometry", "seq": 49, "ticks": [1528, 1811, 3764, 4073], "pose": [0.28817926025172796, 0.01996881736743485, 0.09781238309646104]}
+{"at": 398793.843, "tick": 50, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.0279, "occupied_cells": 15, "free_ratio": 0.2683, "unknown_ratio": 0.7302, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398793.843, "tick": 50, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW", "pose_odom": [0.2882, 0.02, 0.0978], "cmd_target": [119, -18, -43], "cmd_sent": [119, -18, -43], "seq": 50, "ack_seq": 49, "odom_gap_ms": 15}
+{"at": 398793.89, "tick": 50, "event": "ack", "seq": 50, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398793.89, "tick": 50, "event": "odometry", "seq": 50, "ticks": [1566, 1842, 3842, 4154], "pose": [0.29410703484226636, 0.020189368896551395, 0.09649746449972954]}
+{"at": 398793.937, "tick": 50, "event": "odometry", "seq": 50, "ticks": [1606, 1877, 3933, 4248], "pose": [0.30076369864163005, 0.020560596405230256, 0.09565092633693711]}
+{"at": 398793.937, "tick": 51, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.0365, "occupied_cells": 11, "free_ratio": 0.2672, "unknown_ratio": 0.7317, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398793.937, "tick": 51, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW_SLOWDOWN", "pose_odom": [0.3008, 0.0206, 0.0957], "cmd_target": [112, -18, -42], "cmd_sent": [112, -18, -42], "seq": 51, "ack_seq": 50, "odom_gap_ms": 0}
+{"at": 398793.984, "tick": 51, "event": "ack", "seq": 51, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398793.984, "tick": 51, "event": "odometry", "seq": 51, "ticks": [1646, 1914, 4032, 4335], "pose": [0.307490816484145, 0.021295114971675893, 0.09377039058843378]}
+{"at": 398794.031, "tick": 52, "event": "safety_eval", "lightnav_safe": true, "min_clearance_m": 0.0162, "occupied_cells": 10, "free_ratio": 0.2675, "unknown_ratio": 0.7315, "rollout_active": false, "chosen_primitive": null, "handback_count": 0}
+{"at": 398794.031, "tick": 52, "event": "control_tick", "active_layer": "P3_TRACKER", "mode": "FOLLOW_SLOWDOWN", "pose_odom": [0.3075, 0.0213, 0.0938], "cmd_target": [83, -13, -32], "cmd_sent": [90, -14, -32], "seq": 52, "ack_seq": 51, "odom_gap_ms": 47}
+{"at": 398794.031, "tick": 52, "event": "odometry", "seq": 51, "ticks": [1685, 1947, 4123, 4416], "pose": [0.31376184149323866, 0.02180544011354145, 0.09138877090931632]}
+{"at": 398794.093, "tick": 52, "event": "ack", "seq": 52, "round_trip_ms": 62.0, "superseded": 0}
+{"at": 398794.093, "tick": 52, "event": "odometry", "seq": 52, "ticks": [1724, 1974, 4198, 4499], "pose": [0.31957125407284626, 0.021665343348080044, 0.08940707604081999]}
+{"at": 398794.109, "tick": 52, "event": "lightnav_pred", "source": "http_legacy", "job_id": "97876392591a435691d3ffbd2672e277", "frame_seq": 1848, "capture_mono": 398793.109, "predict_ms": 765.3009000350721, "stop": false, "visible": true, "apos_id": 1273, "opos_id": 410, "num_waypoints": 10, "waypoints_body": [[0.1511, 0.0, 0.0], [0.302, 0.0, 0.0], [0.4529, 0.0, 0.0], [0.6029, 0.0, 0.0001], [0.753, 0.0, 0.0], [0.9037, 0.0, 0.0001], [1.0546, 0.0, -0.0], [1.2054, 0.0, -0.0], [1.3563, 0.0, -0.0], [1.507, 0.0, 0.0001]]}
+{"at": 398794.125, "tick": 53, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0262, "occupied_cells": 8, "free_ratio": 0.2662, "unknown_ratio": 0.733, "rollout_active": true, "chosen_primitive": "straight_100", "handback_count": 0}
+{"at": 398794.125, "tick": 53, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.3196, 0.0217, 0.0894], "cmd_target": [100, 0, 0], "cmd_sent": [100, 0, 0], "seq": 53, "ack_seq": 52, "odom_gap_ms": 32}
+{"at": 398794.14, "tick": 53, "event": "odometry", "seq": 52, "ticks": [1762, 2003, 4267, 4567], "pose": [0.3250100618174513, 0.0217777280386495, 0.08722443849673368]}
+{"at": 398794.187, "tick": 53, "event": "ack", "seq": 53, "round_trip_ms": 62.0, "superseded": 0}
+{"at": 398794.187, "tick": 53, "event": "odometry", "seq": 53, "ticks": [1790, 2027, 4331, 4620], "pose": [0.32940091994036225, 0.022189982957461857, 0.08520396449699916]}
+{"at": 398794.218, "tick": 54, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0464, "occupied_cells": 9, "free_ratio": 0.2672, "unknown_ratio": 0.7319, "rollout_active": true, "chosen_primitive": "straight_100", "handback_count": 0}
+{"at": 398794.218, "tick": 54, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.3294, 0.0222, 0.0852], "cmd_target": [100, 0, 0], "cmd_sent": [100, 0, 0], "seq": 54, "ack_seq": 53, "odom_gap_ms": 31}
+{"at": 398794.234, "tick": 54, "event": "odometry", "seq": 53, "ticks": [1814, 2048, 4394, 4670], "pose": [0.3334110756373586, 0.022641436624272704, 0.08321506630498127]}
+{"at": 398794.296, "tick": 54, "event": "ack", "seq": 54, "round_trip_ms": 78.0, "superseded": 0}
+{"at": 398794.296, "tick": 54, "event": "odometry", "seq": 54, "ticks": [1838, 2066, 4458, 4726], "pose": [0.3374404024491775, 0.022863077603654504, 0.08102613218216967]}
+{"at": 398794.312, "tick": 55, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0465, "occupied_cells": 9, "free_ratio": 0.2672, "unknown_ratio": 0.7319, "rollout_active": true, "chosen_primitive": "straight_100", "handback_count": 0}
+{"at": 398794.312, "tick": 55, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.3374, 0.0229, 0.081], "cmd_target": [100, 0, 0], "cmd_sent": [100, 0, 0], "seq": 55, "ack_seq": 54, "odom_gap_ms": 16}
+{"at": 398794.343, "tick": 55, "event": "ack", "seq": 55, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398794.343, "tick": 55, "event": "odometry", "seq": 55, "ticks": [1865, 2093, 4520, 4790], "pose": [0.3420911133395937, 0.02320577360370996, 0.08124032065938411]}
+{"at": 398794.39, "tick": 55, "event": "odometry", "seq": 55, "ticks": [1894, 2127, 4583, 4861], "pose": [0.3472677543511407, 0.023702358280012287, 0.08322346289139732]}
+{"at": 398794.406, "tick": 56, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0469, "occupied_cells": 11, "free_ratio": 0.2665, "unknown_ratio": 0.7324, "rollout_active": true, "chosen_primitive": "straight_100", "handback_count": 0}
+{"at": 398794.406, "tick": 56, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.3473, 0.0237, 0.0832], "cmd_target": [100, 0, 0], "cmd_sent": [100, 0, 0], "seq": 56, "ack_seq": 55, "odom_gap_ms": 16}
+{"at": 398794.437, "tick": 56, "event": "ack", "seq": 56, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398794.437, "tick": 56, "event": "odometry", "seq": 56, "ticks": [1923, 2160, 4648, 4927], "pose": [0.35233799309891434, 0.024284627701924088, 0.08427256050506086]}
+{"at": 398794.5, "tick": 56, "event": "odometry", "seq": 56, "ticks": [1952, 2188, 4726, 4999], "pose": [0.3575506539442829, 0.0247926812215773, 0.08345402481544652]}
+{"at": 398794.5, "tick": 57, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0862, "occupied_cells": 11, "free_ratio": 0.2635, "unknown_ratio": 0.7354, "rollout_active": true, "chosen_primitive": "straight_100", "handback_count": 0}
+{"at": 398794.5, "tick": 57, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.3576, 0.0248, 0.0835], "cmd_target": [100, 0, 0], "cmd_sent": [100, 0, 0], "seq": 57, "ack_seq": 56, "odom_gap_ms": 0}
+{"at": 398794.546, "tick": 57, "event": "ack", "seq": 57, "round_trip_ms": 46.0, "superseded": 0}
+{"at": 398794.546, "tick": 57, "event": "odometry", "seq": 57, "ticks": [1984, 2218, 4800, 5068], "pose": [0.3628547284543952, 0.025242028569781125, 0.08250319951973807]}
+{"at": 398794.593, "tick": 58, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.086, "occupied_cells": 9, "free_ratio": 0.2622, "unknown_ratio": 0.7369, "rollout_active": true, "chosen_primitive": "straight_100", "handback_count": 0}
+{"at": 398794.593, "tick": 58, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.3629, 0.0252, 0.0825], "cmd_target": [100, 0, 0], "cmd_sent": [100, 0, 0], "seq": 58, "ack_seq": 57, "odom_gap_ms": 47}
+{"at": 398794.593, "tick": 58, "event": "odometry", "seq": 57, "ticks": [2016, 2251, 4862, 5138], "pose": [0.3680942469522455, 0.025574856431771834, 0.08355356543023715]}
+{"at": 398794.64, "tick": 58, "event": "ack", "seq": 58, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398794.64, "tick": 58, "event": "odometry", "seq": 58, "ticks": [2043, 2283, 4925, 5207], "pose": [0.373057745228574, 0.0261019527993984, 0.08533567422242583]}
+{"at": 398794.687, "tick": 59, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0848, "occupied_cells": 9, "free_ratio": 0.2622, "unknown_ratio": 0.7369, "rollout_active": true, "chosen_primitive": "straight_100", "handback_count": 0}
+{"at": 398794.687, "tick": 59, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.3731, 0.0261, 0.0853], "cmd_target": [100, 0, 0], "cmd_sent": [100, 0, 0], "seq": 59, "ack_seq": 58, "odom_gap_ms": 47}
+{"at": 398794.703, "tick": 59, "event": "odometry", "seq": 58, "ticks": [2071, 2311, 4998, 5273], "pose": [0.3780187218325916, 0.026656395391887737, 0.08464993029882194]}
+{"at": 398794.75, "tick": 59, "event": "ack", "seq": 59, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398794.75, "tick": 59, "event": "odometry", "seq": 59, "ticks": [2100, 2341, 5066, 5343], "pose": [0.38310085606957245, 0.027096774286234592, 0.08509871773573625]}
+{"at": 398794.781, "tick": 60, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1332, "occupied_cells": 14, "free_ratio": 0.2629, "unknown_ratio": 0.7357, "rollout_active": true, "chosen_primitive": "straight_100", "handback_count": 0}
+{"at": 398794.781, "tick": 60, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.3831, 0.0271, 0.0851], "cmd_target": [82, 0, 0], "cmd_sent": [82, 0, 0], "seq": 60, "ack_seq": 59, "odom_gap_ms": 31}
+{"at": 398794.796, "tick": 60, "event": "odometry", "seq": 59, "ticks": [2131, 2374, 5132, 5418], "pose": [0.388460373975677, 0.027479138761259445, 0.08648240669215394]}
+{"at": 398794.843, "tick": 60, "event": "ack", "seq": 60, "round_trip_ms": 62.0, "superseded": 0}
+{"at": 398794.843, "tick": 60, "event": "odometry", "seq": 60, "ticks": [2159, 2404, 5202, 5481], "pose": [0.393388538596151, 0.028124395685201746, 0.08626355565024676]}
+{"at": 398794.875, "tick": 61, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0543, "occupied_cells": 13, "free_ratio": 0.2637, "unknown_ratio": 0.735, "rollout_active": true, "chosen_primitive": "straight_100", "handback_count": 0}
+{"at": 398794.875, "tick": 61, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.3934, 0.0281, 0.0863], "cmd_target": [58, 0, 0], "cmd_sent": [59, 0, 0], "seq": 61, "ack_seq": 60, "odom_gap_ms": 32}
+{"at": 398794.89, "tick": 61, "event": "ack", "seq": 61, "round_trip_ms": 15.0, "superseded": 0}
+{"at": 398794.89, "tick": 61, "event": "odometry", "seq": 61, "ticks": [2186, 2431, 5268, 5545], "pose": [0.39810485382287664, 0.028570647676811438, 0.08607754871289175]}
+{"at": 398794.953, "tick": 61, "event": "odometry", "seq": 61, "ticks": [2209, 2453, 5323, 5604], "pose": [0.40215235917361136, 0.02880400150128396, 0.08625641845223037]}
+{"at": 398794.968, "tick": 62, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0403, "occupied_cells": 13, "free_ratio": 0.2637, "unknown_ratio": 0.735, "rollout_active": true, "chosen_primitive": "straight_100", "handback_count": 0}
+{"at": 398794.968, "tick": 62, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.4022, 0.0288, 0.0863], "cmd_target": [35, 0, 0], "cmd_sent": [37, 0, 0], "seq": 62, "ack_seq": 61, "odom_gap_ms": 15}
+{"at": 398794.984, "tick": 62, "event": "lightnav_pred", "source": "http_legacy", "job_id": "2879c0b3d87d4f5a816e71ee2100dc19", "frame_seq": 1857, "capture_mono": 398794.015, "predict_ms": 790.2632000041194, "stop": false, "visible": true, "apos_id": 841, "opos_id": 458, "num_waypoints": 10, "waypoints_body": [[0.1511, 0.0, 0.0], [0.302, 0.0, 0.0], [0.4529, 0.0, 0.0], [0.6029, 0.0, 0.0001], [0.753, 0.0, 0.0], [0.9037, 0.0, 0.0001], [1.0546, 0.0, -0.0], [1.2054, 0.0, -0.0], [1.3563, 0.0, -0.0], [1.507, 0.0, 0.0001]]}
+{"at": 398795.0, "tick": 62, "event": "ack", "seq": 62, "round_trip_ms": 32.0, "superseded": 0}
+{"at": 398795.0, "tick": 62, "event": "odometry", "seq": 62, "ticks": [2227, 2472, 5364, 5653], "pose": [0.4054121668239865, 0.02898339750737064, 0.08729995832509958]}
+{"at": 398795.062, "tick": 63, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1327, "occupied_cells": 14, "free_ratio": 0.2624, "unknown_ratio": 0.7362, "rollout_active": true, "chosen_primitive": "straight_100", "handback_count": 0}
+{"at": 398795.062, "tick": 63, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.4054, 0.029, 0.0873], "cmd_target": [100, 0, 0], "cmd_sent": [60, 0, 0], "seq": 63, "ack_seq": 62, "odom_gap_ms": 62}
+{"at": 398795.062, "tick": 63, "event": "odometry", "seq": 62, "ticks": [2239, 2488, 5390, 5689], "pose": [0.4077604463092943, 0.029179568365078748, 0.08924102949094662]}
+{"at": 398795.093, "tick": 63, "event": "ack", "seq": 63, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398795.093, "tick": 63, "event": "odometry", "seq": 63, "ticks": [2244, 2495, 5390, 5695], "pose": [0.40838917594733803, 0.02921176237180335, 0.09031071248861916]}
+{"at": 398795.156, "tick": 63, "event": "relay", "line": "WHEEL_ASSIST,RL,30,101,0"}
+{"at": 398795.156, "tick": 63, "event": "odometry", "seq": 63, "ticks": [2244, 2495, 5390, 5695], "pose": [0.40838917594733803, 0.02921176237180335, 0.09031071248861916]}
+{"at": 398795.156, "tick": 64, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.134, "occupied_cells": 16, "free_ratio": 0.2611, "unknown_ratio": 0.7373, "rollout_active": true, "chosen_primitive": "straight_100", "handback_count": 0}
+{"at": 398795.156, "tick": 64, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.4084, 0.0292, 0.0903], "cmd_target": [100, 0, 0], "cmd_sent": [82, 0, 0], "seq": 64, "ack_seq": 63, "odom_gap_ms": 0}
+{"at": 398795.203, "tick": 64, "event": "relay", "line": "WHEEL_ASSIST,FL,36,102,0"}
+{"at": 398795.203, "tick": 64, "event": "relay", "line": "WHEEL_ASSIST,FR,32,102,1"}
+{"at": 398795.203, "tick": 64, "event": "relay", "line": "WHEEL_ASSIST,RR,32,102,1"}
+{"at": 398795.218, "tick": 64, "event": "ack", "seq": 64, "round_trip_ms": 62.0, "superseded": 0}
+{"at": 398795.218, "tick": 64, "event": "odometry", "seq": 64, "ticks": [2244, 2496, 5400, 5696], "pose": [0.40861613349818104, 0.029442863281972938, 0.08964381778591884]}
+{"at": 398795.25, "tick": 64, "event": "relay", "line": "WHEEL_LAG_LIMIT,FR"}
+{"at": 398795.25, "tick": 65, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1338, "occupied_cells": 20, "free_ratio": 0.26, "unknown_ratio": 0.738, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398795.25, "tick": 65, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.4086, 0.0294, 0.0896], "cmd_target": [90, 40, 0], "cmd_sent": [87, 22, 0], "seq": 65, "ack_seq": 64, "odom_gap_ms": 32}
+{"at": 398795.25, "tick": 65, "event": "relay", "line": "WHEEL_RECOVERY,RL,28,8.3"}
+{"at": 398795.25, "tick": 65, "event": "odometry", "seq": 64, "ticks": [2247, 2497, 5418, 5704], "pose": [0.4092586211750235, 0.029599403289824654, 0.08817791879799426]}
+{"at": 398795.265, "tick": 65, "event": "relay", "line": "WHEEL_DRIVE,64,FL:26.2/3.2/44,FR:26.2/1.1/44,RL:26.2/8.3/28,RR:26.2/3.7/48"}
+{"at": 398795.296, "tick": 65, "event": "relay", "line": "WHEEL_RECOVERY,FL,34,19.8"}
+{"at": 398795.312, "tick": 65, "event": "relay", "line": "WHEEL_RECOVERY,RR,28,9.5"}
+{"at": 398795.312, "tick": 65, "event": "ack", "seq": 65, "round_trip_ms": 62.0, "superseded": 0}
+{"at": 398795.312, "tick": 65, "event": "odometry", "seq": 65, "ticks": [2265, 2504, 5439, 5724], "pose": [0.41112874878569927, 0.029305112745965575, 0.08551780916032906]}
+{"at": 398795.343, "tick": 66, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1317, "occupied_cells": 20, "free_ratio": 0.26, "unknown_ratio": 0.738, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398795.343, "tick": 66, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.4111, 0.0293, 0.0855], "cmd_target": [90, 40, 0], "cmd_sent": [90, 40, 0], "seq": 66, "ack_seq": 65, "odom_gap_ms": 31}
+{"at": 398795.359, "tick": 66, "event": "relay", "line": "WHEEL_RECOVERY,FR,36,31.4"}
+{"at": 398795.359, "tick": 66, "event": "odometry", "seq": 65, "ticks": [2292, 2533, 5481, 5774], "pose": [0.41523879380123335, 0.02959998324561155, 0.08679875006847096]}
+{"at": 398795.406, "tick": 66, "event": "relay", "line": "WHEEL_LAG_LIMIT,CLEAR"}
+{"at": 398795.406, "tick": 66, "event": "ack", "seq": 66, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398795.406, "tick": 66, "event": "odometry", "seq": 66, "ticks": [2318, 2576, 5557, 5846], "pose": [0.4208632088921973, 0.030912696015126126, 0.09038212689339327]}
+{"at": 398795.437, "tick": 67, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1347, "occupied_cells": 16, "free_ratio": 0.2605, "unknown_ratio": 0.7379, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398795.437, "tick": 67, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.4209, 0.0309, 0.0904], "cmd_target": [90, 40, 0], "cmd_sent": [90, 40, 0], "seq": 67, "ack_seq": 66, "odom_gap_ms": 31}
+{"at": 398795.453, "tick": 67, "event": "ack", "seq": 67, "round_trip_ms": 16.0, "superseded": 0}
+{"at": 398795.453, "tick": 67, "event": "odometry", "seq": 67, "ticks": [2337, 2628, 5666, 5953], "pose": [0.42775869723253845, 0.03303357300065427, 0.09790007085102537]}
+{"at": 398795.515, "tick": 67, "event": "odometry", "seq": 67, "ticks": [2352, 2669, 5728, 6046], "pose": [0.4329621973050523, 0.03412155578900952, 0.10708282240613005]}
+{"at": 398795.531, "tick": 68, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1445, "occupied_cells": 12, "free_ratio": 0.2608, "unknown_ratio": 0.738, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398795.531, "tick": 68, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.433, 0.0341, 0.1071], "cmd_target": [90, 40, 0], "cmd_sent": [90, 40, 0], "seq": 68, "ack_seq": 67, "odom_gap_ms": 16}
+{"at": 398795.562, "tick": 68, "event": "ack", "seq": 68, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398795.562, "tick": 68, "event": "odometry", "seq": 68, "ticks": [2366, 2706, 5773, 6119], "pose": [0.4372689337654977, 0.03508117866121823, 0.11526369394270625]}
+{"at": 398795.625, "tick": 68, "event": "odometry", "seq": 68, "ticks": [2381, 2741, 5831, 6166], "pose": [0.44121861450493916, 0.03662139985484604, 0.11884154713662433]}
+{"at": 398795.625, "tick": 69, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1441, "occupied_cells": 17, "free_ratio": 0.2601, "unknown_ratio": 0.7382, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398795.625, "tick": 69, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.4412, 0.0366, 0.1188], "cmd_target": [88, 39, 0], "cmd_sent": [88, 39, 0], "seq": 69, "ack_seq": 68, "odom_gap_ms": 0}
+{"at": 398795.671, "tick": 69, "event": "ack", "seq": 69, "round_trip_ms": 46.0, "superseded": 0}
+{"at": 398795.671, "tick": 69, "event": "odometry", "seq": 69, "ticks": [2399, 2778, 5895, 6218], "pose": [0.4455823115158598, 0.038201176518201256, 0.12208732834270791]}
+{"at": 398795.718, "tick": 69, "event": "odometry", "seq": 69, "ticks": [2418, 2812, 5962, 6267], "pose": [0.4498637928891673, 0.039719983857309765, 0.12379910437288338]}
+{"at": 398795.718, "tick": 70, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1431, "occupied_cells": 17, "free_ratio": 0.2601, "unknown_ratio": 0.7382, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398795.718, "tick": 70, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.4499, 0.0397, 0.1238], "cmd_target": [67, 30, 0], "cmd_sent": [67, 30, 0], "seq": 70, "ack_seq": 69, "odom_gap_ms": 0}
+{"at": 398795.765, "tick": 70, "event": "ack", "seq": 70, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398795.765, "tick": 70, "event": "odometry", "seq": 70, "ticks": [2434, 2845, 6026, 6317], "pose": [0.4539325656512924, 0.0412338455749625, 0.12637684101036661]}
+{"at": 398795.812, "tick": 71, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1382, "occupied_cells": 12, "free_ratio": 0.2616, "unknown_ratio": 0.7372, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398795.812, "tick": 71, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.4539, 0.0412, 0.1264], "cmd_target": [46, 20, 0], "cmd_sent": [47, 21, 0], "seq": 71, "ack_seq": 70, "odom_gap_ms": 47}
+{"at": 398795.812, "tick": 71, "event": "odometry", "seq": 70, "ticks": [2447, 2877, 6077, 6379], "pose": [0.4578542785960532, 0.042366106363290856, 0.13192199775427066]}
+{"at": 398795.843, "tick": 71, "event": "lightnav_pred", "source": "http_legacy", "job_id": "918263aed5cd48daa6eec7dac3b5a19c", "frame_seq": 1866, "capture_mono": 398794.921, "predict_ms": 775.0509000034072, "stop": false, "visible": true, "apos_id": 841, "opos_id": 410, "num_waypoints": 10, "waypoints_body": [[0.1511, 0.0, 0.0], [0.302, 0.0, 0.0], [0.4529, 0.0, 0.0], [0.6029, 0.0, 0.0001], [0.753, 0.0, 0.0], [0.9037, 0.0, 0.0001], [1.0546, 0.0, -0.0], [1.2054, 0.0, -0.0], [1.3563, 0.0, -0.0], [1.507, 0.0, 0.0001]]}
+{"at": 398795.875, "tick": 71, "event": "ack", "seq": 71, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398795.875, "tick": 71, "event": "odometry", "seq": 71, "ticks": [2458, 2905, 6117, 6441], "pose": [0.461349920610304, 0.043171549308401364, 0.13809982385831115]}
+{"at": 398795.906, "tick": 72, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.149, "occupied_cells": 14, "free_ratio": 0.2598, "unknown_ratio": 0.7388, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398795.906, "tick": 72, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.4613, 0.0432, 0.1381], "cmd_target": [90, 40, 0], "cmd_sent": [68, 30, 0], "seq": 72, "ack_seq": 71, "odom_gap_ms": 31}
+{"at": 398795.921, "tick": 72, "event": "odometry", "seq": 71, "ticks": [2470, 2928, 6159, 6491], "pose": [0.4644871022901467, 0.04394389424292238, 0.14147588808729145]}
+{"at": 398795.968, "tick": 72, "event": "ack", "seq": 72, "round_trip_ms": 62.0, "superseded": 0}
+{"at": 398795.968, "tick": 72, "event": "odometry", "seq": 72, "ticks": [2481, 2946, 6190, 6528], "pose": [0.4669451117468734, 0.044490698329333736, 0.14371689149684896]}
+{"at": 398796.0, "tick": 73, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1323, "occupied_cells": 13, "free_ratio": 0.2605, "unknown_ratio": 0.7382, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398796.0, "tick": 73, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.4669, 0.0445, 0.1437], "cmd_target": [90, 40, 0], "cmd_sent": [88, 39, 0], "seq": 73, "ack_seq": 72, "odom_gap_ms": 32}
+{"at": 398796.015, "tick": 73, "event": "ack", "seq": 73, "round_trip_ms": 15.0, "superseded": 0}
+{"at": 398796.015, "tick": 73, "event": "odometry", "seq": 73, "ticks": [2493, 2960, 6216, 6554], "pose": [0.46899591372201094, 0.04487604427047082, 0.14419006884056612]}
+{"at": 398796.078, "tick": 73, "event": "odometry", "seq": 73, "ticks": [2504, 2974, 6233, 6569], "pose": [0.4706259048394935, 0.045282273677434884, 0.1446957920181862]}
+{"at": 398796.093, "tick": 74, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1333, "occupied_cells": 13, "free_ratio": 0.2605, "unknown_ratio": 0.7382, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398796.093, "tick": 74, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.4706, 0.0453, 0.1447], "cmd_target": [90, 40, 0], "cmd_sent": [90, 40, 0], "seq": 74, "ack_seq": 73, "odom_gap_ms": 15}
+{"at": 398796.125, "tick": 74, "event": "ack", "seq": 74, "round_trip_ms": 32.0, "superseded": 0}
+{"at": 398796.125, "tick": 74, "event": "odometry", "seq": 74, "ticks": [2513, 2990, 6254, 6595], "pose": [0.47252404005702137, 0.04577355612654635, 0.1468354561003242]}
+{"at": 398796.171, "tick": 74, "event": "odometry", "seq": 74, "ticks": [2521, 3012, 6284, 6636], "pose": [0.47504526387109863, 0.04655809730118216, 0.15121011503985052]}
+{"at": 398796.187, "tick": 75, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1372, "occupied_cells": 10, "free_ratio": 0.2595, "unknown_ratio": 0.7395, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398796.187, "tick": 75, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.475, 0.0466, 0.1512], "cmd_target": [90, 40, 0], "cmd_sent": [90, 40, 0], "seq": 75, "ack_seq": 74, "odom_gap_ms": 16}
+{"at": 398796.218, "tick": 75, "event": "ack", "seq": 75, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398796.218, "tick": 75, "event": "odometry", "seq": 75, "ticks": [2531, 3041, 6320, 6688], "pose": [0.4782384035397387, 0.047585872159737544, 0.1572538365433054]}
+{"at": 398796.281, "tick": 75, "event": "odometry", "seq": 75, "ticks": [2544, 3075, 6371, 6753], "pose": [0.48225800759354137, 0.048893279107658935, 0.1635662692239915]}
+{"at": 398796.281, "tick": 76, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1445, "occupied_cells": 13, "free_ratio": 0.2575, "unknown_ratio": 0.7412, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398796.281, "tick": 76, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.4823, 0.0489, 0.1636], "cmd_target": [90, 40, 0], "cmd_sent": [90, 40, 0], "seq": 76, "ack_seq": 75, "odom_gap_ms": 0}
+{"at": 398796.328, "tick": 76, "event": "ack", "seq": 76, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398796.328, "tick": 76, "event": "odometry", "seq": 76, "ticks": [2561, 3113, 6432, 6827], "pose": [0.4869535810262322, 0.05035997300156426, 0.16978072159458002]}
+{"at": 398796.375, "tick": 77, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1481, "occupied_cells": 13, "free_ratio": 0.2575, "unknown_ratio": 0.7412, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398796.375, "tick": 77, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.487, 0.0504, 0.1698], "cmd_target": [90, 40, 0], "cmd_sent": [90, 40, 0], "seq": 77, "ack_seq": 76, "odom_gap_ms": 47}
+{"at": 398796.375, "tick": 77, "event": "odometry", "seq": 76, "ticks": [2581, 3153, 6498, 6903], "pose": [0.4919783914331274, 0.05192625308555127, 0.1754628860229702]}
+{"at": 398796.421, "tick": 77, "event": "ack", "seq": 77, "round_trip_ms": 46.0, "superseded": 0}
+{"at": 398796.421, "tick": 77, "event": "odometry", "seq": 77, "ticks": [2598, 3195, 6558, 6982], "pose": [0.49688691581528255, 0.053557041262079545, 0.18321185085142977]}
+{"at": 398796.468, "tick": 78, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1566, "occupied_cells": 10, "free_ratio": 0.259, "unknown_ratio": 0.74, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398796.468, "tick": 78, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.4969, 0.0536, 0.1832], "cmd_target": [90, 40, 0], "cmd_sent": [90, 40, 0], "seq": 78, "ack_seq": 77, "odom_gap_ms": 47}
+{"at": 398796.484, "tick": 78, "event": "odometry", "seq": 77, "ticks": [2613, 3238, 6614, 7062], "pose": [0.501677942804393, 0.05524660000240605, 0.19216075915580422]}
+{"at": 398796.531, "tick": 78, "event": "ack", "seq": 78, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398796.531, "tick": 78, "event": "odometry", "seq": 78, "ticks": [2628, 3277, 6672, 7133], "pose": [0.5061527629922377, 0.056945604416701996, 0.19907475307132366]}
+{"at": 398796.562, "tick": 79, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1465, "occupied_cells": 17, "free_ratio": 0.2595, "unknown_ratio": 0.7388, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398796.562, "tick": 79, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.5062, 0.0569, 0.1991], "cmd_target": [81, 36, 0], "cmd_sent": [81, 36, 0], "seq": 79, "ack_seq": 78, "odom_gap_ms": 31}
+{"at": 398796.578, "tick": 79, "event": "odometry", "seq": 78, "ticks": [2645, 3315, 6733, 7203], "pose": [0.5107062161034255, 0.05863484376756063, 0.20488885236457055]}
+{"at": 398796.625, "tick": 79, "event": "ack", "seq": 79, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398796.625, "tick": 79, "event": "odometry", "seq": 79, "ticks": [2664, 3355, 6791, 7276], "pose": [0.5154411027838636, 0.06027904054875938, 0.21130421992790446]}
+{"at": 398796.656, "tick": 80, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1523, "occupied_cells": 13, "free_ratio": 0.2604, "unknown_ratio": 0.7383, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398796.656, "tick": 80, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.5154, 0.0603, 0.2113], "cmd_target": [60, 26, 0], "cmd_sent": [61, 26, 0], "seq": 80, "ack_seq": 79, "odom_gap_ms": 31}
+{"at": 398796.656, "tick": 80, "event": "lightnav_pred", "source": "http_legacy", "job_id": "c754b5e9eb154a69bc0cadcb447849e3", "frame_seq": 1874, "capture_mono": 398795.718, "predict_ms": 728.585600038059, "stop": false, "visible": true, "apos_id": 891, "opos_id": 411, "num_waypoints": 10, "waypoints_body": [[0.1456, -0.039, -0.2618], [0.2913, -0.0781, -0.2618], [0.4369, -0.1171, -0.2616], [0.5823, -0.156, -0.2614], [0.7273, -0.1948, -0.2614], [0.8727, -0.2336, -0.2611], [1.0181, -0.2725, -0.2611], [1.1636, -0.3113, -0.2587], [1.3092, -0.3496, -0.255], [1.455, -0.3868, -0.245]]}
+{"at": 398796.687, "tick": 80, "event": "ack", "seq": 80, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398796.687, "tick": 80, "event": "odometry", "seq": 80, "ticks": [2681, 3392, 6851, 7355], "pose": [0.5201240485114436, 0.061824807643523355, 0.21788565693442444]}
+{"at": 398796.734, "tick": 80, "event": "odometry", "seq": 80, "ticks": [2694, 3423, 6897, 7417], "pose": [0.5238229671601223, 0.06314903212245351, 0.2236975523821524]}
+{"at": 398796.75, "tick": 81, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1469, "occupied_cells": 15, "free_ratio": 0.2566, "unknown_ratio": 0.7419, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398796.75, "tick": 81, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.5238, 0.0631, 0.2237], "cmd_target": [90, 40, 0], "cmd_sent": [81, 36, 0], "seq": 81, "ack_seq": 80, "odom_gap_ms": 16}
+{"at": 398796.781, "tick": 81, "event": "ack", "seq": 81, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398796.781, "tick": 81, "event": "odometry", "seq": 81, "ticks": [2705, 3450, 6934, 7476], "pose": [0.5270895878021753, 0.06419430884103136, 0.22964175467472583]}
+{"at": 398796.828, "tick": 81, "event": "odometry", "seq": 81, "ticks": [2716, 3475, 6970, 7516], "pose": [0.5298499639578341, 0.06539082533327979, 0.23331731757479315]}
+{"at": 398796.843, "tick": 82, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1395, "occupied_cells": 15, "free_ratio": 0.2566, "unknown_ratio": 0.7419, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398796.843, "tick": 82, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.5298, 0.0654, 0.2333], "cmd_target": [90, 40, 0], "cmd_sent": [90, 40, 0], "seq": 82, "ack_seq": 81, "odom_gap_ms": 15}
+{"at": 398796.89, "tick": 82, "event": "ack", "seq": 82, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398796.89, "tick": 82, "event": "odometry", "seq": 82, "ticks": [2730, 3501, 7014, 7549], "pose": [0.5327484682923631, 0.06682539138200166, 0.2350261459833285]}
+{"at": 398796.937, "tick": 83, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1515, "occupied_cells": 12, "free_ratio": 0.2575, "unknown_ratio": 0.7413, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398796.937, "tick": 83, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.5327, 0.0668, 0.235], "cmd_target": [90, 40, 0], "cmd_sent": [90, 40, 0], "seq": 83, "ack_seq": 82, "odom_gap_ms": 47}
+{"at": 398796.937, "tick": 83, "event": "odometry", "seq": 82, "ticks": [2746, 3529, 7064, 7597], "pose": [0.5362286878105207, 0.06823576405373391, 0.2376368622111944]}
+{"at": 398796.984, "tick": 83, "event": "ack", "seq": 83, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398796.984, "tick": 83, "event": "odometry", "seq": 83, "ticks": [2763, 3563, 7110, 7653], "pose": [0.5400705842956115, 0.06974293321499639, 0.24261643628082943]}
+{"at": 398797.031, "tick": 84, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1484, "occupied_cells": 15, "free_ratio": 0.2561, "unknown_ratio": 0.7424, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398797.031, "tick": 84, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.5401, 0.0697, 0.2426], "cmd_target": [90, 40, 0], "cmd_sent": [90, 40, 0], "seq": 84, "ack_seq": 83, "odom_gap_ms": 47}
+{"at": 398797.031, "tick": 84, "event": "odometry", "seq": 83, "ticks": [2778, 3599, 7163, 7715], "pose": [0.5440914398309117, 0.07151471651342671, 0.2484293633473783]}
+{"at": 398797.078, "tick": 84, "event": "ack", "seq": 84, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398797.078, "tick": 84, "event": "odometry", "seq": 84, "ticks": [2793, 3634, 7224, 7786], "pose": [0.5483804009377318, 0.0733172515843587, 0.254109188444419]}
+{"at": 398797.125, "tick": 85, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1385, "occupied_cells": 15, "free_ratio": 0.2561, "unknown_ratio": 0.7424, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398797.125, "tick": 85, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.5484, 0.0733, 0.2541], "cmd_target": [90, 40, 0], "cmd_sent": [90, 40, 0], "seq": 85, "ack_seq": 84, "odom_gap_ms": 47}
+{"at": 398797.14, "tick": 85, "event": "odometry", "seq": 84, "ticks": [2812, 3672, 7285, 7866], "pose": [0.5531650505574767, 0.07506218516915561, 0.2604580162033978]}
+{"at": 398797.187, "tick": 85, "event": "ack", "seq": 85, "round_trip_ms": 62.0, "superseded": 0}
+{"at": 398797.187, "tick": 85, "event": "odometry", "seq": 85, "ticks": [2831, 3712, 7349, 7944], "pose": [0.55799319171304, 0.07703748731059894, 0.26677353199155457]}
+{"at": 398797.218, "tick": 86, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1435, "occupied_cells": 12, "free_ratio": 0.2567, "unknown_ratio": 0.7421, "rollout_active": true, "chosen_primitive": "diag_090_l40", "handback_count": 0}
+{"at": 398797.218, "tick": 86, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.558, 0.077, 0.2668], "cmd_target": [90, 40, 0], "cmd_sent": [90, 40, 0], "seq": 86, "ack_seq": 85, "odom_gap_ms": 31}
+{"at": 398797.234, "tick": 86, "event": "odometry", "seq": 85, "ticks": [2848, 3753, 7407, 8014], "pose": [0.5624725564254771, 0.0791242513075064, 0.27358829453889233]}
+{"at": 398797.296, "tick": 86, "event": "ack", "seq": 86, "round_trip_ms": 78.0, "superseded": 0}
+{"at": 398797.296, "tick": 86, "event": "odometry", "seq": 86, "ticks": [2861, 3791, 7455, 8086], "pose": [0.5665523352605651, 0.08094890998210513, 0.281835513923405]}
+{"at": 398797.312, "tick": 87, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1323, "occupied_cells": 14, "free_ratio": 0.2576, "unknown_ratio": 0.741, "rollout_active": true, "chosen_primitive": "arc_r200", "handback_count": 0}
+{"at": 398797.312, "tick": 87, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.5666, 0.0809, 0.2818], "cmd_target": [80, 0, -200], "cmd_sent": [85, 18, -71], "seq": 87, "ack_seq": 86, "odom_gap_ms": 16}
+{"at": 398797.343, "tick": 87, "event": "ack", "seq": 87, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398797.343, "tick": 87, "event": "odometry", "seq": 87, "ticks": [2876, 3830, 7513, 8162], "pose": [0.5709714088725429, 0.082980150825088, 0.28924994918560143]}
+{"at": 398797.39, "tick": 87, "event": "odometry", "seq": 87, "ticks": [2895, 3869, 7573, 8234], "pose": [0.5755242552698948, 0.08502094398094985, 0.2951316252079273]}
+{"at": 398797.406, "tick": 88, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1312, "occupied_cells": 16, "free_ratio": 0.2559, "unknown_ratio": 0.7425, "rollout_active": true, "chosen_primitive": "arc_r200", "handback_count": 0}
+{"at": 398797.406, "tick": 88, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.5755, 0.085, 0.2951], "cmd_target": [62, 0, -156], "cmd_sent": [67, 4, -143], "seq": 88, "ack_seq": 87, "odom_gap_ms": 16}
+{"at": 398797.437, "tick": 88, "event": "ack", "seq": 88, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398797.437, "tick": 88, "event": "odometry", "seq": 88, "ticks": [2919, 3898, 7636, 8298], "pose": [0.5799035832495275, 0.0865633157357134, 0.29641200730170836]}
+{"at": 398797.5, "tick": 88, "event": "odometry", "seq": 88, "ticks": [2949, 3921, 7698, 8356], "pose": [0.5842828534245638, 0.08765930326210214, 0.2943924125639255]}
+{"at": 398797.5, "tick": 89, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1444, "occupied_cells": 16, "free_ratio": 0.2554, "unknown_ratio": 0.743, "rollout_active": true, "chosen_primitive": "arc_r200", "handback_count": 0}
+{"at": 398797.5, "tick": 89, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.5843, 0.0877, 0.2944], "cmd_target": [44, 0, -109], "cmd_sent": [45, 0, -109], "seq": 89, "ack_seq": 88, "odom_gap_ms": 0}
+{"at": 398797.515, "tick": 89, "event": "lightnav_pred", "source": "http_legacy", "job_id": "2b5cacaf39764a1ab9a6f797b1b07a85", "frame_seq": 1883, "capture_mono": 398796.625, "predict_ms": 746.2662999751046, "stop": false, "visible": true, "apos_id": 892, "opos_id": 461, "num_waypoints": 10, "waypoints_body": [[0.1456, -0.039, -0.2618], [0.2913, -0.0781, -0.2618], [0.4369, -0.1171, -0.2616], [0.5823, -0.156, -0.2614], [0.7273, -0.1948, -0.2614], [0.8727, -0.2336, -0.2611], [1.0181, -0.2725, -0.2611], [1.1636, -0.3113, -0.2587], [1.3092, -0.3496, -0.255], [1.455, -0.3868, -0.245]]}
+{"at": 398797.546, "tick": 89, "event": "ack", "seq": 89, "round_trip_ms": 46.0, "superseded": 0}
+{"at": 398797.546, "tick": 89, "event": "odometry", "seq": 89, "ticks": [2978, 3939, 7758, 8408], "pose": [0.5883036538033407, 0.08853142155897942, 0.29103793520928645]}
+{"at": 398797.593, "tick": 89, "event": "odometry", "seq": 89, "ticks": [3004, 3953, 7819, 8451], "pose": [0.5918558834380112, 0.08939519522366009, 0.2864478236608679]}
+{"at": 398797.593, "tick": 90, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1611, "occupied_cells": 16, "free_ratio": 0.2554, "unknown_ratio": 0.743, "rollout_active": true, "chosen_primitive": "arc_r200", "handback_count": 0}
+{"at": 398797.593, "tick": 90, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.5919, 0.0894, 0.2864], "cmd_target": [80, 0, -200], "cmd_sent": [67, 0, -180], "seq": 90, "ack_seq": 89, "odom_gap_ms": 0}
+{"at": 398797.64, "tick": 90, "event": "ack", "seq": 90, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398797.64, "tick": 90, "event": "odometry", "seq": 90, "ticks": [3025, 3964, 7862, 8488], "pose": [0.5946919764938637, 0.08989308998858495, 0.28352293073789103]}
+{"at": 398797.687, "tick": 91, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1606, "occupied_cells": 18, "free_ratio": 0.2539, "unknown_ratio": 0.7443, "rollout_active": true, "chosen_primitive": "arc_r200", "handback_count": 0}
+{"at": 398797.687, "tick": 91, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.5947, 0.0899, 0.2835], "cmd_target": [80, 0, -200], "cmd_sent": [80, 0, -200], "seq": 91, "ack_seq": 90, "odom_gap_ms": 47}
+{"at": 398797.687, "tick": 91, "event": "odometry", "seq": 90, "ticks": [3043, 3972, 7888, 8512], "pose": [0.596767981499593, 0.09008519921486027, 0.28099643547374353]}
+{"at": 398797.75, "tick": 91, "event": "ack", "seq": 91, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398797.75, "tick": 91, "event": "odometry", "seq": 91, "ticks": [3058, 3978, 7909, 8516], "pose": [0.5981038558025088, 0.09039212140321322, 0.27720063930375716]}
+{"at": 398797.781, "tick": 92, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1638, "occupied_cells": 19, "free_ratio": 0.2523, "unknown_ratio": 0.7458, "rollout_active": true, "chosen_primitive": "arc_r200", "handback_count": 0}
+{"at": 398797.781, "tick": 92, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.5981, 0.0904, 0.2772], "cmd_target": [80, 0, -200], "cmd_sent": [80, 0, -200], "seq": 92, "ack_seq": 91, "odom_gap_ms": 31}
+{"at": 398797.796, "tick": 92, "event": "relay", "line": "WHEEL_ASSIST,RR,26,101,1"}
+{"at": 398797.796, "tick": 92, "event": "odometry", "seq": 91, "ticks": [3073, 3984, 7940, 8517], "pose": [0.5995005032766155, 0.09095985436801216, 0.2721040897893409]}
+{"at": 398797.843, "tick": 92, "event": "relay", "line": "WHEEL_RECOVERY,RR,17,9.5"}
+{"at": 398797.843, "tick": 92, "event": "ack", "seq": 92, "round_trip_ms": 62.0, "superseded": 0}
+{"at": 398797.843, "tick": 92, "event": "odometry", "seq": 92, "ticks": [3089, 3987, 7974, 8537], "pose": [0.6013341314488606, 0.09115445850508953, 0.2676754770243954]}
+{"at": 398797.875, "tick": 93, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1627, "occupied_cells": 16, "free_ratio": 0.2514, "unknown_ratio": 0.747, "rollout_active": true, "chosen_primitive": "arc_r350", "handback_count": 0}
+{"at": 398797.875, "tick": 93, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6013, 0.0912, 0.2677], "cmd_target": [80, 0, -350], "cmd_sent": [80, 0, -271], "seq": 93, "ack_seq": 92, "odom_gap_ms": 32}
+{"at": 398797.89, "tick": 93, "event": "ack", "seq": 93, "round_trip_ms": 15.0, "superseded": 0}
+{"at": 398797.89, "tick": 93, "event": "odometry", "seq": 93, "ticks": [3114, 3987, 8014, 8582], "pose": [0.6041998129433958, 0.09071898532082091, 0.26235056715351757]}
+{"at": 398797.937, "tick": 93, "event": "relay", "line": "WHEEL_ASSIST,FR,33,103,0"}
+{"at": 398797.953, "tick": 93, "event": "odometry", "seq": 93, "ticks": [3147, 3987, 8073, 8604], "pose": [0.6072138241320498, 0.09074672655372341, 0.25095808195823205]}
+{"at": 398797.968, "tick": 94, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1618, "occupied_cells": 16, "free_ratio": 0.2514, "unknown_ratio": 0.747, "rollout_active": true, "chosen_primitive": "arc_r350", "handback_count": 0}
+{"at": 398797.968, "tick": 94, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6072, 0.0907, 0.251], "cmd_target": [80, 0, -350], "cmd_sent": [80, 0, -342], "seq": 94, "ack_seq": 93, "odom_gap_ms": 15}
+{"at": 398798.0, "tick": 94, "event": "relay", "line": "WHEEL_RECOVERY,FR,23,4.2"}
+{"at": 398798.0, "tick": 94, "event": "ack", "seq": 94, "round_trip_ms": 32.0, "superseded": 0}
+{"at": 398798.0, "tick": 94, "event": "odometry", "seq": 94, "ticks": [3191, 3991, 8152, 8615], "pose": [0.6109521535279524, 0.09119303106957224, 0.23483382273303985]}
+{"at": 398798.015, "tick": 94, "event": "relay", "line": "WHEEL_DRIVE,94,FL:45.7/45.7/33,FR:5.3/4.2/23,RL:45.7/35.2/31,RR:5.3/4.9/6"}
+{"at": 398798.046, "tick": 94, "event": "odometry", "seq": 94, "ticks": [3236, 4005, 8236, 8639], "pose": [0.6154295725573425, 0.09200178483506168, 0.22161244527106416]}
+{"at": 398798.062, "tick": 95, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1611, "occupied_cells": 17, "free_ratio": 0.2516, "unknown_ratio": 0.7467, "rollout_active": true, "chosen_primitive": "arc_r350", "handback_count": 0}
+{"at": 398798.062, "tick": 95, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6154, 0.092, 0.2216], "cmd_target": [80, 0, -350], "cmd_sent": [80, 0, -350], "seq": 95, "ack_seq": 94, "odom_gap_ms": 16}
+{"at": 398798.093, "tick": 95, "event": "ack", "seq": 95, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398798.093, "tick": 95, "event": "odometry", "seq": 95, "ticks": [3277, 4019, 8328, 8677], "pose": [0.6201329670784597, 0.09286488612925066, 0.20992422120588947]}
+{"at": 398798.156, "tick": 95, "event": "odometry", "seq": 95, "ticks": [3321, 4028, 8440, 8717], "pose": [0.6251640976863343, 0.09371675223986514, 0.19456843744316554]}
+{"at": 398798.156, "tick": 96, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1494, "occupied_cells": 11, "free_ratio": 0.255, "unknown_ratio": 0.7439, "rollout_active": true, "chosen_primitive": "arc_r350", "handback_count": 0}
+{"at": 398798.156, "tick": 96, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6252, 0.0937, 0.1946], "cmd_target": [80, 0, -350], "cmd_sent": [80, 0, -350], "seq": 96, "ack_seq": 95, "odom_gap_ms": 0}
+{"at": 398798.203, "tick": 96, "event": "ack", "seq": 96, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398798.203, "tick": 96, "event": "odometry", "seq": 96, "ticks": [3369, 4035, 8546, 8745], "pose": [0.629992879931754, 0.09429535008237949, 0.17721256798625087]}
+{"at": 398798.25, "tick": 97, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1613, "occupied_cells": 14, "free_ratio": 0.2495, "unknown_ratio": 0.7491, "rollout_active": true, "chosen_primitive": "arc_r350", "handback_count": 0}
+{"at": 398798.25, "tick": 97, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.63, 0.0943, 0.1772], "cmd_target": [75, 0, -328], "cmd_sent": [75, 0, -328], "seq": 97, "ack_seq": 96, "odom_gap_ms": 47}
+{"at": 398798.25, "tick": 97, "event": "odometry", "seq": 96, "ticks": [3415, 4044, 8631, 8763], "pose": [0.6342702154483321, 0.09466772246956934, 0.16189000711886978]}
+{"at": 398798.296, "tick": 97, "event": "ack", "seq": 97, "round_trip_ms": 46.0, "superseded": 0}
+{"at": 398798.296, "tick": 97, "event": "odometry", "seq": 97, "ticks": [3459, 4052, 8731, 8781], "pose": [0.6386503412010924, 0.0953113721338902, 0.14529936211008743]}
+{"at": 398798.343, "tick": 97, "event": "lightnav_pred", "source": "http_legacy", "job_id": "eace3963f70c4e6db5a40bb0f391f9d3", "frame_seq": 1892, "capture_mono": 398797.5, "predict_ms": 738.140299974475, "stop": false, "visible": true, "apos_id": 944, "opos_id": 417, "num_waypoints": 10, "waypoints_body": [[0.1439, -0.0386, -0.2611], [0.2891, -0.078, -0.264], [0.4345, -0.1177, -0.279], [0.5784, -0.1624, -0.3246], [0.7194, -0.2148, -0.3945], [0.8555, -0.2794, -0.4782], [0.9888, -0.3513, -0.5235], [1.1221, -0.4304, -0.5266], [1.2595, -0.5102, -0.5171], [1.3638, -0.5714, -0.5104]]}
+{"at": 398798.343, "tick": 98, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0988, "occupied_cells": 14, "free_ratio": 0.2495, "unknown_ratio": 0.7491, "rollout_active": true, "chosen_primitive": "arc_r350", "handback_count": 0}
+{"at": 398798.343, "tick": 98, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6387, 0.0953, 0.1453], "cmd_target": [80, 0, -350], "cmd_sent": [80, 0, -350], "seq": 98, "ack_seq": 97, "odom_gap_ms": 47}
+{"at": 398798.359, "tick": 98, "event": "odometry", "seq": 97, "ticks": [3498, 4058, 8843, 8789], "pose": [0.6427055087244553, 0.09637446499053184, 0.12720562260452214]}
+{"at": 398798.406, "tick": 98, "event": "ack", "seq": 98, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398798.406, "tick": 98, "event": "odometry", "seq": 98, "ticks": [3536, 4061, 8930, 8790], "pose": [0.6460686662782914, 0.09685940653155585, 0.11044504697531543]}
+{"at": 398798.437, "tick": 99, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0906, "occupied_cells": 17, "free_ratio": 0.2499, "unknown_ratio": 0.7484, "rollout_active": true, "chosen_primitive": "arc_r350", "handback_count": 0}
+{"at": 398798.437, "tick": 99, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6461, 0.0969, 0.1104], "cmd_target": [80, 0, -350], "cmd_sent": [80, 0, -350], "seq": 99, "ack_seq": 98, "odom_gap_ms": 31}
+{"at": 398798.453, "tick": 99, "event": "odometry", "seq": 98, "ticks": [3576, 4065, 9027, 8790], "pose": [0.6497180012791522, 0.09747537256502696, 0.09235124587711548]}
+{"at": 398798.5, "tick": 99, "event": "ack", "seq": 99, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398798.5, "tick": 99, "event": "odometry", "seq": 99, "ticks": [3614, 4070, 9128, 8790], "pose": [0.653391728423984, 0.09823110785399382, 0.0745569091563561]}
+{"at": 398798.5, "tick": 99, "event": "relay", "line": "WHEEL_DRIVE,99,FL:46.2/41.8/31,FR:4.9/5.5/13,RL:46.2/47.7/30,RR:4.9/0.0/8"}
+{"at": 398798.531, "tick": 100, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0979, "occupied_cells": 16, "free_ratio": 0.247, "unknown_ratio": 0.7514, "rollout_active": true, "chosen_primitive": "arc_r350", "handback_count": 0}
+{"at": 398798.531, "tick": 100, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6534, 0.0982, 0.0746], "cmd_target": [80, 0, -350], "cmd_sent": [80, 0, -350], "seq": 100, "ack_seq": 99, "odom_gap_ms": 31}
+{"at": 398798.562, "tick": 100, "event": "ack", "seq": 100, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398798.562, "tick": 100, "event": "odometry", "seq": 100, "ticks": [3657, 4074, 9247, 8790], "pose": [0.657579183437737, 0.09902203567519376, 0.053562801936590965]}
+{"at": 398798.609, "tick": 100, "event": "odometry", "seq": 100, "ticks": [3700, 4078, 9363, 8790], "pose": [0.6617291373799163, 0.0996676403763576, 0.03286884127775292]}
+{"at": 398798.625, "tick": 101, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0868, "occupied_cells": 16, "free_ratio": 0.247, "unknown_ratio": 0.7514, "rollout_active": true, "chosen_primitive": "arc_r350", "handback_count": 0}
+{"at": 398798.625, "tick": 101, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6617, 0.0997, 0.0329], "cmd_target": [80, 0, -350], "cmd_sent": [80, 0, -350], "seq": 101, "ack_seq": 100, "odom_gap_ms": 16}
+{"at": 398798.656, "tick": 101, "event": "ack", "seq": 101, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398798.656, "tick": 101, "event": "odometry", "seq": 101, "ticks": [3743, 4084, 9461, 8793], "pose": [0.6657068736872178, 0.09992579779026368, 0.01474303592125947]}
+{"at": 398798.718, "tick": 101, "event": "odometry", "seq": 101, "ticks": [3786, 4088, 9558, 8809], "pose": [0.6698264765182552, 0.09976889987402027, -0.002448584209007211]}
+{"at": 398798.718, "tick": 102, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0782, "occupied_cells": 17, "free_ratio": 0.2479, "unknown_ratio": 0.7504, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398798.718, "tick": 102, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6698, 0.0998, -0.0024], "cmd_target": [0, 40, 0], "cmd_sent": [60, 10, -279], "seq": 102, "ack_seq": 101, "odom_gap_ms": 0}
+{"at": 398798.765, "tick": 102, "event": "ack", "seq": 102, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398798.765, "tick": 102, "event": "odometry", "seq": 102, "ticks": [3829, 4094, 9660, 8824], "pose": [0.674105368146333, 0.09973659551500234, -0.019773525748045275]}
+{"at": 398798.812, "tick": 103, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0941, "occupied_cells": 14, "free_ratio": 0.2431, "unknown_ratio": 0.7555, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398798.812, "tick": 103, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6741, 0.0997, -0.0198], "cmd_target": [0, 40, 0], "cmd_sent": [40, 20, -208], "seq": 103, "ack_seq": 102, "odom_gap_ms": 47}
+{"at": 398798.812, "tick": 103, "event": "odometry", "seq": 102, "ticks": [3869, 4100, 9750, 8830], "pose": [0.6778672636928403, 0.09972064479077783, -0.03609944412596043]}
+{"at": 398798.875, "tick": 103, "event": "ack", "seq": 103, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398798.875, "tick": 103, "event": "odometry", "seq": 103, "ticks": [3906, 4106, 9846, 8838], "pose": [0.6816560886426222, 0.0998462006173105, -0.052126247745625784]}
+{"at": 398798.906, "tick": 104, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1067, "occupied_cells": 16, "free_ratio": 0.2433, "unknown_ratio": 0.7551, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398798.906, "tick": 104, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6817, 0.0998, -0.0521], "cmd_target": [0, 40, 0], "cmd_sent": [20, 30, -136], "seq": 104, "ack_seq": 103, "odom_gap_ms": 31}
+{"at": 398798.921, "tick": 104, "event": "odometry", "seq": 103, "ticks": [3932, 4114, 9935, 8838], "pose": [0.6848158459694144, 0.10053388519908406, -0.06522255616378034]}
+{"at": 398798.968, "tick": 104, "event": "ack", "seq": 104, "round_trip_ms": 62.0, "superseded": 0}
+{"at": 398798.968, "tick": 104, "event": "odometry", "seq": 104, "ticks": [3948, 4123, 9982, 8838], "pose": [0.6867987795889392, 0.10096820142503027, -0.07155253602645711]}
+{"at": 398799.0, "tick": 105, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1034, "occupied_cells": 16, "free_ratio": 0.2433, "unknown_ratio": 0.7551, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398799.0, "tick": 105, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6868, 0.101, -0.0716], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, -65], "seq": 105, "ack_seq": 104, "odom_gap_ms": 32}
+{"at": 398799.015, "tick": 105, "event": "relay", "line": "WHEEL_ASSIST,RR,-34,101,1"}
+{"at": 398799.015, "tick": 105, "event": "odometry", "seq": 104, "ticks": [3957, 4129, 10016, 8839], "pose": [0.6881257794787652, 0.1013536372147503, -0.0755507694189341]}
+{"at": 398799.078, "tick": 105, "event": "ack", "seq": 105, "round_trip_ms": 78.0, "superseded": 0}
+{"at": 398799.078, "tick": 105, "event": "odometry", "seq": 105, "ticks": [3962, 4131, 10049, 8834], "pose": [0.6889881351242987, 0.10186233217797029, -0.08005119737608858]}
+{"at": 398799.093, "tick": 106, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1024, "occupied_cells": 15, "free_ratio": 0.2436, "unknown_ratio": 0.7549, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398799.093, "tick": 106, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.689, 0.1019, -0.0801], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 106, "ack_seq": 105, "odom_gap_ms": 15}
+{"at": 398799.125, "tick": 106, "event": "relay", "line": "WHEEL_RECOVERY,RR,-28,-13.4"}
+{"at": 398799.125, "tick": 106, "event": "ack", "seq": 106, "round_trip_ms": 32.0, "superseded": 0}
+{"at": 398799.125, "tick": 106, "event": "odometry", "seq": 106, "ticks": [3965, 4130, 10070, 8804], "pose": [0.6889717969655481, 0.10263798585280472, -0.0860876082884614]}
+{"at": 398799.171, "tick": 106, "event": "relay", "line": "WHEEL_ASSIST,FL,-23,104,-1"}
+{"at": 398799.171, "tick": 106, "event": "relay", "line": "WHEEL_ASSIST,FR,32,104,0"}
+{"at": 398799.171, "tick": 106, "event": "odometry", "seq": 106, "ticks": [3964, 4130, 10084, 8757], "pose": [0.6884243709847818, 0.10386402365372914, -0.09195936378440739]}
+{"at": 398799.187, "tick": 107, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1192, "occupied_cells": 10, "free_ratio": 0.2413, "unknown_ratio": 0.7577, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398799.187, "tick": 107, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6884, 0.1039, -0.092], "cmd_target": [0, 31, 0], "cmd_sent": [0, 31, 0], "seq": 107, "ack_seq": 106, "odom_gap_ms": 16}
+{"at": 398799.218, "tick": 107, "event": "lightnav_pred", "source": "http_legacy", "job_id": "1064e38b6bf745ffa2fdcca3bdaaab35", "frame_seq": 1900, "capture_mono": 398798.312, "predict_ms": 767.6132000051439, "stop": false, "visible": true, "apos_id": 989, "opos_id": 414, "num_waypoints": 10, "waypoints_body": [[0.1456, -0.039, -0.2618], [0.2913, -0.0781, -0.2618], [0.4369, -0.1171, -0.2616], [0.5823, -0.156, -0.2614], [0.7273, -0.1948, -0.2614], [0.8727, -0.2336, -0.2611], [1.0181, -0.2725, -0.2611], [1.1636, -0.3113, -0.2587], [1.3092, -0.3496, -0.255], [1.455, -0.3868, -0.245]]}
+{"at": 398799.218, "tick": 107, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/FR"}
+{"at": 398799.218, "tick": 107, "event": "ack", "seq": 107, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398799.218, "tick": 107, "event": "odometry", "seq": 107, "ticks": [3964, 4131, 10102, 8735], "pose": [0.6884669489120689, 0.1046472003714508, -0.09572867951096088]}
+{"at": 398799.234, "tick": 107, "event": "relay", "line": "WHEEL_DRIVE,107,FL:-9.9/0.0/-39,FR:9.9/1.1/44,RL:9.9/8.5/13,RR:-9.9/-10.4/-6"}
+{"at": 398799.265, "tick": 107, "event": "relay", "line": "WHEEL_RECOVERY,FR,35,7.7"}
+{"at": 398799.265, "tick": 107, "event": "odometry", "seq": 107, "ticks": [3962, 4138, 10131, 8736], "pose": [0.6893218182060236, 0.10547588764029728, -0.09642931481891649]}
+{"at": 398799.281, "tick": 108, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1595, "occupied_cells": 10, "free_ratio": 0.2408, "unknown_ratio": 0.7582, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398799.281, "tick": 108, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6893, 0.1055, -0.0964], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 108, "ack_seq": 107, "odom_gap_ms": 16}
+{"at": 398799.312, "tick": 108, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL"}
+{"at": 398799.328, "tick": 108, "event": "relay", "line": "WHEEL_RECOVERY,FL,-1,-21.6"}
+{"at": 398799.328, "tick": 108, "event": "ack", "seq": 108, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398799.328, "tick": 108, "event": "odometry", "seq": 108, "ticks": [3942, 4163, 10147, 8745], "pose": [0.6901887105462478, 0.10747687413880774, -0.08663012066725657]}
+{"at": 398799.375, "tick": 108, "event": "relay", "line": "WHEEL_LAG_LIMIT,RR"}
+{"at": 398799.375, "tick": 108, "event": "odometry", "seq": 108, "ticks": [3913, 4196, 10147, 8753], "pose": [0.6907104139548225, 0.10997136284847764, -0.07136449458725137]}
+{"at": 398799.375, "tick": 109, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1633, "occupied_cells": 10, "free_ratio": 0.241, "unknown_ratio": 0.758, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398799.375, "tick": 109, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6907, 0.11, -0.0714], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 109, "ack_seq": 108, "odom_gap_ms": 0}
+{"at": 398799.421, "tick": 109, "event": "relay", "line": "WHEEL_ASSIST,RL,32,102,0"}
+{"at": 398799.421, "tick": 109, "event": "ack", "seq": 109, "round_trip_ms": 46.0, "superseded": 0}
+{"at": 398799.421, "tick": 109, "event": "odometry", "seq": 109, "ticks": [3894, 4219, 10147, 8753], "pose": [0.6910047303319904, 0.11176861605881958, -0.06156540144391916]}
+{"at": 398799.468, "tick": 109, "event": "relay", "line": "WHEEL_LAG_LIMIT,RL/RR"}
+{"at": 398799.468, "tick": 110, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1592, "occupied_cells": 10, "free_ratio": 0.241, "unknown_ratio": 0.758, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398799.468, "tick": 110, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.691, 0.1118, -0.0616], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 110, "ack_seq": 109, "odom_gap_ms": 47}
+{"at": 398799.468, "tick": 110, "event": "odometry", "seq": 109, "ticks": [3887, 4230, 10148, 8753], "pose": [0.6912435668285812, 0.11255132352594784, -0.05746534929261702]}
+{"at": 398799.531, "tick": 110, "event": "ack", "seq": 110, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398799.531, "tick": 110, "event": "odometry", "seq": 110, "ticks": [3886, 4230, 10150, 8753], "pose": [0.6912420769706484, 0.11263167897636982, -0.05743236988609069]}
+{"at": 398799.562, "tick": 111, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1585, "occupied_cells": 12, "free_ratio": 0.241, "unknown_ratio": 0.7578, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398799.562, "tick": 111, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6912, 0.1126, -0.0574], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 111, "ack_seq": 110, "odom_gap_ms": 31}
+{"at": 398799.578, "tick": 111, "event": "relay", "line": "WHEEL_RECOVERY,RL,28,4.6"}
+{"at": 398799.578, "tick": 111, "event": "relay", "line": "WHEEL_ASSIST,RR,-34,355,0"}
+{"at": 398799.578, "tick": 111, "event": "odometry", "seq": 110, "ticks": [3886, 4231, 10160, 8753], "pose": [0.6914831758058442, 0.11284639507565578, -0.05819935285812641]}
+{"at": 398799.625, "tick": 111, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/FR/RL/RR"}
+{"at": 398799.64, "tick": 111, "event": "ack", "seq": 111, "round_trip_ms": 78.0, "superseded": 0}
+{"at": 398799.64, "tick": 111, "event": "odometry", "seq": 111, "ticks": [3886, 4230, 10167, 8746], "pose": [0.6914527404773676, 0.11306454906744628, -0.0598338182833587]}
+{"at": 398799.656, "tick": 112, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1636, "occupied_cells": 10, "free_ratio": 0.2407, "unknown_ratio": 0.7583, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398799.656, "tick": 112, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6915, 0.1131, -0.0598], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 112, "ack_seq": 111, "odom_gap_ms": 16}
+{"at": 398799.671, "tick": 112, "event": "relay", "line": "WHEEL_RECOVERY,RR,-28,-8.8"}
+{"at": 398799.671, "tick": 112, "event": "ack", "seq": 112, "round_trip_ms": 15.0, "superseded": 0}
+{"at": 398799.671, "tick": 112, "event": "odometry", "seq": 112, "ticks": [3886, 4230, 10166, 8727], "pose": [0.6911033344453078, 0.11341971314398086, -0.061635446547088996]}
+{"at": 398799.718, "tick": 112, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/FR/RL"}
+{"at": 398799.718, "tick": 112, "event": "relay", "line": "WHEEL_ASSIST,FL,-33,253,0"}
+{"at": 398799.718, "tick": 112, "event": "relay", "line": "WHEEL_ASSIST,FR,33,253,0"}
+{"at": 398799.734, "tick": 112, "event": "odometry", "seq": 112, "ticks": [3886, 4230, 10166, 8717], "pose": [0.6909300263615996, 0.11361601699563492, -0.06263632924044303]}
+{"at": 398799.734, "tick": 112, "event": "relay", "line": "WHEEL_DRIVE,112,FL:-12.8/0.0/-33,FR:12.8/0.0/33,RL:12.8/0.0/20,RR:-12.8/-4.7/-19"}
+{"at": 398799.75, "tick": 113, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1564, "occupied_cells": 13, "free_ratio": 0.2387, "unknown_ratio": 0.76, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398799.75, "tick": 113, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6909, 0.1136, -0.0626], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 113, "ack_seq": 112, "odom_gap_ms": 16}
+{"at": 398799.781, "tick": 113, "event": "ack", "seq": 113, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398799.781, "tick": 113, "event": "odometry", "seq": 113, "ticks": [3886, 4231, 10166, 8717], "pose": [0.6909758394882178, 0.11365643213285037, -0.06240282367605511]}
+{"at": 398799.828, "tick": 113, "event": "odometry", "seq": 113, "ticks": [3883, 4231, 10166, 8717], "pose": [0.6908547525785992, 0.11379356287415687, -0.061703592334621936]}
+{"at": 398799.843, "tick": 114, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1568, "occupied_cells": 13, "free_ratio": 0.2387, "unknown_ratio": 0.76, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398799.843, "tick": 114, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6909, 0.1138, -0.0617], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 114, "ack_seq": 113, "odom_gap_ms": 15}
+{"at": 398799.875, "tick": 114, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/FR/RL/RR"}
+{"at": 398799.875, "tick": 114, "event": "relay", "line": "WHEEL_RECOVERY,FL,-10,-19.8"}
+{"at": 398799.875, "tick": 114, "event": "relay", "line": "WHEEL_RECOVERY,FR,36,14.3"}
+{"at": 398799.89, "tick": 114, "event": "ack", "seq": 114, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398799.89, "tick": 114, "event": "odometry", "seq": 114, "ticks": [3865, 4244, 10166, 8717], "pose": [0.6907182109500934, 0.11514149100082206, -0.05447263194897995]}
+{"at": 398799.921, "tick": 114, "event": "relay", "line": "WHEEL_LAG_LIMIT,RL/RR"}
+{"at": 398799.937, "tick": 114, "event": "odometry", "seq": 114, "ticks": [3839, 4277, 10166, 8717], "pose": [0.6911434657152173, 0.11767077685051602, -0.04070694336509115]}
+{"at": 398799.937, "tick": 115, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1646, "occupied_cells": 10, "free_ratio": 0.2392, "unknown_ratio": 0.7598, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398799.937, "tick": 115, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6911, 0.1177, -0.0407], "cmd_target": [0, 38, 0], "cmd_sent": [0, 38, 0], "seq": 115, "ack_seq": 114, "odom_gap_ms": 0}
+{"at": 398799.984, "tick": 115, "event": "ack", "seq": 115, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398799.984, "tick": 115, "event": "odometry", "seq": 115, "ticks": [3821, 4312, 10166, 8717], "pose": [0.6919578050241206, 0.1199321118273112, -0.028338860562914986]}
+{"at": 398800.031, "tick": 116, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1643, "occupied_cells": 13, "free_ratio": 0.2375, "unknown_ratio": 0.7612, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398800.031, "tick": 116, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.692, 0.1199, -0.0283], "cmd_target": [0, 28, 0], "cmd_sent": [0, 28, 0], "seq": 116, "ack_seq": 115, "odom_gap_ms": 47}
+{"at": 398800.031, "tick": 116, "event": "odometry", "seq": 115, "ticks": [3813, 4334, 10166, 8717], "pose": [0.6925952016872277, 0.12121199835527702, -0.021337121235892334]}
+{"at": 398800.062, "tick": 116, "event": "lightnav_pred", "source": "http_legacy", "job_id": "6d220d370dc7474db22d3fbcd55dc31c", "frame_seq": 1908, "capture_mono": 398799.125, "predict_ms": 757.4436999857426, "stop": false, "visible": false, "apos_id": 1296, "opos_id": 0, "num_waypoints": 10, "waypoints_body": [[0.0301, -0.0096, -0.3168], [0.1729, -0.0586, -0.3601], [0.3143, -0.1209, -0.4667], [0.4467, -0.1983, -0.5899], [0.5693, -0.293, -0.7232], [0.6832, -0.4036, -0.8596], [0.7788, -0.5283, -0.9848], [0.8577, -0.6584, -1.1157], [0.9031, -0.7625, -1.2315], [0.9312, -0.8458, -1.2863]]}
+{"at": 398800.078, "tick": 116, "event": "ack", "seq": 116, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398800.078, "tick": 116, "event": "odometry", "seq": 116, "ticks": [3812, 4343, 10166, 8717], "pose": [0.6929495097467421, 0.12163684496052918, -0.01900249404259002]}
+{"at": 398800.125, "tick": 117, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1604, "occupied_cells": 11, "free_ratio": 0.2449, "unknown_ratio": 0.754, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398800.125, "tick": 117, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6929, 0.1216, -0.019], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 117, "ack_seq": 116, "odom_gap_ms": 47}
+{"at": 398800.14, "tick": 117, "event": "relay", "line": "WHEEL_ASSIST,RR,-33,406,0"}
+{"at": 398800.14, "tick": 117, "event": "odometry", "seq": 116, "ticks": [3812, 4342, 10166, 8717], "pose": [0.6929054932395775, 0.1215944801994215, -0.019235999606977937]}
+{"at": 398800.171, "tick": 117, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/RL/RR"}
+{"at": 398800.187, "tick": 117, "event": "ack", "seq": 117, "round_trip_ms": 62.0, "superseded": 0}
+{"at": 398800.187, "tick": 117, "event": "odometry", "seq": 117, "ticks": [3811, 4342, 10166, 8709], "pose": [0.6927180126945945, 0.12178942659545523, -0.019803628647850104]}
+{"at": 398800.218, "tick": 118, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1602, "occupied_cells": 11, "free_ratio": 0.2449, "unknown_ratio": 0.754, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398800.218, "tick": 118, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6927, 0.1218, -0.0198], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 118, "ack_seq": 117, "odom_gap_ms": 31}
+{"at": 398800.218, "tick": 118, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/FR/RL"}
+{"at": 398800.234, "tick": 118, "event": "odometry", "seq": 117, "ticks": [3807, 4342, 10166, 8700], "pose": [0.692385665158349, 0.12213519434150971, -0.0197721146166245]}
+{"at": 398800.234, "tick": 118, "event": "relay", "line": "WHEEL_DRIVE,117,FL:-12.8/-4.4/-16,FR:12.8/0.0/15,RL:12.8/0.0/21,RR:-12.8/-4.3/-50"}
+{"at": 398800.281, "tick": 118, "event": "relay", "line": "WHEEL_LAG_LIMIT,FR/RL"}
+{"at": 398800.281, "tick": 118, "event": "relay", "line": "WHEEL_ASSIST,FR,31,201,0"}
+{"at": 398800.281, "tick": 118, "event": "relay", "line": "WHEEL_RECOVERY,RR,-28,-6.6"}
+{"at": 398800.281, "tick": 118, "event": "ack", "seq": 118, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398800.281, "tick": 118, "event": "odometry", "seq": 118, "ticks": [3801, 4342, 10166, 8686], "pose": [0.6918780631001278, 0.12266327820599822, -0.019774887704453792]}
+{"at": 398800.312, "tick": 119, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1606, "occupied_cells": 10, "free_ratio": 0.2414, "unknown_ratio": 0.7576, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398800.312, "tick": 119, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6919, 0.1227, -0.0198], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 119, "ack_seq": 118, "odom_gap_ms": 31}
+{"at": 398800.328, "tick": 119, "event": "odometry", "seq": 118, "ticks": [3795, 4343, 10166, 8669], "pose": [0.6913600881232833, 0.1232903532078273, -0.019844420035901377]}
+{"at": 398800.375, "tick": 119, "event": "relay", "line": "STALL_CONTEXT,RL,119,757,22"}
+{"at": 398800.375, "tick": 119, "event": "relay", "line": "STALL_RECOVERY,RL,22,12.8,0.0,0,150"}
+{"at": 398800.39, "tick": 119, "event": "ack", "seq": 119, "round_trip_ms": 78.0, "superseded": 0}
+{"at": 398800.39, "tick": 119, "event": "odometry", "seq": 119, "ticks": [3790, 4347, 10166, 8667], "pose": [0.6912883053097597, 0.12371720875127837, -0.017945188747965222]}
+{"at": 398800.406, "tick": 120, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1619, "occupied_cells": 11, "free_ratio": 0.2452, "unknown_ratio": 0.7537, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398800.406, "tick": 120, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6913, 0.1237, -0.0179], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 120, "ack_seq": 119, "odom_gap_ms": 16}
+{"at": 398800.421, "tick": 120, "event": "ack", "seq": 120, "round_trip_ms": 15.0, "superseded": 0}
+{"at": 398800.421, "tick": 120, "event": "odometry", "seq": 120, "ticks": [3789, 4357, 10165, 8673], "pose": [0.6917753313392572, 0.1240548077534704, -0.014676477520620207]}
+{"at": 398800.484, "tick": 120, "event": "odometry", "seq": 120, "ticks": [3788, 4357, 10165, 8678], "pose": [0.6918240808896536, 0.1240046426658488, -0.013942959060132131]}
+{"at": 398800.5, "tick": 121, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1622, "occupied_cells": 15, "free_ratio": 0.2395, "unknown_ratio": 0.759, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398800.5, "tick": 121, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6918, 0.124, -0.0139], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 121, "ack_seq": 120, "odom_gap_ms": 16}
+{"at": 398800.531, "tick": 121, "event": "relay", "line": "STALL_RECOVERY_RESUME,121"}
+{"at": 398800.531, "tick": 121, "event": "ack", "seq": 121, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398800.531, "tick": 121, "event": "odometry", "seq": 121, "ticks": [3788, 4357, 10165, 8677], "pose": [0.691805825463191, 0.12402341627352549, -0.014043047329467534]}
+{"at": 398800.578, "tick": 121, "event": "relay", "line": "WHEEL_ASSIST,FL,-22,102,0"}
+{"at": 398800.578, "tick": 121, "event": "relay", "line": "WHEEL_ASSIST,RL,22,102,0"}
+{"at": 398800.593, "tick": 121, "event": "odometry", "seq": 121, "ticks": [3788, 4358, 10165, 8677], "pose": [0.6918496213796719, 0.12406600903800823, -0.013809541765079618]}
+{"at": 398800.593, "tick": 122, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1622, "occupied_cells": 15, "free_ratio": 0.2395, "unknown_ratio": 0.759, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398800.593, "tick": 122, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6918, 0.1241, -0.0138], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 122, "ack_seq": 121, "odom_gap_ms": 0}
+{"at": 398800.625, "tick": 122, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/FR/RL/RR"}
+{"at": 398800.64, "tick": 122, "event": "ack", "seq": 122, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398800.64, "tick": 122, "event": "odometry", "seq": 122, "ticks": [3788, 4358, 10165, 8677], "pose": [0.6918496213796719, 0.12406600903800823, -0.013809541765079618]}
+{"at": 398800.687, "tick": 123, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1622, "occupied_cells": 8, "free_ratio": 0.2466, "unknown_ratio": 0.7526, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398800.687, "tick": 123, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6918, 0.1241, -0.0138], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 123, "ack_seq": 122, "odom_gap_ms": 47}
+{"at": 398800.687, "tick": 123, "event": "relay", "line": "WHEEL_ASSIST,RR,-33,204,0"}
+{"at": 398800.687, "tick": 123, "event": "odometry", "seq": 122, "ticks": [3788, 4359, 10166, 8677], "pose": [0.6919121711287919, 0.12412686276934806, -0.013676085054334064]}
+{"at": 398800.734, "tick": 123, "event": "relay", "line": "WHEEL_RECOVERY,FL,-36,-9.7"}
+{"at": 398800.734, "tick": 123, "event": "ack", "seq": 123, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398800.734, "tick": 123, "event": "odometry", "seq": 123, "ticks": [3779, 4359, 10174, 8676], "pose": [0.6916609291869124, 0.12468485802788766, -0.012478870128508847]}
+{"at": 398800.75, "tick": 123, "event": "relay", "line": "WHEEL_DRIVE,123,FL:-12.8/-9.7/-36,FR:12.8/0.0/18,RL:12.8/3.7/50,RR:-12.8/-0.5/-48"}
+{"at": 398800.781, "tick": 124, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1635, "occupied_cells": 12, "free_ratio": 0.2438, "unknown_ratio": 0.755, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398800.781, "tick": 124, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6917, 0.1247, -0.0125], "cmd_target": [0, 34, 0], "cmd_sent": [0, 34, 0], "seq": 124, "ack_seq": 123, "odom_gap_ms": 47}
+{"at": 398800.796, "tick": 124, "event": "relay", "line": "WHEEL_LAG_LIMIT,FR/RL/RR"}
+{"at": 398800.796, "tick": 124, "event": "relay", "line": "WHEEL_RECOVERY,RR,-28,-5.7"}
+{"at": 398800.796, "tick": 124, "event": "odometry", "seq": 123, "ticks": [3756, 4359, 10177, 8664], "pose": [0.6905159731387218, 0.12596647354538906, -0.008619302303806427]}
+{"at": 398800.828, "tick": 124, "event": "relay", "line": "WHEEL_LAG_LIMIT,FR/RL"}
+{"at": 398800.843, "tick": 124, "event": "relay", "line": "WHEEL_ASSIST,FR,34,356,0"}
+{"at": 398800.843, "tick": 124, "event": "relay", "line": "WHEEL_RECOVERY,RL,28,2.3"}
+{"at": 398800.843, "tick": 124, "event": "ack", "seq": 124, "round_trip_ms": 62.0, "superseded": 0}
+{"at": 398800.843, "tick": 124, "event": "odometry", "seq": 124, "ticks": [3738, 4359, 10182, 8644], "pose": [0.6894717070934515, 0.12721364638762242, -0.006925923910127251]}
+{"at": 398800.875, "tick": 125, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1627, "occupied_cells": 10, "free_ratio": 0.2432, "unknown_ratio": 0.7558, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398800.875, "tick": 125, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6895, 0.1272, -0.0069], "cmd_target": [0, 25, 0], "cmd_sent": [0, 25, 0], "seq": 125, "ack_seq": 124, "odom_gap_ms": 32}
+{"at": 398800.89, "tick": 125, "event": "lightnav_pred", "source": "http_legacy", "job_id": "6817581dc27d4e2b8d5e4714bee776db", "frame_seq": 1917, "capture_mono": 398800.0, "predict_ms": 739.9444000329822, "stop": false, "visible": true, "apos_id": 888, "opos_id": 408, "num_waypoints": 10, "waypoints_body": [[0.1511, 0.0, 0.0], [0.302, 0.0, 0.0], [0.4529, 0.0, 0.0], [0.6029, 0.0, 0.0001], [0.753, 0.0, 0.0], [0.9037, 0.0, 0.0001], [1.0546, 0.0, -0.0], [1.2054, 0.0, -0.0], [1.3563, 0.0, -0.0], [1.507, 0.0, 0.0001]]}
+{"at": 398800.89, "tick": 125, "event": "odometry", "seq": 124, "ticks": [3737, 4359, 10186, 8632], "pose": [0.68928301600319, 0.1275544435591517, -0.008294101442910486]}
+{"at": 398800.937, "tick": 125, "event": "relay", "line": "WHEEL_RECOVERY,FR,35,6.5"}
+{"at": 398800.937, "tick": 125, "event": "ack", "seq": 125, "round_trip_ms": 62.0, "superseded": 0}
+{"at": 398800.937, "tick": 125, "event": "odometry", "seq": 125, "ticks": [3736, 4365, 10186, 8632], "pose": [0.6895013422418336, 0.12785512998659798, -0.006659990942771923]}
+{"at": 398800.968, "tick": 126, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1091, "occupied_cells": 10, "free_ratio": 0.2432, "unknown_ratio": 0.7558, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398800.968, "tick": 126, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6895, 0.1279, -0.0067], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 126, "ack_seq": 125, "odom_gap_ms": 31}
+{"at": 398800.984, "tick": 126, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/RL"}
+{"at": 398800.984, "tick": 126, "event": "ack", "seq": 126, "round_trip_ms": 16.0, "superseded": 0}
+{"at": 398800.984, "tick": 126, "event": "odometry", "seq": 126, "ticks": [3736, 4385, 10187, 8638], "pose": [0.6904980547348928, 0.12862245671571054, -0.001489398892643521]}
+{"at": 398801.031, "tick": 126, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/RL/RR"}
+{"at": 398801.046, "tick": 126, "event": "odometry", "seq": 126, "ticks": [3736, 4406, 10188, 8646], "pose": [0.6915708418878206, 0.12940141319210002, 0.004114875260543605]}
+{"at": 398801.062, "tick": 127, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1136, "occupied_cells": 13, "free_ratio": 0.2419, "unknown_ratio": 0.7568, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398801.062, "tick": 127, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6916, 0.1294, 0.0041], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 127, "ack_seq": 126, "odom_gap_ms": 16}
+{"at": 398801.093, "tick": 127, "event": "ack", "seq": 127, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398801.093, "tick": 127, "event": "odometry", "seq": 127, "ticks": [3736, 4417, 10199, 8646], "pose": [0.6922463258184023, 0.13008347978358029, 0.005582899078744695]}
+{"at": 398801.14, "tick": 127, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/RR"}
+{"at": 398801.14, "tick": 127, "event": "relay", "line": "WHEEL_ASSIST,FL,-34,303,0"}
+{"at": 398801.14, "tick": 127, "event": "odometry", "seq": 127, "ticks": [3736, 4422, 10222, 8647], "pose": [0.6929033770668962, 0.13071000071599276, 0.004549391536245321]}
+{"at": 398801.156, "tick": 128, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1151, "occupied_cells": 10, "free_ratio": 0.244, "unknown_ratio": 0.755, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398801.156, "tick": 128, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6929, 0.1307, 0.0045], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 128, "ack_seq": 127, "odom_gap_ms": 16}
+{"at": 398801.203, "tick": 128, "event": "ack", "seq": 128, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398801.203, "tick": 128, "event": "odometry", "seq": 128, "ticks": [3736, 4422, 10224, 8647], "pose": [0.6929402300707661, 0.13074718313098554, 0.0043492938289605935]}
+{"at": 398801.25, "tick": 128, "event": "relay", "line": "WHEEL_ASSIST,RL,31,102,0"}
+{"at": 398801.25, "tick": 129, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.095, "occupied_cells": 10, "free_ratio": 0.2429, "unknown_ratio": 0.7561, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398801.25, "tick": 129, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6929, 0.1307, 0.0043], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 129, "ack_seq": 128, "odom_gap_ms": 47}
+{"at": 398801.25, "tick": 129, "event": "relay", "line": "WHEEL_ASSIST,RR,-35,355,0"}
+{"at": 398801.25, "tick": 129, "event": "odometry", "seq": 128, "ticks": [3736, 4422, 10224, 8647], "pose": [0.6929402300707661, 0.13074718313098554, 0.0043492938289605935]}
+{"at": 398801.25, "tick": 129, "event": "relay", "line": "WHEEL_DRIVE,128,FL:-12.8/0.0/-48,FR:12.8/0.0/15,RL:12.8/0.0/31,RR:-12.8/0.0/-35"}
+{"at": 398801.296, "tick": 129, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/FR/RL/RR"}
+{"at": 398801.296, "tick": 129, "event": "ack", "seq": 129, "round_trip_ms": 46.0, "superseded": 0}
+{"at": 398801.296, "tick": 129, "event": "odometry", "seq": 129, "ticks": [3736, 4422, 10227, 8647], "pose": [0.6929955235250591, 0.13080294292510228, 0.004049147268033503]}
+{"at": 398801.343, "tick": 129, "event": "odometry", "seq": 129, "ticks": [3736, 4422, 10228, 8643], "pose": [0.692939615960402, 0.1308953055594968, 0.003548745337049526]}
+{"at": 398801.343, "tick": 130, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.095, "occupied_cells": 10, "free_ratio": 0.2429, "unknown_ratio": 0.7561, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398801.343, "tick": 130, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6929, 0.1309, 0.0035], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 130, "ack_seq": 129, "odom_gap_ms": 0}
+{"at": 398801.39, "tick": 130, "event": "relay", "line": "WHEEL_ASSIST,FR,34,253,0"}
+{"at": 398801.39, "tick": 130, "event": "relay", "line": "WHEEL_RECOVERY,RL,28,8.3"}
+{"at": 398801.406, "tick": 130, "event": "ack", "seq": 130, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398801.406, "tick": 130, "event": "odometry", "seq": 130, "ticks": [3736, 4422, 10246, 8642], "pose": [0.6932533474981045, 0.13124780091745852, 0.0016477777021515771]}
+{"at": 398801.437, "tick": 131, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1376, "occupied_cells": 7, "free_ratio": 0.2423, "unknown_ratio": 0.757, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398801.437, "tick": 131, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6933, 0.1312, 0.0016], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 131, "ack_seq": 130, "odom_gap_ms": 31}
+{"at": 398801.437, "tick": 131, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/FR/RR"}
+{"at": 398801.453, "tick": 131, "event": "relay", "line": "STALL_CONTEXT,FL,130,607,50"}
+{"at": 398801.453, "tick": 131, "event": "relay", "line": "STALL_RECOVERY,FL,-36,-12.8,0.0,0,150"}
+{"at": 398801.453, "tick": 131, "event": "odometry", "seq": 130, "ticks": [3736, 4425, 10263, 8625], "pose": [0.6933825937856031, 0.13200686616031776, -0.0010540366953067082]}
+{"at": 398801.5, "tick": 131, "event": "ack", "seq": 131, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398801.5, "tick": 131, "event": "odometry", "seq": 131, "ticks": [3736, 4434, 10261, 8618], "pose": [0.6936048701995887, 0.13248819282152988, 0.0005469932061214523]}
+{"at": 398801.531, "tick": 132, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0958, "occupied_cells": 7, "free_ratio": 0.2426, "unknown_ratio": 0.7567, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398801.531, "tick": 132, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6936, 0.1325, 0.0005], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 132, "ack_seq": 131, "odom_gap_ms": 31}
+{"at": 398801.546, "tick": 132, "event": "odometry", "seq": 131, "ticks": [3736, 4434, 10261, 8628], "pose": [0.6937902273426871, 0.13230322357123353, 0.0015478758994754845]}
+{"at": 398801.593, "tick": 132, "event": "relay", "line": "STALL_RECOVERY_RESUME,132"}
+{"at": 398801.593, "tick": 132, "event": "ack", "seq": 132, "round_trip_ms": 62.0, "superseded": 0}
+{"at": 398801.593, "tick": 132, "event": "odometry", "seq": 132, "ticks": [3736, 4434, 10261, 8630], "pose": [0.6938273209805235, 0.13226625199033437, 0.001748052438146291]}
+{"at": 398801.625, "tick": 133, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0976, "occupied_cells": 10, "free_ratio": 0.2437, "unknown_ratio": 0.7553, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398801.625, "tick": 133, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6938, 0.1323, 0.0017], "cmd_target": [0, 38, 0], "cmd_sent": [0, 38, 0], "seq": 133, "ack_seq": 132, "odom_gap_ms": 32}
+{"at": 398801.656, "tick": 133, "event": "ack", "seq": 133, "round_trip_ms": 31.0, "superseded": 0}
+{"at": 398801.656, "tick": 133, "event": "odometry", "seq": 133, "ticks": [3736, 4434, 10261, 8630], "pose": [0.6938273209805235, 0.13226625199033437, 0.001748052438146291]}
+{"at": 398801.703, "tick": 133, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/FR/RL/RR"}
+{"at": 398801.703, "tick": 133, "event": "relay", "line": "WHEEL_ASSIST,FL,-28,152,0"}
+{"at": 398801.703, "tick": 133, "event": "odometry", "seq": 133, "ticks": [3736, 4434, 10261, 8630], "pose": [0.6938273209805235, 0.13226625199033437, 0.001748052438146291]}
+{"at": 398801.718, "tick": 134, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0976, "occupied_cells": 10, "free_ratio": 0.2437, "unknown_ratio": 0.7553, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398801.718, "tick": 134, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6938, 0.1323, 0.0017], "cmd_target": [0, 28, 0], "cmd_sent": [0, 28, 0], "seq": 134, "ack_seq": 133, "odom_gap_ms": 15}
+{"at": 398801.75, "tick": 134, "event": "lightnav_pred", "source": "http_legacy", "job_id": "f493d191ac704e668e9e07132ac4c8d1", "frame_seq": 1925, "capture_mono": 398800.828, "predict_ms": 742.9609000100754, "stop": false, "visible": true, "apos_id": 889, "opos_id": 410, "num_waypoints": 10, "waypoints_body": [[0.1511, 0.0, 0.0], [0.302, 0.0, 0.0], [0.4529, 0.0, 0.0], [0.6029, 0.0, 0.0001], [0.753, 0.0, 0.0], [0.9037, 0.0, 0.0001], [1.0546, 0.0, -0.0], [1.2054, 0.0, -0.0], [1.3563, 0.0, -0.0], [1.507, 0.0, 0.0001]]}
+{"at": 398801.75, "tick": 134, "event": "ack", "seq": 134, "round_trip_ms": 32.0, "superseded": 0}
+{"at": 398801.75, "tick": 134, "event": "odometry", "seq": 134, "ticks": [3736, 4434, 10261, 8630], "pose": [0.6938273209805235, 0.13226625199033437, 0.001748052438146291]}
+{"at": 398801.765, "tick": 134, "event": "relay", "line": "WHEEL_DRIVE,134,FL:-8.9/0.0/-44,FR:8.9/0.0/15,RL:8.9/0.0/15,RR:-8.9/0.0/-15"}
+{"at": 398801.796, "tick": 134, "event": "relay", "line": "WHEEL_ASSIST,RL,31,254,0"}
+{"at": 398801.796, "tick": 134, "event": "relay", "line": "WHEEL_ASSIST,RR,-31,254,0"}
+{"at": 398801.796, "tick": 134, "event": "odometry", "seq": 134, "ticks": [3736, 4434, 10261, 8630], "pose": [0.6938273209805235, 0.13226625199033437, 0.001748052438146291]}
+{"at": 398801.812, "tick": 135, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0843, "occupied_cells": 8, "free_ratio": 0.2439, "unknown_ratio": 0.7553, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398801.812, "tick": 135, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6938, 0.1323, 0.0017], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 135, "ack_seq": 134, "odom_gap_ms": 16}
+{"at": 398801.859, "tick": 135, "event": "ack", "seq": 135, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398801.859, "tick": 135, "event": "odometry", "seq": 135, "ticks": [3736, 4428, 10269, 8627], "pose": [0.6936606807683493, 0.13221059924502557, -0.0007536365853263321]}
+{"at": 398801.906, "tick": 135, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/FR/RR"}
+{"at": 398801.906, "tick": 135, "event": "relay", "line": "WHEEL_RECOVERY,RL,12,16.1"}
+{"at": 398801.906, "tick": 135, "event": "relay", "line": "WHEEL_RECOVERY,RR,-28,-5.2"}
+{"at": 398801.906, "tick": 135, "event": "odometry", "seq": 135, "ticks": [3736, 4428, 10303, 8616], "pose": [0.6940888095904287, 0.1330423034126952, -0.005256268571856132]}
+{"at": 398801.906, "tick": 136, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0834, "occupied_cells": 8, "free_ratio": 0.2435, "unknown_ratio": 0.7557, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398801.906, "tick": 136, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6941, 0.133, -0.0053], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 136, "ack_seq": 135, "odom_gap_ms": 0}
+{"at": 398801.953, "tick": 136, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/FR"}
+{"at": 398801.953, "tick": 136, "event": "relay", "line": "WHEEL_ASSIST,FR,35,404,0"}
+{"at": 398801.953, "tick": 136, "event": "ack", "seq": 136, "round_trip_ms": 47.0, "superseded": 0}
+{"at": 398801.953, "tick": 136, "event": "odometry", "seq": 136, "ticks": [3736, 4428, 10330, 8586], "pose": [0.6940416215609466, 0.13409795464074528, -0.010960235700262048]}
+{"at": 398802.0, "tick": 137, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1029, "occupied_cells": 11, "free_ratio": 0.2432, "unknown_ratio": 0.7557, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398802.0, "tick": 137, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.694, 0.1341, -0.011], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 137, "ack_seq": 136, "odom_gap_ms": 47}
+{"at": 398802.0, "tick": 137, "event": "odometry", "seq": 136, "ticks": [3736, 4429, 10334, 8572], "pose": [0.6939040585747823, 0.13447605954429673, -0.012528161321139231]}
+{"at": 398802.046, "tick": 137, "event": "relay", "line": "WHEEL_RECOVERY,FR,35,7.6"}
+{"at": 398802.046, "tick": 137, "event": "ack", "seq": 137, "round_trip_ms": 46.0, "superseded": 0}
+{"at": 398802.046, "tick": 137, "event": "odometry", "seq": 137, "ticks": [3736, 4436, 10334, 8574], "pose": [0.6942465390009986, 0.13473745782636457, -0.010693445831753003]}
+{"at": 398802.093, "tick": 138, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1036, "occupied_cells": 11, "free_ratio": 0.2432, "unknown_ratio": 0.7557, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398802.093, "tick": 138, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6942, 0.1347, -0.0107], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 138, "ack_seq": 137, "odom_gap_ms": 47}
+{"at": 398802.093, "tick": 138, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/RL"}
+{"at": 398802.109, "tick": 138, "event": "odometry", "seq": 137, "ticks": [3736, 4458, 10334, 8574], "pose": [0.6952045968220908, 0.13568007256240283, -0.005556323415218821]}
+{"at": 398802.14, "tick": 138, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/RL/RR"}
+{"at": 398802.156, "tick": 138, "event": "ack", "seq": 138, "round_trip_ms": 63.0, "superseded": 0}
+{"at": 398802.156, "tick": 138, "event": "odometry", "seq": 138, "ticks": [3736, 4477, 10343, 8574], "pose": [0.6961956834606873, 0.13666367855482256, -0.0020201573746296653]}
+{"at": 398802.187, "tick": 139, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.0876, "occupied_cells": 8, "free_ratio": 0.2442, "unknown_ratio": 0.755, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398802.187, "tick": 139, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6962, 0.1367, -0.002], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 139, "ack_seq": 138, "odom_gap_ms": 31}
+{"at": 398802.203, "tick": 139, "event": "relay", "line": "WHEEL_LAG_LIMIT,FL/RR"}
+{"at": 398802.203, "tick": 139, "event": "ack", "seq": 139, "round_trip_ms": 16.0, "superseded": 0}
+{"at": 398802.203, "tick": 139, "event": "odometry", "seq": 139, "ticks": [3736, 4480, 10377, 8574], "pose": [0.6969571400785827, 0.13742001906971074, -0.004721301705306278]}
+{"at": 398802.265, "tick": 139, "event": "odometry", "seq": 139, "ticks": [3736, 4480, 10407, 8574], "pose": [0.6975158553619177, 0.1379718245652675, -0.007722767314577187]}
+{"at": 398802.265, "tick": 139, "event": "relay", "line": "WHEEL_DRIVE,139,FL:-12.8/0.0/-19,FR:12.8/0.0/12,RL:12.8/13.9/8,RR:-12.8/0.0/-18"}
+{"at": 398802.281, "tick": 140, "event": "safety_eval", "lightnav_safe": false, "min_clearance_m": -0.1646, "occupied_cells": 12, "free_ratio": 0.2429, "unknown_ratio": 0.7559, "rollout_active": true, "chosen_primitive": "strafe_l40", "handback_count": 0}
+{"at": 398802.281, "tick": 140, "event": "control_tick", "active_layer": "P2_ROLLOUT", "mode": "LOCAL_AVOID", "pose_odom": [0.6975, 0.138, -0.0077], "cmd_target": [0, 40, 0], "cmd_sent": [0, 40, 0], "seq": 140, "ack_seq": 139, "odom_gap_ms": 16}
+{"at": 398802.312, "tick": 140, "event": "relay", "line": "STALL_CONTEXT,FL,140,761,50"}
+{"at": 398802.312, "tick": 140, "event": "relay", "line": "STALL_DETAIL,FL,-19,-12.8,0.0,0"}
+{"at": 398802.312, "tick": 140, "event": "relay", "line": "STOPPED,ENCODER_STALL_OR_WRONG_SIGN_FL"}
+{"at": 398802.328, "tick": 140, "event": "relay", "line": "STOPPED,COMMAND"}
+{"at": 398802.328, "tick": 140, "event": "relay", "line": "STOPPED,QUIT"}
+{"at": 398802.359, "tick": 140, "event": "relay", "line": "Traceback (most recent call last):"}
+{"at": 398802.39, "tick": 140, "event": "relay", "line": "File \"/home/admin123/mecanum_robot/tests/motion_pi_velocity_v1.py\", line 128, in <module>"}
+{"at": 398802.39, "tick": 140, "event": "relay", "line": "main()"}
+{"at": 398802.39, "tick": 140, "event": "relay", "line": "~~~~^^"}
+{"at": 398802.39, "tick": 140, "event": "relay", "line": "File \"/home/admin123/mecanum_robot/tests/motion_pi_velocity_v1.py\", line 114, in main"}
+{"at": 398802.39, "tick": 140, "event": "relay", "line": "relay(port, log)"}
+{"at": 398802.39, "tick": 140, "event": "relay", "line": "~~~~~^^^^^^^^^^^"}
+{"at": 398802.39, "tick": 140, "event": "relay", "line": "File \"/home/admin123/mecanum_robot/tests/motion_pi_velocity_v1.py\", line 71, in relay"}
+{"at": 398802.39, "tick": 140, "event": "relay", "line": "raise RuntimeError(line)"}
+{"at": 398802.39, "tick": 140, "event": "relay", "line": "RuntimeError: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_FL"}
+{"at": 398802.421, "tick": 140, "event": "relay", "line": "BRIDGE_EOF"}
+{"at": 398802.437, "tick": 140, "event": "session_end", "reason": "STOPPED,ENCODER_STALL_OR_WRONG_SIGN_FL", "stop_confirmed": true, "duration_s": 13.875, "nonzero_cmds_after_stop": 0, "rollout_ratio": 0.7097}
