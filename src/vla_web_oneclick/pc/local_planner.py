@@ -9,7 +9,7 @@ Follows docs/ARCHITECTURE.md §1.2 and §3.3 (Phase 3.2 smooth-roll primitives):
 - Eliminates pure strafe / high-|vy| diagonals that caused wheel drag and Hub
   ENCODER_STALL on real hardware.
 - Returns control to P3 after 4 consecutive safe ticks (~320 ms hysteresis) and
-  maintains Side Commitment (w_flip = 0.35) to prevent left-right oscillation.
+  maintains Side Commitment (w_flip = 1.20) to prevent left-right oscillation.
 - Holds (0, 0, 0) in LOCAL_BLOCKED if all moving candidates are unsafe; never performs
   blind reverse.
 - For in-place SEARCH_SPIN (vx=0, vy=0), checks only the in-place rotation footprint.
@@ -50,7 +50,8 @@ TERRAIN_EXIT_GUARD_DIST_M = 0.08
 TERRAIN_EXIT_HARD_STOP_CLEARANCE_M = -0.02
 ROLLING_TURN_MIN_CHECK_DIST_M = 0.16
 ROLLING_TURN_MIN_CLEARANCE_M = 0.02
-SIDE_COMMIT_FLIP_WEIGHT = 0.35
+SIDE_COMMIT_FLIP_WEIGHT = 1.20
+CLOSE_OBSTACLE_TURN_CLR_M = -0.10
 LOCAL_BLOCKED_TIMEOUT_S = 8.0
 UNKNOWN_NEAR_SPEED_SCALE = 0.65
 
@@ -309,6 +310,8 @@ class LocalPlanner:
         candidates: Sequence[MecanumPrimitive],
         ref_point: tuple[float, float, float],
         occupied_xy: np.ndarray,
+        *,
+        native_clr: float = 0.0,
     ) -> tuple[MecanumPrimitive | None, float]:
         """Score a group of collision-free primitives and return the lowest-cost match."""
         ref_x, ref_y, ref_yaw = ref_point
@@ -324,10 +327,16 @@ class LocalPlanner:
             if clr < 0.0:
                 continue
 
+            prim_side = _primitive_side(prim)
             look_pen = 0.0
             if prim.vx_m_s > 1e-4:
                 clr_look = self._rollout_lookahead_clearance(occupied_xy, prim)
                 if clr_look < 0.0:
+                    if native_clr < CLOSE_OBSTACLE_TURN_CLR_M and (
+                        prim.name.startswith(("arc_050_", "straight_", "diag_060_"))
+                        or (self.avoid_side != 0 and prim_side != 0 and prim_side != self.avoid_side)
+                    ):
+                        continue
                     look_pen = 1.2 + 5.0 * abs(clr_look)
 
             end_x, end_y, end_yaw = twist_endpoint(fwd, left, yaw)
@@ -343,7 +352,6 @@ class LocalPlanner:
             else:
                 smooth_err = 0.0
 
-            prim_side = _primitive_side(prim)
             flip_pen = (
                 self.w_flip
                 if (self.avoid_side != 0 and prim_side != 0 and prim_side != self.avoid_side)
@@ -369,17 +377,23 @@ class LocalPlanner:
         self,
         ref_point: tuple[float, float, float],
         occupied_xy: np.ndarray,
+        *,
+        native_clr: float = 0.0,
     ) -> tuple[MecanumPrimitive, float]:
         """Score smooth forward/arc primitives first; use in-place turn only if all blocked."""
         rolling = [
             p for p in self.primitives if not p.is_standstill and not p.is_in_place_turn
         ]
-        best_prim, best_clr = self._score_candidates(rolling, ref_point, occupied_xy)
+        best_prim, best_clr = self._score_candidates(
+            rolling, ref_point, occupied_xy, native_clr=native_clr
+        )
         if best_prim is not None:
             return best_prim, best_clr
 
         turns = [p for p in self.primitives if p.is_in_place_turn]
-        best_turn, best_turn_clr = self._score_candidates(turns, ref_point, occupied_xy)
+        best_turn, best_turn_clr = self._score_candidates(
+            turns, ref_point, occupied_xy, native_clr=native_clr
+        )
         if best_turn is not None:
             return best_turn, best_turn_clr
 
@@ -575,7 +589,7 @@ class LocalPlanner:
 
         # Case 3: Native path unsafe (or awaiting safe handback ticks) -> Local Mecanum Rollout
         ref_point = clipped[-1] if clipped else (0.25, 0.0, 0.0)
-        chosen, chosen_clr = self._select_primitive(ref_point, occ_xy)
+        chosen, chosen_clr = self._select_primitive(ref_point, occ_xy, native_clr=native_clr)
 
         # Escape stale blind-spot ghost obstacles if stuck in standstill > 1.0 s with clear live camera
         if (
@@ -620,7 +634,7 @@ class LocalPlanner:
                             avoid_side=0,
                             speed_scale=self._near_unknown_speed_scale(clipped, grid),
                         )
-                chosen, chosen_clr = self._select_primitive(ref_point, occ_xy)
+                chosen, chosen_clr = self._select_primitive(ref_point, occ_xy, native_clr=native_clr)
 
         if chosen.is_standstill:
             if self.blocked_since is None:

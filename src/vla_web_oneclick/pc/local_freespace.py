@@ -163,9 +163,9 @@ class LocalFreeSpaceEstimator:
         maha_threshold: float = 3.5,
         edge_threshold: float = 20.0,
         chroma_shadow_threshold: float = 2.1,
-        shadow_max_dark_dl: float = 32.0,
+        shadow_max_dark_dl: float = 38.0,
         glare_max_bright_dl: float = 45.0,
-        min_dark_l_star: float = 18.0,
+        min_dark_l_star: float = 10.0,
         min_obstacle_run_px: int = 5,
         min_contact_hits: int = 3,
         ema_alpha: float = 0.15,
@@ -338,6 +338,12 @@ class LocalFreeSpaceEstimator:
         if len(samples) < 40:
             samples = feat[self._near_mask]
 
+        if len(samples) >= 40:
+            l_cap = float(np.percentile(samples[:, 0], 80.0))
+            trimmed = samples[samples[:, 0] <= l_cap + 1e-9]
+            if len(trimmed) >= 20:
+                samples = trimmed
+
         if len(samples) >= 20:
             med = np.median(samples, axis=0)
             mad = np.median(np.abs(samples - med), axis=0)
@@ -426,7 +432,7 @@ class LocalFreeSpaceEstimator:
         )
         # Dark/black obstacles (e.g. black table legs) remain detected even when achromatic
         dark_obstacle = (delta_L < -self.shadow_max_dark_dl) | (
-            (L < self.min_dark_l_star) & (delta_L < -10.0)
+            (L < self.min_dark_l_star) & (delta_L < -15.0)
         )
 
         # Non-floor evidence: color/luminance anomaly, chroma boundary, or strong luminance edge

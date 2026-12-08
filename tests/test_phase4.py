@@ -53,6 +53,7 @@ from pc.local_freespace import (  # noqa: E402
     score_forward_corridor,
 )
 from pc.local_planner import (  # noqa: E402
+    CLOSE_OBSTACLE_TURN_CLR_M,
     DEFAULT_PRIMITIVES,
     ENTRY_DEBOUNCE_CLEARANCE_M,
     ENTRY_DEBOUNCE_TICKS,
@@ -451,7 +452,7 @@ class TestLocalObstacleMemoryAndBlindSpot(unittest.TestCase):
 class TestSideCommitmentAndHysteresis(unittest.TestCase):
     def test_side_commitment_prevents_left_right_flip_and_4_tick_handback(self) -> None:
         self.assertEqual(HANDBACK_HYSTERESIS_TICKS, 4)
-        self.assertAlmostEqual(SIDE_COMMIT_FLIP_WEIGHT, 0.35, places=6)
+        self.assertAlmostEqual(SIDE_COMMIT_FLIP_WEIGHT, 1.20, places=6)
 
         geo = load_geometry(SRC_ROOT / "robot_geometry.json")
         planner = LocalPlanner(geo)
@@ -1291,7 +1292,7 @@ class TestPhase4EndToEndAndR22Cleanup(unittest.TestCase):
                 self.assertNotIn(stem, content, msg=f"Found legacy reference '{stem}' in {py_file}")
 
     def test_end_to_end_vla_dev_phase4_logs_memory_cells_and_resets_on_ai_stop(self) -> None:
-        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE6")
+        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE6_1")
         geo = load_geometry(SRC_ROOT / "robot_geometry.json")
         client = HttpLegacyAdapter(auto_start=False)
         proj = FloorProjection.uncalibrated(half_length_m=geo.body_length_mm / 2000.0)
@@ -1388,7 +1389,7 @@ class TestPhase4EndToEndAndR22Cleanup(unittest.TestCase):
             t_feed.join(timeout=1.0)
 
         start_rec = [r for r in records if r["event"] == "session_start"][0]
-        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE6")
+        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE6_1")
 
         safety_recs = [r for r in records if r["event"] == "safety_eval"]
         self.assertGreaterEqual(len(safety_recs), 5)
@@ -1440,7 +1441,7 @@ class TestPhase42TerrainSignPauseClockAndExplore(unittest.TestCase):
         )
 
     def test_phase43_constants_and_terrain_exit_forward_only_sign_matrix(self) -> None:
-        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE6")
+        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE6_1")
         self.assertIn("EXPLORE_MOVE", velocity_stream.STATUS)
         self.assertIn("TERRAIN_LOCK_TIMEOUT", velocity_stream.BLOCKED_TEXT)
         self.assertEqual(
@@ -2407,9 +2408,9 @@ class TestPhase5ShadowGlareAndExploreAlign(unittest.TestCase):
         proj, cam_proj = self._make_calibrated_projection()
         est = LocalFreeSpaceEstimator(proj)
         self.assertAlmostEqual(est.chroma_shadow_threshold, 2.1, places=6)
-        self.assertAlmostEqual(est.shadow_max_dark_dl, 32.0, places=6)
+        self.assertAlmostEqual(est.shadow_max_dark_dl, 38.0, places=6)
         self.assertAlmostEqual(est.glare_max_bright_dl, 45.0, places=6)
-        self.assertAlmostEqual(est.min_dark_l_star, 18.0, places=6)
+        self.assertAlmostEqual(est.min_dark_l_star, 10.0, places=6)
         self.assertEqual(est.min_obstacle_run_px, 5)
         self.assertEqual(est.min_contact_hits, 3)
 
@@ -2465,9 +2466,9 @@ class TestPhase5ShadowGlareAndExploreAlign(unittest.TestCase):
             msg="Dark table leg (delta_L = -45, same chromaticity) must be detected as CELL_OCCUPIED",
         )
 
-        # 4. Black table leg with L* < 18 (even on a darker floor where |delta_L| < 32) -> DETECTED!
+        # 4. Black table leg with L* < 10 (even on a darker floor where |delta_L| < 38) -> DETECTED!
         mid_dark_floor_rgb = _lab_to_srgb_u8(38.0, 0.0, 2.0)
-        black_leg_rgb = _lab_to_srgb_u8(11.0, 0.0, 2.0)  # L* ~ 11 < 18, delta_L ~ -27 > -32
+        black_leg_rgb = _lab_to_srgb_u8(6.0, 0.0, 2.0)  # L* ~ 6 < 10, delta_L ~ -32 > -38
         est_black = LocalFreeSpaceEstimator(proj)
         snap_black = est_black.process_rgb(
             draw_standing_object(mid_dark_floor_rgb, black_leg_rgb), timestamp_mono=4.0
@@ -2475,7 +2476,7 @@ class TestPhase5ShadowGlareAndExploreAlign(unittest.TestCase):
         self.assertGreater(
             snap_black.occupied_cells,
             0,
-            msg="Very dark/black table leg (L* < 18) must be detected as CELL_OCCUPIED",
+            msg="Very dark/black table leg (L* < 10) must be detected as CELL_OCCUPIED",
         )
 
     def test_score_forward_corridor_ranks_open_above_mid_and_penalizes_close_obstacles(self) -> None:
@@ -3066,6 +3067,229 @@ class TestPhase6MecanumDiagonalRollingTurnTerrainAndAlign(unittest.TestCase):
         self.assertEqual(trs[-1]["to"], "EXPLORE_MOVE")
         self.assertEqual(trs[-1]["reason"], "aligned_open_corridor")
         self.assertLessEqual(abs(wrap(yaw - target_corridor)), EXPLORE_ALIGN_TOL_RAD + 1e-6)
+
+
+class TestPhase61ExploreHeadingLockCloseArcGuardAndSpecularGlare(unittest.TestCase):
+    def _make_calibrated_projection(self):
+        cam_proj = make_synthetic_pinhole_camera()
+        g_pts = [
+            (0.35, 0.25),
+            (0.35, -0.25),
+            (0.80, 0.35),
+            (0.80, -0.35),
+            (1.30, 0.40),
+            (1.30, -0.40),
+        ]
+        p_pts = [cam_proj(x, y, 0.0) for x, y in g_pts]
+        return FloorProjection.from_homography_points(p_pts, g_pts), cam_proj
+
+    def test_explore_move_locks_straight_corridor_heading_and_ignores_phantom_curved_lightnav_waypoints(
+        self,
+    ) -> None:
+        """Fixes 3818ee / 32c304 / c91e43: _build_explore_trajectory() locks to best_corridor_yaw_rad
+        (or entry pose[2]) and ignores 60-80 deg curved phantom LightNav trajectories when visible=False.
+        """
+        from queue import SimpleQueue
+
+        geo = load_geometry(SRC_ROOT / "robot_geometry.json")
+        client = HttpLegacyAdapter(auto_start=False)
+        mock_unit = MockPiProcess(odom_period_s=0.05)
+        try:
+            loop = velocity_stream.ControlLoop(
+                mock_unit,
+                SimpleQueue(),
+                client,
+                geo,
+                IDENTITY,
+                io.StringIO(),
+                lambda: None,
+            )
+            self.assertIsNone(loop.explore_heading_yaw)
+
+            corridor_yaw = math.radians(40.0)
+            entry_pose = (0.10, -0.05, math.radians(34.0))
+            loop.search_ctrl.explore_active = True
+            loop.search_ctrl.best_corridor_yaw_rad = corridor_yaw
+
+            # Inject a 75-deg phantom curved trajectory from LightNav while visible=False
+            bend_rad = math.radians(-75.0)
+            phantom_wps_body = [
+                (0.25 * math.cos(bend_rad), 0.25 * math.sin(bend_rad), bend_rad),
+                (0.55 * math.cos(bend_rad), 0.55 * math.sin(bend_rad), bend_rad),
+                (0.85 * math.cos(bend_rad), 0.85 * math.sin(bend_rad), bend_rad),
+            ]
+            loop.trajectory_odom = world_trajectory(entry_pose, phantom_wps_body)
+
+            traj1 = loop._build_explore_trajectory(entry_pose)
+            self.assertAlmostEqual(loop.explore_heading_yaw, corridor_yaw, places=6)
+            expected1 = world_trajectory(
+                (entry_pose[0], entry_pose[1], corridor_yaw),
+                velocity_stream.EXPLORE_FALLBACK_WAYPOINTS_BODY,
+            )
+            self.assertEqual(len(traj1), len(expected1))
+            for got_wp, exp_wp in zip(traj1, expected1):
+                for g_val, e_val in zip(got_wp, exp_wp):
+                    self.assertAlmostEqual(g_val, e_val, places=7)
+
+            # Even after P2 avoidance temporarily deflects robot yaw to +68 deg, trajectory stays
+            # straight along the locked corridor_yaw from the robot's updated (x, y)!
+            shifted_pose = (0.45, 0.18, math.radians(68.0))
+            loop.trajectory_odom = world_trajectory(shifted_pose, phantom_wps_body)
+            traj2 = loop._build_explore_trajectory(shifted_pose)
+            expected2 = world_trajectory(
+                (shifted_pose[0], shifted_pose[1], corridor_yaw),
+                velocity_stream.EXPLORE_FALLBACK_WAYPOINTS_BODY,
+            )
+            for got_wp, exp_wp in zip(traj2, expected2):
+                for g_val, e_val in zip(got_wp, exp_wp):
+                    self.assertAlmostEqual(g_val, e_val, places=7)
+
+            # Reset clears explore_heading_yaw; if best_corridor_yaw_rad is None, anchors to pose[2]
+            loop.reset()
+            self.assertIsNone(loop.explore_heading_yaw)
+            fallback_pose = (0.20, 0.10, math.radians(-25.0))
+            loop.search_ctrl.explore_active = True
+            loop.search_ctrl.best_corridor_yaw_rad = None
+            loop.trajectory_odom = world_trajectory(fallback_pose, phantom_wps_body)
+            traj_fb = loop._build_explore_trajectory(fallback_pose)
+            self.assertAlmostEqual(loop.explore_heading_yaw, fallback_pose[2], places=6)
+            expected_fb = world_trajectory(fallback_pose, velocity_stream.EXPLORE_FALLBACK_WAYPOINTS_BODY)
+            for got_wp, exp_wp in zip(traj_fb, expected_fb):
+                for g_val, e_val in zip(got_wp, exp_wp):
+                    self.assertAlmostEqual(g_val, e_val, places=7)
+        finally:
+            mock_unit.stdin.close()
+            mock_unit.stdout.close()
+            mock_unit.kill()
+
+    def test_near_field_15pct_lamp_glare_on_dark_gray_tiles_trimmed_without_false_obstacles(self) -> None:
+        """15% specular lamp reflection inside _near_mask on dark gray tile floor does not pull L_floor
+        high or create phantom dark obstacles, while black table legs (L* < 10) & brown chairs are detected.
+        """
+        proj, cam_proj = self._make_calibrated_projection()
+        est = LocalFreeSpaceEstimator(proj)
+
+        dark_tile_rgb = _lab_to_srgb_u8(36.0, 0.0, 1.5)
+        shaded_tile_rgb = _lab_to_srgb_u8(16.0, 0.0, 1.5)  # normal dark tile / evening shade (L* ~ 16 >= 10)
+        lamp_glare_rgb = _lab_to_srgb_u8(78.0, 0.0, 1.5)   # bright lamp specular reflection (+42 L*)
+        L_base_arr, _, _ = rgb_to_lab(np.array([[list(dark_tile_rgb)]], dtype=np.uint8))
+        L_base = float(L_base_arr[0, 0])
+
+        def make_glare_floor_image() -> np.ndarray:
+            canvas = np.full((240, 320, 3), dark_tile_rgb, dtype=np.uint8)
+            # Darker gray tile region further ahead (L* ~ 16: would trigger delta_L < -38 or L < 18 in Phase 6
+            # if L_floor were pulled up by specular glare!)
+            canvas[65:120, 60:260, :] = shaded_tile_rgb
+            near_coords = np.argwhere(est._near_mask)
+            n_glare = int(round(0.15 * len(near_coords)))
+            glare_px = near_coords[:n_glare]
+            canvas[glare_px[:, 0], glare_px[:, 1], :] = lamp_glare_rgb
+            return canvas
+
+        img_floor = make_glare_floor_image()
+        snap_floor = est.process_rgb(img_floor, timestamp_mono=1.0)
+        assert est._mu is not None
+        est_floor_l = float(est._mu[0]) / est.l_weight
+        self.assertLess(
+            abs(est_floor_l - L_base),
+            2.0,
+            msg=f"15% lamp glare pulled L_floor to {est_floor_l:.2f} (expected ~{L_base:.2f})",
+        )
+        self.assertEqual(
+            snap_floor.occupied_cells,
+            0,
+            msg=f"False dark-tile obstacles ({snap_floor.occupied_cells} cells) under 15% near-field glare",
+        )
+
+        def add_standing_obstacle(base_img: np.ndarray, obj_rgb: tuple[int, int, int]) -> np.ndarray:
+            out = base_img.copy()
+            u_l, v_bot = cam_proj(0.65, 0.06, 0.0)
+            u_r, _ = cam_proj(0.65, -0.06, 0.0)
+            _, v_top = cam_proj(0.65, 0.0, 0.35)
+            u0 = max(0, int(min(u_l, u_r) * 0.5))
+            u1 = min(319, int(max(u_l, u_r) * 0.5))
+            r_bot = min(180, int(v_bot * 0.5))
+            r_top = max(0, int(v_top * 0.5))
+            out[r_top : r_bot + 1, u0 : u1 + 1, :] = obj_rgb
+            return out
+
+        # Black table leg (L* ~ 5 < 10, delta_L ~ -31 < -15) -> STILL DETECTED!
+        black_leg_rgb = _lab_to_srgb_u8(5.0, 0.0, 1.0)
+        est_leg = LocalFreeSpaceEstimator(proj)
+        snap_leg = est_leg.process_rgb(add_standing_obstacle(img_floor, black_leg_rgb), timestamp_mono=2.0)
+        self.assertGreater(snap_leg.occupied_cells, 0, msg="Black table leg (L* < 10) must be detected")
+
+        # Brown chair (distinct chromaticity d_chroma > 2.1) -> STILL DETECTED!
+        brown_chair_rgb = _lab_to_srgb_u8(26.0, 15.0, 25.0)
+        est_chair = LocalFreeSpaceEstimator(proj)
+        snap_chair = est_chair.process_rgb(add_standing_obstacle(img_floor, brown_chair_rgb), timestamp_mono=3.0)
+        self.assertGreater(snap_chair.occupied_cells, 0, msg="Brown chair must be detected")
+
+    def test_close_obstacle_skips_creeping_arc_050_and_prefers_turn_or_diagonal_escape(self) -> None:
+        """Fixes 00e474: when native_clr < -0.10 and arc_050_* has clr_look < 0, arc_050_* is skipped so
+        planner rotates in place (turn_*) or escapes diagonally (diag_*) instead of creeping into obstacle.
+        """
+        self.assertAlmostEqual(CLOSE_OBSTACLE_TURN_CLR_M, -0.10, places=6)
+        self.assertAlmostEqual(SIDE_COMMIT_FLIP_WEIGHT, 1.20, places=6)
+
+        geo = load_geometry(SRC_ROOT / "robot_geometry.json")
+
+        # 1. Close front obstacle right at x=0.21..0.23 m, y=-0.05..+0.05 m:
+        # arc_050_* is collision-free on short 0.6s horizon (+0.0024 m) but crashes on 0.36 m lookahead (clr_look < 0).
+        # Planner must skip creeping arc_050_* and choose in-place turn_l280 / turn_r280!
+        planner_turn = LocalPlanner(geo, primitives=MECANUM_DIAGONAL_PRIMITIVES)
+        close_wide_obs = [
+            (x, y)
+            for x in (0.21, 0.23)
+            for y in (-0.05, -0.01, 0.01, 0.05)
+        ]
+        grid_close = make_grid_from_occupied_points(close_wide_obs, now=1.0)
+        arc_050_l = next(p for p in MECANUM_DIAGONAL_PRIMITIVES if p.name == "arc_050_l320")
+        short_clr = twist_clearance(
+            grid_close.occupied_xy,
+            planner_turn.footprint,
+            arc_050_l.vx_m_s * planner_turn.horizon_s,
+            0.0,
+            arc_050_l.wz_rad_s * planner_turn.horizon_s,
+        )
+        look_clr = planner_turn._rollout_lookahead_clearance(grid_close.occupied_xy, arc_050_l)
+        self.assertGreaterEqual(short_clr, 0.0)
+        self.assertLess(look_clr, 0.0)
+
+        dec_turn = planner_turn.evaluate_local([(0.30, 0.02, 0.05)], grid_close, now=1.0)
+        assert dec_turn.min_clearance_m is not None and dec_turn.chosen_primitive is not None
+        self.assertLess(dec_turn.min_clearance_m, CLOSE_OBSTACLE_TURN_CLR_M)
+        self.assertEqual(dec_turn.action, "ROLLOUT")
+        self.assertFalse(
+            dec_turn.chosen_primitive.startswith("arc_050_"),
+            msg=f"Must skip creeping arc_050_*, got {dec_turn.chosen_primitive}",
+        )
+        self.assertEqual(dec_turn.chosen_primitive, "turn_l280")
+        self.assertEqual(dec_turn.cmd, (0, 0, 280))
+
+        # Strong w_flip = 1.20 holds left commitment even if next LightNav waypoint pulls hard right
+        dec_commit = planner_turn.evaluate_local([(0.30, -0.18, -0.65)], grid_close, now=1.08)
+        self.assertEqual(dec_commit.chosen_primitive, "turn_l280")
+        self.assertEqual(planner_turn.avoid_side, 1)
+
+        # 2. Close right-offset obstacle where arc_050_l320 still hits lookahead (< 0) while diag_080_l035
+        # clears lookahead cleanly (>= 0): planner escapes via diag_* instead of creeping with arc_050_*!
+        planner_diag = LocalPlanner(geo, primitives=MECANUM_DIAGONAL_PRIMITIVES)
+        close_offset_obs = [
+            (x, y)
+            for x in (0.195, 0.22, 0.25)
+            for y in (-0.20, -0.17, -0.145)
+        ] + [(0.34, 0.30), (0.38, 0.30)]
+        grid_diag = make_grid_from_occupied_points(close_offset_obs, now=2.0)
+        wps_into_right = [(0.15, -0.05, -0.10), (0.30, -0.12, -0.20)]
+        dec_diag = planner_diag.evaluate_local(wps_into_right, grid_diag, now=2.0)
+        assert dec_diag.min_clearance_m is not None and dec_diag.chosen_primitive is not None
+        self.assertLess(dec_diag.min_clearance_m, CLOSE_OBSTACLE_TURN_CLR_M)
+        self.assertFalse(dec_diag.chosen_primitive.startswith("arc_050_"))
+        self.assertTrue(
+            dec_diag.chosen_primitive.startswith("diag_") or dec_diag.chosen_primitive.startswith("arc_080_"),
+            msg=f"Expected clean escape (diag_* or wide arc_080_*), got {dec_diag.chosen_primitive}",
+        )
 
 
 if __name__ == "__main__":

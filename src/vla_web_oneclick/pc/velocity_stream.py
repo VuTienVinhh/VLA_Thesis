@@ -90,7 +90,7 @@ LINK_LOST_S = 1.10
 STOPPED = ("STOPPED,", "HUB_STOP_UNCONFIRMED", "BRIDGE_EOF")
 PROTOCOL = "VLA_VELOCITY_V1"
 HUB_BUILD = "R17_DIRECTIONAL_EXIT"
-PC_BUILD = "VLA_DEV_PHASE6"
+PC_BUILD = "VLA_DEV_PHASE6_1"
 
 BLOCKED_TEXT = {
     "TARGET_STOP_NOT_VERIFIED": "Xe đã dừng vì chưa xác nhận được mục tiêu tại vị trí AI báo STOP.",
@@ -215,6 +215,7 @@ class ControlLoop:
 
         self.last_target_yaw_odom: float | None = None
         self.last_avoid_side: int = 0
+        self.explore_heading_yaw: float | None = None
         self.stall_watch_since: float | None = None
         self.stall_watch_pose: tuple[float, float, float] | None = None
 
@@ -257,6 +258,17 @@ class ControlLoop:
             "safety_margin_mm": getattr(self.geometry, "safety_margin_mm", None),
             "geometry_estimated": getattr(self.geometry, "geometry_estimated", True),
         }
+
+    def reset(self) -> None:
+        """Reset transient session state (planner, search/explore heading, terrain unlock, watchdogs)."""
+        self.explore_heading_yaw = None
+        self.planner.reset()
+        self.search_ctrl.reset()
+        self._reset_terrain_exit()
+        self.last_target_yaw_odom = None
+        self.last_avoid_side = 0
+        self.stall_watch_since = None
+        self.stall_watch_pose = None
 
     def _reset_terrain_exit(self) -> None:
         self.terrain_zero_seq = None
@@ -501,19 +513,31 @@ class ControlLoop:
         )
         rounded_pose = [round(float(v), 4) for v in cur_pose]
         for tr in transitions:
+            if tr.get("from") == "EXPLORE_MOVE":
+                self.explore_heading_yaw = None
+            if tr.get("to") == "EXPLORE_MOVE" and self.search_ctrl.explore_active:
+                self.explore_heading_yaw = (
+                    float(self.search_ctrl.best_corridor_yaw_rad)
+                    if self.search_ctrl.best_corridor_yaw_rad is not None
+                    else float(cur_pose[2])
+                )
             self.event("explore_phase_change", at=now, pose_odom=rounded_pose, **tr)
+        if not self.search_ctrl.explore_active:
+            self.explore_heading_yaw = None
 
     def _build_explore_trajectory(
         self,
         pose: tuple[float, float, float],
     ) -> tuple[tuple[float, float, float], ...]:
-        """Use LightNav trajectory when moving forward, or straight-ahead fallback if empty/stationary."""
-        if self.trajectory_odom:
-            local_wps = odom_trajectory_to_local(self.trajectory_odom, pose)
-            max_dist = max((math.hypot(lx, ly) for lx, ly, _ in local_wps), default=0.0)
-            if max_dist >= EXPLORE_STATIONARY_WP_DIST_M:
-                return self.trajectory_odom
-        return world_trajectory(pose, EXPLORE_FALLBACK_WAYPOINTS_BODY)
+        """Build a straight forward trajectory locked to the chosen open-corridor heading during EXPLORE_MOVE."""
+        if self.explore_heading_yaw is None:
+            self.explore_heading_yaw = (
+                float(self.search_ctrl.best_corridor_yaw_rad)
+                if self.search_ctrl.best_corridor_yaw_rad is not None
+                else float(pose[2])
+            )
+        anchor_pose = (float(pose[0]), float(pose[1]), float(self.explore_heading_yaw))
+        return world_trajectory(anchor_pose, EXPLORE_FALLBACK_WAYPOINTS_BODY)
 
     def _check_motion_stall_watchdog(
         self,
@@ -565,13 +589,7 @@ class ControlLoop:
 
     def run(self) -> str:
         self.wait_ready()
-        self.planner.reset()
-        self.search_ctrl.reset()
-        self._reset_terrain_exit()
-        self.last_target_yaw_odom = None
-        self.last_avoid_side = 0
-        self.stall_watch_since = None
-        self.stall_watch_pose = None
+        self.reset()
         started = time.monotonic()
         next_tick = started
         started_plan = False
@@ -636,6 +654,7 @@ class ControlLoop:
                             if stop_dec.clear_plan or stop_dec.hold_zero:
                                 self.plan = None
                                 self.trajectory_odom = None
+                                self.explore_heading_yaw = None
                                 self.planner.reset()
                                 self.search_ctrl.on_stop()
                                 self._flush_explore_transitions(now)
@@ -749,6 +768,7 @@ class ControlLoop:
                         if stop_tick.hold_zero:
                             if stop_tick.changed:
                                 self._log_stop_decision(stop_tick, now)
+                            self.explore_heading_yaw = None
                             self.planner.reset()
                             self.search_ctrl.on_stop()
                             self._flush_explore_transitions(now, pose)
@@ -921,6 +941,9 @@ class ControlLoop:
                                 return "SEARCH_TIMEOUT"
 
                             remaining = min(1.0, max(0.0, (MOTION_PLAN_MAX_AGE - age) / PLAN_SLOWDOWN_S))
+
+                            if not self.search_ctrl.explore_active:
+                                self.explore_heading_yaw = None
 
                             if self.search_ctrl.active or self.search_ctrl.align_active:
                                 spin_mode = (
