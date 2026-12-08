@@ -34,6 +34,7 @@ from .lightnav_client import (
 )
 from .local_freespace import LocalFreeSpaceEstimator, score_forward_corridor
 from .local_planner import (
+    MECANUM_DIAGONAL_PRIMITIVES,
     TERRAIN_EXIT_CHECK_DIST_M,
     TERRAIN_EXIT_GUARD_DIST_M,
     TERRAIN_EXIT_HARD_STOP_CLEARANCE_M,
@@ -56,7 +57,7 @@ MOTION_PLAN_MAX_AGE = 2.0
 PLAN_SLOWDOWN_S = 0.40
 PLAN_REFRESH_GRACE = 2.0
 NO_WAYPOINT_TIMEOUT_S = 4.0
-TERRAIN_EXIT_VX_MM_S = 60
+TERRAIN_EXIT_VX_MM_S = 85
 TERRAIN_EXIT_TIMEOUT_S = 5.0
 TERRAIN_EXIT_MAX_RETRIES = 1
 EXPLORE_STATIONARY_WP_DIST_M = 0.08
@@ -89,7 +90,7 @@ LINK_LOST_S = 1.10
 STOPPED = ("STOPPED,", "HUB_STOP_UNCONFIRMED", "BRIDGE_EOF")
 PROTOCOL = "VLA_VELOCITY_V1"
 HUB_BUILD = "R17_DIRECTIONAL_EXIT"
-PC_BUILD = "VLA_DEV_PHASE5"
+PC_BUILD = "VLA_DEV_PHASE6"
 
 BLOCKED_TEXT = {
     "TARGET_STOP_NOT_VERIFIED": "Xe đã dừng vì chưa xác nhận được mục tiêu tại vị trí AI báo STOP.",
@@ -181,7 +182,7 @@ class ControlLoop:
             )
 
         self.freespace = freespace
-        self.planner = planner or LocalPlanner(geometry)
+        self.planner = planner or LocalPlanner(geometry, primitives=MECANUM_DIAGONAL_PRIMITIVES)
         self.tracker = tracker or MecanumTracker()
         self.search_ctrl = search_controller or InPlaceSearchController()
         self.stop_sup = stop_supervisor or StopSupervisor()

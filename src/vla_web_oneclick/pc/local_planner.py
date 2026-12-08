@@ -44,10 +44,12 @@ ENTRY_DEBOUNCE_CLEARANCE_M = -0.03
 ENTRY_DEBOUNCE_TICKS = 2
 STANDSTILL_GHOST_PURGE_S = 1.0
 STANDSTILL_GHOST_MAX_AGE_S = 1.2
-TERRAIN_EXIT_VX_MM_S = 60
+TERRAIN_EXIT_VX_MM_S = 85
 TERRAIN_EXIT_CHECK_DIST_M = 0.16
-TERRAIN_EXIT_GUARD_DIST_M = 0.036
-TERRAIN_EXIT_HARD_STOP_CLEARANCE_M = -0.05
+TERRAIN_EXIT_GUARD_DIST_M = 0.08
+TERRAIN_EXIT_HARD_STOP_CLEARANCE_M = -0.02
+ROLLING_TURN_MIN_CHECK_DIST_M = 0.16
+ROLLING_TURN_MIN_CLEARANCE_M = 0.02
 SIDE_COMMIT_FLIP_WEIGHT = 0.35
 LOCAL_BLOCKED_TIMEOUT_S = 8.0
 UNKNOWN_NEAR_SPEED_SCALE = 0.65
@@ -110,6 +112,19 @@ def build_default_primitives() -> tuple[MecanumPrimitive, ...]:
 
 
 DEFAULT_PRIMITIVES: tuple[MecanumPrimitive, ...] = build_default_primitives()
+
+
+def build_mecanum_diagonal_primitives() -> tuple[MecanumPrimitive, ...]:
+    """Build the 17 Phase 6 primitives: 13 smooth-roll primitives + 4 gentle forward-dominant diagonals."""
+    return DEFAULT_PRIMITIVES + (
+        MecanumPrimitive("diag_080_l035", 0.08, +0.035, 0.0),
+        MecanumPrimitive("diag_080_r035", 0.08, -0.035, 0.0),
+        MecanumPrimitive("diag_060_l030", 0.06, +0.030, 0.0),
+        MecanumPrimitive("diag_060_r030", 0.06, -0.030, 0.0),
+    )
+
+
+MECANUM_DIAGONAL_PRIMITIVES: tuple[MecanumPrimitive, ...] = build_mecanum_diagonal_primitives()
 
 
 def _primitive_side(prim: MecanumPrimitive) -> int:
@@ -776,8 +791,12 @@ class LocalPlanner:
         mem_snap = self.memory.update(grid, robot_pose, now, capture_pose=capture_pose)
         fwd = (float(vx_mm_s) / 1000.0) * self.horizon_s
         yaw = (float(wz_mrad_s) / 1000.0) * self.horizon_s
-        clr = twist_clearance(mem_snap.occupied_xy, self.footprint, fwd, 0.0, yaw)
-        if clr >= 0.0:
+        clr_short = twist_clearance(mem_snap.occupied_xy, self.footprint, fwd, 0.0, yaw)
+        look_fwd = max(fwd, ROLLING_TURN_MIN_CHECK_DIST_M)
+        look_yaw = yaw * (look_fwd / fwd) if fwd > 1e-4 else yaw
+        clr_look = twist_clearance(mem_snap.occupied_xy, self.footprint, look_fwd, 0.0, look_yaw)
+        clr = min(clr_short, clr_look)
+        if clr >= ROLLING_TURN_MIN_CLEARANCE_M:
             self.blocked_since = None
             self.rollout_active = False
             self.handback_count = 0
@@ -828,11 +847,11 @@ class LocalPlanner:
     ) -> SafetyDecision:
         """Check short straight clearance (vy=0, wz=0) for Hub TURN_BIND -> TERRAIN_EXIT.
 
-        Phase 4.3 forward-only unlock policy:
+        Phase 6 forward-only unlock policy:
         - locked_sign >= 0 (default & Hub forward lock): ALWAYS uses forward (+speed, 0, 0)
           ("terrain_exit_fwd") and NEVER self-selects (-speed, 0, 0). Holds ZERO
-          ("terrain_exit_hold") if near-field clearance over check_dist_m (0.036 m) is
-          below hard_stop_clearance_m (-0.05 m).
+          ("terrain_exit_hold") if near-field clearance over check_dist_m (0.08 m) is
+          below hard_stop_clearance_m (-0.02 m).
         - locked_sign < 0 (ONLY when Hub explicitly emits TERRAIN_AXIS with vx < 0):
           keeps (-speed, 0, 0) ("terrain_exit_rev").
         """
