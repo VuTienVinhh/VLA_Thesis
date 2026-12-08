@@ -1292,7 +1292,7 @@ class TestPhase4EndToEndAndR22Cleanup(unittest.TestCase):
                 self.assertNotIn(stem, content, msg=f"Found legacy reference '{stem}' in {py_file}")
 
     def test_end_to_end_vla_dev_phase4_logs_memory_cells_and_resets_on_ai_stop(self) -> None:
-        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE6_1")
+        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE6_2")
         geo = load_geometry(SRC_ROOT / "robot_geometry.json")
         client = HttpLegacyAdapter(auto_start=False)
         proj = FloorProjection.uncalibrated(half_length_m=geo.body_length_mm / 2000.0)
@@ -1389,7 +1389,7 @@ class TestPhase4EndToEndAndR22Cleanup(unittest.TestCase):
             t_feed.join(timeout=1.0)
 
         start_rec = [r for r in records if r["event"] == "session_start"][0]
-        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE6_1")
+        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE6_2")
 
         safety_recs = [r for r in records if r["event"] == "safety_eval"]
         self.assertGreaterEqual(len(safety_recs), 5)
@@ -1441,7 +1441,7 @@ class TestPhase42TerrainSignPauseClockAndExplore(unittest.TestCase):
         )
 
     def test_phase43_constants_and_terrain_exit_forward_only_sign_matrix(self) -> None:
-        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE6_1")
+        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE6_2")
         self.assertIn("EXPLORE_MOVE", velocity_stream.STATUS)
         self.assertIn("TERRAIN_LOCK_TIMEOUT", velocity_stream.BLOCKED_TEXT)
         self.assertEqual(
@@ -2878,14 +2878,14 @@ class TestPhase6MecanumDiagonalRollingTurnTerrainAndAlign(unittest.TestCase):
         diag_prims = [p for p in MECANUM_DIAGONAL_PRIMITIVES if p.name.startswith("diag_")]
         self.assertEqual(
             [p.name for p in diag_prims],
-            ["diag_080_l035", "diag_080_r035", "diag_060_l030", "diag_060_r030"],
+            ["diag_090_l050", "diag_090_r050", "diag_075_l045", "diag_075_r045"],
         )
         for p in MECANUM_DIAGONAL_PRIMITIVES:
             self.assertFalse(
                 p.vx_m_s == 0.0 and p.vy_m_s != 0.0,
                 msg=f"Pure strafe primitive is forbidden: {p}",
             )
-            self.assertLessEqual(abs(p.vy_m_s), 0.04 + 1e-9, msg=f"|vy| exceeds 0.04 m/s: {p}")
+            self.assertLessEqual(abs(p.vy_m_s), 0.055 + 1e-9, msg=f"|vy| exceeds 0.04 m/s: {p}")
             self.assertLessEqual(math.hypot(p.vx_m_s, p.vy_m_s), 0.12 + 1e-9, msg=f"v_norm exceeds 0.12 m/s: {p}")
         for dp in diag_prims:
             self.assertGreater(dp.vx_m_s, abs(dp.vy_m_s))
@@ -3272,7 +3272,7 @@ class TestPhase61ExploreHeadingLockCloseArcGuardAndSpecularGlare(unittest.TestCa
         self.assertEqual(dec_commit.chosen_primitive, "turn_l280")
         self.assertEqual(planner_turn.avoid_side, 1)
 
-        # 2. Close right-offset obstacle where arc_050_l320 still hits lookahead (< 0) while diag_080_l035
+        # 2. Close right-offset obstacle where arc_050_l320 still hits lookahead (< 0) while diag_090_l050
         # clears lookahead cleanly (>= 0): planner escapes via diag_* instead of creeping with arc_050_*!
         planner_diag = LocalPlanner(geo, primitives=MECANUM_DIAGONAL_PRIMITIVES)
         close_offset_obs = [

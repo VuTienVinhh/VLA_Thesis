@@ -118,10 +118,10 @@ DEFAULT_PRIMITIVES: tuple[MecanumPrimitive, ...] = build_default_primitives()
 def build_mecanum_diagonal_primitives() -> tuple[MecanumPrimitive, ...]:
     """Build the 17 Phase 6 primitives: 13 smooth-roll primitives + 4 gentle forward-dominant diagonals."""
     return DEFAULT_PRIMITIVES + (
-        MecanumPrimitive("diag_080_l035", 0.08, +0.035, 0.0),
-        MecanumPrimitive("diag_080_r035", 0.08, -0.035, 0.0),
-        MecanumPrimitive("diag_060_l030", 0.06, +0.030, 0.0),
-        MecanumPrimitive("diag_060_r030", 0.06, -0.030, 0.0),
+        MecanumPrimitive("diag_090_l050", 0.09, +0.050, 0.0),
+        MecanumPrimitive("diag_090_r050", 0.09, -0.050, 0.0),
+        MecanumPrimitive("diag_075_l045", 0.075, +0.045, 0.0),
+        MecanumPrimitive("diag_075_r045", 0.075, -0.045, 0.0),
     )
 
 
@@ -286,7 +286,10 @@ class LocalPlanner:
         """
         if prim.vx_m_s <= 1e-4 or occupied_xy.size == 0:
             return math.inf
-        t_curve = 0.90
+        if abs(prim.vy_m_s) > 1e-4 and abs(prim.wz_rad_s) <= 1e-4:
+            t_curve = min(1.60, ROLLOUT_LOOKAHEAD_M / prim.vx_m_s)
+        else:
+            t_curve = 0.90
         if abs(prim.wz_rad_s) > 1e-4:
             t_curve = min(t_curve, 0.36 / abs(prim.wz_rad_s))
         t_curve = max(t_curve, self.horizon_s)
@@ -333,7 +336,7 @@ class LocalPlanner:
                 clr_look = self._rollout_lookahead_clearance(occupied_xy, prim)
                 if clr_look < 0.0:
                     if native_clr < CLOSE_OBSTACLE_TURN_CLR_M and (
-                        prim.name.startswith(("arc_050_", "straight_", "diag_060_"))
+                        prim.name.startswith(("arc_050_", "straight_", "diag_075_"))
                         or (self.avoid_side != 0 and prim_side != 0 and prim_side != self.avoid_side)
                     ):
                         continue
@@ -358,6 +361,16 @@ class LocalPlanner:
                 else 0.0
             )
 
+            holonomic_bonus = (
+                -0.10
+                if (
+                    abs(prim.vy_m_s) > 1e-4
+                    and abs(prim.wz_rad_s) <= 1e-4
+                    and look_pen == 0.0
+                    and abs(ref_yaw) < 0.45
+                )
+                else 0.0
+            )
             cost = (
                 self.w_pos * pos_err
                 + self.w_yaw * yaw_err
@@ -365,6 +378,7 @@ class LocalPlanner:
                 + self.w_smooth * smooth_err
                 + flip_pen
                 + look_pen
+                + holonomic_bonus
             )
             if cost < best_cost:
                 best_cost = cost
