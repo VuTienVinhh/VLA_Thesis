@@ -43,6 +43,12 @@ SEARCH_TOTAL_TIMEOUT_S = 120.0
 EXPLORE_BLOCKED_TIMEOUT_S = 3.0
 EXPLORE_NO_PROGRESS_TIMEOUT_S = 4.0
 EXPLORE_NO_PROGRESS_MIN_DIST_M = 0.08
+EXPLORE_ALIGN_TOL_RAD = 0.22
+EXPLORE_ALIGN_MIN_TURN_RAD = 0.26
+EXPLORE_ALIGN_TIMEOUT_S = 6.0
+EXPLORE_NUM_SECTORS = 12
+EXPLORE_ANTI_BACKTRACK_FACTOR = 0.65
+EXPLORE_ANTI_BACKTRACK_HALF_ANGLE_RAD = math.pi / 4.0
 SEARCH_LOST_CONFIRM_PREDS = 4
 SEARCH_TARGET_YAW_DEADBAND_RAD = 0.08
 NEAR_ZERO_DIST_M = 0.03
@@ -414,6 +420,9 @@ class InPlaceSearchController:
         explore_blocked_timeout_s: float = EXPLORE_BLOCKED_TIMEOUT_S,
         explore_no_progress_timeout_s: float = EXPLORE_NO_PROGRESS_TIMEOUT_S,
         explore_no_progress_min_dist_m: float = EXPLORE_NO_PROGRESS_MIN_DIST_M,
+        align_tol_rad: float = EXPLORE_ALIGN_TOL_RAD,
+        align_min_turn_rad: float = EXPLORE_ALIGN_MIN_TURN_RAD,
+        align_timeout_s: float = EXPLORE_ALIGN_TIMEOUT_S,
         lost_confirm_preds: int = SEARCH_LOST_CONFIRM_PREDS,
     ) -> None:
         self.spin_rate_mrad_s = abs(int(spin_rate_mrad_s))
@@ -432,13 +441,24 @@ class InPlaceSearchController:
         self.explore_blocked_timeout_s = max(0.1, float(explore_blocked_timeout_s))
         self.explore_no_progress_timeout_s = max(0.1, float(explore_no_progress_timeout_s))
         self.explore_no_progress_min_dist_m = max(0.0, float(explore_no_progress_min_dist_m))
+        self.align_tol_rad = max(0.01, float(align_tol_rad))
+        self.align_min_turn_rad = max(0.0, float(align_min_turn_rad))
+        self.align_timeout_s = max(0.2, float(align_timeout_s))
         self.lost_confirm_preds = max(1, int(lost_confirm_preds))
         self.reset()
+
+    def _clear_sectors(self) -> None:
+        self._sector_score_sum: list[float] = [0.0] * EXPLORE_NUM_SECTORS
+        self._sector_count: list[int] = [0] * EXPLORE_NUM_SECTORS
+        self._sector_best_score: list[float] = [-1.0] * EXPLORE_NUM_SECTORS
+        self._sector_best_yaw: list[float | None] = [None] * EXPLORE_NUM_SECTORS
+        self._sector_best_depth: list[float] = [0.0] * EXPLORE_NUM_SECTORS
 
     def reset(self) -> None:
         self.ever_seen_target: bool = False
         self.consec_invisible_preds: int = 0
         self.active: bool = False
+        self.align_active: bool = False
         self.explore_active: bool = False
         self.phase: str = "IDLE"
         self.sweep_completed: bool = False
@@ -449,6 +469,12 @@ class InPlaceSearchController:
         self.last_xy: tuple[float, float] | None = None
         self.last_pred_job_id: str | None = None
         self.active_since: float | None = None
+        self.align_since: float | None = None
+        self.align_target_yaw_rad: float | None = None
+        self.best_corridor_yaw_rad: float | None = None
+        self.best_corridor_score: float = 0.0
+        self.last_explore_yaw_rad: float | None = None
+        self._clear_sectors()
         self.search_started_at: float | None = None
         self.explore_since: float | None = None
         self.explore_dist_m: float = 0.0
@@ -466,6 +492,68 @@ class InPlaceSearchController:
         self.last_avoid_side: int = 0
         self._transitions: list[dict] = []
 
+    def record_heading_openness(
+        self,
+        yaw_rad: float,
+        openness_score: float,
+        clear_depth_m: float = 0.0,
+    ) -> None:
+        """Record forward corridor openness sample for the current heading during SEARCH_SPIN."""
+        if not self.active or self.paused_at is not None:
+            return
+        w_yaw = wrap(float(yaw_rad))
+        score = max(0.0, float(openness_score))
+        depth = max(0.0, float(clear_depth_m))
+        angle = (w_yaw + math.pi) % (2.0 * math.pi)
+        sector_width = (2.0 * math.pi) / float(EXPLORE_NUM_SECTORS)
+        idx = min(EXPLORE_NUM_SECTORS - 1, int(math.floor(angle / sector_width)))
+        self._sector_score_sum[idx] += score
+        self._sector_count[idx] += 1
+        if (
+            self._sector_best_yaw[idx] is None
+            or score > self._sector_best_score[idx]
+            or (score == self._sector_best_score[idx] and depth > self._sector_best_depth[idx])
+        ):
+            self._sector_best_score[idx] = score
+            self._sector_best_yaw[idx] = w_yaw
+            self._sector_best_depth[idx] = depth
+
+    def snapshot(self, *, now: float | None = None) -> dict:
+        """Return a serializable diagnostic snapshot of search & exploration state."""
+        t = time.monotonic() if now is None else float(now)
+        t_eff = self._effective_now(t)
+        return {
+            "phase": self.phase,
+            "active": self.active,
+            "align_active": self.align_active,
+            "explore_active": self.explore_active,
+            "ever_seen_target": self.ever_seen_target,
+            "consec_invisible_preds": self.consec_invisible_preds,
+            "sweep_completed": self.sweep_completed,
+            "timed_out": self.timed_out,
+            "spin_sign": self.spin_sign,
+            "swept_deg": round(math.degrees(self.swept_rad), 2),
+            "explore_dist_m": round(self.explore_dist_m, 4),
+            "explore_cycles_done": self.explore_cycles_done,
+            "paused": self.paused_at is not None,
+            "paused_total_s": round(self.paused_total_s, 3),
+            "search_elapsed_s": round(self._search_elapsed_s(t_eff), 3),
+            "spin_stalled": self.spin_stalled,
+            "rolling_turn_active": self.rolling_turn_active,
+            "stall_recoveries": self.stall_recoveries,
+            "align_target_yaw_rad": (
+                round(self.align_target_yaw_rad, 4)
+                if self.align_target_yaw_rad is not None
+                else None
+            ),
+            "best_corridor_yaw_rad": (
+                round(self.best_corridor_yaw_rad, 4)
+                if self.best_corridor_yaw_rad is not None
+                else None
+            ),
+            "best_corridor_score": round(self.best_corridor_score, 4),
+        }
+
     def _effective_now(self, t: float) -> float:
         if self.paused_at is not None:
             return min(t, self.paused_at)
@@ -477,18 +565,20 @@ class InPlaceSearchController:
         return max(0.0, t_eff - self.search_started_at)
 
     def _push_transition(self, from_phase: str, to_phase: str, reason: str, t_eff: float) -> None:
-        self._transitions.append(
-            {
-                "from": from_phase,
-                "to": to_phase,
-                "reason": reason,
-                "cycle": self.explore_cycles_done,
-                "swept_deg": round(math.degrees(self.swept_rad), 2),
-                "explore_dist_m": round(self.explore_dist_m, 4),
-                "search_elapsed_s": round(self._search_elapsed_s(t_eff), 3),
-                "paused_total_s": round(self.paused_total_s, 3),
-            }
-        )
+        payload = {
+            "from": from_phase,
+            "to": to_phase,
+            "reason": reason,
+            "cycle": self.explore_cycles_done,
+            "swept_deg": round(math.degrees(self.swept_rad), 2),
+            "explore_dist_m": round(self.explore_dist_m, 4),
+            "search_elapsed_s": round(self._search_elapsed_s(t_eff), 3),
+            "paused_total_s": round(self.paused_total_s, 3),
+        }
+        if self.best_corridor_yaw_rad is not None:
+            payload["best_corridor_yaw_rad"] = round(float(self.best_corridor_yaw_rad), 4)
+            payload["best_corridor_score"] = round(float(self.best_corridor_score), 4)
+        self._transitions.append(payload)
 
     def pop_transitions(self) -> list[dict]:
         """Drain queued phase transitions for JSONL `explore_phase_change` logging."""
@@ -503,12 +593,18 @@ class InPlaceSearchController:
         prev_phase = self.phase
         t_eff = self._effective_now(time.monotonic())
         self.active = False
+        self.align_active = False
         self.explore_active = False
         self.phase = "IDLE"
         self.sweep_completed = False
         self.rolling_turn_active = False
         self.spin_stalled = False
         self.active_since = None
+        self.align_since = None
+        self.align_target_yaw_rad = None
+        self.best_corridor_yaw_rad = None
+        self.best_corridor_score = 0.0
+        self._clear_sectors()
         self.explore_since = None
         self.explore_dist_m = 0.0
         self.explore_blocked_since = None
@@ -538,10 +634,10 @@ class InPlaceSearchController:
         self.last_yaw = yaw
         if pose_xy is not None:
             self.last_xy = (float(pose_xy[0]), float(pose_xy[1]))
-        if self.active or self.explore_active or self.search_started_at is not None:
+        if self.active or self.align_active or self.explore_active or self.search_started_at is not None:
             if self.paused_at is None:
                 self.paused_at = t
-        if self.active:
+        if self.active or self.align_active:
             self.stall_window_start_at = t
             self.stall_window_start_yaw = yaw
 
@@ -556,6 +652,8 @@ class InPlaceSearchController:
             self.paused_total_s += delta
             if self.active_since is not None:
                 self.active_since += delta
+            if self.align_since is not None:
+                self.align_since += delta
             if self.search_started_at is not None:
                 self.search_started_at += delta
             if self.explore_since is not None:
@@ -598,8 +696,27 @@ class InPlaceSearchController:
                 return -1 if self.last_avoid_side > 0 else 1
         return self._pick_spin_sign(apos_id, waypoints)
 
-    def _enter_explore_move(self, t_eff: float, reason: str) -> None:
+    def _enter_explore_align(self, t_eff: float, reason: str, target_yaw: float) -> None:
         self.active = False
+        self.align_active = True
+        self.explore_active = False
+        self.phase = "EXPLORE_ALIGN"
+        self.sweep_completed = True
+        self.rolling_turn_active = False
+        self.spin_stalled = False
+        self.align_target_yaw_rad = float(target_yaw)
+        self.align_since = t_eff
+        self.stall_window_start_at = t_eff
+        self.stall_window_start_yaw = self.last_yaw
+        self._clear_sectors()
+        self._push_transition("SEARCH_SPIN", "EXPLORE_ALIGN", reason, t_eff)
+
+    def _enter_explore_move(self, t_eff: float, reason: str) -> None:
+        prev_phase = self.phase if self.phase in ("SEARCH_SPIN", "EXPLORE_ALIGN") else "SEARCH_SPIN"
+        self.active = False
+        self.align_active = False
+        self.align_since = None
+        self.align_target_yaw_rad = None
         self.explore_active = True
         self.phase = "EXPLORE_MOVE"
         self.sweep_completed = True
@@ -610,11 +727,60 @@ class InPlaceSearchController:
         self.explore_blocked_since = None
         self._explore_dist_history.clear()
         self._explore_dist_history.append((0.0, 0.0))
-        self._push_transition("SEARCH_SPIN", "EXPLORE_MOVE", reason, t_eff)
+        if self.last_yaw is not None:
+            self.last_explore_yaw_rad = float(self.last_yaw)
+        self._clear_sectors()
+        self._push_transition(prev_phase, "EXPLORE_MOVE", reason, t_eff)
+
+    def _finish_spin_cycle(self, t_eff: float, cur_yaw: float, reason: str) -> None:
+        best_yaw: float | None = None
+        best_score: float = -1.0
+        best_turn: float = float("inf")
+        backtrack_yaw = (
+            wrap(self.last_explore_yaw_rad + math.pi)
+            if self.last_explore_yaw_rad is not None
+            else None
+        )
+        for idx in range(EXPLORE_NUM_SECTORS):
+            cnt = self._sector_count[idx]
+            rep_yaw = self._sector_best_yaw[idx]
+            if cnt <= 0 or rep_yaw is None:
+                continue
+            score = self._sector_score_sum[idx] / float(cnt)
+            if backtrack_yaw is not None:
+                if abs(wrap(rep_yaw - backtrack_yaw)) <= EXPLORE_ANTI_BACKTRACK_HALF_ANGLE_RAD + 1e-9:
+                    score *= EXPLORE_ANTI_BACKTRACK_FACTOR
+            turn_err = abs(wrap(rep_yaw - cur_yaw))
+            if score > best_score + 1e-12 or (
+                abs(score - best_score) <= 1e-12 and turn_err < best_turn
+            ):
+                best_score = score
+                best_yaw = rep_yaw
+                best_turn = turn_err
+
+        if best_yaw is None:
+            self._enter_explore_move(t_eff, reason)
+            return
+
+        self.best_corridor_yaw_rad = float(best_yaw)
+        self.best_corridor_score = max(0.0, float(best_score))
+        if (
+            self.best_corridor_score > 0.0
+            and abs(wrap(best_yaw - cur_yaw)) > self.align_min_turn_rad
+        ):
+            self._enter_explore_align(t_eff, reason, float(best_yaw))
+        else:
+            self._enter_explore_move(t_eff, reason)
 
     def _enter_next_spin_cycle(self, t_eff: float, yaw: float | None, reason: str) -> None:
         self.explore_cycles_done += 1
         self.explore_active = False
+        self.align_active = False
+        self.align_since = None
+        self.align_target_yaw_rad = None
+        self.best_corridor_yaw_rad = None
+        self.best_corridor_score = 0.0
+        self._clear_sectors()
         self.active = True
         self.phase = "SEARCH_SPIN"
         self.sweep_completed = False
@@ -634,6 +800,10 @@ class InPlaceSearchController:
 
     def _trigger_timeout(self, from_phase: str, reason: str, t_eff: float) -> None:
         self.active = False
+        self.align_active = False
+        self.align_since = None
+        self.align_target_yaw_rad = None
+        self._clear_sectors()
         self.explore_active = False
         self.phase = "IDLE"
         self.timed_out = True
@@ -681,12 +851,19 @@ class InPlaceSearchController:
                 self._push_transition(prev_phase, "IDLE", "visible", t_eff)
             self.consec_invisible_preds = 0
             self.active = False
+            self.align_active = False
             self.explore_active = False
             self.phase = "IDLE"
             self.sweep_completed = False
             self.timed_out = False
             self.swept_rad = 0.0
             self.active_since = None
+            self.align_since = None
+            self.align_target_yaw_rad = None
+            self.best_corridor_yaw_rad = None
+            self.best_corridor_score = 0.0
+            self.last_explore_yaw_rad = None
+            self._clear_sectors()
             self.search_started_at = None
             self.explore_since = None
             self.explore_dist_m = 0.0
@@ -710,6 +887,7 @@ class InPlaceSearchController:
             if (
                 self.consec_invisible_preds >= threshold
                 and not self.active
+                and not self.align_active
                 and not self.explore_active
                 and not self.timed_out
             ):
@@ -723,6 +901,10 @@ class InPlaceSearchController:
                     self.paused_at = t
                     start_t = t
                 self.active = True
+                self.align_active = False
+                self.align_since = None
+                self.align_target_yaw_rad = None
+                self._clear_sectors()
                 self.explore_active = False
                 self.phase = "SEARCH_SPIN"
                 self.sweep_completed = False
@@ -816,7 +998,7 @@ class InPlaceSearchController:
                     self.explore_cycles_done < self.explore_max_cycles
                     and total_elapsed < self.total_timeout_s
                 ):
-                    self._enter_explore_move(t_eff, reason)
+                    self._finish_spin_cycle(t_eff, yaw, reason)
                 else:
                     self._trigger_timeout("SEARCH_SPIN", "max_cycles", t_eff)
                 return
@@ -840,6 +1022,45 @@ class InPlaceSearchController:
                         self.rolling_turn_active = True
                     else:
                         self.spin_sign = -self.spin_sign
+        elif self.align_active:
+            self.last_yaw = yaw
+            if self.align_since is None:
+                self.align_since = t_eff
+            if self.search_started_at is None:
+                self.search_started_at = self.align_since
+
+            total_elapsed = self._search_elapsed_s(t_eff)
+            if total_elapsed >= self.total_timeout_s:
+                self._trigger_timeout("EXPLORE_ALIGN", "total_timeout", t_eff)
+                return
+
+            if (
+                self.align_target_yaw_rad is None
+                or abs(wrap(self.align_target_yaw_rad - yaw)) <= self.align_tol_rad
+            ):
+                self._enter_explore_move(t_eff, "aligned_open_corridor")
+                return
+
+            if (t_eff - self.align_since) >= self.align_timeout_s:
+                self._enter_explore_move(t_eff, "align_timeout")
+                return
+
+            if self.stall_window_start_at is None or self.stall_window_start_yaw is None:
+                self.stall_window_start_at = t_eff
+                self.stall_window_start_yaw = yaw
+            else:
+                yaw_delta = abs(wrap(yaw - self.stall_window_start_yaw))
+                if yaw_delta >= self.spin_stall_min_yaw_rad:
+                    self.stall_window_start_at = t_eff
+                    self.stall_window_start_yaw = yaw
+                    self.spin_stalled = False
+                    self.rolling_turn_active = False
+                elif (t_eff - self.stall_window_start_at) >= self.spin_stall_window_s:
+                    self.spin_stalled = True
+                    self.stall_recoveries += 1
+                    self.stall_window_start_at = t_eff
+                    self.stall_window_start_yaw = yaw
+                    self.rolling_turn_active = not self.rolling_turn_active
         elif self.explore_active:
             self.last_yaw = yaw
             if self.explore_since is None:
@@ -879,12 +1100,22 @@ class InPlaceSearchController:
             self.last_yaw = yaw
 
     def spin_command(self, *, front_clear: bool = False) -> tuple[int, int, int] | None:
-        """Return search command while in SEARCH_SPIN, else None.
+        """Return rotation command while in SEARCH_SPIN or EXPLORE_ALIGN, else None.
 
-        - Normal spin: (0, 0, +-300)
+        - Normal spin / shortest-turn align: (0, 0, +-300)
         - Spin-stall with P2 front clear: gentle rolling-turn (45, 0, +-280)
         - Spin-stall with front blocked: reversed in-place spin (0, 0, -+300)
         """
+        if self.align_active:
+            if self.align_target_yaw_rad is not None and self.last_yaw is not None:
+                sign = 1 if wrap(self.align_target_yaw_rad - self.last_yaw) > 0.0 else -1
+            else:
+                sign = self.spin_sign
+            if self.rolling_turn_active:
+                if front_clear:
+                    return (self.rolling_vx_mm_s, 0, sign * self.rolling_wz_mrad_s)
+                return (0, 0, -sign * self.spin_rate_mrad_s)
+            return (0, 0, sign * self.spin_rate_mrad_s)
         if not self.active:
             return None
         if self.rolling_turn_active:

@@ -49,6 +49,8 @@ from pc.local_freespace import (  # noqa: E402
     GRID_Y_MIN_M,
     FreeSpaceGrid,
     LocalFreeSpaceEstimator,
+    rgb_to_lab,
+    score_forward_corridor,
 )
 from pc.local_planner import (  # noqa: E402
     DEFAULT_PRIMITIVES,
@@ -66,6 +68,9 @@ from pc.local_planner import (  # noqa: E402
 from pc.mecanum_tracker import (  # noqa: E402
     APOS_ROT_LEFT_ID,
     APOS_ROT_RIGHT_ID,
+    EXPLORE_ALIGN_MIN_TURN_RAD,
+    EXPLORE_ALIGN_TIMEOUT_S,
+    EXPLORE_ALIGN_TOL_RAD,
     EXPLORE_BLOCKED_TIMEOUT_S,
     EXPLORE_MAX_CYCLES,
     EXPLORE_MOVE_MAX_DURATION_S,
@@ -93,7 +98,11 @@ from pc.velocity_geometry import Geometry, load_geometry, rotate, world_trajecto
 from pc import velocity_stream  # noqa: E402
 
 from tests.test_phase2 import IDENTITY, MockPiProcess, make_http_state, read_jsonl  # noqa: E402
-from tests.test_phase3 import make_corridor_grid, make_grid_from_occupied_points  # noqa: E402
+from tests.test_phase3 import (  # noqa: E402
+    make_corridor_grid,
+    make_grid_from_occupied_points,
+    make_synthetic_pinhole_camera,
+)
 
 
 LEGACY_R22_MODULES: tuple[str, ...] = (
@@ -1278,7 +1287,7 @@ class TestPhase4EndToEndAndR22Cleanup(unittest.TestCase):
                 self.assertNotIn(stem, content, msg=f"Found legacy reference '{stem}' in {py_file}")
 
     def test_end_to_end_vla_dev_phase4_logs_memory_cells_and_resets_on_ai_stop(self) -> None:
-        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE4_3")
+        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE5")
         geo = load_geometry(SRC_ROOT / "robot_geometry.json")
         client = HttpLegacyAdapter(auto_start=False)
         proj = FloorProjection.uncalibrated(half_length_m=geo.body_length_mm / 2000.0)
@@ -1375,7 +1384,7 @@ class TestPhase4EndToEndAndR22Cleanup(unittest.TestCase):
             t_feed.join(timeout=1.0)
 
         start_rec = [r for r in records if r["event"] == "session_start"][0]
-        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE4_3")
+        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE5")
 
         safety_recs = [r for r in records if r["event"] == "safety_eval"]
         self.assertGreaterEqual(len(safety_recs), 5)
@@ -1427,7 +1436,7 @@ class TestPhase42TerrainSignPauseClockAndExplore(unittest.TestCase):
         )
 
     def test_phase43_constants_and_terrain_exit_forward_only_sign_matrix(self) -> None:
-        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE4_3")
+        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE5")
         self.assertIn("EXPLORE_MOVE", velocity_stream.STATUS)
         self.assertIn("TERRAIN_LOCK_TIMEOUT", velocity_stream.BLOCKED_TEXT)
         self.assertEqual(
@@ -2323,6 +2332,511 @@ class TestPhase42TerrainSignPauseClockAndExplore(unittest.TestCase):
         self.assertEqual(tr[0]["from"], "EXPLORE_MOVE")
         self.assertEqual(tr[0]["to"], "SEARCH_SPIN")
         self.assertEqual(tr[0]["reason"], "explore_no_progress")
+
+
+def _lab_to_srgb_u8(L_val: float, a_val: float, b_val: float) -> tuple[int, int, int]:
+    """Invert CIE-Lab (D65) to uint8 sRGB for exact delta_L / iso-chromatic synthetic tests."""
+    fy = (L_val + 16.0) / 116.0
+    fx = fy + (a_val / 500.0)
+    fz = fy - (b_val / 200.0)
+    eps = 0.008856
+    kappa = 7.787
+
+    def finv(t: float) -> float:
+        return t * t * t if (t * t * t > eps) else max(0.0, (t - 16.0 / 116.0) / kappa)
+
+    x = 0.95047 * finv(fx)
+    y = 1.00000 * finv(fy)
+    z = 1.08883 * finv(fz)
+    r_lin = 3.2404542 * x - 1.5371385 * y - 0.4985314 * z
+    g_lin = -0.9692660 * x + 1.8760108 * y + 0.0415560 * z
+    b_lin = 0.0556434 * x - 0.2040259 * y + 1.0572252 * z
+
+    def gamma(c: float) -> int:
+        c = max(0.0, min(1.0, c))
+        s = 12.92 * c if c <= 0.0031308 else (1.055 * (c ** (1.0 / 2.4)) - 0.055)
+        return int(round(max(0.0, min(255.0, 255.0 * s))))
+
+    return (gamma(r_lin), gamma(g_lin), gamma(b_lin))
+
+
+class TestPhase5ShadowGlareAndExploreAlign(unittest.TestCase):
+    def _make_calibrated_projection(self):
+        cam_proj = make_synthetic_pinhole_camera()
+        g_pts = [
+            (0.35, 0.25),
+            (0.35, -0.25),
+            (0.80, 0.35),
+            (0.80, -0.35),
+            (1.30, 0.40),
+            (1.30, -0.40),
+        ]
+        p_pts = [cam_proj(x, y, 0.0) for x, y in g_pts]
+        return FloorProjection.from_homography_points(p_pts, g_pts), cam_proj
+
+    def _make_pred(
+        self,
+        job_id: str,
+        *,
+        visible: bool | None = False,
+        stop: bool = False,
+        opos_id: int | None = 0,
+        apos_id: int | None = APOS_ROT_LEFT_ID,
+        waypoints: tuple[tuple[float, float, float], ...] = ((0.02, 0.0, 0.0),),
+    ) -> LightNavPrediction:
+        return LightNavPrediction(
+            source="http_legacy",
+            job_id=job_id,
+            frame_seq=1,
+            capture_mono=10.0,
+            received_mono=10.05,
+            stop=stop,
+            visible=visible,
+            opos_id=opos_id,
+            apos_id=apos_id,
+            waypoints=() if stop else waypoints,
+        )
+
+    def test_pure_shadow_and_sun_glare_ignored_while_brown_chair_and_dark_table_legs_detected(self) -> None:
+        proj, cam_proj = self._make_calibrated_projection()
+        est = LocalFreeSpaceEstimator(proj)
+        self.assertAlmostEqual(est.chroma_shadow_threshold, 2.1, places=6)
+        self.assertAlmostEqual(est.shadow_max_dark_dl, 32.0, places=6)
+        self.assertAlmostEqual(est.glare_max_bright_dl, 45.0, places=6)
+        self.assertAlmostEqual(est.min_dark_l_star, 18.0, places=6)
+        self.assertEqual(est.min_obstacle_run_px, 5)
+        self.assertEqual(est.min_contact_hits, 3)
+
+        # Neutral-warm mid-tone tile floor (L* ~ 62, a* ~ 0.5, b* ~ 4.5) so both -22 shadow & +30 glare fit sRGB
+        floor_rgb = _lab_to_srgb_u8(62.0, 0.5, 4.5)
+        L0_arr, a0_arr, b0_arr = rgb_to_lab(np.array([[list(floor_rgb)]], dtype=np.uint8))
+        L0, a0, b0 = float(L0_arr[0, 0]), float(a0_arr[0, 0]), float(b0_arr[0, 0])
+
+        shadow_rgb = _lab_to_srgb_u8(L0 - 22.0, a0, b0)  # delta_L ~ -22, same chromaticity
+        glare_rgb = _lab_to_srgb_u8(L0 + 30.0, a0, b0)   # delta_L ~ +30, same chromaticity
+
+        # 1. Pure floor shadow (delta_L = -22) + bright sun glare patch (delta_L = +30) -> ZERO occupied!
+        img_illum = np.full((240, 320, 3), floor_rgb, dtype=np.uint8)
+        img_illum[70:125, 40:145, :] = shadow_rgb
+        img_illum[65:120, 175:280, :] = glare_rgb
+        snap_illum = est.process_rgb(img_illum, timestamp_mono=1.0)
+        self.assertEqual(
+            snap_illum.occupied_cells,
+            0,
+            msg=f"Pure shadow (-22 L*) or glare (+30 L*) falsely created {snap_illum.occupied_cells} occupied cells",
+        )
+        self.assertGreater(snap_illum.free_cells, 1500)
+
+        def draw_standing_object(base_floor: tuple[int, int, int], obj_rgb: tuple[int, int, int]) -> np.ndarray:
+            canvas = np.full((240, 320, 3), base_floor, dtype=np.uint8)
+            u_l, v_bot = cam_proj(0.65, 0.06, 0.0)
+            u_r, _ = cam_proj(0.65, -0.06, 0.0)
+            _, v_top = cam_proj(0.65, 0.0, 0.35)
+            u0 = max(0, int(min(u_l, u_r) * 0.5))
+            u1 = min(319, int(max(u_l, u_r) * 0.5))
+            r_bot = min(180, int(v_bot * 0.5))
+            r_top = max(0, int(v_top * 0.5))
+            canvas[r_top : r_bot + 1, u0 : u1 + 1, :] = obj_rgb
+            return canvas
+
+        # 2. Brown chair (distinct chromaticity a*, b*, moderate delta_L within shadow range) -> DETECTED!
+        brown_chair_rgb = _lab_to_srgb_u8(L0 - 18.0, a0 + 14.0, b0 + 26.0)
+        est_chair = LocalFreeSpaceEstimator(proj)
+        snap_chair = est_chair.process_rgb(draw_standing_object(floor_rgb, brown_chair_rgb), timestamp_mono=2.0)
+        self.assertGreater(snap_chair.occupied_cells, 0, msg="Brown chair must be detected as CELL_OCCUPIED")
+
+        # 3. Dark achromatic table leg with delta_L = -45 (same chromaticity as bright floor L*~80) -> DETECTED!
+        bright_floor_rgb = (200, 196, 188)
+        Lb_arr, ab_arr, bb_arr = rgb_to_lab(np.array([[list(bright_floor_rgb)]], dtype=np.uint8))
+        dark_leg_dl45_rgb = _lab_to_srgb_u8(float(Lb_arr[0, 0]) - 45.0, float(ab_arr[0, 0]), float(bb_arr[0, 0]))
+        est_dl45 = LocalFreeSpaceEstimator(proj)
+        snap_dl45 = est_dl45.process_rgb(
+            draw_standing_object(bright_floor_rgb, dark_leg_dl45_rgb), timestamp_mono=3.0
+        )
+        self.assertGreater(
+            snap_dl45.occupied_cells,
+            0,
+            msg="Dark table leg (delta_L = -45, same chromaticity) must be detected as CELL_OCCUPIED",
+        )
+
+        # 4. Black table leg with L* < 18 (even on a darker floor where |delta_L| < 32) -> DETECTED!
+        mid_dark_floor_rgb = _lab_to_srgb_u8(38.0, 0.0, 2.0)
+        black_leg_rgb = _lab_to_srgb_u8(11.0, 0.0, 2.0)  # L* ~ 11 < 18, delta_L ~ -27 > -32
+        est_black = LocalFreeSpaceEstimator(proj)
+        snap_black = est_black.process_rgb(
+            draw_standing_object(mid_dark_floor_rgb, black_leg_rgb), timestamp_mono=4.0
+        )
+        self.assertGreater(
+            snap_black.occupied_cells,
+            0,
+            msg="Very dark/black table leg (L* < 18) must be detected as CELL_OCCUPIED",
+        )
+
+    def test_score_forward_corridor_ranks_open_above_mid_and_penalizes_close_obstacles(self) -> None:
+        grid_open = make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), [], now=1.0)
+        score_open, depth_open = score_forward_corridor(grid_open)
+        self.assertAlmostEqual(depth_open, 1.80, places=4)
+        self.assertGreater(score_open, 1.40)
+
+        mid_wall = [(0.95, y) for y in (-0.20, -0.10, 0.0, 0.10, 0.20)]
+        grid_mid = make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), mid_wall, now=1.0)
+        score_mid, depth_mid = score_forward_corridor(grid_mid)
+        self.assertLess(depth_mid, 1.00)
+        self.assertGreater(depth_mid, 0.85)
+        self.assertLess(score_mid, score_open * 0.65)
+
+        near_wall = [(0.35, y) for y in (-0.15, -0.05, 0.05, 0.15)]
+        grid_near = make_fov_grid_from_world_obstacles((0.0, 0.0, 0.0), near_wall, now=1.0)
+        score_near, depth_near = score_forward_corridor(grid_near)
+        self.assertLess(depth_near, 0.45)
+        self.assertLess(score_near, 0.12)
+        self.assertGreater(score_open, score_mid)
+        self.assertGreater(score_mid, score_near)
+
+    def test_explore_align_backward_compat_shortest_turn_and_anti_backtrack(self) -> None:
+        self.assertAlmostEqual(EXPLORE_ALIGN_TOL_RAD, 0.22, places=6)
+        self.assertAlmostEqual(EXPLORE_ALIGN_MIN_TURN_RAD, 0.26, places=6)
+        self.assertAlmostEqual(EXPLORE_ALIGN_TIMEOUT_S, 6.0, places=6)
+        self.assertEqual(SEARCH_SPIN_MRAD_S, 300)
+        self.assertIn("EXPLORE_ALIGN", velocity_stream.STATUS_TEXT)
+
+        # 1. Backward compatibility: no record_heading_openness() -> straight SEARCH_SPIN -> EXPLORE_MOVE
+        ctrl_compat = InPlaceSearchController()
+        ctrl_compat.on_prediction(self._make_pred("bc0", visible=False), current_yaw=0.0, now=0.0)
+        for k in range(1, 12):
+            ctrl_compat.update_odometry(math.radians(30.0 * k), now=0.2 * k)
+        self.assertFalse(ctrl_compat.active)
+        self.assertFalse(ctrl_compat.align_active)
+        self.assertTrue(ctrl_compat.explore_active)
+        self.assertEqual(ctrl_compat.phase, "EXPLORE_MOVE")
+
+        # 2. With openness samples: picks best corridor, enters EXPLORE_ALIGN, turns shortest way, then EXPLORE_MOVE
+        ctrl = InPlaceSearchController()
+        ctrl.on_prediction(self._make_pred("al0", visible=False, apos_id=APOS_ROT_LEFT_ID), current_yaw=0.0, now=0.0)
+        yaw = 0.0
+        t = 0.0
+        open_heading = -1.60  # ~ -91.7 deg (open corridor on the right)
+        for k in range(1, 12):
+            yaw = wrap(math.radians(30.0 * k))
+            t += 0.2
+            score = 1.72 if abs(wrap(yaw - open_heading)) < 0.35 else 0.18
+            ctrl.record_heading_openness(yaw, score, clear_depth_m=1.80 if score > 1.0 else 0.36)
+            ctrl.update_odometry(yaw, now=t)
+
+        # At 330 deg CCW, cur_yaw = -30 deg (-0.5236 rad), best_yaw ~ -90 deg (-1.5708 rad) -> CW (-300) is shortest!
+        self.assertFalse(ctrl.active)
+        self.assertTrue(ctrl.align_active)
+        self.assertFalse(ctrl.explore_active)
+        self.assertEqual(ctrl.phase, "EXPLORE_ALIGN")
+        self.assertIsNotNone(ctrl.align_target_yaw_rad)
+        assert ctrl.align_target_yaw_rad is not None
+        self.assertLess(abs(wrap(ctrl.align_target_yaw_rad - open_heading)), 0.35)
+        self.assertEqual(ctrl.spin_command(), (0, 0, -300))
+
+        snap = ctrl.snapshot(now=t)
+        self.assertTrue(snap["align_active"])
+        self.assertAlmostEqual(snap["best_corridor_score"], 1.72, places=2)
+        self.assertIsNotNone(snap["best_corridor_yaw_rad"])
+        self.assertIsNotNone(snap["align_target_yaw_rad"])
+
+        # Incoming visible=False during EXPLORE_ALIGN must NOT restart SEARCH_SPIN
+        self.assertFalse(ctrl.on_prediction(self._make_pred("al_inv", visible=False), current_yaw=yaw, now=t + 0.1))
+        self.assertTrue(ctrl.align_active)
+        self.assertFalse(ctrl.active)
+
+        # Rotate CW into EXPLORE_ALIGN_TOL_RAD -> transitions EXPLORE_ALIGN -> EXPLORE_MOVE
+        while ctrl.align_active and t < 10.0:
+            yaw = wrap(yaw - 0.18)
+            t += 0.2
+            ctrl.update_odometry(yaw, now=t)
+
+        self.assertFalse(ctrl.align_active)
+        self.assertTrue(ctrl.explore_active)
+        self.assertEqual(ctrl.phase, "EXPLORE_MOVE")
+        self.assertIsNotNone(ctrl.last_explore_yaw_rad)
+        trs = ctrl.pop_transitions()
+        self.assertEqual([(e["from"], e["to"], e["reason"]) for e in trs], [
+            ("SEARCH_SPIN", "EXPLORE_ALIGN", "sweep_done"),
+            ("EXPLORE_ALIGN", "EXPLORE_MOVE", "aligned_open_corridor"),
+        ])
+        self.assertIn("best_corridor_yaw_rad", trs[0])
+        self.assertIn("best_corridor_score", trs[0])
+
+        # 3. Anti-backtrack penalty (0.65x within +-pi/4 around wrap(last_explore_yaw_rad + pi)):
+        # Robot previously explored East (last_explore_yaw_rad = 0.0), so West (pi) is backtrack.
+        # West has raw score 1.60 (penalized -> 1.04); North (+pi/2) has raw score 1.30 -> North MUST win!
+        ctrl_ab = InPlaceSearchController()
+        ctrl_ab.on_prediction(self._make_pred("ab0", visible=False), current_yaw=0.0, now=0.0)
+        ctrl_ab.last_explore_yaw_rad = 0.0
+        t_ab = 0.0
+        for k in range(1, 12):
+            y_ab = wrap(math.radians(30.0 * k))
+            t_ab += 0.2
+            if abs(wrap(y_ab - math.pi)) <= 0.32:
+                sc = 1.60  # 180-deg backtrack corridor
+            elif abs(wrap(y_ab - (math.pi / 2.0))) <= 0.32:
+                sc = 1.30  # fresh perpendicular corridor
+            else:
+                sc = 0.20
+            ctrl_ab.record_heading_openness(y_ab, sc, clear_depth_m=1.5)
+            ctrl_ab.update_odometry(y_ab, now=t_ab)
+
+        self.assertTrue(ctrl_ab.align_active)
+        assert ctrl_ab.align_target_yaw_rad is not None
+        self.assertLess(
+            abs(wrap(ctrl_ab.align_target_yaw_rad - (math.pi / 2.0))),
+            0.35,
+            msg=f"Anti-backtrack failed: picked {ctrl_ab.align_target_yaw_rad} instead of +pi/2",
+        )
+
+    def test_explore_align_visible_cancel_terrain_pause_and_e2e_stream(self) -> None:
+        # 1. Unit check: TERRAIN_* clock pause during EXPLORE_ALIGN excludes pause from 6.0 s align_timeout,
+        # and visible=True immediately exits EXPLORE_ALIGN -> IDLE.
+        ctrl = InPlaceSearchController()
+        ctrl.on_prediction(self._make_pred("p0", visible=False), current_yaw=0.0, now=10.0)
+        t = 10.0
+        for k in range(1, 12):
+            y = wrap(math.radians(30.0 * k))
+            t += 0.2
+            ctrl.record_heading_openness(y, 1.50 if abs(wrap(y - 1.57)) < 0.30 else 0.20, 1.6)
+            ctrl.update_odometry(y, now=t)
+        self.assertTrue(ctrl.align_active)
+        cur_y = ctrl.last_yaw or 0.0
+
+        # Spend 1.5 s aligning, then pause 7.0 s (> 6.0 s EXPLORE_ALIGN_TIMEOUT_S!) for Hub TERRAIN_EXIT
+        t += 1.5
+        ctrl.update_odometry(cur_y, now=t)
+        self.assertTrue(ctrl.align_active)
+
+        pause_start = t
+        while t < pause_start + 7.0 - 1e-9:
+            ctrl.hold_stall_window(cur_y, now=t)
+            t += 0.5
+            ctrl.update_odometry(cur_y, now=t)
+        ctrl.resume_clock(now=t)
+
+        # +1.0 s after resume (effective align = 2.5 s < 6.0 s, wall = 9.5 s > 6.0 s): still in EXPLORE_ALIGN!
+        t += 1.0
+        ctrl.update_odometry(cur_y, now=t)
+        self.assertTrue(ctrl.align_active, msg="TERRAIN_* pause must not count toward EXPLORE_ALIGN_TIMEOUT_S")
+
+        # Target becomes visible mid-EXPLORE_ALIGN -> immediate exit to IDLE!
+        self.assertFalse(
+            ctrl.on_prediction(self._make_pred("p_vis", visible=True, opos_id=512), current_yaw=cur_y, now=t + 0.1)
+        )
+        self.assertFalse(ctrl.align_active)
+        self.assertFalse(ctrl.active)
+        self.assertFalse(ctrl.explore_active)
+        self.assertEqual(ctrl.phase, "IDLE")
+        self.assertEqual(ctrl.pop_transitions()[-1]["from"], "EXPLORE_ALIGN")
+
+        # 2. End-to-end _run_stream: SEARCH_SPIN samples world corridor -> EXPLORE_ALIGN rotates to open
+        # corridor (+pi/2) -> pauses safely during TURN_BIND/TERRAIN_EXIT -> finishes align -> EXPLORE_MOVE -> AI_STOP
+        geo = load_geometry(SRC_ROOT / "robot_geometry.json")
+        client = HttpLegacyAdapter(auto_start=False)
+        proj = FloorProjection.uncalibrated(half_length_m=geo.body_length_mm / 2000.0)
+        freespace = LocalFreeSpaceEstimator(proj)
+
+        # World obstacles at r=0.55 m surround all directions except a narrow North corridor around +pi/2
+        world_obs: list[tuple[float, float]] = []
+        for ang_deg in range(-180, 180, 6):
+            rad = math.radians(ang_deg)
+            if abs(wrap(rad - (math.pi / 2.0))) > 0.36:
+                world_obs.append((0.55 * math.cos(rad), 0.55 * math.sin(rad)))
+
+        from pc.velocity_geometry import TPR
+
+        class SpinAwareMockPi(MockPiProcess):
+            """Extends MockPiProcess so (vx, wz) commands advance TPR-accurate Mecanum encoder ticks."""
+
+            def __init__(self, **kwargs) -> None:
+                self._f_ticks = [0.0, 0.0, 0.0, 0.0]
+                super().__init__(**kwargs)
+
+            def _read_commands(self) -> None:
+                circ_m = geo.circumference_mm / 1000.0
+                arm_m = geo.arm_mm / 1000.0
+                dt_cmd = 0.065
+                try:
+                    for raw in self._in_reader:
+                        now_m = time.monotonic()
+                        line = raw.decode("ascii", errors="replace").strip()
+                        if not line:
+                            continue
+                        with self._lock:
+                            self.raw_commands.append((now_m, line))
+                        if line.startswith("V,"):
+                            parts = line.split(",")
+                            seq, vx, vy, wz = (int(v) for v in parts[1:5])
+                            with self._lock:
+                                self.last_seq = seq
+                                self.velocity_cmds.append((now_m, seq, vx, vy, wz))
+                                dfwd_m = (vx / 1000.0) * dt_cmd
+                                dturn_m = arm_m * (wz / 1000.0) * dt_cmd
+                                wheel_m = (
+                                    dfwd_m - dturn_m,
+                                    dfwd_m + dturn_m,
+                                    dfwd_m - dturn_m,
+                                    dfwd_m + dturn_m,
+                                )
+                                for idx in range(4):
+                                    self._f_ticks[idx] += wheel_m[idx] * TPR[idx] / circ_m
+                                    self.ticks[idx] = round(self._f_ticks[idx])
+                            if not self.pause_odom:
+                                with self._lock:
+                                    tk = tuple(self.ticks)
+                                self._emit_line(f"ODOM,{seq},{tk[0]},{tk[1]},{tk[2]},{tk[3]}")
+                        elif line == "STOP":
+                            self.saw_stop = True
+                            if self.confirm_stop:
+                                self._emit_line("STOPPED,QUIT")
+                            break
+                finally:
+                    self._done.set()
+                    with self._lock:
+                        if not self._out_writer.closed:
+                            try:
+                                self._out_writer.close()
+                            except OSError:
+                                pass
+                    try:
+                        self._in_reader.close()
+                    except OSError:
+                        pass
+                    self.returncode = -9 if self._killed else 0
+
+        search_ctrl = InPlaceSearchController(
+            explore_target_dist_m=1.6,
+            search_timeout_s=15.0,
+            total_timeout_s=30.0,
+        )
+        mock_pi = SpinAwareMockPi(odom_period_s=0.012)
+        done = Event()
+        odom_est = velocity_stream.Odometry(geo)
+
+        def driver() -> None:
+            frame = 1
+            bind_injected = False
+            clear_injected = False
+            clear_at = 0.0
+            terrain_fwd_ticks = 0
+            last_seq = 0
+            explore_move_ticks = 0
+
+            while not done.is_set():
+                now_d = time.monotonic()
+                with mock_pi._lock:
+                    tk = tuple(mock_pi.ticks)
+                odom_est.add(now_d, tk)
+                cur_pose = odom_est.history[-1][1]
+                freespace.set_grid_for_test(
+                    make_fov_grid_from_world_obstacles(cur_pose, world_obs, now=now_d, frame_count=frame)
+                )
+                cmds = list(mock_pi.velocity_cmds)
+
+                if search_ctrl.align_active and not bind_injected and cmds:
+                    bind_injected = True
+                    last_seq = cmds[-1][1]
+                    mock_pi._emit_line(f"TURN_BIND,{last_seq},FL,455,49")
+                elif bind_injected and not clear_injected:
+                    for _, s_no, vx, vy, wz in cmds:
+                        if s_no <= last_seq:
+                            continue
+                        last_seq = s_no
+                        if (vx, vy, wz) == (60, 0, 0):
+                            terrain_fwd_ticks += 1
+                    if terrain_fwd_ticks >= 2:
+                        clear_injected = True
+                        clear_at = time.monotonic()
+                        mock_pi._emit_line(f"TERRAIN_CLEAR,{cmds[-1][1]},88,80")
+
+                if search_ctrl.explore_active:
+                    explore_move_ticks += 1
+
+                if explore_move_ticks < 4:
+                    cap_t = max(now_d - 0.01, clear_at + 0.01) if clear_injected else (now_d - 0.01)
+                    client.set_snapshot_for_test(
+                        now_d,
+                        make_http_state(
+                            now_d,
+                            job_id=f"p5_{frame}",
+                            frame_seq=frame,
+                            capture_mono=cap_t,
+                            stop=False,
+                            visible=False,
+                            opos_id=0,
+                            apos_id=APOS_ROT_LEFT_ID,
+                            waypoints=[[0.01, 0.0, 0.0]],
+                        ),
+                    )
+                else:
+                    client.set_snapshot_for_test(
+                        now_d,
+                        make_http_state(
+                            now_d,
+                            job_id="p5_stop",
+                            frame_seq=frame,
+                            capture_mono=now_d - 0.01,
+                            stop=True,
+                            visible=True,
+                            opos_id=412,
+                            apos_id=1299,
+                        ),
+                    )
+                    break
+
+                frame += 1
+                time.sleep(0.015)
+
+        t_drv = Thread(target=driver, daemon=True)
+        t_drv.start()
+        stdout_buf = io.StringIO()
+        try:
+            with tempfile.TemporaryDirectory() as td, redirect_stdout(stdout_buf):
+                logpath = velocity_stream._run_stream(
+                    lambda cmd: ["mock", cmd],
+                    geo,
+                    IDENTITY,
+                    lambda: None,
+                    client=client,
+                    freespace=freespace,
+                    projection=proj,
+                    log_dir=Path(td),
+                    ready_timeout_s=3.0,
+                    shutdown_timeout_s=2.0,
+                    process_factory=lambda _cmd: mock_pi,
+                    loop_kwargs={"period_s": 0.018, "search_controller": search_ctrl},
+                )
+                records = read_jsonl(logpath)
+        finally:
+            done.set()
+            t_drv.join(timeout=2.0)
+
+        ticks = [r for r in records if r["event"] == "control_tick"]
+        modes = [t["mode"] for t in ticks]
+        self.assertIn("SEARCH_SPIN", modes)
+        self.assertIn("EXPLORE_ALIGN", modes)
+        self.assertIn("TERRAIN_EXIT", modes)
+        self.assertIn("EXPLORE_MOVE", modes)
+        self.assertIn(velocity_stream.STATUS_TEXT["EXPLORE_ALIGN"], stdout_buf.getvalue())
+
+        phase_events = [r for r in records if r["event"] == "explore_phase_change"]
+        self.assertTrue(
+            any(e["from"] == "SEARCH_SPIN" and e["to"] == "EXPLORE_ALIGN" for e in phase_events),
+            msg=f"Expected SEARCH_SPIN -> EXPLORE_ALIGN transition, got {phase_events}",
+        )
+        align_to_move = [
+            e for e in phase_events
+            if e["from"] == "EXPLORE_ALIGN" and e["to"] == "EXPLORE_MOVE" and e["reason"] == "aligned_open_corridor"
+        ]
+        self.assertEqual(len(align_to_move), 1, msg=f"Expected aligned_open_corridor transition, got {phase_events}")
+        # Verify EXPLORE_MOVE began facing the open North corridor (+pi/2 +- 0.40 rad)
+        aligned_yaw = float(align_to_move[0]["pose_odom"][2])
+        self.assertLess(abs(wrap(aligned_yaw - (math.pi / 2.0))), 0.45)
+
+        end_rec = [r for r in records if r["event"] == "session_end"][-1]
+        self.assertEqual(end_rec["reason"], "AI_STOP")
+        self.assertEqual(end_rec["nonzero_cmds_after_stop"], 0)
 
 
 if __name__ == "__main__":

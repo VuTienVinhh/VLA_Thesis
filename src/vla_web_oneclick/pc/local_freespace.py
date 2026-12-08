@@ -118,6 +118,36 @@ def default_chassis_mask(width: int = WORK_WIDTH, height: int = WORK_HEIGHT) -> 
     return mask
 
 
+def score_forward_corridor(grid: FreeSpaceGrid) -> tuple[float, float]:
+    """Score forward corridor openness in 0.20 <= x <= 1.80 m, |y| <= 0.25 m.
+
+    Returns `(openness_score, clear_depth_m)` rounded to 4 decimals.
+    """
+    xs = GRID_X_MIN_M + (np.arange(GRID_CELLS, dtype=np.float64) + 0.5) * CELL_SIZE_M
+    ys = GRID_Y_MIN_M + (np.arange(GRID_CELLS, dtype=np.float64) + 0.5) * CELL_SIZE_M
+    x_mask = (xs >= 0.20 - 1e-9) & (xs <= 1.80 + 1e-9)
+    y_mask = np.abs(ys) <= 0.25 + 1e-9
+
+    band = grid.grid[np.ix_(x_mask, y_mask)]
+    total_cells = int(band.size)
+    if total_cells <= 0:
+        return (0.0, 0.0)
+
+    occ_rows = np.any(band == CELL_OCCUPIED, axis=1)
+    if np.any(occ_rows):
+        band_xs = xs[x_mask]
+        clear_depth_m = float(np.min(band_xs[occ_rows]))
+    else:
+        clear_depth_m = 1.80
+
+    free_cells = int(np.count_nonzero(band == CELL_FREE))
+    free_cone_ratio = float(free_cells) / float(total_cells)
+    openness_score = clear_depth_m * (0.4 + 0.6 * free_cone_ratio)
+    if clear_depth_m < 0.45:
+        openness_score *= 0.25
+    return (round(openness_score, 4), round(clear_depth_m, 4))
+
+
 class LocalFreeSpaceEstimator:
     """Background MJPEG reader + self-supervised 3-state floor free-space estimator."""
 
@@ -132,8 +162,12 @@ class LocalFreeSpaceEstimator:
         sigma_floor: tuple[float, float, float] = (4.5, 4.0, 4.0),
         maha_threshold: float = 3.5,
         edge_threshold: float = 20.0,
-        min_obstacle_run_px: int = 4,
-        min_contact_hits: int = 2,
+        chroma_shadow_threshold: float = 2.1,
+        shadow_max_dark_dl: float = 32.0,
+        glare_max_bright_dl: float = 45.0,
+        min_dark_l_star: float = 18.0,
+        min_obstacle_run_px: int = 5,
+        min_contact_hits: int = 3,
         ema_alpha: float = 0.15,
         poll_period_s: float = 0.12,
         http_timeout_s: float = 0.35,
@@ -155,6 +189,10 @@ class LocalFreeSpaceEstimator:
         self.var_floor = np.asarray([s * s for s in sigma_floor], dtype=np.float64)
         self.maha_threshold = float(maha_threshold)
         self.edge_threshold = float(edge_threshold)
+        self.chroma_shadow_threshold = float(chroma_shadow_threshold)
+        self.shadow_max_dark_dl = float(shadow_max_dark_dl)
+        self.glare_max_bright_dl = float(glare_max_bright_dl)
+        self.min_dark_l_star = float(min_dark_l_star)
         self.min_obstacle_run_px = max(2, int(min_obstacle_run_px))
         self.min_contact_hits = max(1, int(min_contact_hits))
         self.ema_alpha = float(ema_alpha)
@@ -370,11 +408,34 @@ class LocalFreeSpaceEstimator:
         maha_sq = np.einsum("hwc,cd,hwd->hw", diff, cov_inv, diff)
         d_maha = np.sqrt(np.maximum(maha_sq, 0.0))
 
+        # 2D chromaticity Mahalanobis distance on (a*, b*) marginal covariance cov_reg[1:, 1:]
+        assert self._cov is not None
+        cov_reg = self._cov + np.diag(self.var_floor * 0.25)
+        cov_chroma_inv = np.linalg.inv(cov_reg[1:, 1:])
+        diff_chroma = diff[:, :, 1:]
+        chroma_sq = np.einsum("hwc,cd,hwd->hw", diff_chroma, cov_chroma_inv, diff_chroma)
+        d_chroma = np.sqrt(np.maximum(chroma_sq, 0.0))
+
+        floor_l = float(mu[0]) / max(self.l_weight, 1e-6)
+        delta_L = L - floor_l
+        pure_illum_shift = (
+            (d_chroma <= self.chroma_shadow_threshold)
+            & (delta_L >= -self.shadow_max_dark_dl)
+            & (delta_L <= self.glare_max_bright_dl)
+            & (L >= self.min_dark_l_star)
+        )
+        # Dark/black obstacles (e.g. black table legs) remain detected even when achromatic
+        dark_obstacle = (delta_L < -self.shadow_max_dark_dl) | (
+            (L < self.min_dark_l_star) & (delta_L < -10.0)
+        )
+
         # Non-floor evidence: color/luminance anomaly, chroma boundary, or strong luminance edge
-        # accompanied by non-trivial appearance shift (avoids sharp pure-shadow boundaries).
-        color_anom = d_maha > self.maha_threshold
+        # accompanied by non-trivial appearance shift (suppressing pure floor shadows & sun glare).
+        color_anom = ((d_maha > self.maha_threshold) | dark_obstacle) & (~pure_illum_shift)
         edge_anom = (grad_chroma > 8.0) | (
-            (grad_l > self.edge_threshold) & (d_maha > self.maha_threshold * 0.72)
+            (grad_l > self.edge_threshold)
+            & ((d_maha > self.maha_threshold * 0.72) | dark_obstacle)
+            & (~pure_illum_shift)
         )
         non_floor = (color_anom | edge_anom) & (~self.chassis_mask)
 

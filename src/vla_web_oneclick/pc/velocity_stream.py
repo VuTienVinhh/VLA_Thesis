@@ -32,7 +32,7 @@ from .lightnav_client import (
     LightNavPrediction,
     create_lightnav_client,
 )
-from .local_freespace import LocalFreeSpaceEstimator
+from .local_freespace import LocalFreeSpaceEstimator, score_forward_corridor
 from .local_planner import (
     TERRAIN_EXIT_CHECK_DIST_M,
     TERRAIN_EXIT_GUARD_DIST_M,
@@ -89,7 +89,7 @@ LINK_LOST_S = 1.10
 STOPPED = ("STOPPED,", "HUB_STOP_UNCONFIRMED", "BRIDGE_EOF")
 PROTOCOL = "VLA_VELOCITY_V1"
 HUB_BUILD = "R17_DIRECTIONAL_EXIT"
-PC_BUILD = "VLA_DEV_PHASE4_3"
+PC_BUILD = "VLA_DEV_PHASE5"
 
 BLOCKED_TEXT = {
     "TARGET_STOP_NOT_VERIFIED": "Xe đã dừng vì chưa xác nhận được mục tiêu tại vị trí AI báo STOP.",
@@ -103,6 +103,7 @@ STATUS = {
     "FOLLOW": "Đang bám quỹ đạo LightNav",
     "FOLLOW_SLOWDOWN": "Đang giảm tốc chờ cập nhật LightNav",
     "SEARCH_SPIN": "Đang xoay tại chỗ tìm mục tiêu",
+    "EXPLORE_ALIGN": "Đang xoay hướng về hành lang thoáng nhất để thăm dò",
     "EXPLORE_MOVE": "Đang di chuyển thăm dò sang góc nhìn mới để tìm mục tiêu",
     "SEARCH_TIMEOUT": "Hết thời gian xoay tìm mục tiêu, dừng xe an toàn",
     "LOCAL_AVOID": "Đang né vật cản cục bộ (Mecanum rollout)",
@@ -118,6 +119,7 @@ STATUS = {
     "USER_STOP": "Người dùng yêu cầu dừng xe",
     "P0_FAULT": "Cắt vận tốc khẩn cấp (P0)",
 }
+STATUS_TEXT = STATUS
 
 
 def read_relay(source, inbox: SimpleQueue) -> None:
@@ -890,6 +892,15 @@ class ControlLoop:
                         elif self.plan is not None and self.trajectory_odom is not None and not waiting_for_plan:
                             self.view_after = None
                             self.search_ctrl.resume_clock(now=now)
+                            grid = self.freespace.latest_grid(now) if self.freespace is not None else None
+                            grid_capture_pose = (
+                                (self.odom.at(grid.timestamp_mono) or pose)
+                                if grid is not None
+                                else None
+                            )
+                            if self.search_ctrl.active and grid is not None and not grid.stale:
+                                score, clear_d = score_forward_corridor(grid)
+                                self.search_ctrl.record_heading_openness(pose[2], score, clear_d)
                             self.search_ctrl.update_odometry(
                                 pose[2],
                                 now=now,
@@ -908,15 +919,14 @@ class ControlLoop:
                                 )
                                 return "SEARCH_TIMEOUT"
 
-                            grid = self.freespace.latest_grid(now) if self.freespace is not None else None
-                            grid_capture_pose = (
-                                (self.odom.at(grid.timestamp_mono) or pose)
-                                if grid is not None
-                                else None
-                            )
                             remaining = min(1.0, max(0.0, (MOTION_PLAN_MAX_AGE - age) / PLAN_SLOWDOWN_S))
 
-                            if self.search_ctrl.active:
+                            if self.search_ctrl.active or self.search_ctrl.align_active:
+                                spin_mode = (
+                                    "EXPLORE_ALIGN"
+                                    if self.search_ctrl.align_active
+                                    else "SEARCH_SPIN"
+                                )
                                 if self.search_ctrl.rolling_turn_active:
                                     rolling_cmd = self.search_ctrl.spin_command(front_clear=True)
                                     assert rolling_cmd is not None
@@ -977,7 +987,7 @@ class ControlLoop:
                                         else spin_cmd
                                     )
                                     active_layer = "P3_TRACKER"
-                                    mode = "SEARCH_SPIN"
+                                    mode = spin_mode
                                     allow_ramp = True
                             elif self.search_ctrl.explore_active:
                                 explore_traj = self._build_explore_trajectory(pose)
