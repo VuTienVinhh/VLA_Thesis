@@ -90,7 +90,7 @@ LINK_LOST_S = 1.10
 STOPPED = ("STOPPED,", "HUB_STOP_UNCONFIRMED", "BRIDGE_EOF")
 PROTOCOL = "VLA_VELOCITY_V1"
 HUB_BUILD = "R17_DIRECTIONAL_EXIT"
-PC_BUILD = "VLA_DEV_PHASE6_4"
+PC_BUILD = "VLA_DEV_PHASE6_5"
 
 BLOCKED_TEXT = {
     "TARGET_STOP_NOT_VERIFIED": "Xe đã dừng vì chưa xác nhận được mục tiêu tại vị trí AI báo STOP.",
@@ -241,8 +241,8 @@ class ControlLoop:
             if self._diag_hold_yaw is None:
                 self._diag_hold_yaw = float(pose[2])
             yaw_err = wrap(self._diag_hold_yaw - float(pose[2]))
-            if abs(yaw_err) >= 0.015:
-                wz_hold = max(-120, min(120, round(1000.0 * 1.2 * yaw_err)))
+            if abs(yaw_err) >= 0.28:
+                wz_hold = max(-45, min(45, round(1000.0 * 0.5 * yaw_err)))
                 return (cmd[0], cmd[1], wz_hold)
             return cmd
         self._diag_hold_yaw = None
