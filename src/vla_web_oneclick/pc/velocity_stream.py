@@ -90,7 +90,7 @@ LINK_LOST_S = 1.10
 STOPPED = ("STOPPED,", "HUB_STOP_UNCONFIRMED", "BRIDGE_EOF")
 PROTOCOL = "VLA_VELOCITY_V1"
 HUB_BUILD = "R17_DIRECTIONAL_EXIT"
-PC_BUILD = "VLA_DEV_PHASE6_2"
+PC_BUILD = "VLA_DEV_PHASE6_3"
 
 BLOCKED_TEXT = {
     "TARGET_STOP_NOT_VERIFIED": "Xe đã dừng vì chưa xác nhận được mục tiêu tại vị trí AI báo STOP.",
@@ -215,6 +215,7 @@ class ControlLoop:
 
         self.last_target_yaw_odom: float | None = None
         self.last_avoid_side: int = 0
+        self._diag_hold_yaw: float | None = None
         self.explore_heading_yaw: float | None = None
         self.stall_watch_since: float | None = None
         self.stall_watch_pose: tuple[float, float, float] | None = None
@@ -229,6 +230,23 @@ class ControlLoop:
         self.tick_count = 0
         self.rollout_ticks = 0
         self.total_motion_ticks = 0
+
+    def _apply_diag_yaw_hold(
+        self,
+        safety: SafetyDecision,
+        cmd: tuple[int, int, int],
+        pose: tuple[float, float, float],
+    ) -> tuple[int, int, int]:
+        if (safety.chosen_primitive or "").startswith("diag_"):
+            if self._diag_hold_yaw is None:
+                self._diag_hold_yaw = float(pose[2])
+            yaw_err = wrap(self._diag_hold_yaw - float(pose[2]))
+            if abs(yaw_err) >= 0.015:
+                wz_hold = max(-120, min(120, round(1000.0 * 1.2 * yaw_err)))
+                return (cmd[0], cmd[1], wz_hold)
+            return cmd
+        self._diag_hold_yaw = None
+        return cmd
 
     @property
     def nonzero_cmds_after_stop(self) -> int:
@@ -1062,10 +1080,11 @@ class ControlLoop:
                                     if safety.avoid_side != 0:
                                         self.last_avoid_side = safety.avoid_side
                                         self.search_ctrl.record_avoid_side(safety.avoid_side)
+                                    rollout_cmd = self._apply_diag_yaw_hold(safety, safety.cmd, pose)
                                     target = (
-                                        tuple(round(v * remaining) for v in safety.cmd)  # type: ignore[assignment]
+                                        tuple(round(v * remaining) for v in rollout_cmd)  # type: ignore[assignment]
                                         if remaining < 1.0
-                                        else safety.cmd
+                                        else rollout_cmd
                                     )
                                     active_layer = "P2_ROLLOUT"
                                     mode = "EXPLORE_MOVE"
@@ -1117,10 +1136,11 @@ class ControlLoop:
                                     if safety.avoid_side != 0:
                                         self.last_avoid_side = safety.avoid_side
                                         self.search_ctrl.record_avoid_side(safety.avoid_side)
+                                    rollout_cmd = self._apply_diag_yaw_hold(safety, safety.cmd, pose)
                                     target = (
-                                        tuple(round(v * remaining) for v in safety.cmd)  # type: ignore[assignment]
+                                        tuple(round(v * remaining) for v in rollout_cmd)  # type: ignore[assignment]
                                         if remaining < 1.0
-                                        else safety.cmd
+                                        else rollout_cmd
                                     )
                                     active_layer = "P2_ROLLOUT"
                                     mode = "LOCAL_AVOID"
@@ -1140,6 +1160,8 @@ class ControlLoop:
                                     active_layer = "P3_TRACKER"
                                     allow_ramp = True
 
+                    if active_layer != "P2_ROLLOUT":
+                        self._diag_hold_yaw = None
                     if mode not in SEARCH_CLOCK_PAUSE_MODES:
                         self.search_ctrl.resume_clock(now=now)
 
