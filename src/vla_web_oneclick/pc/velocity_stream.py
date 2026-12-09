@@ -90,7 +90,7 @@ LINK_LOST_S = 1.10
 STOPPED = ("STOPPED,", "HUB_STOP_UNCONFIRMED", "BRIDGE_EOF")
 PROTOCOL = "VLA_VELOCITY_V1"
 HUB_BUILD = "R17_DIRECTIONAL_EXIT"
-PC_BUILD = "VLA_DEV_PHASE6_3"
+PC_BUILD = "VLA_DEV_PHASE6_4"
 
 BLOCKED_TEXT = {
     "TARGET_STOP_NOT_VERIFIED": "Xe đã dừng vì chưa xác nhận được mục tiêu tại vị trí AI báo STOP.",
@@ -673,14 +673,14 @@ class ControlLoop:
                                 self.plan = None
                                 self.trajectory_odom = None
                                 self.explore_heading_yaw = None
-                                self.planner.reset()
                                 self.search_ctrl.on_stop()
                                 self._flush_explore_transitions(now)
                                 if stop_dec.terminal:
+                                    self.planner.reset()
                                     self._reset_terrain_exit()
+                                    self.last_avoid_side = 0
                                 else:
                                     self._pause_terrain_exit(now)
-                                self.last_avoid_side = 0
                                 self.stall_watch_since = None
                                 self.stall_watch_pose = None
                                 waiting_for_plan = False
@@ -787,14 +787,14 @@ class ControlLoop:
                             if stop_tick.changed:
                                 self._log_stop_decision(stop_tick, now)
                             self.explore_heading_yaw = None
-                            self.planner.reset()
                             self.search_ctrl.on_stop()
                             self._flush_explore_transitions(now, pose)
                             if stop_tick.terminal:
+                                self.planner.reset()
                                 self._reset_terrain_exit()
+                                self.last_avoid_side = 0
                             else:
                                 self._pause_terrain_exit(now)
-                            self.last_avoid_side = 0
                             self.stall_watch_since = None
                             self.stall_watch_pose = None
                             active_layer = "P1_STOP"

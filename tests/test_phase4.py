@@ -1292,7 +1292,7 @@ class TestPhase4EndToEndAndR22Cleanup(unittest.TestCase):
                 self.assertNotIn(stem, content, msg=f"Found legacy reference '{stem}' in {py_file}")
 
     def test_end_to_end_vla_dev_phase4_logs_memory_cells_and_resets_on_ai_stop(self) -> None:
-        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE6_3")
+        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE6_4")
         geo = load_geometry(SRC_ROOT / "robot_geometry.json")
         client = HttpLegacyAdapter(auto_start=False)
         proj = FloorProjection.uncalibrated(half_length_m=geo.body_length_mm / 2000.0)
@@ -1389,7 +1389,7 @@ class TestPhase4EndToEndAndR22Cleanup(unittest.TestCase):
             t_feed.join(timeout=1.0)
 
         start_rec = [r for r in records if r["event"] == "session_start"][0]
-        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE6_3")
+        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE6_4")
 
         safety_recs = [r for r in records if r["event"] == "safety_eval"]
         self.assertGreaterEqual(len(safety_recs), 5)
@@ -1441,7 +1441,7 @@ class TestPhase42TerrainSignPauseClockAndExplore(unittest.TestCase):
         )
 
     def test_phase43_constants_and_terrain_exit_forward_only_sign_matrix(self) -> None:
-        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE6_3")
+        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE6_4")
         self.assertIn("EXPLORE_MOVE", velocity_stream.STATUS)
         self.assertIn("TERRAIN_LOCK_TIMEOUT", velocity_stream.BLOCKED_TEXT)
         self.assertEqual(
