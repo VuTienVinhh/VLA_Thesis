@@ -12,5 +12,5 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-"%VLA_PY%" -X utf8 -u control_web.py
+"%VLA_PY%" -X utf8 -u control_web.py %*
 pause

@@ -1,0 +1,269 @@
+"""Phase 7 unit tests: voice normalizer, LAN HTTPS/QR helpers, and voice sync API."""
+from __future__ import annotations
+
+import builtins
+import http.client
+import ipaddress
+import json
+from pathlib import Path
+import sys
+import tempfile
+import threading
+import unittest
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+WEB_DIR = ROOT / "src" / "vla_web_oneclick"
+if str(WEB_DIR) not in sys.path:
+    sys.path.insert(0, str(WEB_DIR))
+
+import control_web  # noqa: E402
+from voice_normalizer import normalize_voice_command  # noqa: E402
+
+
+class TestVoiceNormalizer(unittest.TestCase):
+    def test_vietnamese_color_and_material_examples(self):
+        r1 = normalize_voice_command("đi tới cái ghế nhựa màu xanh rồi dừng lại", lang="vi-VN")
+        self.assertEqual(r1["action"], "navigate")
+        self.assertEqual(r1["normalized"], "Go to the blue plastic chair and stop.")
+        self.assertEqual(r1["raw"], "đi tới cái ghế nhựa màu xanh rồi dừng lại")
+        self.assertEqual(r1["lang"], "vi-VN")
+
+        r2 = normalize_voice_command("lại chỗ nồi cơm điện", lang="vi-VN")
+        self.assertEqual(r2["action"], "navigate")
+        self.assertEqual(r2["normalized"], "Go to the rice cooker and stop.")
+
+        r3 = normalize_voice_command("chạy tới cái ghế gỗ màu nâu", lang="vi-VN")
+        self.assertEqual(r3["action"], "navigate")
+        self.assertEqual(r3["normalized"], "Go to the brown wooden chair and stop.")
+
+    def test_english_navigation(self):
+        r = normalize_voice_command("go to the red backpack", lang="en-US")
+        self.assertEqual(r["action"], "navigate")
+        self.assertEqual(r["normalized"], "Go to the red backpack and stop.")
+        self.assertEqual(r["lang"], "en-US")
+
+    def test_emergency_stop_keywords_have_highest_priority(self):
+        for phrase in (
+            "dừng",
+            "dừng lại",
+            "đứng lại",
+            "ngưng",
+            "hủy",
+            "stop",
+            "halt",
+            "cancel",
+            "emergency stop",
+            "xe ơi dừng lại ngay",
+        ):
+            with self.subTest(phrase=phrase):
+                res = normalize_voice_command(phrase)
+                self.assertEqual(res["action"], "stop")
+                self.assertEqual(res["normalized"], "")
+
+    def test_single_target_strips_multi_obstacle_avoidance_clause(self):
+        res = normalize_voice_command("đi vòng qua cái bàn rồi đi tới cái ghế nhựa màu xanh")
+        self.assertEqual(res["action"], "navigate")
+        self.assertEqual(res["normalized"], "Go to the blue plastic chair and stop.")
+
+    def test_unknown_vietnamese_noun_fallback_preserves_target(self):
+        res = normalize_voice_command("đi tới cái máy pha cà phê giúp tôi")
+        self.assertEqual(res["action"], "navigate")
+        self.assertEqual(res["normalized"], "Go to the máy pha cà phê and stop.")
+
+    def test_empty_and_noise_inputs(self):
+        for bad in ("", "   ", "...", "?! , "):
+            with self.subTest(bad=bad):
+                res = normalize_voice_command(bad)
+                self.assertEqual(res["action"], "empty")
+                self.assertEqual(res["normalized"], "")
+
+
+class TestVoiceSyncAPI(unittest.TestCase):
+    def setUp(self):
+        self.orig_control = control_web.CONTROL
+        self.orig_server_info = dict(control_web.SERVER_INFO)
+        self.controller = control_web.Controller()
+        self.start_calls: list[tuple[str, int]] = []
+        self.stop_calls = 0
+
+        def fake_start(instruction, history=8, *, observe_only=False):
+            self.start_calls.append((instruction, history))
+            return {"started": True, "message": "mock started"}
+
+        def fake_stop():
+            self.stop_calls += 1
+            return {"requested": True, "message": "mock stopped"}
+
+        self.controller.start = fake_start
+        self.controller.stop = fake_stop
+        control_web.CONTROL = self.controller
+
+        self.server = control_web.ThreadingHTTPServer(("127.0.0.1", 0), control_web.Handler)
+        self.port = self.server.server_address[1]
+        control_web.SERVER_INFO.update({
+            "https_enabled": True,
+            "lan_ip": "192.168.1.99",
+            "port": self.port,
+            "local_url": f"https://127.0.0.1:{self.port}",
+            "phone_url": f"https://192.168.1.99:{self.port}",
+            "qr_svg": control_web._generate_qr_svg(f"https://192.168.1.99:{self.port}"),
+        })
+        self.thread = threading.Thread(target=self.server.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
+        self.thread.start()
+
+    def tearDown(self):
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join(timeout=2)
+        control_web.CONTROL = self.orig_control
+        control_web.SERVER_INFO.clear()
+        control_web.SERVER_INFO.update(self.orig_server_info)
+
+    def _request(self, method: str, path: str, body=None, content_type="application/json", origin=None):
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=3)
+        headers = {}
+        payload = None
+        if method == "POST":
+            headers["X-VLA-CSRF"] = control_web.CSRF
+            headers["Content-Type"] = content_type
+            if origin is not None:
+                headers["Origin"] = origin
+            if isinstance(body, (bytes, bytearray)):
+                payload = bytes(body)
+            elif body is not None:
+                payload = json.dumps(body).encode("utf-8")
+            else:
+                payload = b"{}"
+        conn.request(method, path, body=payload, headers=headers)
+        resp = conn.getresponse()
+        raw = resp.read()
+        conn.close()
+        return resp.status, raw
+
+    def test_phone_to_pc_sync_and_auto_start_false_vs_true_and_stop(self):
+        # 1. Phone sends command with auto_start=False -> fills prompt only, increments voice_seq
+        status, raw = self._request(
+            "POST",
+            "/api/voice_command",
+            {
+                "transcript": "đi tới cái ghế nhựa màu xanh rồi dừng lại",
+                "lang": "vi-VN",
+                "auto_start": False,
+                "source": "phone",
+            },
+            origin=f"https://192.168.1.99:{self.port}",
+        )
+        self.assertEqual(status, 200)
+        res1 = json.loads(raw.decode("utf-8"))
+        self.assertTrue(res1["ok"])
+        self.assertEqual(res1["voice_seq"], 1)
+        self.assertEqual(res1["action"], "navigate")
+        self.assertEqual(res1["normalized"], "Go to the blue plastic chair and stop.")
+        self.assertFalse(res1["started"])
+        self.assertFalse(res1["stopped"])
+        self.assertEqual(len(self.start_calls), 0)
+
+        # PC polls /api/voice_state and sees phone command
+        st_status, st_raw = self._request("GET", "/api/voice_state")
+        self.assertEqual(st_status, 200)
+        state = json.loads(st_raw.decode("utf-8"))
+        self.assertEqual(state["voice_seq"], 1)
+        self.assertEqual(state["source"], "phone")
+        self.assertEqual(state["normalized_prompt"], "Go to the blue plastic chair and stop.")
+
+        # 2. auto_start=True -> triggers start() handler with normalized prompt
+        status, raw = self._request(
+            "POST",
+            "/api/voice_command",
+            {
+                "transcript": "lại chỗ nồi cơm điện",
+                "lang": "vi-VN",
+                "auto_start": True,
+                "source": "pc",
+                "history": 4,
+            },
+        )
+        self.assertEqual(status, 200)
+        res2 = json.loads(raw.decode("utf-8"))
+        self.assertEqual(res2["voice_seq"], 2)
+        self.assertTrue(res2["started"])
+        self.assertEqual(self.start_calls, [("Go to the rice cooker and stop.", 4)])
+
+        # 3. Stop command -> triggers stop() handler immediately
+        status, raw = self._request(
+            "POST",
+            "/api/voice_command",
+            {
+                "transcript": "dừng lại",
+                "lang": "vi-VN",
+                "auto_start": True,
+                "source": "phone",
+            },
+        )
+        self.assertEqual(status, 200)
+        res3 = json.loads(raw.decode("utf-8"))
+        self.assertEqual(res3["voice_seq"], 3)
+        self.assertEqual(res3["action"], "stop")
+        self.assertTrue(res3["stopped"])
+        self.assertFalse(res3["started"])
+        self.assertEqual(self.stop_calls, 1)
+
+    def test_voice_audio_fallback_and_page_contains_voice_ui_and_qr(self):
+        status, raw = self._request(
+            "POST", "/api/voice_audio", body=b"RIFF\x00\x00\x00\x00WAVE", content_type="audio/webm"
+        )
+        self.assertEqual(status, 200)
+        data = json.loads(raw.decode("utf-8"))
+        self.assertFalse(data["ok"])
+        self.assertFalse(data["supported"])
+        self.assertIn("HTTPS", data["error"])
+
+        page_status, page_raw = self._request("GET", "/")
+        self.assertEqual(page_status, 200)
+        html_text = page_raw.decode("utf-8")
+        self.assertIn('id="micBtn"', html_text)
+        self.assertIn('id="voiceLang"', html_text)
+        self.assertIn('id="voiceAutoStart"', html_text)
+        self.assertIn('id="phoneBox"', html_text)
+        self.assertIn("<svg ", html_text)
+        self.assertIn(f"https://192.168.1.99:{self.port}", html_text)
+
+
+class TestNetworkCertAndQRHelpers(unittest.TestCase):
+    def test_detect_lan_ip_valid_and_offline_fallback(self):
+        ip = control_web._detect_lan_ip()
+        # Must be a valid IPv4 address
+        parsed = ipaddress.ip_address(ip)
+        self.assertEqual(parsed.version, 4)
+
+        # Offline fallback returns 127.0.0.1 without raising
+        with mock.patch("socket.socket", side_effect=OSError("no network")), \
+             mock.patch("socket.gethostbyname", side_effect=OSError("no host")):
+            self.assertEqual(control_web._detect_lan_ip(), "127.0.0.1")
+
+    def test_ensure_self_signed_cert_graceful_fallback_when_tools_missing(self):
+        real_import = builtins.__import__
+
+        def fake_import(name, *args, **kwargs):
+            if name == "cryptography" or name.startswith("cryptography."):
+                raise ImportError("simulated missing cryptography")
+            return real_import(name, *args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with mock.patch("builtins.__import__", side_effect=fake_import), \
+                 mock.patch.object(control_web, "_find_openssl_cli", return_value=None):
+                result = control_web._ensure_self_signed_cert(Path(tmpdir), "192.168.1.50")
+                self.assertIsNone(result)
+
+    def test_generate_qr_svg_returns_valid_inline_svg(self):
+        svg = control_web._generate_qr_svg("https://192.168.1.50:8877")
+        self.assertTrue(svg.startswith("<svg "))
+        self.assertTrue(svg.endswith("</svg>"))
+        self.assertIn("http://www.w3.org/2000/svg", svg)
+        self.assertIn("viewBox=", svg)
+        self.assertIn("<path ", svg)
+
+
+if __name__ == "__main__":
+    unittest.main()
