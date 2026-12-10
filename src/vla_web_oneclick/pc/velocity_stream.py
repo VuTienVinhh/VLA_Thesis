@@ -59,6 +59,7 @@ PLAN_REFRESH_GRACE = 2.0
 NO_WAYPOINT_TIMEOUT_S = 4.0
 TERRAIN_EXIT_VX_MM_S = 85
 TERRAIN_EXIT_TIMEOUT_S = 5.0
+TERRAIN_EXIT_HOLD_RETRY_S = 1.2
 TERRAIN_EXIT_MAX_RETRIES = 1
 EXPLORE_STATIONARY_WP_DIST_M = 0.08
 EXPLORE_FALLBACK_WAYPOINTS_BODY: tuple[tuple[float, float, float], ...] = (
@@ -90,7 +91,7 @@ LINK_LOST_S = 1.10
 STOPPED = ("STOPPED,", "HUB_STOP_UNCONFIRMED", "BRIDGE_EOF")
 PROTOCOL = "VLA_VELOCITY_V1"
 HUB_BUILD = "R17_DIRECTIONAL_EXIT"
-PC_BUILD = "VLA_DEV_PHASE6_5"
+PC_BUILD = "VLA_DEV_PHASE6_6"
 
 BLOCKED_TEXT = {
     "TARGET_STOP_NOT_VERIFIED": "Xe đã dừng vì chưa xác nhận được mục tiêu tại vị trí AI báo STOP.",
@@ -113,7 +114,7 @@ STATUS = {
     "AI_STOP_CHECK": "Đã nhận STOP hợp lệ từ LightNav, dừng xe",
     "HUB_FEEDBACK_WAIT": "Đang chờ phản hồi ổn định từ Hub",
     "TERRAIN_ARM": "Hub phát hiện bánh bị ghì, đang xác nhận dừng",
-    "TERRAIN_EXIT": "Đang tiến thẳng chậm để mở khóa hướng từ Hub",
+    "TERRAIN_EXIT": "Đang nhích thẳng/lùi chậm để mở khóa hướng từ Hub",
     "TERRAIN_LOCK_TIMEOUT": "Quá thời gian mở khóa địa hình từ Hub, dừng xe an toàn",
     "WAIT_NEW_VIEW": "Đang chờ ảnh mới sau chuyển động",
     "WAIT": "Xe đang chờ dự đoán mới",
@@ -211,6 +212,8 @@ class ControlLoop:
         self.terrain_exit_sign: int = 0
         self.terrain_exit_retries: int = 0
         self.terrain_exit_paused_at: float | None = None
+        self.terrain_axis_locked: bool = False
+        self.terrain_hold_since: float | None = None
         self.view_after: float | None = None
 
         self.last_target_yaw_odom: float | None = None
@@ -295,6 +298,8 @@ class ControlLoop:
         self.terrain_exit_sign = 0
         self.terrain_exit_retries = 0
         self.terrain_exit_paused_at = None
+        self.terrain_axis_locked = False
+        self.terrain_hold_since = None
 
     def _pause_terrain_exit(self, now: float) -> None:
         if self.terrain_exit_active and self.terrain_exit_paused_at is None:
@@ -306,6 +311,8 @@ class ControlLoop:
             self.terrain_exit_paused_at = None
             if self.terrain_exit_active:
                 self.terrain_exit_since += delta
+                if self.terrain_hold_since is not None:
+                    self.terrain_hold_since += delta
 
     def _emit_mode_change(self, mode: str) -> None:
         if mode == self.reported_mode:
@@ -374,6 +381,8 @@ class ControlLoop:
                     self.terrain_exit_active = True
                     self.terrain_exit_since = at
                     self.terrain_exit_sign = 0
+                    self.terrain_axis_locked = False
+                    self.terrain_hold_since = None
                     self.terrain_exit_paused_at = at if self.stop_sup.is_blocking_motion else None
                 elif line.startswith("TERRAIN_AXIS,"):
                     parts = line.split(",")
@@ -384,6 +393,7 @@ class ControlLoop:
                             axis_vx = 0
                         if axis_vx != 0:
                             self.terrain_exit_sign = 1 if axis_vx > 0 else -1
+                            self.terrain_axis_locked = True
                 elif line.startswith("TERRAIN_CLEAR,"):
                     self._reset_terrain_exit()
                     self.view_after = at
@@ -832,18 +842,37 @@ class ControlLoop:
                                 pose_xy=(pose[0], pose[1]),
                             )
                             elapsed_terrain = now - self.terrain_exit_since
-                            if elapsed_terrain >= self.terrain_exit_timeout_s:
+                            hold_elapsed = (
+                                (now - self.terrain_hold_since)
+                                if self.terrain_hold_since is not None
+                                else 0.0
+                            )
+                            hold_stalled = (
+                                self.terrain_hold_since is not None
+                                and hold_elapsed >= TERRAIN_EXIT_HOLD_RETRY_S
+                            )
+                            if elapsed_terrain >= self.terrain_exit_timeout_s or (
+                                hold_stalled and self.terrain_exit_retries < self.terrain_exit_max_retries
+                            ):
                                 if self.terrain_exit_retries < self.terrain_exit_max_retries:
+                                    prev_sign = self.terrain_exit_sign
+                                    next_sign = ((-prev_sign) if prev_sign != 0 else -1) if hold_stalled else 0
                                     self.terrain_exit_retries += 1
                                     self.terrain_zero_seq = self.sent + 1
                                     self.terrain_exit_active = True
                                     self.terrain_exit_since = now
-                                    self.terrain_exit_sign = 0
+                                    self.terrain_exit_sign = next_sign
+                                    self.terrain_axis_locked = False
+                                    self.terrain_hold_since = None
                                     self.event(
                                         "terrain_exit_retry",
                                         at=now,
                                         retry=self.terrain_exit_retries,
+                                        reason="hold_blocked" if hold_stalled else "timeout",
+                                        prev_sign=prev_sign,
+                                        next_sign=next_sign,
                                         elapsed_s=round(elapsed_terrain, 3),
+                                        hold_elapsed_s=round(hold_elapsed, 3),
                                         neutral_seq=self.terrain_zero_seq,
                                         pose_odom=[round(v, 4) for v in pose],
                                     )
@@ -881,8 +910,6 @@ class ControlLoop:
                                     if grid is not None
                                     else None
                                 )
-                                if self.terrain_exit_sign == 0:
-                                    self.terrain_exit_sign = 1
                                 terrain_safety = self.planner.evaluate_terrain_exit(
                                     grid,
                                     now,
@@ -896,8 +923,15 @@ class ControlLoop:
                                 exit_vx = (
                                     terrain_safety.cmd[0]
                                     if terrain_safety.cmd is not None
-                                    else (self.terrain_exit_sign * TERRAIN_EXIT_VX_MM_S)
+                                    else ((self.terrain_exit_sign or 1) * TERRAIN_EXIT_VX_MM_S)
                                 )
+                                if exit_vx != 0:
+                                    if self.terrain_exit_sign == 0:
+                                        self.terrain_exit_sign = 1 if exit_vx > 0 else -1
+                                    self.terrain_hold_since = None
+                                else:
+                                    if self.terrain_hold_since is None:
+                                        self.terrain_hold_since = now
                                 self._log_safety_eval(terrain_safety, now)
                                 target = (int(exit_vx), 0, 0)
                                 active_layer = "P2_TERRAIN"

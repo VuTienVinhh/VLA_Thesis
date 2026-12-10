@@ -48,6 +48,7 @@ TERRAIN_EXIT_VX_MM_S = 85
 TERRAIN_EXIT_CHECK_DIST_M = 0.16
 TERRAIN_EXIT_GUARD_DIST_M = 0.08
 TERRAIN_EXIT_HARD_STOP_CLEARANCE_M = -0.02
+TERRAIN_EXIT_REV_HARD_STOP_CLEARANCE_M = -0.05
 ROLLING_TURN_MIN_CHECK_DIST_M = 0.16
 ROLLING_TURN_MIN_CLEARANCE_M = 0.02
 SIDE_COMMIT_FLIP_WEIGHT = 1.20
@@ -887,25 +888,56 @@ class LocalPlanner:
         mem_snap = self.memory.update(grid, robot_pose, now, capture_pose=capture_pose)
         guard_dist = max(0.0, float(check_dist_m))
         fwd_clr = twist_clearance(mem_snap.occupied_xy, self.footprint, guard_dist, 0.0, 0.0)
-        front_clear = fwd_clr >= 0.0
+        rev_clr = twist_clearance(mem_snap.occupied_xy, self.footprint, -guard_dist, 0.0, 0.0)
+        hard_stop = float(hard_stop_clearance_m)
+        rev_hard_stop = float(TERRAIN_EXIT_REV_HARD_STOP_CLEARANCE_M)
 
-        if locked_sign < 0:
-            cmd: tuple[int, int, int] = (-speed, 0, 0)
-            prim_name = "terrain_exit_rev"
-        elif fwd_clr < float(hard_stop_clearance_m):
-            cmd = ZERO
-            prim_name = "terrain_exit_hold"
+        if locked_sign == 0:
+            if fwd_clr >= hard_stop:
+                cmd: tuple[int, int, int] = (speed, 0, 0)
+                prim_name = "terrain_exit_fwd"
+                active_clr = fwd_clr
+            elif rev_clr >= hard_stop:
+                cmd = (-speed, 0, 0)
+                prim_name = "terrain_exit_rev"
+                active_clr = rev_clr
+            elif max(fwd_clr, rev_clr) >= rev_hard_stop:
+                if fwd_clr >= rev_clr:
+                    cmd = (speed, 0, 0)
+                    prim_name = "terrain_exit_fwd"
+                    active_clr = fwd_clr
+                else:
+                    cmd = (-speed, 0, 0)
+                    prim_name = "terrain_exit_rev"
+                    active_clr = rev_clr
+            else:
+                cmd = ZERO
+                prim_name = "terrain_exit_hold"
+                active_clr = max(fwd_clr, rev_clr)
+        elif locked_sign < 0:
+            if rev_clr < rev_hard_stop:
+                cmd = ZERO
+                prim_name = "terrain_exit_hold"
+            else:
+                cmd = (-speed, 0, 0)
+                prim_name = "terrain_exit_rev"
+            active_clr = rev_clr
         else:
-            cmd = (speed, 0, 0)
-            prim_name = "terrain_exit_fwd"
+            if fwd_clr < hard_stop:
+                cmd = ZERO
+                prim_name = "terrain_exit_hold"
+            else:
+                cmd = (speed, 0, 0)
+                prim_name = "terrain_exit_fwd"
+            active_clr = fwd_clr
 
         return SafetyDecision(
             action="TERRAIN_EXIT",
             active_layer="P2_TERRAIN",
             mode="TERRAIN_EXIT",
             cmd=cmd,
-            lightnav_safe=front_clear,
-            min_clearance_m=None if (grid is None and mem_snap.occupied_xy.size == 0) else fwd_clr,
+            lightnav_safe=active_clr >= 0.0,
+            min_clearance_m=None if (grid is None and mem_snap.occupied_xy.size == 0) else active_clr,
             occupied_cells=0 if grid is None else grid.occupied_cells,
             free_ratio=None if grid is None else grid.free_ratio,
             unknown_ratio=None if grid is None else grid.unknown_ratio,

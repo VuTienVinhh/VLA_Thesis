@@ -1292,7 +1292,7 @@ class TestPhase4EndToEndAndR22Cleanup(unittest.TestCase):
                 self.assertNotIn(stem, content, msg=f"Found legacy reference '{stem}' in {py_file}")
 
     def test_end_to_end_vla_dev_phase4_logs_memory_cells_and_resets_on_ai_stop(self) -> None:
-        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE6_5")
+        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE6_6")
         geo = load_geometry(SRC_ROOT / "robot_geometry.json")
         client = HttpLegacyAdapter(auto_start=False)
         proj = FloorProjection.uncalibrated(half_length_m=geo.body_length_mm / 2000.0)
@@ -1389,7 +1389,7 @@ class TestPhase4EndToEndAndR22Cleanup(unittest.TestCase):
             t_feed.join(timeout=1.0)
 
         start_rec = [r for r in records if r["event"] == "session_start"][0]
-        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE6_5")
+        self.assertEqual(start_rec["pc_build"], "VLA_DEV_PHASE6_6")
 
         safety_recs = [r for r in records if r["event"] == "safety_eval"]
         self.assertGreaterEqual(len(safety_recs), 5)
@@ -1441,7 +1441,7 @@ class TestPhase42TerrainSignPauseClockAndExplore(unittest.TestCase):
         )
 
     def test_phase43_constants_and_terrain_exit_forward_only_sign_matrix(self) -> None:
-        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE6_5")
+        self.assertEqual(velocity_stream.PC_BUILD, "VLA_DEV_PHASE6_6")
         self.assertIn("EXPLORE_MOVE", velocity_stream.STATUS)
         self.assertIn("TERRAIN_LOCK_TIMEOUT", velocity_stream.BLOCKED_TEXT)
         self.assertEqual(
@@ -1492,12 +1492,17 @@ class TestPhase42TerrainSignPauseClockAndExplore(unittest.TestCase):
         # Deep near-bumper intrusion (< -0.02 m on 0.08 m guard): holds ZERO ("terrain_exit_hold"), NEVER -85!
         planner.reset()
         grid_deep = make_grid_from_occupied_points([(0.18, 0.0)], now=12.0)  # clr(0.08) ~ -0.06 m < -0.02 m
-        for sign in (0, 1):
-            dec_fwd_deep = planner.evaluate_terrain_exit(
-                grid_deep, now=12.0, check_dist_m=TERRAIN_EXIT_GUARD_DIST_M, locked_sign=sign
-            )
-            self.assertEqual(dec_fwd_deep.cmd, ZERO)
-            self.assertEqual(dec_fwd_deep.chosen_primitive, "terrain_exit_hold")
+        dec_unlocked_deep = planner.evaluate_terrain_exit(
+            grid_deep, now=12.0, check_dist_m=TERRAIN_EXIT_GUARD_DIST_M, locked_sign=0
+        )
+        self.assertEqual(dec_unlocked_deep.cmd, (-85, 0, 0))
+        self.assertEqual(dec_unlocked_deep.chosen_primitive, "terrain_exit_rev")
+
+        dec_fwd_deep = planner.evaluate_terrain_exit(
+            grid_deep, now=12.0, check_dist_m=TERRAIN_EXIT_GUARD_DIST_M, locked_sign=1
+        )
+        self.assertEqual(dec_fwd_deep.cmd, ZERO)
+        self.assertEqual(dec_fwd_deep.chosen_primitive, "terrain_exit_hold")
 
         # locked_sign = -1 (ONLY when Hub actively sends TERRAIN_AXIS with vx < 0): keeps (-85, 0, 0)
         planner.reset()
@@ -3290,6 +3295,26 @@ class TestPhase61ExploreHeadingLockCloseArcGuardAndSpecularGlare(unittest.TestCa
             dec_diag.chosen_primitive.startswith("diag_") or dec_diag.chosen_primitive.startswith("arc_080_"),
             msg=f"Expected clean escape (diag_* or wide arc_080_*), got {dec_diag.chosen_primitive}",
         )
+
+
+
+
+class TestPhase66TerrainExitReverseFallback(unittest.TestCase):
+    def test_terrain_exit_reverses_when_front_blocked_and_unlocked_and_holds_when_forward_locked(self) -> None:
+        geo = load_geometry(SRC_ROOT / "robot_geometry.json")
+        planner = LocalPlanner(geo)
+        grid_front_blocked = make_grid_from_occupied_points([(0.16, 0.0)], now=10.0)
+        dec_unlocked = planner.evaluate_terrain_exit(
+            grid_front_blocked, now=10.0, check_dist_m=TERRAIN_EXIT_GUARD_DIST_M, locked_sign=0
+        )
+        self.assertEqual(dec_unlocked.cmd, (-85, 0, 0))
+        self.assertEqual(dec_unlocked.chosen_primitive, "terrain_exit_rev")
+
+        dec_locked_fwd = planner.evaluate_terrain_exit(
+            grid_front_blocked, now=10.2, check_dist_m=TERRAIN_EXIT_GUARD_DIST_M, locked_sign=1
+        )
+        self.assertEqual(dec_locked_fwd.cmd, ZERO)
+        self.assertEqual(dec_locked_fwd.chosen_primitive, "terrain_exit_hold")
 
 
 if __name__ == "__main__":
