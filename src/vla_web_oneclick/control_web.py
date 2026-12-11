@@ -45,9 +45,44 @@ WHEEL_NAMES = {'FL': 'trước trái', 'FR': 'trước phải',
                'RL': 'sau trái', 'RR': 'sau phải'}
 
 
+def _is_virtual_lan_ip(ip: str) -> bool:
+    return ip == '172.16.0.2' or ip.startswith('169.254.')
+
+
+def _scan_host_lan_ip() -> str | None:
+    """Scan local IPv4 addresses via getaddrinfo, preferring 192.168.* and 10.*."""
+    try:
+        infos = socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET)
+    except OSError:
+        return None
+    candidates: list[str] = []
+    for info in infos:
+        sockaddr = info[4]
+        if not sockaddr:
+            continue
+        ip = sockaddr[0]
+        if not ip or ip.startswith('127.') or ip.startswith('0.') or _is_virtual_lan_ip(ip):
+            continue
+        if ip not in candidates:
+            candidates.append(ip)
+    for prefix in ('192.168.', '10.'):
+        for ip in candidates:
+            if ip.startswith(prefix):
+                return ip
+    return candidates[0] if candidates else None
+
+
 def _detect_lan_ip() -> str:
-    """Return this PC's active LAN IPv4 address, or '127.0.0.1' if offline."""
-    for target in (('8.8.8.8', 80), ('192.168.1.1', 80), ('10.255.255.255', 1)):
+    """Return this PC's active LAN IPv4 address, avoiding WARP/link-local tunnels."""
+    fallback_probe_ip = None
+    probe_targets = (
+        ('192.168.1.45', 80),
+        ('192.168.1.1', 80),
+        ('192.168.0.1', 80),
+        ('10.255.255.255', 1),
+        ('8.8.8.8', 80),
+    )
+    for target in probe_targets:
         sock = None
         try:
             sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -55,7 +90,10 @@ def _detect_lan_ip() -> str:
             sock.connect(target)
             ip = sock.getsockname()[0]
             if ip and not ip.startswith('127.') and not ip.startswith('0.'):
-                return ip
+                if not _is_virtual_lan_ip(ip):
+                    return ip
+                if fallback_probe_ip is None:
+                    fallback_probe_ip = ip
         except OSError:
             pass
         finally:
@@ -64,6 +102,11 @@ def _detect_lan_ip() -> str:
                     sock.close()
                 except OSError:
                     pass
+    if fallback_probe_ip is not None:
+        scanned = _scan_host_lan_ip()
+        if scanned:
+            return scanned
+        return fallback_probe_ip
     try:
         ip = socket.gethostbyname(socket.gethostname())
         if ip and not ip.startswith('127.') and not ip.startswith('0.'):
@@ -455,10 +498,47 @@ class Controller:
             'lang': 'vi-VN',
             'timestamp': 0.0,
         }
+        self.ui_seq = 0
+        self.ui_settings = {
+            'ui_seq': 0,
+            'voice_lang': 'vi-VN',
+            'voice_auto_start': False,
+            'drive_history': 8,
+            'updated_by': '',
+        }
 
     def get_voice_state(self):
         with self.lock:
             return dict(self.voice_state)
+
+    def get_ui_settings(self):
+        with self.lock:
+            return dict(self.ui_settings)
+
+    def update_ui_settings(self, voice_lang=None, voice_auto_start=None, drive_history=None, source='pc'):
+        if voice_lang is not None and voice_lang not in ('vi-VN', 'en-US'):
+            raise ValueError('Ngôn ngữ không hợp lệ (chỉ hỗ trợ vi-VN hoặc en-US).')
+        if drive_history is not None and (type(drive_history) is not int or drive_history not in (4, 8)):
+            raise ValueError('Chọn 4 hoặc 8 ảnh.')
+        auto_val = bool(voice_auto_start) if voice_auto_start is not None else None
+        source_clean = source if source in ('pc', 'phone') else 'pc'
+
+        with self.lock:
+            changed = False
+            if voice_lang is not None and self.ui_settings['voice_lang'] != voice_lang:
+                self.ui_settings['voice_lang'] = voice_lang
+                changed = True
+            if auto_val is not None and self.ui_settings['voice_auto_start'] != auto_val:
+                self.ui_settings['voice_auto_start'] = auto_val
+                changed = True
+            if drive_history is not None and self.ui_settings['drive_history'] != drive_history:
+                self.ui_settings['drive_history'] = drive_history
+                changed = True
+            if changed:
+                self.ui_seq += 1
+                self.ui_settings['ui_seq'] = self.ui_seq
+                self.ui_settings['updated_by'] = source_clean
+            return dict(self.ui_settings)
 
     def handle_voice_command(self, transcript, lang='vi-VN', auto_start=False, source='pc', history=8):
         if not isinstance(transcript, str):
@@ -470,6 +550,13 @@ class Controller:
         action = norm['action']
         normalized = norm['normalized']
         raw = norm['raw']
+
+        sync_lang = norm['lang'] if norm['lang'] in ('vi-VN', 'en-US') else None
+        self.update_ui_settings(
+            voice_lang=sync_lang,
+            voice_auto_start=auto_flag,
+            source=source_clean,
+        )
 
         with self.lock:
             self.voice_seq += 1
@@ -525,7 +612,8 @@ class Controller:
                    'stream_plan': self.stream_plan, 'export_state': self.export_state,
                    'export_ready': self.export is not None and self.export.exists(),
                    'ssh_ready': KEY.exists(), 'python_ready': PY.exists(),
-                   'voice': dict(self.voice_state)}
+                   'voice': dict(self.voice_state),
+                   'ui_settings': dict(self.ui_settings)}
         try:
             opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
             with opener.open('http://127.0.0.1:8785/api/state', timeout=.6) as f:
@@ -756,99 +844,428 @@ SERVER_INFO = {
     'qr_svg': _generate_qr_svg(f'http://127.0.0.1:{PORT}'),
 }
 
-PAGE = '''<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LightNav · Điều khiển</title>
+PAGE = '''<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LightNav Velocity</title>
 <style>
-*{box-sizing:border-box}
-body{font:14px system-ui;background:#071b29;color:#e8f3ff;margin:0}
-header{position:sticky;top:0;z-index:2;background:#102c3e;border-bottom:1px solid #345469;padding:8px 14px}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}
-button{background:#61b7ef;color:#041522;border:0;border-radius:6px;padding:8px 12px;font-weight:bold;cursor:pointer}
-button.stop{background:#ff766f;color:#1b0606}
-button.mic{background:#34d399;color:#042016}
-button.mic.listening{background:#f59e0b;color:#1c1102;animation:pulse 1.1s infinite}
-button.secondary{background:#234963;color:#e8f3ff}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.65}}
-input[type="text"],#task{flex:1 1 260px;min-width:180px;max-width:520px;padding:8px;border-radius:5px;background:#061722;color:white;border:1px solid #557}
-select{padding:7px 8px;border-radius:5px;background:#061722;color:#e8f3ff;border:1px solid #557}
-.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#1a3d54;color:#bce4ff}
-.badge.ok{background:#124a38;color:#9ef2cf}
-.badge.warn{background:#5a3b0c;color:#fde68a}
-.badge.err{background:#5c1d1d;color:#fecaca}
-.voice-preview{font-size:12.5px;color:#b8d7eb;background:#0a2232;border:1px solid #26485e;border-radius:6px;padding:6px 10px;margin:4px 0}
-.voice-preview div{margin:2px 0;word-break:break-word}
-.voice-preview b{color:#e8f3ff}
-.phone-box{display:none;align-items:center;gap:12px;flex-wrap:wrap;background:#0a2232;border:1px solid #2d5873;border-radius:8px;padding:10px;margin:6px 0}
-.phone-box.show{display:flex}
-.phone-qr{background:#fff;padding:4px;border-radius:6px;line-height:0}
-.phone-meta{flex:1 1 240px;font-size:12.5px;line-height:1.45}
-.phone-url{font-family:ui-monospace,Consolas,monospace;color:#8dd4ff;font-size:13px;word-break:break-all}
-.https-warn{color:#fde68a;font-weight:600;margin-top:4px}
-iframe{width:100%;height:calc(100vh - 175px);border:0;display:block}
-#events{display:none;max-height:120px;overflow:auto}
-#events.show{display:block}
-.danger{color:#ffc4ac}
-a{color:#8dd4ff}
-@media (max-width:720px){
-  header{padding:8px 10px}
-  button{padding:9px 11px;font-size:13.5px}
-  #task{flex:1 1 100%;max-width:none}
-  iframe{height:48vh}
+:root{
+  --bg:#060714;
+  --surface:rgba(15,23,42,.72);
+  --surface-strong:rgba(15,23,42,.9);
+  --border:rgba(148,163,184,.16);
+  --border-hi:rgba(148,163,184,.28);
+  --text:#f1f5f9;
+  --muted:#94a3b8;
+  --blue-1:#3b82f6;
+  --blue-2:#2563eb;
+  --indigo:#4f46e5;
+  --red:#ef4444;
+  --red-2:#dc2626;
+  --green:#10b981;
+  --amber:#f59e0b;
 }
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font:13.5px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  color:var(--text);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(640px circle at 10% -8%,rgba(59,130,246,.2),rgba(79,70,229,.09) 42%,transparent 72%),
+    radial-gradient(480px circle at 92% 6%,rgba(79,70,229,.1),transparent 65%),
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:100% 100%,100% 100%,32px 32px,32px 32px;
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+svg.ico{width:15px;height:15px;flex:0 0 auto;display:block}
+.glass{
+  background:var(--surface);
+  border:1px solid var(--border);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+/* --- PC SHELL --- */
+.pc-shell{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+body.phone-mode .pc-shell{display:none}
+body.phone-mode .phone-remote{display:flex}
+.pc-header{
+  position:relative;z-index:20;
+  padding:8px 14px 7px;
+  border-bottom:1px solid var(--border);
+  background:rgba(6,7,20,.78);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  display:flex;flex-direction:column;gap:7px;
+}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;letter-spacing:-.01em;color:#f8fafc}
+.brand-mark{
+  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blue-1),var(--indigo));
+  box-shadow:0 0 18px rgba(59,130,246,.35);color:#fff;
+}
+.status-strip{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;flex-wrap:wrap}
+.top-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:3px 10px;border-radius:999px;font-size:12px;font-weight:500;
+  background:rgba(30,41,59,.7);border:1px solid var(--border);color:#cbd5e1;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.pill.ok{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.35);color:#6ee7b7}
+.pill.warn{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.35);color:#fcd34d}
+.pill.err{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5}
+.pill.blue{background:rgba(59,130,246,.16);border-color:rgba(59,130,246,.35);color:#93c5fd}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:0 0 auto}
+.dot.ok{background:var(--green);box-shadow:0 0 8px rgba(16,185,129,.7)}
+.dot.warn{background:var(--amber);box-shadow:0 0 8px rgba(245,158,11,.7)}
+.dot.err{background:var(--red);box-shadow:0 0 8px rgba(239,68,68,.7)}
+.cmd-bar{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  padding:6px 10px;border-radius:12px;
+}
+.prompt-wrap{display:flex;align-items:center;gap:6px;flex:1 1 280px;min-width:210px}
+#task{
+  flex:1 1 auto;min-width:0;height:34px;padding:0 12px;border-radius:999px;
+  background:rgba(2,6,23,.72);color:var(--text);border:1px solid var(--border-hi);
+  font:inherit;outline:none;transition:border-color .15s,box-shadow .15s;
+}
+#task:focus{border-color:var(--blue-1);box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+#task::placeholder{color:#64748b}
+button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:34px;padding:0 13px;border-radius:999px;border:1px solid transparent;
+  font:600 12.5px/1 inherit;cursor:pointer;white-space:nowrap;
+  transition:transform .12s,box-shadow .15s,background .15s,border-color .15s,opacity .15s;
+}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{opacity:.42;cursor:not-allowed}
+.btn-primary{
+  background:linear-gradient(135deg,var(--blue-1),var(--blue-2));color:#fff;
+  box-shadow:0 4px 16px rgba(37,99,235,.32);
+}
+.btn-primary:hover:not(:disabled){box-shadow:0 6px 20px rgba(59,130,246,.45)}
+.btn-stop{
+  background:linear-gradient(135deg,var(--red),var(--red-2));color:#fff;
+  box-shadow:0 4px 14px rgba(239,68,68,.28);
+}
+.btn-stop:hover:not(:disabled){box-shadow:0 6px 18px rgba(239,68,68,.42)}
+.btn-glass{
+  background:rgba(30,41,59,.72);color:#e2e8f0;border-color:var(--border-hi);
+}
+.btn-glass:hover:not(:disabled){background:rgba(51,65,85,.8);border-color:rgba(148,163,184,.4)}
+.btn-mic{
+  background:linear-gradient(135deg,var(--blue-1),var(--indigo));color:#fff;
+  box-shadow:0 4px 14px rgba(59,130,246,.3);padding:0 14px;
+}
+.btn-mic.listening{
+  background:linear-gradient(135deg,#f59e0b,#d97706);color:#0b0f19;
+  box-shadow:0 0 0 4px rgba(245,158,11,.22),0 4px 16px rgba(245,158,11,.4);
+  animation:micPulse 1.2s ease-in-out infinite;
+}
+@keyframes micPulse{0%,100%{opacity:1}50%{opacity:.78}}
+.seg{
+  display:inline-flex;align-items:center;padding:2px;border-radius:999px;
+  background:rgba(2,6,23,.72);border:1px solid var(--border);
+}
+.seg button{
+  height:28px;padding:0 10px;border-radius:999px;background:transparent;
+  color:var(--muted);font-size:12px;font-weight:600;box-shadow:none;
+}
+.seg button.active{
+  background:linear-gradient(135deg,var(--blue-1),var(--blue-2));color:#fff;
+  box-shadow:0 2px 8px rgba(37,99,235,.35);
+}
+.switch-wrap{
+  display:inline-flex;align-items:center;gap:7px;cursor:pointer;user-select:none;
+  font-size:12.5px;color:#cbd5e1;padding:0 4px;
+}
+.switch{position:relative;display:inline-block;width:34px;height:19px}
+.switch input{opacity:0;width:0;height:0}
+.slider{
+  position:absolute;inset:0;border-radius:999px;
+  background:rgba(51,65,85,.85);border:1px solid var(--border-hi);transition:.2s;
+}
+.slider:before{
+  content:"";position:absolute;height:13px;width:13px;left:2px;top:2px;
+  border-radius:50%;background:#e2e8f0;transition:.2s;
+}
+.switch input:checked + .slider{background:var(--blue-1);border-color:var(--blue-1)}
+.switch input:checked + .slider:before{transform:translateX(15px);background:#fff}
+select#driveHistory{
+  height:34px;padding:0 10px;border-radius:999px;
+  background:rgba(2,6,23,.72);color:var(--text);border:1px solid var(--border-hi);
+  font:500 12.5px inherit;outline:none;cursor:pointer;
+}
+.ctrl-group{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.voice-strip{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:4px 10px;border-radius:10px;font-size:12px;color:var(--muted);
+}
+.voice-strip .val{color:#e2e8f0;font-weight:500}
+.voice-strip .arrow{color:#475569}
+.voice-strip .msg-err{color:#fca5a5;margin-left:auto;font-weight:500}
+.phone-popover{
+  display:none;position:absolute;top:48px;right:14px;z-index:40;
+  width:min(460px,calc(100vw - 28px));padding:14px;border-radius:14px;
+  background:var(--surface-strong);border:1px solid var(--border-hi);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 18px 48px rgba(0,0,0,.6);
+  gap:14px;align-items:center;flex-wrap:wrap;
+}
+.phone-popover.show{display:flex}
+.phone-qr{background:#fff;padding:6px;border-radius:10px;line-height:0;flex:0 0 auto}
+.phone-meta{flex:1 1 200px;font-size:12.5px;line-height:1.5;color:#cbd5e1}
+.phone-url{
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  color:#93c5fd;font-size:12.5px;word-break:break-all;margin:4px 0;
+}
+.https-warn{
+  display:flex;align-items:flex-start;gap:6px;margin-top:6px;padding:6px 8px;
+  border-radius:8px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);
+  color:#fcd34d;font-size:12px;line-height:1.4;
+}
+#events{
+  display:none;margin:0;padding:8px 10px;max-height:128px;overflow:auto;
+  border-radius:10px;background:rgba(2,6,23,.85);border:1px solid var(--border);
+  font:11.5px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:#cbd5e1;
+}
+#events.show{display:block}
+a#download{
+  display:inline-flex;align-items:center;height:30px;padding:0 10px;border-radius:999px;
+  background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.35);
+  color:#6ee7b7;text-decoration:none;font-size:12px;font-weight:600;
+}
+iframe#lightnav{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;background:#040610}
+
+/* --- PHONE REMOTE MODE --- */
+.phone-remote{
+  display:none;flex-direction:column;justify-content:space-between;align-items:center;
+  min-height:100dvh;width:100%;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));
+  gap:16px;
+}
+.phone-top{
+  width:100%;max-width:440px;padding:10px 12px;border-radius:16px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.phone-top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.phone-stage{
+  flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:18px;width:100%;max-width:440px;padding:10px 0;
+}
+.mic-orbit{position:relative;display:grid;place-items:center;width:196px;height:196px}
+.mic-ring{
+  position:absolute;inset:12px;border-radius:50%;
+  border:2px solid rgba(59,130,246,.38);opacity:0;pointer-events:none;
+}
+.mic-orbit.listening .mic-ring{animation:ripple 1.8s cubic-bezier(.16,1,.3,1) infinite}
+.mic-orbit.listening .mic-ring.r2{animation-delay:.6s}
+@keyframes ripple{
+  0%{transform:scale(.82);opacity:.85}
+  100%{transform:scale(1.36);opacity:0}
+}
+#phoneMicBtn{
+  position:relative;z-index:2;width:136px;height:136px;border-radius:50%;padding:0;
+  border:1px solid rgba(147,197,253,.35);
+  background:linear-gradient(145deg,#3b82f6,#2563eb);color:#fff;
+  box-shadow:0 16px 40px rgba(37,99,235,.48),inset 0 1px 1px rgba(255,255,255,.3);
+}
+#phoneMicBtn svg{width:46px;height:46px}
+#phoneMicBtn.listening{
+  background:linear-gradient(145deg,#60a5fa,#2563eb);
+  box-shadow:0 0 0 6px rgba(59,130,246,.24),0 18px 46px rgba(37,99,235,.6);
+}
+.phone-mic-label{font-size:16px;font-weight:600;color:#f8fafc;letter-spacing:-.01em}
+.phone-mic-sub{font-size:12.5px;color:var(--muted);margin-top:-10px}
+#phoneStopBtn{
+  height:40px;padding:0 20px;font-size:13.5px;
+  background:rgba(239,68,68,.16);color:#fca5a5;border:1px solid rgba(239,68,68,.38);
+  box-shadow:none;
+}
+#phoneStopBtn.active-run{
+  background:linear-gradient(135deg,var(--red),var(--red-2));color:#fff;border-color:transparent;
+  box-shadow:0 8px 24px rgba(239,68,68,.42);
+}
+.phone-noti{
+  width:100%;max-width:440px;padding:12px 14px;border-radius:16px;
+  display:flex;flex-direction:column;gap:6px;font-size:13px;
+}
+.phone-noti-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.phone-noti-k{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);flex:0 0 auto}
+.phone-noti-v{color:#f1f5f9;text-align:right;word-break:break-word;font-weight:500}
+.phone-noti-msg{
+  padding-top:6px;border-top:1px solid var(--border);font-size:12.5px;color:#93c5fd;min-height:20px;
+}
+.phone-noti-msg.err{color:#fca5a5}
 </style>
-<header>
-  <div class="row">
-    <strong>LightNav Velocity</strong>
-    <button id="services">Bật Camera/AI (quan sát)</button>
-    <input id="task" placeholder="Nhập câu lệnh cho LightNav hoặc bấm Mic" aria-label="Câu lệnh AI" maxlength="240">
-    <button id="micBtn" class="mic" type="button">🎙️ Mic</button>
-    <span id="micStatus" class="badge">Sẵn sàng</span>
-    <select id="voiceLang" aria-label="Ngôn ngữ giọng nói">
-      <option value="vi-VN" selected>Tiếng Việt (vi-VN)</option>
-      <option value="en-US">English (en-US)</option>
-    </select>
-    <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer">
-      <input id="voiceAutoStart" type="checkbox"> Nói xong tự chạy
-    </label>
-  </div>
-  <div class="row">
-    <label>Ảnh cho AI <select id="driveHistory"><option value="8">8 ảnh</option><option value="4">4 ảnh (nhanh)</option></select></label>
-    <button id="start">Bắt đầu xe</button>
-    <button id="stop" class="stop">Dừng xe</button>
-    <button id="pauseAI" disabled>Tạm dừng AI</button>
-    <button id="resetRun" disabled>Reset lượt</button>
-    <button id="export">Xuất log</button>
-    <span id="exportStatus" role="status"></span>
-    <a id="download" href="/api/download" hidden>Tải ZIP</a>
-    <button id="phoneToggle" class="secondary" type="button">📱 Mic Điện Thoại (LAN)</button>
-    <button id="toggle" class="secondary">Chi tiết</button>
-    <span id="phase"></span>
-    <span class="danger" id="msg"></span>
-  </div>
-  <div class="voice-preview">
-    <div><b>Nghe được (Raw):</b> <span id="voiceRaw">—</span> <span id="voiceSource" class="badge" hidden></span></div>
-    <div><b>Prompt LightNav-0 (Normalized):</b> <span id="voiceNorm">—</span></div>
-  </div>
-  <div id="phoneBox" class="phone-box">
-    <div class="phone-qr">__QR_SVG__</div>
-    <div class="phone-meta">
-      <div><strong>Mic Điện Thoại (LAN)</strong> — Quét QR hoặc mở URL cùng mạng Wi-Fi:</div>
-      <div class="phone-url">__PHONE_URL__</div>
-      <div>Lần đầu mở trên điện thoại: Chrome bấm <b>Nâng cao → Tiếp tục</b>; Safari bấm <b>Hiển thị chi tiết → Truy cập trang web này</b>.</div>
-      __HTTPS_WARN__
+<body>
+<select id="voiceLang" class="sr-only" aria-label="Ngôn ngữ giọng nói">
+  <option value="vi-VN" selected>vi-VN</option>
+  <option value="en-US">en-US</option>
+</select>
+
+<!-- PC CONTROL SHELL -->
+<div class="pc-shell">
+  <header class="pc-header">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        </span>
+        <span>LightNav Velocity</span>
+      </div>
+      <div class="status-strip">
+        <span id="phasePill" class="pill blue"><span id="phaseDot" class="dot"></span><span id="phase">READY</span></span>
+        <span id="ai" class="pill">Camera/LightNav chưa bật</span>
+      </div>
+      <div class="top-actions">
+        <button id="phoneToggle" class="btn-glass" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span>Mic Điện Thoại (LAN)</span>
+        </button>
+        <button id="toggle" class="btn-glass" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <span>Chi tiết log</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="cmd-bar glass">
+      <div class="prompt-wrap">
+        <input id="task" type="text" placeholder="Nhập câu lệnh điều hướng hoặc nhấn Mic..." aria-label="Câu lệnh AI" maxlength="240">
+        <button id="micBtn" class="btn-mic" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          <span>Mic</span>
+        </button>
+        <span id="micStatus" class="pill">Sẵn sàng</span>
+      </div>
+
+      <div class="seg" role="group" aria-label="Ngôn ngữ">
+        <button type="button" class="lang-btn active" data-lang="vi-VN">VI</button>
+        <button type="button" class="lang-btn" data-lang="en-US">EN</button>
+      </div>
+
+      <label class="switch-wrap">
+        <span class="switch"><input id="voiceAutoStart" type="checkbox"><span class="slider"></span></span>
+        <span>Tự chạy</span>
+      </label>
+
+      <select id="driveHistory" aria-label="Số ảnh cho AI">
+        <option value="8">8 ảnh</option>
+        <option value="4">4 ảnh</option>
+      </select>
+
+      <div class="ctrl-group">
+        <button id="services" class="btn-glass" type="button">Bật Camera/AI</button>
+        <button id="start" class="btn-primary" type="button">Bắt đầu xe</button>
+        <button id="stop" class="btn-stop" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+          <span>Dừng xe</span>
+        </button>
+        <button id="pauseAI" class="btn-glass" type="button" disabled>Tạm dừng AI</button>
+        <button id="resetRun" class="btn-glass" type="button" disabled>Reset lượt</button>
+        <button id="export" class="btn-glass" type="button">Xuất log</button>
+        <span id="exportStatus" role="status" style="font-size:12px;color:var(--muted)"></span>
+        <a id="download" href="/api/download" hidden>Tải ZIP</a>
+      </div>
+    </div>
+
+    <div class="voice-strip glass">
+      <span>Raw: <span id="voiceRaw" class="val">—</span></span>
+      <span class="arrow">→</span>
+      <span>Prompt LightNav-0: <span id="voiceNorm" class="val">—</span></span>
+      <span id="voiceSource" class="pill" hidden></span>
+      <span id="msg" class="msg-err"></span>
+    </div>
+
+    <div id="phoneBox" class="phone-popover">
+      <div class="phone-qr">__QR_SVG__</div>
+      <div class="phone-meta">
+        <div style="font-weight:600;color:#f8fafc">Mic Điện Thoại (LAN)</div>
+        <div>Quét mã QR hoặc mở URL cùng mạng Wi-Fi:</div>
+        <div class="phone-url">__PHONE_URL__</div>
+        <div style="color:#94a3b8;font-size:12px">Lần đầu mở: Chrome chọn <b>Nâng cao → Tiếp tục</b>; Safari chọn <b>Hiển thị chi tiết → Truy cập trang web này</b>.</div>
+        __HTTPS_WARN__
+      </div>
+    </div>
+
+    <pre id="events"></pre>
+  </header>
+  <iframe id="lightnav" title="LightNav Camera & Map" src="about:blank"></iframe>
+</div>
+
+<!-- PHONE REMOTE VIEW -->
+<main class="phone-remote" aria-label="LightNav Remote">
+  <div class="phone-top glass">
+    <div class="phone-top-row">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        </span>
+        <span>LightNav Remote</span>
+      </div>
+      <span id="phoneConnPill" class="pill"><span id="phoneConnDot" class="dot"></span><span id="phoneConnText">Đang kết nối</span></span>
+    </div>
+    <div class="phone-top-row">
+      <div class="seg" role="group" aria-label="Ngôn ngữ giọng nói">
+        <button type="button" class="lang-btn active" data-lang="vi-VN">Tiếng Việt</button>
+        <button type="button" class="lang-btn" data-lang="en-US">English</button>
+      </div>
+      <label class="switch-wrap">
+        <span class="switch"><input id="phoneAutoStart" type="checkbox"><span class="slider"></span></span>
+        <span>Tự chạy</span>
+      </label>
     </div>
   </div>
-  <div id="ai"></div>
-  <pre id="events"></pre>
-</header>
-<iframe id="lightnav" title="Giao diện LightNav cũ: camera và bản đồ điều hướng" src="about:blank"></iframe>
+
+  <div class="phone-stage">
+    <div id="phoneMicOrbit" class="mic-orbit">
+      <span class="mic-ring"></span>
+      <span class="mic-ring r2"></span>
+      <button id="phoneMicBtn" type="button" aria-label="Nhấn để nói">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      </button>
+    </div>
+    <div id="phoneMicLabel" class="phone-mic-label">Nhấn để nói</div>
+    <div id="phonePhaseSub" class="phone-mic-sub">Sẵn sàng điều khiển</div>
+    <button id="phoneStopBtn" type="button">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+      <span>Dừng khẩn cấp</span>
+    </button>
+  </div>
+
+  <section class="phone-noti glass" aria-live="polite">
+    <div class="phone-noti-row">
+      <span class="phone-noti-k">Vừa nghe</span>
+      <span id="phoneRaw" class="phone-noti-v">—</span>
+    </div>
+    <div class="phone-noti-row">
+      <span class="phone-noti-k">Prompt PC</span>
+      <span id="phoneNorm" class="phone-noti-v">—</span>
+    </div>
+    <div id="phoneMsg" class="phone-noti-msg">Sẵn sàng nhận lệnh giọng nói.</div>
+  </section>
+</main>
+
 <script>
 const csrf='__CSRF__';
+const urlParams=new URLSearchParams(location.search);
 const VOICE_SOURCE=(location.hostname==='127.0.0.1'||location.hostname==='localhost')?'pc':'phone';
+const IS_PHONE_VIEW=(VOICE_SOURCE==='phone'||urlParams.get('view')==='phone');
+const SYNC_SOURCE=IS_PHONE_VIEW?'phone':'pc';
+if(IS_PHONE_VIEW){document.body.classList.add('phone-mode');}
+
 let loaded=false;
 let lastVoiceSeq=0;
+let lastUiSeq=0;
+let applyingRemoteUi=false;
+
+const $=sel=>document.querySelector(sel);
+const $$=sel=>Array.from(document.querySelectorAll(sel));
+
 function taskSettings(){
-  return {instruction:document.querySelector('#task').value,
-          history:Number(document.querySelector('#driveHistory').value)};
+  return {instruction:$('#task').value,history:Number($('#driveHistory').value)};
 }
 async function post(path,data={}){
   let r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-VLA-CSRF':csrf},body:JSON.stringify(data)});
@@ -856,48 +1273,124 @@ async function post(path,data={}){
   if(!r.ok)throw Error(x.error||r.status);
   return x;
 }
-function message(x){document.querySelector('#msg').textContent=x}
+function message(text,isErr=false){
+  $('#msg').textContent=text||'';
+  const pm=$('#phoneMsg');
+  if(pm&&text){
+    pm.textContent=text;
+    pm.className='phone-noti-msg'+(isErr?' err':'');
+  }
+}
 function setMicStatus(text,cls){
-  const el=document.querySelector('#micStatus');
-  el.textContent=text;
-  el.className='badge'+(cls?' '+cls:'');
+  const el=$('#micStatus');
+  if(el){
+    el.textContent=text;
+    el.className='pill'+(cls?' '+cls:'');
+  }
+  const lbl=$('#phoneMicLabel');
+  if(lbl){
+    lbl.textContent=(cls==='warn')?'Đang nghe...':(cls==='ok')?'Đã gửi lệnh':(cls==='err')?'Lỗi micro':'Nhấn để nói';
+  }
+}
+function setListeningUI(active){
+  $('#micBtn').classList.toggle('listening',active);
+  $('#phoneMicBtn').classList.toggle('listening',active);
+  $('#phoneMicOrbit').classList.toggle('listening',active);
+}
+function renderUiControls(lang,autoStart,history){
+  if(lang){
+    $('#voiceLang').value=lang;
+    $$('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+  }
+  if(typeof autoStart==='boolean'){
+    $('#voiceAutoStart').checked=autoStart;
+    $('#phoneAutoStart').checked=autoStart;
+  }
+  if(history===4||history===8){
+    $('#driveHistory').value=String(history);
+  }
+}
+function applyUiSettings(u){
+  if(!u||typeof u.ui_seq!=='number'||u.ui_seq<=lastUiSeq)return;
+  lastUiSeq=u.ui_seq;
+  applyingRemoteUi=true;
+  renderUiControls(u.voice_lang,u.voice_auto_start,u.drive_history);
+  applyingRemoteUi=false;
+}
+async function pushUiSettings(patch){
+  if(applyingRemoteUi)return;
+  try{
+    const updated=await post('/api/ui_settings',Object.assign({},patch,{source:SYNC_SOURCE}));
+    applyUiSettings(updated);
+  }catch(e){message(e.message,true);}
 }
 function applyVoiceState(vs){
   if(!vs||!vs.voice_seq||vs.voice_seq<=lastVoiceSeq)return;
   lastVoiceSeq=vs.voice_seq;
-  document.querySelector('#voiceRaw').textContent=vs.raw_transcript||'—';
-  document.querySelector('#voiceNorm').textContent=vs.normalized_prompt||(vs.action==='stop'?'[DỪNG KHẨN CẤP]':'—');
-  const srcEl=document.querySelector('#voiceSource');
+  const rawText=vs.raw_transcript||'—';
+  const normText=vs.normalized_prompt||(vs.action==='stop'?'[DỪNG KHẨN CẤP]':'—');
+  $('#voiceRaw').textContent=rawText;
+  $('#voiceNorm').textContent=normText;
+  $('#phoneRaw').textContent=rawText;
+  $('#phoneNorm').textContent=normText;
+  const srcEl=$('#voiceSource');
   if(vs.source){
     srcEl.hidden=false;
-    srcEl.textContent=vs.source==='phone'?'Từ Điện thoại':'Từ PC';
-    srcEl.className='badge '+(vs.source==='phone'?'ok':'');
+    srcEl.textContent=vs.source==='phone'?'Điện thoại':'PC';
+    srcEl.className='pill '+(vs.source==='phone'?'ok':'blue');
   }
   if(vs.action==='navigate'&&vs.normalized_prompt){
-    document.querySelector('#task').value=vs.normalized_prompt;
+    $('#task').value=vs.normalized_prompt;
   }
 }
 
-document.querySelector('#services').onclick=async()=>{try{message((await post('/api/services',taskSettings())).message)}catch(e){message(e.message)}};
-document.querySelector('#start').onclick=async()=>{try{message('');await post('/api/start',taskSettings())}catch(e){message(e.message)}};
-document.querySelector('#stop').onclick=async()=>{try{message((await post('/api/stop')).message||'Không có lượt đang chạy')}catch(e){message(e.message)}};
-document.querySelector('#export').onclick=async()=>{try{await post('/api/export')}catch(e){message(e.message)}};
-document.querySelector('#toggle').onclick=()=>document.querySelector('#events').classList.toggle('show');
-document.querySelector('#phoneToggle').onclick=()=>document.querySelector('#phoneBox').classList.toggle('show');
-document.querySelector('#pauseAI').onclick=async()=>{try{message((await post('/api/pause-ai')).message)}catch(e){message(e.message)}};
-if(VOICE_SOURCE==='pc'){document.querySelector('#phoneBox').classList.add('show');}
+// 2-way synced control listeners
+$$('.lang-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    const lang=btn.dataset.lang;
+    renderUiControls(lang,null,null);
+    pushUiSettings({voice_lang:lang});
+  };
+});
+$('#voiceAutoStart').onchange=(e)=>{
+  const val=!!e.target.checked;
+  renderUiControls(null,val,null);
+  pushUiSettings({voice_auto_start:val});
+};
+$('#phoneAutoStart').onchange=(e)=>{
+  const val=!!e.target.checked;
+  renderUiControls(null,val,null);
+  pushUiSettings({voice_auto_start:val});
+};
+$('#driveHistory').onchange=(e)=>{
+  pushUiSettings({drive_history:Number(e.target.value)});
+};
+
+// PC & Phone action buttons
+$('#services').onclick=async()=>{try{message((await post('/api/services',taskSettings())).message)}catch(e){message(e.message,true)}};
+$('#start').onclick=async()=>{try{message('');await post('/api/start',taskSettings())}catch(e){message(e.message,true)}};
+async function triggerStop(){
+  try{message((await post('/api/stop')).message||'Không có lượt đang chạy');}
+  catch(e){message(e.message,true);}
+}
+$('#stop').onclick=triggerStop;
+$('#phoneStopBtn').onclick=triggerStop;
+$('#export').onclick=async()=>{try{await post('/api/export')}catch(e){message(e.message,true)}};
+$('#toggle').onclick=()=>$('#events').classList.toggle('show');
+$('#phoneToggle').onclick=()=>$('#phoneBox').classList.toggle('show');
+$('#pauseAI').onclick=async()=>{try{message((await post('/api/pause-ai')).message)}catch(e){message(e.message,true)}};
 
 let resetting=false;
-document.querySelector('#resetRun').onclick=async()=>{
+$('#resetRun').onclick=async()=>{
   if(resetting||!confirm('Xóa ảnh, kết quả AI và log tạm của lượt hiện tại? Hãy tải ZIP trước nếu cần giữ.'))return;
   resetting=true;
-  document.querySelector('#resetRun').disabled=true;
-  message('Đang reset…');
+  $('#resetRun').disabled=true;
+  message('Đang reset...');
   try{
     let result=await post('/api/reset-run');
-    document.querySelector('#lightnav').src='about:blank';loaded=false;
+    $('#lightnav').src='about:blank';loaded=false;
     message(result.message);
-  }catch(e){message(e.message)}
+  }catch(e){message(e.message,true)}
   finally{resetting=false}
 };
 
@@ -912,10 +1405,10 @@ async function sendTranscript(transcript){
   try{
     const res=await post('/api/voice_command',{
       transcript,
-      lang:document.querySelector('#voiceLang').value,
-      auto_start:document.querySelector('#voiceAutoStart').checked,
-      source:VOICE_SOURCE,
-      history:Number(document.querySelector('#driveHistory').value)
+      lang:$('#voiceLang').value,
+      auto_start:$('#voiceAutoStart').checked,
+      source:SYNC_SOURCE,
+      history:Number($('#driveHistory').value)
     });
     applyVoiceState({
       voice_seq:res.voice_seq,
@@ -928,21 +1421,20 @@ async function sendTranscript(transcript){
     message(res.message||'');
   }catch(e){
     setMicStatus('Lỗi','err');
-    message(e.message);
+    message(e.message,true);
   }
 }
 
 async function toggleFallbackRecorder(){
-  const btn=document.querySelector('#micBtn');
   if(mediaRecorder&&mediaRecorder.state==='recording'){
     mediaRecorder.stop();
-    btn.classList.remove('listening');
-    setMicStatus('Đang gửi…','warn');
+    setListeningUI(false);
+    setMicStatus('Đang gửi...','warn');
     return;
   }
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
     setMicStatus('Lỗi','err');
-    message('Trình duyệt không hỗ trợ Mic hoặc cần mở qua HTTPS.');
+    message('Trình duyệt không hỗ trợ Mic hoặc cần mở qua HTTPS.',true);
     return;
   }
   try{
@@ -961,30 +1453,29 @@ async function toggleFallbackRecorder(){
         });
         const x=await r.json();
         if(x.ok&&x.raw){
-          applyVoiceState({voice_seq:x.voice_seq,raw_transcript:x.raw,normalized_prompt:x.normalized,action:x.action,source:VOICE_SOURCE});
+          applyVoiceState({voice_seq:x.voice_seq,raw_transcript:x.raw,normalized_prompt:x.normalized,action:x.action,source:SYNC_SOURCE});
           setMicStatus('Đã nhận lệnh','ok');
           message(x.message||'');
         }else{
           setMicStatus('Lỗi','err');
-          message(x.error||'Trình duyệt không hỗ trợ Web Speech API.');
+          message(x.error||'Trình duyệt không hỗ trợ Web Speech API.',true);
         }
       }catch(err){
         setMicStatus('Lỗi','err');
-        message(err.message);
+        message(err.message,true);
       }
     };
     mediaRecorder.start();
-    btn.classList.add('listening');
+    setListeningUI(true);
     setMicStatus('Đang nghe...','warn');
     message('Đang ghi âm (nhấn Mic lần nữa để dừng)...');
   }catch(e){
     setMicStatus('Lỗi','err');
-    message('Không truy cập được Mic: '+e.message);
+    message('Không truy cập được Mic: '+e.message,true);
   }
 }
 
-document.querySelector('#micBtn').onclick=()=>{
-  const btn=document.querySelector('#micBtn');
+function handleMicClick(){
   if(!SpeechRec){
     toggleFallbackRecorder();
     return;
@@ -994,14 +1485,14 @@ document.querySelector('#micBtn').onclick=()=>{
     return;
   }
   recognition=new SpeechRec();
-  recognition.lang=document.querySelector('#voiceLang').value;
+  recognition.lang=$('#voiceLang').value;
   recognition.interimResults=false;
   recognition.maxAlternatives=1;
   recognition.onstart=()=>{
     listening=true;
-    btn.classList.add('listening');
+    setListeningUI(true);
     setMicStatus('Đang nghe...','warn');
-    message('');
+    message('Đang lắng nghe câu lệnh...');
   };
   recognition.onresult=(ev)=>{
     const transcript=(ev.results&&ev.results[0]&&ev.results[0][0])?ev.results[0][0].transcript:'';
@@ -1010,19 +1501,21 @@ document.querySelector('#micBtn').onclick=()=>{
   };
   recognition.onerror=(ev)=>{
     setMicStatus('Lỗi','err');
-    message('Lỗi Mic ('+ev.error+'): kiểm tra quyền micro hoặc HTTPS.');
+    message('Lỗi Mic ('+ev.error+'): kiểm tra quyền micro hoặc HTTPS.',true);
   };
   recognition.onend=()=>{
     listening=false;
-    btn.classList.remove('listening');
+    setListeningUI(false);
   };
   try{
     recognition.start();
   }catch(e){
     setMicStatus('Lỗi','err');
-    message(e.message);
+    message(e.message,true);
   }
-};
+}
+$('#micBtn').onclick=handleMicClick;
+$('#phoneMicBtn').onclick=handleMicClick;
 
 async function poll(){
   try{
@@ -1033,22 +1526,38 @@ async function poll(){
     let s=await r.json();
     let vs=await vr.json();
     applyVoiceState(vs);
-    document.querySelector('#pauseAI').disabled=resetting||!s.ai||!s.ai.running;
-    document.querySelector('#resetRun').disabled=resetting||!s.ai||s.active||s.export_state==='WORKING';
-    document.querySelector('#phase').textContent=' · '+s.phase+(s.finished?' · '+s.finished:'');
-    document.querySelector('#events').textContent=s.last.join(String.fromCharCode(10));
-    document.querySelector('#ai').textContent=s.ai?(s.ai.running?'':'AI tạm dừng · ')+'Camera '+Number(s.ai.camera_age_s||0).toFixed(2)+' s · AI '+Math.round(s.ai.predict_ms||0)+' ms'+(s.stream_plan?' · '+s.stream_plan:'')+(s.ai.error?' · Lỗi: '+s.ai.error:''):'Camera/LightNav chưa bật. Bấm Bật Camera/AI để xem dự đoán.';
-    document.querySelector('#download').hidden=!s.export_ready;
-    document.querySelector('#export').disabled=s.export_state==='WORKING';
-    document.querySelector('#exportStatus').textContent=s.export_state==='WORKING'?' Đang gom log… ':s.export_state==='READY'?' Đã gom log xong. ':s.export_state.startsWith('ERROR')?' Xuất log lỗi. ':'';
-    if(s.ai&&!loaded&&VOICE_SOURCE==='pc'){document.querySelector('#lightnav').src='http://127.0.0.1:8785/?view=embedded';loaded=true}
-    if(!s.ai&&loaded){document.querySelector('#lightnav').src='about:blank';loaded=false}
-    if(s.export_state.startsWith('ERROR'))message(s.export_state);
-    if(s.error)message(s.error);
-  }catch(e){message(e.message)}
+    applyUiSettings(s.ui_settings);
+
+    $('#pauseAI').disabled=resetting||!s.ai||!s.ai.running;
+    $('#resetRun').disabled=resetting||!s.ai||s.active||s.export_state==='WORKING';
+    $('#phase').textContent=s.phase+(s.finished?' · '+s.finished:'');
+    $('#phaseDot').className='dot '+(s.error?'err':s.active?'ok':s.phase==='STOPPING'?'warn':'');
+    $('#events').textContent=s.last.join(String.fromCharCode(10));
+    $('#ai').textContent=s.ai?(s.ai.running?'':'AI tạm dừng · ')+'Cam '+Number(s.ai.camera_age_s||0).toFixed(2)+'s · AI '+Math.round(s.ai.predict_ms||0)+'ms'+(s.stream_plan?' · '+s.stream_plan:'')+(s.ai.error?' · Lỗi: '+s.ai.error:''):'Camera/LightNav chưa bật';
+    $('#download').hidden=!s.export_ready;
+    $('#export').disabled=s.export_state==='WORKING';
+    $('#exportStatus').textContent=s.export_state==='WORKING'?'Đang gom log...':s.export_state==='READY'?'Đã gom log xong.':s.export_state.startsWith('ERROR')?'Xuất log lỗi.':'';
+
+    // Phone status indicators
+    $('#phoneConnDot').className='dot ok';
+    $('#phoneConnText').textContent='Đã kết nối';
+    $('#phonePhaseSub').textContent='Trạng thái: '+s.phase;
+    $('#phoneStopBtn').classList.toggle('active-run',!!s.active);
+
+    if(s.ai&&!loaded&&!IS_PHONE_VIEW&&VOICE_SOURCE==='pc'){
+      $('#lightnav').src='http://127.0.0.1:8785/?view=embedded';loaded=true;
+    }
+    if(!s.ai&&loaded){$('#lightnav').src='about:blank';loaded=false;}
+    if(s.export_state.startsWith('ERROR'))message(s.export_state,true);
+    if(s.error)message(s.error,true);
+  }catch(e){
+    $('#phoneConnDot').className='dot err';
+    $('#phoneConnText').textContent='Mất kết nối';
+    message(e.message,true);
+  }
 }
 setInterval(poll,600);poll();
-</script></html>'''
+</script></body></html>'''
 
 
 def _is_allowed_origin(origin: str | None, host_header: str | None) -> bool:
@@ -1066,10 +1575,16 @@ def _is_allowed_origin(origin: str | None, host_header: str | None) -> bool:
 
 
 def _render_page() -> bytes:
+    warn_svg = (
+        '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>'
+        '<line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+    )
     https_warn = (
         ''
         if SERVER_INFO.get('https_enabled')
-        else '<div class="https-warn">⚠️ Đang chạy HTTP (không có cryptography/openssl). Chrome/Safari điện thoại có thể chặn Mic qua LAN; trên PC localhost vẫn dùng Mic bình thường.</div>'
+        else f'<div class="https-warn">{warn_svg}<span>Đang chạy HTTP (không có cryptography/openssl). Chrome/Safari điện thoại có thể chặn Mic qua LAN; trên PC localhost vẫn dùng Mic bình thường.</span></div>'
     )
     rendered = (
         PAGE
@@ -1095,7 +1610,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        if self.path == '/':
+        route = self.path.split('?', 1)[0]
+        if route == '/':
             data = _render_page()
             self.send_response(200)
             self.send_header('Content-Type', 'text/html; charset=utf-8')
@@ -1104,11 +1620,13 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header('Content-Length', str(len(data)))
             self.end_headers()
             self.wfile.write(data)
-        elif self.path == '/api/status':
+        elif route == '/api/status':
             self.send(200, CONTROL.status())
-        elif self.path == '/api/voice_state':
+        elif route == '/api/voice_state':
             self.send(200, CONTROL.get_voice_state())
-        elif self.path == '/api/download':
+        elif route == '/api/ui_settings':
+            self.send(200, CONTROL.get_ui_settings())
+        elif route == '/api/download':
             with CONTROL.lock:
                 path = CONTROL.export
             if path is None or not path.exists():
@@ -1170,6 +1688,13 @@ class Handler(BaseHTTPRequestHandler):
                     auto_start=body.get('auto_start', False),
                     source=body.get('source', 'pc'),
                     history=body.get('history', 8),
+                )
+            elif self.path == '/api/ui_settings':
+                result = CONTROL.update_ui_settings(
+                    voice_lang=body.get('voice_lang'),
+                    voice_auto_start=body.get('voice_auto_start'),
+                    drive_history=body.get('drive_history'),
+                    source=body.get('source', 'pc'),
                 )
             else:
                 return self.send(404, {'error': 'Not found'})

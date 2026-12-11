@@ -229,6 +229,95 @@ class TestVoiceSyncAPI(unittest.TestCase):
         self.assertIn("<svg ", html_text)
         self.assertIn(f"https://192.168.1.99:{self.port}", html_text)
 
+    def test_ui_settings_two_way_sync_pc_and_phone(self):
+        # Initial state via GET /api/ui_settings
+        st, raw = self._request("GET", "/api/ui_settings")
+        self.assertEqual(st, 200)
+        init = json.loads(raw.decode("utf-8"))
+        self.assertEqual(init["ui_seq"], 0)
+        self.assertEqual(init["voice_lang"], "vi-VN")
+        self.assertFalse(init["voice_auto_start"])
+        self.assertEqual(init["drive_history"], 8)
+
+        # Phone switches language to en-US -> ui_seq becomes 1, visible in /api/status
+        st, raw = self._request(
+            "POST",
+            "/api/ui_settings",
+            {"voice_lang": "en-US", "source": "phone"},
+            origin=f"https://192.168.1.99:{self.port}",
+        )
+        self.assertEqual(st, 200)
+        u1 = json.loads(raw.decode("utf-8"))
+        self.assertEqual(u1["ui_seq"], 1)
+        self.assertEqual(u1["voice_lang"], "en-US")
+        self.assertEqual(u1["updated_by"], "phone")
+
+        st, status_raw = self._request("GET", "/api/status")
+        self.assertEqual(st, 200)
+        status_data = json.loads(status_raw.decode("utf-8"))
+        self.assertEqual(status_data["ui_settings"]["ui_seq"], 1)
+        self.assertEqual(status_data["ui_settings"]["voice_lang"], "en-US")
+
+        # No-op update does not increment ui_seq
+        st, raw = self._request("POST", "/api/ui_settings", {"voice_lang": "en-US", "source": "pc"})
+        self.assertEqual(st, 200)
+        self.assertEqual(json.loads(raw.decode("utf-8"))["ui_seq"], 1)
+
+        # PC switches back to vi-VN + voice_auto_start=True + drive_history=4 -> ui_seq becomes 2
+        st, raw = self._request(
+            "POST",
+            "/api/ui_settings",
+            {"voice_lang": "vi-VN", "voice_auto_start": True, "drive_history": 4, "source": "pc"},
+        )
+        self.assertEqual(st, 200)
+        u2 = json.loads(raw.decode("utf-8"))
+        self.assertEqual(u2["ui_seq"], 2)
+        self.assertEqual(u2["voice_lang"], "vi-VN")
+        self.assertTrue(u2["voice_auto_start"])
+        self.assertEqual(u2["drive_history"], 4)
+        self.assertEqual(u2["updated_by"], "pc")
+
+        # Phone reads GET /api/ui_settings and sees PC's changes
+        st, raw = self._request("GET", "/api/ui_settings")
+        self.assertEqual(st, 200)
+        phone_seen = json.loads(raw.decode("utf-8"))
+        self.assertEqual(phone_seen["voice_lang"], "vi-VN")
+        self.assertTrue(phone_seen["voice_auto_start"])
+        self.assertEqual(phone_seen["drive_history"], 4)
+
+        # Validation rejects invalid lang or history
+        st_bad_lang, _ = self._request("POST", "/api/ui_settings", {"voice_lang": "fr-FR", "source": "pc"})
+        self.assertEqual(st_bad_lang, 409)
+        st_bad_hist, _ = self._request("POST", "/api/ui_settings", {"drive_history": 6, "source": "pc"})
+        self.assertEqual(st_bad_hist, 409)
+
+        # voice_command with changed lang/auto_start auto-syncs ui_settings
+        st, _ = self._request(
+            "POST",
+            "/api/voice_command",
+            {"transcript": "go to the red backpack", "lang": "en-US", "auto_start": False, "source": "phone"},
+        )
+        self.assertEqual(st, 200)
+        synced = self.controller.get_ui_settings()
+        self.assertEqual(synced["ui_seq"], 3)
+        self.assertEqual(synced["voice_lang"], "en-US")
+        self.assertFalse(synced["voice_auto_start"])
+        self.assertEqual(synced["updated_by"], "phone")
+
+    def test_page_zero_emoji_svg_icons_and_phone_remote_view(self):
+        # Also test with https_enabled=False so https_warn is rendered and checked for zero emoji
+        control_web.SERVER_INFO["https_enabled"] = False
+        st, raw = self._request("GET", "/?view=phone")
+        self.assertEqual(st, 200)
+        html_text = raw.decode("utf-8")
+        for forbidden in ("🎙️", "🎙", "📱", "⚠️", "⚠"):
+            self.assertNotIn(forbidden, html_text)
+        self.assertIn("phone-remote", html_text)
+        self.assertIn('id="phoneMicBtn"', html_text)
+        self.assertIn("urlParams.get('view')==='phone'", html_text)
+        self.assertIn('stroke="currentColor"', html_text)
+        self.assertIn("LightNav Remote", html_text)
+
 
 class TestNetworkCertAndQRHelpers(unittest.TestCase):
     def test_detect_lan_ip_valid_and_offline_fallback(self):
@@ -241,6 +330,29 @@ class TestNetworkCertAndQRHelpers(unittest.TestCase):
         with mock.patch("socket.socket", side_effect=OSError("no network")), \
              mock.patch("socket.gethostbyname", side_effect=OSError("no host")):
             self.assertEqual(control_web._detect_lan_ip(), "127.0.0.1")
+
+    def test_detect_lan_ip_prefers_real_lan_over_cloudflare_warp(self):
+        class FakeWarpSocket:
+            def settimeout(self, _t):
+                pass
+
+            def connect(self, _target):
+                pass
+
+            def getsockname(self):
+                return ("172.16.0.2", 54321)
+
+            def close(self):
+                pass
+
+        fake_addrinfo = [
+            (2, 1, 0, "", ("172.16.0.2", 0)),
+            (2, 1, 0, "", ("169.254.10.20", 0)),
+            (2, 1, 0, "", ("192.168.1.88", 0)),
+        ]
+        with mock.patch("socket.socket", return_value=FakeWarpSocket()), \
+             mock.patch("socket.getaddrinfo", return_value=fake_addrinfo):
+            self.assertEqual(control_web._detect_lan_ip(), "192.168.1.88")
 
     def test_ensure_self_signed_cert_graceful_fallback_when_tools_missing(self):
         real_import = builtins.__import__
