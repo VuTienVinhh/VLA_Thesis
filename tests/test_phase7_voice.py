@@ -18,6 +18,7 @@ if str(WEB_DIR) not in sys.path:
     sys.path.insert(0, str(WEB_DIR))
 
 import control_web  # noqa: E402
+import install_view  # noqa: E402
 from voice_normalizer import normalize_voice_command  # noqa: E402
 
 
@@ -310,13 +311,96 @@ class TestVoiceSyncAPI(unittest.TestCase):
         st, raw = self._request("GET", "/?view=phone")
         self.assertEqual(st, 200)
         html_text = raw.decode("utf-8")
-        for forbidden in ("🎙️", "🎙", "📱", "⚠️", "⚠"):
+        for forbidden in ("🎙️", "🎙", "📱", "⚠️", "⚠", "fonts.googleapis.com", "cdn.jsdelivr.net", "unpkg.com"):
             self.assertNotIn(forbidden, html_text)
         self.assertIn("phone-remote", html_text)
         self.assertIn('id="phoneMicBtn"', html_text)
         self.assertIn("urlParams.get('view')==='phone'", html_text)
         self.assertIn('stroke="currentColor"', html_text)
-        self.assertIn("LightNav Remote", html_text)
+        # PC bar Final English UI labels
+        for pc_label in (
+            "LightNav VLA Control",
+            "Phone Mic (LAN)",
+            "Debug Logs",
+            "Mic",
+            "Ready",
+            ">VI<",
+            ">EN<",
+            "Auto-Start",
+            "8 frames",
+            "Start Camera/AI",
+            "Start Robot",
+            "Stop Robot",
+            "Pause AI",
+            "Reset Run",
+            "Export Log",
+            "Download ZIP",
+        ):
+            self.assertIn(pc_label, html_text)
+        # Phone remote Final English UI labels
+        for phone_label in (
+            "LightNav Voice Remote",
+            "Connected",
+            "Auto-Start",
+            "Tap to Speak",
+            "Status: ",
+            "Emergency Stop",
+            "LAST HEARD",
+            "ACTIVE PROMPT",
+            "Ready for voice command.",
+        ):
+            self.assertIn(phone_label, html_text)
+
+    def test_install_view_obsidian_english_patch_and_idempotency(self):
+        sample_html = (
+            '<!doctype html><html><head><meta name="ui-token" content="tok123">'
+            '<title>LightNav — mũi tên liên tục</title></head><body>'
+            '<header><h1>LightNav — mũi tên liên tục</h1></header>'
+            '<div class="controls"></div>'
+            '<main><section id="observation"><h2>1. Camera trực tiếp</h2><img id="live"></section>'
+            '<section><h2>2. Hidden</h2></section>'
+            '<section class="graph"><h2>3. Hướng và đường dự đoán</h2>'
+            '<p>Đọc đơn giản: mũi tên chỉ hướng đi tiếp theo.</p></section></main>'
+            '</body></html>'
+        )
+        with tempfile.TemporaryDirectory() as tmpdir:
+            idx = Path(tmpdir) / "index.html"
+            idx.write_text(sample_html, encoding="utf-8")
+            install_view.install(idx)
+            patched1 = idx.read_text(encoding="utf-8")
+            backup = idx.with_name("index.before_waypoint_control.html")
+            self.assertTrue(backup.is_file())
+            self.assertEqual(backup.read_text(encoding="utf-8"), sample_html)
+
+            # Preserves required markers and ui-token
+            for required in ('name="ui-token" content="tok123"', 'id="observation"', 'id="live"', 'class="controls"'):
+                self.assertIn(required, patched1)
+
+            # Dark Obsidian styling + Final English observer strings + inline SVG + zero CDN/emoji
+            for expected in (
+                "#060714",
+                "backdrop-filter: blur(14px)",
+                "Real-Time VLA Navigation Monitor",
+                "ONBOARD MONOCULAR RGB · LIGHTNAV-0 SE(2) TELEMETRY",
+                "OBSERVER MODE · STANDBY",
+                "ACTIVE NAVIGATION",
+                "Live Monocular Camera",
+                "Predicted Heading & SE(2) Trajectory",
+                "FORWARD",
+                "Left (+)",
+                "Right (-)",
+                "Initial Waypoint Heading",
+                "LOCAL SE(2) WAYPOINT PATH (m)",
+                "<svg class=\"vla-ico\"",
+            ):
+                self.assertIn(expected, patched1)
+            for forbidden in ("fonts.googleapis.com", "cdn.jsdelivr.net", "unpkg.com", "🎙", "📱", "⚠"):
+                self.assertNotIn(forbidden, patched1)
+
+            # Running install() a second time is strictly idempotent
+            install_view.install(idx)
+            patched2 = idx.read_text(encoding="utf-8")
+            self.assertEqual(patched1, patched2)
 
 
 class TestNetworkCertAndQRHelpers(unittest.TestCase):

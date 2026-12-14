@@ -41,8 +41,8 @@ MAX_ARCHIVE_FILE = 150 * 1024 * 1024
 MAX_ARCHIVE_TOTAL = 250 * 1024 * 1024
 MAX_AUDIO_UPLOAD = 10 * 1024 * 1024
 
-WHEEL_NAMES = {'FL': 'trước trái', 'FR': 'trước phải',
-               'RL': 'sau trái', 'RR': 'sau phải'}
+WHEEL_NAMES = {'FL': 'front-left', 'FR': 'front-right',
+               'RL': 'rear-left', 'RR': 'rear-right'}
 
 
 def _is_virtual_lan_ip(ip: str) -> bool:
@@ -432,7 +432,7 @@ def _generate_qr_svg(data: str, box_size: int = 160) -> str:
     path_d = ''.join(path_parts)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total} {total}" '
-        f'width="{box_size}" height="{box_size}" role="img" aria-label="QR kết nối điện thoại">'
+        f'width="{box_size}" height="{box_size}" role="img" aria-label="Phone remote QR code">'
         f'<rect width="{total}" height="{total}" fill="#ffffff"/>'
         f'<path d="{path_d}" fill="#000000"/>'
         f'</svg>'
@@ -444,7 +444,7 @@ def run_error(line, previous):
     if line.startswith(prefix):
         wheel = WHEEL_NAMES.get(line.removeprefix(prefix))
         if wheel:
-            return f"{line.removeprefix('PI: STOPPED,')} — Bánh {wheel} không đạt điều kiện khởi động."
+            return f"{line.removeprefix('PI: STOPPED,')} — Wheel {wheel} failed startup check."
     if previous and previous.startswith('START_FAILED_'):
         return previous
     if line.startswith(('ERROR:', 'ABORT,')):
@@ -460,7 +460,7 @@ def lightnav_post(path):
             page = response.read().decode('utf-8')
         token = re.search(r'name="ui-token" content="([^"]+)"', page)
         if not token:
-            raise ValueError('Không nhận ra giao diện LightNav trên cổng 8785.')
+            raise ValueError('Unrecognized LightNav interface on port 8785.')
         request = urllib.request.Request(
             base + path, data=b'{}',
             headers={'Content-Type': 'application/json', 'X-UI-Token': token[1]})
@@ -468,10 +468,10 @@ def lightnav_post(path):
             return json.load(response)
     except urllib.error.HTTPError as error:
         if error.code == 404 and path == '/api/reset-run':
-            raise ValueError('Cần khởi động lại LightNav để nạp chức năng Reset.') from error
-        raise ValueError('LightNav báo lỗi khi thực hiện yêu cầu.') from error
+            raise ValueError('Restart LightNav to load the Reset endpoint.') from error
+        raise ValueError('LightNav returned an error for the request.') from error
     except OSError as error:
-        raise ValueError('Không kết nối được LightNav trên cổng 8785.') from error
+        raise ValueError('Unable to connect to LightNav on port 8785.') from error
 
 
 class Controller:
@@ -517,9 +517,9 @@ class Controller:
 
     def update_ui_settings(self, voice_lang=None, voice_auto_start=None, drive_history=None, source='pc'):
         if voice_lang is not None and voice_lang not in ('vi-VN', 'en-US'):
-            raise ValueError('Ngôn ngữ không hợp lệ (chỉ hỗ trợ vi-VN hoặc en-US).')
+            raise ValueError('Invalid language (only vi-VN or en-US supported).')
         if drive_history is not None and (type(drive_history) is not int or drive_history not in (4, 8)):
-            raise ValueError('Chọn 4 hoặc 8 ảnh.')
+            raise ValueError('Select 4 or 8 frames.')
         auto_val = bool(voice_auto_start) if voice_auto_start is not None else None
         source_clean = source if source in ('pc', 'phone') else 'pc'
 
@@ -542,7 +542,7 @@ class Controller:
 
     def handle_voice_command(self, transcript, lang='vi-VN', auto_start=False, source='pc', history=8):
         if not isinstance(transcript, str):
-            raise ValueError('Thiếu nội dung giọng nói (transcript).')
+            raise ValueError('Missing voice transcript.')
         lang_clean = lang if isinstance(lang, str) and lang.strip() else 'vi-VN'
         source_clean = source if source in ('pc', 'phone') else 'pc'
         auto_flag = bool(auto_start)
@@ -578,19 +578,19 @@ class Controller:
         if action == 'stop':
             res = self.stop()
             stopped = bool(res.get('requested'))
-            message = res.get('message') or 'Đã nhận lệnh dừng khẩn cấp.'
+            message = res.get('message') or 'Emergency stop command received.'
         elif action == 'navigate':
             if auto_flag:
                 try:
                     start_res = self.start(normalized, history=history)
                     started = bool(start_res.get('started'))
-                    message = 'Đã nhận lệnh giọng nói và tự động bắt đầu xe.'
+                    message = 'Voice command received; starting robot automatically.'
                 except ValueError as err:
-                    message = f'Đã điền prompt nhưng chưa chạy được: {err}'
+                    message = f'Prompt filled, but failed to start: {err}'
             else:
-                message = 'Đã chuẩn hóa và điền prompt.'
+                message = 'Normalized and filled navigation prompt.'
         else:
-            message = 'Không nghe rõ câu lệnh.'
+            message = 'Could not understand voice command.'
 
         return {
             'ok': True,
@@ -629,16 +629,16 @@ class Controller:
 
     def start(self, instruction, history=8, *, observe_only=False):
         if not isinstance(instruction, str) or not instruction.strip() or len(instruction) > 240:
-            raise ValueError('Cần nhập câu lệnh dài 1–240 ký tự.')
+            raise ValueError('Instruction must be 1–240 characters.')
         if type(history) is not int or history not in (4, 8):
-            raise ValueError('Chọn 4 hoặc 8 ảnh.')
+            raise ValueError('Select 4 or 8 frames.')
         with self.lock:
             if self.proc is not None and self.proc.poll() is None:
-                raise ValueError('Một lượt đang chạy. Bấm Dừng trước khi bắt đầu lượt khác.')
+                raise ValueError('A run is already active. Click Stop Robot before starting another.')
             if not PY.exists():
-                raise ValueError('Chưa có LightNav .ai_venv trong Downloads.')
+                raise ValueError('LightNav .ai_venv not found in Downloads.')
             if not KEY.exists():
-                raise ValueError('Chưa thiết lập SSH một lần. Xem HUONG_DAN_VI.md.')
+                raise ValueError('SSH key not configured. Run one-time SSH setup first.')
             prefix = 'services_' if observe_only else 'run_'
             run = LOGS / (time.strftime(prefix + '%Y%m%d_%H%M%S') + '_' + secrets.token_hex(3))
             run.mkdir()
@@ -662,7 +662,7 @@ class Controller:
             self.stream_plan = None
             self.reader = threading.Thread(target=self._read, args=(proc, log), daemon=True)
             self.reader.start()
-            return {'started': True, 'message': 'Đang bật camera và AI để quan sát.' if observe_only else ''}
+            return {'started': True, 'message': 'Starting camera and AI in observer mode.' if observe_only else ''}
 
     def _read(self, proc, log):
         with log.open('w', encoding='utf-8', buffering=1) as f:
@@ -686,7 +686,7 @@ class Controller:
                 if self.proc is proc:
                     self.phase = 'STOPPED' if (self.run / 'STOP_REQUESTED').exists() else ('DONE' if proc.returncode == 0 else 'ERROR')
                     if proc.returncode and not self.error:
-                        self.error = 'Chương trình kết thúc với mã ' + str(proc.returncode)
+                        self.error = 'Process exited with code ' + str(proc.returncode)
 
     def stop(self):
         with self.lock:
@@ -694,24 +694,24 @@ class Controller:
                 return {'requested': False}
             (self.run / 'STOP_REQUESTED').touch()
             self.phase = 'STOPPING'
-            return {'requested': True, 'message': 'Đã yêu cầu STOP. Nếu xe chưa dừng, ngắt nguồn động cơ.'}
+            return {'requested': True, 'message': 'STOP requested. If the robot does not halt, cut motor power.'}
 
     def pause_ai(self):
         with self.lock:
             stopped = self.stop()['requested']
             lightnav_post('/api/pause')
-            message = 'Đã tạm dừng AI. Camera vẫn hiển thị.'
+            message = 'AI paused. Live camera feed remains active.'
             if stopped:
-                message += ' Đã gửi yêu cầu dừng xe.'
+                message += ' Stop request sent to robot.'
             return {'message': message}
 
     def reset_run(self):
         with self.lock:
             if self.proc is not None and self.proc.poll() is None or (
                     self.reader is not None and self.reader.is_alive()):
-                raise ValueError('Bấm Dừng xe và chờ lượt chạy kết thúc trước khi reset.')
+                raise ValueError('Click Stop Robot and wait for the run to finish before resetting.')
             if self.export_state == 'WORKING':
-                raise ValueError('Chờ Xuất log hoàn tất trước khi reset.')
+                raise ValueError('Wait for Export Log to finish before resetting.')
             result = lightnav_post('/api/reset-run')
             paths = {run for run in (self.run, self.motion_run) if run is not None}
             failures = [result['cleanup_error']] if result.get('cleanup_error') else []
@@ -724,9 +724,9 @@ class Controller:
             self.last = []
             self.error = self.finished = self.stream_plan = None
             self.phase = 'READY'
-            message = 'Đã reset. Bấm Bật Camera/AI để bắt đầu lượt mới.'
+            message = 'Run reset complete. Click Start Camera/AI to begin a new session.'
             if failures:
-                message = 'Đã reset nhưng còn dữ liệu chưa xóa được: ' + ', '.join(failures)
+                message = 'Reset completed, but some files could not be removed: ' + ', '.join(failures)
             return {'message': message}
 
     def remove_run_logs(self, run):
@@ -844,7 +844,7 @@ SERVER_INFO = {
     'qr_svg': _generate_qr_svg(f'http://127.0.0.1:{PORT}'),
 }
 
-PAGE = '''<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LightNav Velocity</title>
+PAGE = '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LightNav VLA Control</title>
 <style>
 :root{
   --bg:#060714;
@@ -1100,7 +1100,7 @@ iframe#lightnav{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;bac
 .phone-noti-msg.err{color:#fca5a5}
 </style>
 <body>
-<select id="voiceLang" class="sr-only" aria-label="Ngôn ngữ giọng nói">
+<select id="voiceLang" class="sr-only" aria-label="Voice recognition language">
   <option value="vi-VN" selected>vi-VN</option>
   <option value="en-US">en-US</option>
 </select>
@@ -1113,68 +1113,68 @@ iframe#lightnav{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;bac
         <span class="brand-mark" aria-hidden="true">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
         </span>
-        <span>LightNav Velocity</span>
+        <span>LightNav VLA Control</span>
       </div>
       <div class="status-strip">
         <span id="phasePill" class="pill blue"><span id="phaseDot" class="dot"></span><span id="phase">READY</span></span>
-        <span id="ai" class="pill">Camera/LightNav chưa bật</span>
+        <span id="ai" class="pill">Camera/AI Offline</span>
       </div>
       <div class="top-actions">
         <button id="phoneToggle" class="btn-glass" type="button">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-          <span>Mic Điện Thoại (LAN)</span>
+          <span>Phone Mic (LAN)</span>
         </button>
         <button id="toggle" class="btn-glass" type="button">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-          <span>Chi tiết log</span>
+          <span>Debug Logs</span>
         </button>
       </div>
     </div>
 
     <div class="cmd-bar glass">
       <div class="prompt-wrap">
-        <input id="task" type="text" placeholder="Nhập câu lệnh điều hướng hoặc nhấn Mic..." aria-label="Câu lệnh AI" maxlength="240">
+        <input id="task" type="text" placeholder="Enter navigation prompt or click Mic..." aria-label="Navigation prompt" maxlength="240">
         <button id="micBtn" class="btn-mic" type="button">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
           <span>Mic</span>
         </button>
-        <span id="micStatus" class="pill">Sẵn sàng</span>
+        <span id="micStatus" class="pill">Ready</span>
       </div>
 
-      <div class="seg" role="group" aria-label="Ngôn ngữ">
+      <div class="seg" role="group" aria-label="Voice recognition language">
         <button type="button" class="lang-btn active" data-lang="vi-VN">VI</button>
         <button type="button" class="lang-btn" data-lang="en-US">EN</button>
       </div>
 
       <label class="switch-wrap">
         <span class="switch"><input id="voiceAutoStart" type="checkbox"><span class="slider"></span></span>
-        <span>Tự chạy</span>
+        <span>Auto-Start</span>
       </label>
 
-      <select id="driveHistory" aria-label="Số ảnh cho AI">
-        <option value="8">8 ảnh</option>
-        <option value="4">4 ảnh</option>
+      <select id="driveHistory" aria-label="AI frame history">
+        <option value="8">8 frames</option>
+        <option value="4">4 frames</option>
       </select>
 
       <div class="ctrl-group">
-        <button id="services" class="btn-glass" type="button">Bật Camera/AI</button>
-        <button id="start" class="btn-primary" type="button">Bắt đầu xe</button>
+        <button id="services" class="btn-glass" type="button">Start Camera/AI</button>
+        <button id="start" class="btn-primary" type="button">Start Robot</button>
         <button id="stop" class="btn-stop" type="button">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
-          <span>Dừng xe</span>
+          <span>Stop Robot</span>
         </button>
-        <button id="pauseAI" class="btn-glass" type="button" disabled>Tạm dừng AI</button>
-        <button id="resetRun" class="btn-glass" type="button" disabled>Reset lượt</button>
-        <button id="export" class="btn-glass" type="button">Xuất log</button>
+        <button id="pauseAI" class="btn-glass" type="button" disabled>Pause AI</button>
+        <button id="resetRun" class="btn-glass" type="button" disabled>Reset Run</button>
+        <button id="export" class="btn-glass" type="button">Export Log</button>
         <span id="exportStatus" role="status" style="font-size:12px;color:var(--muted)"></span>
-        <a id="download" href="/api/download" hidden>Tải ZIP</a>
+        <a id="download" href="/api/download" hidden>Download ZIP</a>
       </div>
     </div>
 
     <div class="voice-strip glass">
       <span>Raw: <span id="voiceRaw" class="val">—</span></span>
       <span class="arrow">→</span>
-      <span>Prompt LightNav-0: <span id="voiceNorm" class="val">—</span></span>
+      <span>LightNav-0 Prompt: <span id="voiceNorm" class="val">—</span></span>
       <span id="voiceSource" class="pill" hidden></span>
       <span id="msg" class="msg-err"></span>
     </div>
@@ -1182,10 +1182,10 @@ iframe#lightnav{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;bac
     <div id="phoneBox" class="phone-popover">
       <div class="phone-qr">__QR_SVG__</div>
       <div class="phone-meta">
-        <div style="font-weight:600;color:#f8fafc">Mic Điện Thoại (LAN)</div>
-        <div>Quét mã QR hoặc mở URL cùng mạng Wi-Fi:</div>
+        <div style="font-weight:600;color:#f8fafc">Phone Mic (LAN)</div>
+        <div>Scan QR code or open this URL on the same Wi-Fi network:</div>
         <div class="phone-url">__PHONE_URL__</div>
-        <div style="color:#94a3b8;font-size:12px">Lần đầu mở: Chrome chọn <b>Nâng cao → Tiếp tục</b>; Safari chọn <b>Hiển thị chi tiết → Truy cập trang web này</b>.</div>
+        <div style="color:#94a3b8;font-size:12px">First time opening: Chrome select <b>Advanced → Proceed</b>; Safari select <b>Show Details → Visit this website</b>.</div>
         __HTTPS_WARN__
       </div>
     </div>
@@ -1196,25 +1196,25 @@ iframe#lightnav{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;bac
 </div>
 
 <!-- PHONE REMOTE VIEW -->
-<main class="phone-remote" aria-label="LightNav Remote">
+<main class="phone-remote" aria-label="LightNav Voice Remote">
   <div class="phone-top glass">
     <div class="phone-top-row">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
         </span>
-        <span>LightNav Remote</span>
+        <span>LightNav Voice Remote</span>
       </div>
-      <span id="phoneConnPill" class="pill"><span id="phoneConnDot" class="dot"></span><span id="phoneConnText">Đang kết nối</span></span>
+      <span id="phoneConnPill" class="pill"><span id="phoneConnDot" class="dot"></span><span id="phoneConnText">Connecting...</span></span>
     </div>
     <div class="phone-top-row">
-      <div class="seg" role="group" aria-label="Ngôn ngữ giọng nói">
-        <button type="button" class="lang-btn active" data-lang="vi-VN">Tiếng Việt</button>
-        <button type="button" class="lang-btn" data-lang="en-US">English</button>
+      <div class="seg" role="group" aria-label="Voice recognition language">
+        <button type="button" class="lang-btn active" data-lang="vi-VN">VI</button>
+        <button type="button" class="lang-btn" data-lang="en-US">EN</button>
       </div>
       <label class="switch-wrap">
         <span class="switch"><input id="phoneAutoStart" type="checkbox"><span class="slider"></span></span>
-        <span>Tự chạy</span>
+        <span>Auto-Start</span>
       </label>
     </div>
   </div>
@@ -1223,28 +1223,28 @@ iframe#lightnav{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;bac
     <div id="phoneMicOrbit" class="mic-orbit">
       <span class="mic-ring"></span>
       <span class="mic-ring r2"></span>
-      <button id="phoneMicBtn" type="button" aria-label="Nhấn để nói">
+      <button id="phoneMicBtn" type="button" aria-label="Tap to Speak">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
       </button>
     </div>
-    <div id="phoneMicLabel" class="phone-mic-label">Nhấn để nói</div>
-    <div id="phonePhaseSub" class="phone-mic-sub">Sẵn sàng điều khiển</div>
+    <div id="phoneMicLabel" class="phone-mic-label">Tap to Speak</div>
+    <div id="phonePhaseSub" class="phone-mic-sub">Status: READY</div>
     <button id="phoneStopBtn" type="button">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
-      <span>Dừng khẩn cấp</span>
+      <span>Emergency Stop</span>
     </button>
   </div>
 
   <section class="phone-noti glass" aria-live="polite">
     <div class="phone-noti-row">
-      <span class="phone-noti-k">Vừa nghe</span>
+      <span class="phone-noti-k">LAST HEARD</span>
       <span id="phoneRaw" class="phone-noti-v">—</span>
     </div>
     <div class="phone-noti-row">
-      <span class="phone-noti-k">Prompt PC</span>
+      <span class="phone-noti-k">ACTIVE PROMPT</span>
       <span id="phoneNorm" class="phone-noti-v">—</span>
     </div>
-    <div id="phoneMsg" class="phone-noti-msg">Sẵn sàng nhận lệnh giọng nói.</div>
+    <div id="phoneMsg" class="phone-noti-msg">Ready for voice command.</div>
   </section>
 </main>
 
@@ -1289,7 +1289,7 @@ function setMicStatus(text,cls){
   }
   const lbl=$('#phoneMicLabel');
   if(lbl){
-    lbl.textContent=(cls==='warn')?'Đang nghe...':(cls==='ok')?'Đã gửi lệnh':(cls==='err')?'Lỗi micro':'Nhấn để nói';
+    lbl.textContent=(cls==='warn')?'Listening...':(cls==='ok')?'Command Sent':(cls==='err')?'Mic Error':'Tap to Speak';
   }
 }
 function setListeningUI(active){
@@ -1328,7 +1328,7 @@ function applyVoiceState(vs){
   if(!vs||!vs.voice_seq||vs.voice_seq<=lastVoiceSeq)return;
   lastVoiceSeq=vs.voice_seq;
   const rawText=vs.raw_transcript||'—';
-  const normText=vs.normalized_prompt||(vs.action==='stop'?'[DỪNG KHẨN CẤP]':'—');
+  const normText=vs.normalized_prompt||(vs.action==='stop'?'[EMERGENCY STOP]':'—');
   $('#voiceRaw').textContent=rawText;
   $('#voiceNorm').textContent=normText;
   $('#phoneRaw').textContent=rawText;
@@ -1336,7 +1336,7 @@ function applyVoiceState(vs){
   const srcEl=$('#voiceSource');
   if(vs.source){
     srcEl.hidden=false;
-    srcEl.textContent=vs.source==='phone'?'Điện thoại':'PC';
+    srcEl.textContent=vs.source==='phone'?'Phone':'PC';
     srcEl.className='pill '+(vs.source==='phone'?'ok':'blue');
   }
   if(vs.action==='navigate'&&vs.normalized_prompt){
@@ -1370,7 +1370,7 @@ $('#driveHistory').onchange=(e)=>{
 $('#services').onclick=async()=>{try{message((await post('/api/services',taskSettings())).message)}catch(e){message(e.message,true)}};
 $('#start').onclick=async()=>{try{message('');await post('/api/start',taskSettings())}catch(e){message(e.message,true)}};
 async function triggerStop(){
-  try{message((await post('/api/stop')).message||'Không có lượt đang chạy');}
+  try{message((await post('/api/stop')).message||'No active run');}
   catch(e){message(e.message,true);}
 }
 $('#stop').onclick=triggerStop;
@@ -1382,10 +1382,10 @@ $('#pauseAI').onclick=async()=>{try{message((await post('/api/pause-ai')).messag
 
 let resetting=false;
 $('#resetRun').onclick=async()=>{
-  if(resetting||!confirm('Xóa ảnh, kết quả AI và log tạm của lượt hiện tại? Hãy tải ZIP trước nếu cần giữ.'))return;
+  if(resetting||!confirm('Delete images, AI results, and temporary logs for the current run? Download ZIP first if you want to keep them.'))return;
   resetting=true;
   $('#resetRun').disabled=true;
-  message('Đang reset...');
+  message('Resetting...');
   try{
     let result=await post('/api/reset-run');
     $('#lightnav').src='about:blank';loaded=false;
@@ -1417,10 +1417,10 @@ async function sendTranscript(transcript){
       action:res.action,
       source:res.source
     });
-    setMicStatus('Đã nhận lệnh','ok');
+    setMicStatus('Command received','ok');
     message(res.message||'');
   }catch(e){
-    setMicStatus('Lỗi','err');
+    setMicStatus('Error','err');
     message(e.message,true);
   }
 }
@@ -1429,12 +1429,12 @@ async function toggleFallbackRecorder(){
   if(mediaRecorder&&mediaRecorder.state==='recording'){
     mediaRecorder.stop();
     setListeningUI(false);
-    setMicStatus('Đang gửi...','warn');
+    setMicStatus('Sending...','warn');
     return;
   }
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    setMicStatus('Lỗi','err');
-    message('Trình duyệt không hỗ trợ Mic hoặc cần mở qua HTTPS.',true);
+    setMicStatus('Error','err');
+    message('Browser does not support Mic or requires HTTPS.',true);
     return;
   }
   try{
@@ -1454,24 +1454,24 @@ async function toggleFallbackRecorder(){
         const x=await r.json();
         if(x.ok&&x.raw){
           applyVoiceState({voice_seq:x.voice_seq,raw_transcript:x.raw,normalized_prompt:x.normalized,action:x.action,source:SYNC_SOURCE});
-          setMicStatus('Đã nhận lệnh','ok');
+          setMicStatus('Command received','ok');
           message(x.message||'');
         }else{
-          setMicStatus('Lỗi','err');
-          message(x.error||'Trình duyệt không hỗ trợ Web Speech API.',true);
+          setMicStatus('Error','err');
+          message(x.error||'Browser does not support Web Speech API.',true);
         }
       }catch(err){
-        setMicStatus('Lỗi','err');
+        setMicStatus('Error','err');
         message(err.message,true);
       }
     };
     mediaRecorder.start();
     setListeningUI(true);
-    setMicStatus('Đang nghe...','warn');
-    message('Đang ghi âm (nhấn Mic lần nữa để dừng)...');
+    setMicStatus('Listening...','warn');
+    message('Recording audio (tap Mic again to stop)...');
   }catch(e){
-    setMicStatus('Lỗi','err');
-    message('Không truy cập được Mic: '+e.message,true);
+    setMicStatus('Error','err');
+    message('Microphone access failed: '+e.message,true);
   }
 }
 
@@ -1491,17 +1491,17 @@ function handleMicClick(){
   recognition.onstart=()=>{
     listening=true;
     setListeningUI(true);
-    setMicStatus('Đang nghe...','warn');
-    message('Đang lắng nghe câu lệnh...');
+    setMicStatus('Listening...','warn');
+    message('Listening for voice command...');
   };
   recognition.onresult=(ev)=>{
     const transcript=(ev.results&&ev.results[0]&&ev.results[0][0])?ev.results[0][0].transcript:'';
     if(transcript)sendTranscript(transcript);
-    else setMicStatus('Sẵn sàng','');
+    else setMicStatus('Ready','');
   };
   recognition.onerror=(ev)=>{
-    setMicStatus('Lỗi','err');
-    message('Lỗi Mic ('+ev.error+'): kiểm tra quyền micro hoặc HTTPS.',true);
+    setMicStatus('Error','err');
+    message('Mic error ('+ev.error+'): check microphone permission or HTTPS.',true);
   };
   recognition.onend=()=>{
     listening=false;
@@ -1510,7 +1510,7 @@ function handleMicClick(){
   try{
     recognition.start();
   }catch(e){
-    setMicStatus('Lỗi','err');
+    setMicStatus('Error','err');
     message(e.message,true);
   }
 }
@@ -1533,15 +1533,15 @@ async function poll(){
     $('#phase').textContent=s.phase+(s.finished?' · '+s.finished:'');
     $('#phaseDot').className='dot '+(s.error?'err':s.active?'ok':s.phase==='STOPPING'?'warn':'');
     $('#events').textContent=s.last.join(String.fromCharCode(10));
-    $('#ai').textContent=s.ai?(s.ai.running?'':'AI tạm dừng · ')+'Cam '+Number(s.ai.camera_age_s||0).toFixed(2)+'s · AI '+Math.round(s.ai.predict_ms||0)+'ms'+(s.stream_plan?' · '+s.stream_plan:'')+(s.ai.error?' · Lỗi: '+s.ai.error:''):'Camera/LightNav chưa bật';
+    $('#ai').textContent=s.ai?(s.ai.running?'':'AI Paused · ')+'Cam '+Number(s.ai.camera_age_s||0).toFixed(2)+'s · AI '+Math.round(s.ai.predict_ms||0)+'ms'+(s.stream_plan?' · '+s.stream_plan:'')+(s.ai.error?' · Error: '+s.ai.error:''):'Camera/AI Offline';
     $('#download').hidden=!s.export_ready;
     $('#export').disabled=s.export_state==='WORKING';
-    $('#exportStatus').textContent=s.export_state==='WORKING'?'Đang gom log...':s.export_state==='READY'?'Đã gom log xong.':s.export_state.startsWith('ERROR')?'Xuất log lỗi.':'';
+    $('#exportStatus').textContent=s.export_state==='WORKING'?'Exporting logs...':s.export_state==='READY'?'Log archive ready.':s.export_state.startsWith('ERROR')?'Export failed.':'';
 
     // Phone status indicators
     $('#phoneConnDot').className='dot ok';
-    $('#phoneConnText').textContent='Đã kết nối';
-    $('#phonePhaseSub').textContent='Trạng thái: '+s.phase;
+    $('#phoneConnText').textContent='Connected';
+    $('#phonePhaseSub').textContent='Status: '+s.phase;
     $('#phoneStopBtn').classList.toggle('active-run',!!s.active);
 
     if(s.ai&&!loaded&&!IS_PHONE_VIEW&&VOICE_SOURCE==='pc'){
@@ -1552,7 +1552,7 @@ async function poll(){
     if(s.error)message(s.error,true);
   }catch(e){
     $('#phoneConnDot').className='dot err';
-    $('#phoneConnText').textContent='Mất kết nối';
+    $('#phoneConnText').textContent='Disconnected';
     message(e.message,true);
   }
 }
@@ -1584,7 +1584,7 @@ def _render_page() -> bytes:
     https_warn = (
         ''
         if SERVER_INFO.get('https_enabled')
-        else f'<div class="https-warn">{warn_svg}<span>Đang chạy HTTP (không có cryptography/openssl). Chrome/Safari điện thoại có thể chặn Mic qua LAN; trên PC localhost vẫn dùng Mic bình thường.</span></div>'
+        else f'<div class="https-warn">{warn_svg}<span>Running over HTTP (cryptography/openssl unavailable). Mobile browsers may block LAN microphone; PC localhost mic still works.</span></div>'
     )
     rendered = (
         PAGE
@@ -1630,7 +1630,7 @@ class Handler(BaseHTTPRequestHandler):
             with CONTROL.lock:
                 path = CONTROL.export
             if path is None or not path.exists():
-                return self.send(404, {'error': 'Chưa có ZIP'})
+                return self.send(404, {'error': 'No ZIP archive available yet'})
             self.send_response(200)
             self.send_header('Content-Type', 'application/zip')
             self.send_header('Content-Disposition', 'attachment; filename="' + path.name + '"')
@@ -1651,12 +1651,12 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 size = int(self.headers.get('Content-Length', '0'))
                 if not 0 < size <= MAX_AUDIO_UPLOAD:
-                    raise ValueError('Kích thước âm thanh không hợp lệ.')
+                    raise ValueError('Invalid audio upload size.')
                 _ = self.rfile.read(size)
                 return self.send(200, {
                     'ok': False,
                     'supported': False,
-                    'error': 'Máy chưa cài bộ STT offline. Hãy mở trang bằng Chrome/Edge (PC) hoặc Chrome/Safari trên điện thoại qua HTTPS để nhận diện giọng nói trực tiếp.',
+                    'error': 'Offline STT is not installed on this PC. Open this page in Chrome/Edge (PC) or Chrome/Safari on mobile over HTTPS for live speech recognition.',
                 })
             except (ValueError, TypeError) as e:
                 return self.send(409, {'error': str(e)})
