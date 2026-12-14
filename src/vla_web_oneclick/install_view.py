@@ -54,13 +54,18 @@ html, body {
 body {
   padding: 12px 16px 16px !important;
 }
+body > * {
+  max-width: min(1480px, 96%) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
 header, .vla-obs-header {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
   gap: 12px !important;
   flex-wrap: wrap !important;
-  margin: 0 0 12px 0 !important;
+  margin: 0 auto 12px auto !important;
   padding: 10px 14px !important;
   border-radius: 14px !important;
   background: var(--vla-surface) !important;
@@ -210,7 +215,7 @@ p, small, figcaption, .hint, .note, .meta, .status, .legend {
     [/\u0110\u00e3 d\u1eebng AI/gi, 'AI Standby'],
     [/Ch\u01b0a b\u1eaft \u0111\u1ea7u AI/gi, 'AI Idle'],
     [/Ch\u01b0a ch\u1ea1y AI/gi, 'AI Idle'],
-    [/\u0110\u1ee3i LightNav|Ch\u1edd LightNav/gi, 'Waiting for LightNav'],
+    [/\u0110\u1ee3i LightNav|Ch\u1edd LightNav/gi, 'Standby'],
     [/\u0110ang ch\u1edd AI|\u0110ang ch\u1edd k\u1ebft qu\u1ea3/gi, 'Waiting for AI'],
     [/\u0110ang suy lu\u1eadn/gi, 'Inferring...'],
     [/\u0110ang t\u1ea3i m\u00f4 h\u00ecnh|\u0110ang n\u1ea1p m\u00f4 h\u00ecnh/gi, 'Loading model...'],
@@ -307,17 +312,41 @@ p, small, figcaption, .hint, .note, .meta, .status, .legend {
   }
 
   // Synchronous HTML5 canvas text hook (heading gauge & SE(2) trajectory labels)
+  var COMPASS_IDLE_RE = /^\s*(?:\u0110\u1ee3i LightNav|Ch\u1edd LightNav)\s*$/i;
+  function shrinkCanvasFont(ctx) {
+    var f = ctx.font || '';
+    var m = f.match(/(\d+(?:\.\d+)?)px/);
+    if (!m) return;
+    var px = Math.max(11, Math.round(parseFloat(m[1]) * 0.78));
+    ctx.font = f.replace(/(\d+(?:\.\d+)?)px/, px + 'px');
+  }
   if (typeof CanvasRenderingContext2D !== 'undefined') {
     var origFill = CanvasRenderingContext2D.prototype.fillText;
     CanvasRenderingContext2D.prototype.fillText = function(text, x, y, maxWidth) {
-      var mapped = normalizeEn(String(text));
+      var raw = String(text);
+      var mapped = normalizeEn(raw);
       if (!mapped) return;
+      if (COMPASS_IDLE_RE.test(raw)) {
+        this.save();
+        shrinkCanvasFont(this);
+        var r = arguments.length >= 4 ? origFill.call(this, mapped, x, y, maxWidth) : origFill.call(this, mapped, x, y);
+        this.restore();
+        return r;
+      }
       return arguments.length >= 4 ? origFill.call(this, mapped, x, y, maxWidth) : origFill.call(this, mapped, x, y);
     };
     var origStroke = CanvasRenderingContext2D.prototype.strokeText;
     CanvasRenderingContext2D.prototype.strokeText = function(text, x, y, maxWidth) {
-      var mapped = normalizeEn(String(text));
+      var raw = String(text);
+      var mapped = normalizeEn(raw);
       if (!mapped) return;
+      if (COMPASS_IDLE_RE.test(raw)) {
+        this.save();
+        shrinkCanvasFont(this);
+        var r = arguments.length >= 4 ? origStroke.call(this, mapped, x, y, maxWidth) : origStroke.call(this, mapped, x, y);
+        this.restore();
+        return r;
+      }
       return arguments.length >= 4 ? origStroke.call(this, mapped, x, y, maxWidth) : origStroke.call(this, mapped, x, y);
     };
   }
