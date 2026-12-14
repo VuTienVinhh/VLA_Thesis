@@ -231,49 +231,49 @@ class TestVoiceSyncAPI(unittest.TestCase):
         self.assertIn(f"https://192.168.1.99:{self.port}", html_text)
 
     def test_ui_settings_two_way_sync_pc_and_phone(self):
-        # Initial state via GET /api/ui_settings
+        # Initial state via GET /api/ui_settings (defaults to en-US on load)
         st, raw = self._request("GET", "/api/ui_settings")
         self.assertEqual(st, 200)
         init = json.loads(raw.decode("utf-8"))
         self.assertEqual(init["ui_seq"], 0)
-        self.assertEqual(init["voice_lang"], "vi-VN")
+        self.assertEqual(init["voice_lang"], "en-US")
         self.assertFalse(init["voice_auto_start"])
         self.assertEqual(init["drive_history"], 8)
 
-        # Phone switches language to en-US -> ui_seq becomes 1, visible in /api/status
+        # Phone switches language to vi-VN -> ui_seq becomes 1, visible in /api/status
         st, raw = self._request(
             "POST",
             "/api/ui_settings",
-            {"voice_lang": "en-US", "source": "phone"},
+            {"voice_lang": "vi-VN", "source": "phone"},
             origin=f"https://192.168.1.99:{self.port}",
         )
         self.assertEqual(st, 200)
         u1 = json.loads(raw.decode("utf-8"))
         self.assertEqual(u1["ui_seq"], 1)
-        self.assertEqual(u1["voice_lang"], "en-US")
+        self.assertEqual(u1["voice_lang"], "vi-VN")
         self.assertEqual(u1["updated_by"], "phone")
 
         st, status_raw = self._request("GET", "/api/status")
         self.assertEqual(st, 200)
         status_data = json.loads(status_raw.decode("utf-8"))
         self.assertEqual(status_data["ui_settings"]["ui_seq"], 1)
-        self.assertEqual(status_data["ui_settings"]["voice_lang"], "en-US")
+        self.assertEqual(status_data["ui_settings"]["voice_lang"], "vi-VN")
 
         # No-op update does not increment ui_seq
-        st, raw = self._request("POST", "/api/ui_settings", {"voice_lang": "en-US", "source": "pc"})
+        st, raw = self._request("POST", "/api/ui_settings", {"voice_lang": "vi-VN", "source": "pc"})
         self.assertEqual(st, 200)
         self.assertEqual(json.loads(raw.decode("utf-8"))["ui_seq"], 1)
 
-        # PC switches back to vi-VN + voice_auto_start=True + drive_history=4 -> ui_seq becomes 2
+        # PC switches back to en-US + voice_auto_start=True + drive_history=4 -> ui_seq becomes 2
         st, raw = self._request(
             "POST",
             "/api/ui_settings",
-            {"voice_lang": "vi-VN", "voice_auto_start": True, "drive_history": 4, "source": "pc"},
+            {"voice_lang": "en-US", "voice_auto_start": True, "drive_history": 4, "source": "pc"},
         )
         self.assertEqual(st, 200)
         u2 = json.loads(raw.decode("utf-8"))
         self.assertEqual(u2["ui_seq"], 2)
-        self.assertEqual(u2["voice_lang"], "vi-VN")
+        self.assertEqual(u2["voice_lang"], "en-US")
         self.assertTrue(u2["voice_auto_start"])
         self.assertEqual(u2["drive_history"], 4)
         self.assertEqual(u2["updated_by"], "pc")
@@ -282,7 +282,7 @@ class TestVoiceSyncAPI(unittest.TestCase):
         st, raw = self._request("GET", "/api/ui_settings")
         self.assertEqual(st, 200)
         phone_seen = json.loads(raw.decode("utf-8"))
-        self.assertEqual(phone_seen["voice_lang"], "vi-VN")
+        self.assertEqual(phone_seen["voice_lang"], "en-US")
         self.assertTrue(phone_seen["voice_auto_start"])
         self.assertEqual(phone_seen["drive_history"], 4)
 
@@ -296,12 +296,12 @@ class TestVoiceSyncAPI(unittest.TestCase):
         st, _ = self._request(
             "POST",
             "/api/voice_command",
-            {"transcript": "go to the red backpack", "lang": "en-US", "auto_start": False, "source": "phone"},
+            {"transcript": "đi tới cái ghế nhựa màu xanh", "lang": "vi-VN", "auto_start": False, "source": "phone"},
         )
         self.assertEqual(st, 200)
         synced = self.controller.get_ui_settings()
         self.assertEqual(synced["ui_seq"], 3)
-        self.assertEqual(synced["voice_lang"], "en-US")
+        self.assertEqual(synced["voice_lang"], "vi-VN")
         self.assertFalse(synced["voice_auto_start"])
         self.assertEqual(synced["updated_by"], "phone")
 
@@ -320,13 +320,14 @@ class TestVoiceSyncAPI(unittest.TestCase):
         # PC bar Final English UI labels
         for pc_label in (
             "LightNav VLA Control",
+            "AI Standby",
             "Phone Mic (LAN)",
-            "Debug Logs",
+            "Log Details",
             "Mic",
             "Ready",
             ">VI<",
             ">EN<",
-            "Auto-Start",
+            "Auto-Run",
             "8 frames",
             "Start Camera/AI",
             "Start Robot",
@@ -341,15 +342,18 @@ class TestVoiceSyncAPI(unittest.TestCase):
         for phone_label in (
             "LightNav Voice Remote",
             "Connected",
-            "Auto-Start",
+            "Auto-Run",
             "Tap to Speak",
+            "Listening...",
             "Status: ",
             "Emergency Stop",
             "LAST HEARD",
-            "ACTIVE PROMPT",
+            "PC PROMPT",
             "Ready for voice command.",
         ):
             self.assertIn(phone_label, html_text)
+        # Default voice language on load is English (en-US)
+        self.assertIn('<option value="en-US" selected>en-US</option>', html_text)
 
     def test_install_view_obsidian_english_patch_and_idempotency(self):
         sample_html = (
@@ -381,17 +385,29 @@ class TestVoiceSyncAPI(unittest.TestCase):
                 "#060714",
                 "backdrop-filter: blur(14px)",
                 "Real-Time VLA Navigation Monitor",
-                "ONBOARD MONOCULAR RGB · LIGHTNAV-0 SE(2) TELEMETRY",
-                "OBSERVER MODE · STANDBY",
+                "ONBOARD MONOCULAR RGB \\u00b7 LIGHTNAV-0 SE(2) TELEMETRY",
+                "OBSERVER MODE \\u00b7 STANDBY",
                 "ACTIVE NAVIGATION",
                 "Live Monocular Camera",
                 "Predicted Heading & SE(2) Trajectory",
+                "Live stream from Raspberry Pi (10 FPS target)",
                 "FORWARD",
                 "Left (+)",
-                "Right (-)",
-                "Initial Waypoint Heading",
-                "LOCAL SE(2) WAYPOINT PATH (m)",
-                "<svg class=\"vla-ico\"",
+                "Right (\\u2212)",
+                "Initial Waypoint Heading:",
+                "LIGHTNAV SE(2) TRAJECTORY \\u00b7 METERS",
+                "+ Forward",
+                "+ Left",
+                "Rear \\u2212",
+                "Right \\u2212",
+                "Robot origin (white dot) \\u00b7 Ego-centric frame",
+                "Session Telemetry",
+                "Recording session directory:",
+                "Flag Event",
+                "LightNav-0 VLA Navigation Console \\u00b7 Dual-Rate Host Telemetry",
+                "HIDE_HELPER_RE",
+                "HIDE_GAUGE_SUB_RE",
+                '<svg class="vla-ico"',
             ):
                 self.assertIn(expected, patched1)
             for forbidden in ("fonts.googleapis.com", "cdn.jsdelivr.net", "unpkg.com", "🎙", "📱", "⚠"):

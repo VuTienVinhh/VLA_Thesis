@@ -495,13 +495,13 @@ class Controller:
             'normalized_prompt': '',
             'action': 'empty',
             'source': '',
-            'lang': 'vi-VN',
+            'lang': 'en-US',
             'timestamp': 0.0,
         }
         self.ui_seq = 0
         self.ui_settings = {
             'ui_seq': 0,
-            'voice_lang': 'vi-VN',
+            'voice_lang': 'en-US',
             'voice_auto_start': False,
             'drive_history': 8,
             'updated_by': '',
@@ -662,7 +662,7 @@ class Controller:
             self.stream_plan = None
             self.reader = threading.Thread(target=self._read, args=(proc, log), daemon=True)
             self.reader.start()
-            return {'started': True, 'message': 'Starting camera and AI in observer mode.' if observe_only else ''}
+            return {'started': True, 'message': 'Camera & AI active (monitoring mode).' if observe_only else ''}
 
     def _read(self, proc, log):
         with log.open('w', encoding='utf-8', buffering=1) as f:
@@ -724,7 +724,7 @@ class Controller:
             self.last = []
             self.error = self.finished = self.stream_plan = None
             self.phase = 'READY'
-            message = 'Run reset complete. Click Start Camera/AI to begin a new session.'
+            message = 'Session reset. Click Start Camera/AI to begin.'
             if failures:
                 message = 'Reset completed, but some files could not be removed: ' + ', '.join(failures)
             return {'message': message}
@@ -1101,8 +1101,8 @@ iframe#lightnav{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;bac
 </style>
 <body>
 <select id="voiceLang" class="sr-only" aria-label="Voice recognition language">
-  <option value="vi-VN" selected>vi-VN</option>
-  <option value="en-US">en-US</option>
+  <option value="vi-VN">vi-VN</option>
+  <option value="en-US" selected>en-US</option>
 </select>
 
 <!-- PC CONTROL SHELL -->
@@ -1126,7 +1126,7 @@ iframe#lightnav{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;bac
         </button>
         <button id="toggle" class="btn-glass" type="button">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-          <span>Debug Logs</span>
+          <span>Log Details</span>
         </button>
       </div>
     </div>
@@ -1142,13 +1142,13 @@ iframe#lightnav{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;bac
       </div>
 
       <div class="seg" role="group" aria-label="Voice recognition language">
-        <button type="button" class="lang-btn active" data-lang="vi-VN">VI</button>
-        <button type="button" class="lang-btn" data-lang="en-US">EN</button>
+        <button type="button" class="lang-btn" data-lang="vi-VN">VI</button>
+        <button type="button" class="lang-btn active" data-lang="en-US">EN</button>
       </div>
 
       <label class="switch-wrap">
         <span class="switch"><input id="voiceAutoStart" type="checkbox"><span class="slider"></span></span>
-        <span>Auto-Start</span>
+        <span>Auto-Run</span>
       </label>
 
       <select id="driveHistory" aria-label="AI frame history">
@@ -1209,12 +1209,12 @@ iframe#lightnav{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;bac
     </div>
     <div class="phone-top-row">
       <div class="seg" role="group" aria-label="Voice recognition language">
-        <button type="button" class="lang-btn active" data-lang="vi-VN">VI</button>
-        <button type="button" class="lang-btn" data-lang="en-US">EN</button>
+        <button type="button" class="lang-btn" data-lang="vi-VN">VI</button>
+        <button type="button" class="lang-btn active" data-lang="en-US">EN</button>
       </div>
       <label class="switch-wrap">
         <span class="switch"><input id="phoneAutoStart" type="checkbox"><span class="slider"></span></span>
-        <span>Auto-Start</span>
+        <span>Auto-Run</span>
       </label>
     </div>
   </div>
@@ -1241,7 +1241,7 @@ iframe#lightnav{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;bac
       <span id="phoneRaw" class="phone-noti-v">—</span>
     </div>
     <div class="phone-noti-row">
-      <span class="phone-noti-k">ACTIVE PROMPT</span>
+      <span class="phone-noti-k">PC PROMPT</span>
       <span id="phoneNorm" class="phone-noti-v">—</span>
     </div>
     <div id="phoneMsg" class="phone-noti-msg">Ready for voice command.</div>
@@ -1533,7 +1533,7 @@ async function poll(){
     $('#phase').textContent=s.phase+(s.finished?' · '+s.finished:'');
     $('#phaseDot').className='dot '+(s.error?'err':s.active?'ok':s.phase==='STOPPING'?'warn':'');
     $('#events').textContent=s.last.join(String.fromCharCode(10));
-    $('#ai').textContent=s.ai?(s.ai.running?'':'AI Paused · ')+'Cam '+Number(s.ai.camera_age_s||0).toFixed(2)+'s · AI '+Math.round(s.ai.predict_ms||0)+'ms'+(s.stream_plan?' · '+s.stream_plan:'')+(s.ai.error?' · Error: '+s.ai.error:''):'Camera/AI Offline';
+    $('#ai').textContent=s.ai?(s.ai.running?'':'AI Standby · ')+'Cam '+Number(s.ai.camera_age_s||0).toFixed(2)+'s · AI '+Math.round(s.ai.predict_ms||0)+'ms'+(s.stream_plan?' · '+s.stream_plan:'')+(s.ai.error?' · Error: '+s.ai.error:''):'Camera/AI Offline';
     $('#download').hidden=!s.export_ready;
     $('#export').disabled=s.export_state==='WORKING';
     $('#exportStatus').textContent=s.export_state==='WORKING'?'Exporting logs...':s.export_state==='READY'?'Log archive ready.':s.export_state.startsWith('ERROR')?'Export failed.':'';

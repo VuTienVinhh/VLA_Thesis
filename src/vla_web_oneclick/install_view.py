@@ -52,7 +52,7 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 body {
-  padding: 16px 18px 20px !important;
+  padding: 12px 16px 16px !important;
 }
 header, .vla-obs-header {
   display: flex !important;
@@ -60,8 +60,8 @@ header, .vla-obs-header {
   justify-content: space-between !important;
   gap: 12px !important;
   flex-wrap: wrap !important;
-  margin: 0 0 14px 0 !important;
-  padding: 12px 16px !important;
+  margin: 0 0 12px 0 !important;
+  padding: 10px 14px !important;
   border-radius: 14px !important;
   background: var(--vla-surface) !important;
   border: 1px solid var(--vla-border) !important;
@@ -71,7 +71,7 @@ header, .vla-obs-header {
 .vla-obs-title-group {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   min-width: 0;
 }
 .vla-obs-eyebrow {
@@ -84,7 +84,7 @@ header, .vla-obs-header {
 }
 .vla-obs-title {
   margin: 0 !important;
-  font-size: 18px !important;
+  font-size: 17px !important;
   font-weight: 700 !important;
   letter-spacing: -0.015em;
   color: #f8fafc !important;
@@ -124,14 +124,14 @@ header, .vla-obs-header {
 }
 main {
   display: grid !important;
-  gap: 14px !important;
+  gap: 12px !important;
   align-items: stretch !important;
 }
-main > section, .card, .graph {
+main > section, .card, .graph, .log-card {
   background: var(--vla-surface) !important;
   border: 1px solid var(--vla-border) !important;
   border-radius: 16px !important;
-  padding: 14px 16px !important;
+  padding: 12px 14px !important;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36) !important;
@@ -141,7 +141,7 @@ main > section h2, main > section h3, .card h2, .graph h2 {
   display: flex !important;
   align-items: center !important;
   gap: 8px !important;
-  margin: 0 0 10px 0 !important;
+  margin: 0 0 8px 0 !important;
   font-size: 14px !important;
   font-weight: 600 !important;
   letter-spacing: -0.01em;
@@ -158,16 +158,25 @@ svg.vla-ico {
   border: 1px solid rgba(148, 163, 184, 0.16);
   background: rgba(2, 6, 23, 0.78);
 }
+select, button {
+  background: rgba(30, 41, 59, 0.78);
+  color: #e2e8f0;
+  border: 1px solid var(--vla-border-hi);
+  border-radius: 8px;
+}
 p, small, figcaption, .hint, .note, .meta, .status, .legend {
   color: var(--vla-muted) !important;
 }
-.vla-tech-note {
-  margin: 10px 0 0 0 !important;
-  padding-top: 8px !important;
-  border-top: 1px solid rgba(148, 163, 184, 0.12) !important;
-  font-size: 12px !important;
-  line-height: 1.45 !important;
-  color: var(--vla-muted) !important;
+[data-vla-hidden="1"] {
+  display: none !important;
+}
+.vla-obs-footer {
+  margin: 12px 0 0 0 !important;
+  padding: 8px 4px 0 4px !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0.03em;
+  color: #64748b !important;
+  text-align: center;
 }
 </style>
 <script id="vla-obsidian-i18n">
@@ -176,29 +185,57 @@ p, small, figcaption, .hint, .note, .meta, .status, .legend {
     document.documentElement.classList.add('vla-embedded');
   }
 
-  var TECH_CAPTION = 'Monocular RGB-to-SE(2) heading and local waypoint projection (robot frame: +X forward, +Y left).';
+  var FOOTER_TEXT = 'LightNav-0 VLA Navigation Console \u00b7 Dual-Rate Host Telemetry';
   var CAM_SVG = '<svg class="vla-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>';
   var TRAJ_SVG = '<svg class="vla-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>';
 
+  // Helper/debug blocks to suppress completely (DOM and Canvas)
+  var HIDE_HELPER_RE = /\u0110\u1ecdc \u0111\u01a1n gi\u1ea3n|Camera thay \u0111\u1ed5i li\u00ean t\u1ee5c|M\u0169i t\u00ean gi\u1eef l\u1ea1i trong l\u00fac AI/i;
+  var HIDE_GAUGE_SUB_RE = /Chuy\u1ec3n g\u00f3c.*d\u1ec5 nh\u00ecn|0[,.]2\s*s.*d\u1ec5 nh\u00ecn/i;
+  var FOOTER_DISCLAIMER_RE = /Ch\u1ea1y suy lu\u1eadn LightNav|Ctrl\+C.*terminal/i;
+
   var PHRASE_MAP = [
-    [/LightNav\s*[—–-]\s*mũi tên liên tục/gi, 'Real-Time VLA Navigation Monitor'],
-    [/1\.\s*Camera trực tiếp/gi, 'Live Monocular Camera'],
-    [/Camera trực tiếp/gi, 'Live Monocular Camera'],
-    [/3\.\s*Hướng và đường dự đoán/gi, 'Predicted Heading & SE(2) Trajectory'],
-    [/Hướng và đường dự đoán/gi, 'Predicted Heading & SE(2) Trajectory'],
-    [/Hướng waypoint đầu(?:\s*tiên)?/gi, 'Initial Waypoint Heading'],
-    [/Góc hướng ban đầu/gi, 'Initial Waypoint Heading'],
-    [/Hướng dự đoán/gi, 'Initial Waypoint Heading'],
-    [/Quỹ đạo waypoint(?:\s*\(m\))?/gi, 'LOCAL SE(2) WAYPOINT PATH (m)'],
-    [/Đường đi dự đoán(?:\s*\(m\))?/gi, 'LOCAL SE(2) WAYPOINT PATH (m)'],
-    [/Đường dự đoán(?:\s*\(m\))?/gi, 'LOCAL SE(2) WAYPOINT PATH (m)'],
-    [/Tiến thẳng|Đi thẳng|Phía trước|Trước mặt/gi, 'FORWARD'],
-    [/Bên trái\s*\(\+\)|Trái\s*\(\+\)/gi, 'Left (+)'],
-    [/Bên phải\s*\(-\)|Phải\s*\(-\)/gi, 'Right (-)'],
-    [/^\s*Trái\s*$/i, 'Left (+)'],
-    [/^\s*Phải\s*$/i, 'Right (-)'],
-    [/Đang chờ|Chờ lệnh|Tạm dừng/gi, 'Standby'],
-    [/Đang chạy/gi, 'Active']
+    [/LightNav\s*[\u2014\u2013-]\s*m\u0169i t\u00ean li\u00ean t\u1ee5c/gi, 'Real-Time VLA Navigation Monitor'],
+    [/1\.\s*Camera tr\u1ef1c ti\u1ebfp/gi, 'Live Monocular Camera'],
+    [/Camera tr\u1ef1c ti\u1ebfp/gi, 'Live Monocular Camera'],
+    [/3\.\s*H\u01b0\u1edbng v\u00e0 \u0111\u01b0\u1eddng d\u1ef1 \u0111o\u00e1n/gi, 'Predicted Heading & SE(2) Trajectory'],
+    [/H\u01b0\u1edbng v\u00e0 \u0111\u01b0\u1eddng d\u1ef1 \u0111o\u00e1n/gi, 'Predicted Heading & SE(2) Trajectory'],
+    [/AI \u0111ang Standby/gi, 'AI Standby'],
+    [/AI \u0111ang t\u1ea1m d\u1eebng/gi, 'AI Standby'],
+    [/AI \u0111ang ch\u1ea1y/gi, 'AI Active'],
+    [/(\d+(?:[.,]\d+)?)\s*k\u1ebft qu\u1ea3\/s/gi, '$1 Hz'],
+    [/k\u1ebft qu\u1ea3\/s/gi, 'Hz'],
+    [/\u0110\u00e3 l\u01b0u\s+(\d+)\s*k\u1ebft qu\u1ea3/gi, '$1 predictions'],
+    [/\u1ea2nh m\u1edbi t\u1eeb Pi,\s*m\u1ee5c ti\u00eau hi\u1ec3n th\u1ecb\s*10\s*FPS\.?/gi, 'Live stream from Raspberry Pi (10 FPS target)'],
+    [/\u1ea2nh tr\u1ef1c ti\u1ebfp/gi, 'Frame'],
+    [/Tu\u1ed5i \u1ea3nh:/gi, 'Latency:'],
+    [/Ph\u1ea1m vi/gi, 'Range'],
+    [/Ch\u01b0a b\u1eaft \u0111\u1ea7u AI/gi, 'AI Idle'],
+    [/\u0110\u1ee3i LightNav/gi, 'Waiting for LightNav'],
+    [/G\u00f3c g\u1ed1c waypoint \u0111\u1ea7u:/gi, 'Initial Waypoint Heading:'],
+    [/H\u01b0\u1edbng waypoint \u0111\u1ea7u(?:\s*ti\u00ean)?/gi, 'Initial Waypoint Heading'],
+    [/G\u00f3c h\u01b0\u1edbng ban \u0111\u1ea7u/gi, 'Initial Waypoint Heading'],
+    [/H\u01b0\u1edbng d\u1ef1 \u0111o\u00e1n/gi, 'Initial Waypoint Heading'],
+    [/\u0110\u01af\u1edcNG G\u1ed0C LIGHTNAV\s*[\u2022\u00b7\u2014\u2013-]\s*\u0110\u01a0N V\u1eca M\u00c9T/gi, 'LIGHTNAV SE(2) TRAJECTORY \u00b7 METERS'],
+    [/Qu\u1ef9 \u0111\u1ea1o waypoint(?:\s*\(m\))?/gi, 'LIGHTNAV SE(2) TRAJECTORY \u00b7 METERS'],
+    [/\u0110\u01b0\u1eddng \u0111i d\u1ef1 \u0111o\u00e1n(?:\s*\(m\))?/gi, 'LIGHTNAV SE(2) TRAJECTORY \u00b7 METERS'],
+    [/\u0110\u01b0\u1eddng d\u1ef1 \u0111o\u00e1n(?:\s*\(m\))?/gi, 'LIGHTNAV SE(2) TRAJECTORY \u00b7 METERS'],
+    [/Robot \u1edf ch\u1ea5m tr\u1eafng\s*[\u00b7\u2022\u2014\u2013-]\s*Tr\u1ee5c c\u1ed1 \u0111\u1ecbnh/gi, 'Robot origin (white dot) \u00b7 Ego-centric frame'],
+    [/\+\s*tr\u01b0\u1edbc/gi, '+ Forward'],
+    [/\+\s*tr\u00e1i/gi, '+ Left'],
+    [/sau\s*[\u2212\u2013-]/gi, 'Rear \u2212'],
+    [/ph\u1ea3i\s*[\u2212\u2013-]/gi, 'Right \u2212'],
+    [/Ti\u1ebfn th\u1eb3ng|\u0110i th\u1eb3ng|Ph\u00eda tr\u01b0\u1edbc|Tr\u01b0\u1edbc m\u1eb7t/gi, 'FORWARD'],
+    [/B\u00ean tr\u00e1i\s*\(\+\)|Tr\u00e1i\s*\(\+\)/gi, 'Left (+)'],
+    [/B\u00ean ph\u1ea3i\s*\([\u2212\u2013-]\)|Ph\u1ea3i\s*\([\u2212\u2013-]\)/gi, 'Right (\u2212)'],
+    [/^\s*Tr\u00e1i\s*$/i, 'Left (+)'],
+    [/^\s*Ph\u1ea3i\s*$/i, 'Right (\u2212)'],
+    [/^\s*Log Active\s*$/i, 'Session Telemetry'],
+    [/\u0110ang ghi log/gi, 'Session Telemetry'],
+    [/\u1ea2nh,\s*k\u1ebft qu\u1ea3 g\u1ed1c v\u00e0 log t\u1ef1 l\u01b0u li\u00ean t\u1ee5c trong:?/gi, 'Recording session directory:'],
+    [/\u0110\u00e1nh d\u1ea5u l\u00fac c\u00f3 v\u1ea5n \u0111\u1ec1/gi, 'Flag Event'],
+    [/\u0110ang ch\u1edd|Ch\u1edd l\u1ec7nh|T\u1ea1m d\u1eebng/gi, 'Standby'],
+    [/\u0110ang ch\u1ea1y/gi, 'Active']
   ];
 
   var EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu;
@@ -212,16 +249,20 @@ p, small, figcaption, .hint, .note, .meta, .status, .legend {
     return out;
   }
 
-  // Translate labels drawn directly onto HTML5 canvases (heading dial & SE(2) plot)
+  // Intercept HTML5 canvas text rendering (heading gauge, SE(2) plot labels, and suppress helper subtitle)
   if (typeof CanvasRenderingContext2D !== 'undefined') {
     var origFill = CanvasRenderingContext2D.prototype.fillText;
     CanvasRenderingContext2D.prototype.fillText = function(text, x, y, maxWidth) {
-      var mapped = translateText(String(text));
+      var raw = String(text);
+      if (HIDE_GAUGE_SUB_RE.test(raw)) return;
+      var mapped = translateText(raw);
       return arguments.length >= 4 ? origFill.call(this, mapped, x, y, maxWidth) : origFill.call(this, mapped, x, y);
     };
     var origStroke = CanvasRenderingContext2D.prototype.strokeText;
     CanvasRenderingContext2D.prototype.strokeText = function(text, x, y, maxWidth) {
-      var mapped = translateText(String(text));
+      var raw = String(text);
+      if (HIDE_GAUGE_SUB_RE.test(raw)) return;
+      var mapped = translateText(raw);
       return arguments.length >= 4 ? origStroke.call(this, mapped, x, y, maxWidth) : origStroke.call(this, mapped, x, y);
     };
   }
@@ -231,7 +272,7 @@ p, small, figcaption, .hint, .note, .meta, .status, .legend {
     if (!badge) return;
     badge.className = 'vla-obs-badge' + (isActive ? ' active' : '');
     var txt = badge.querySelector('.vla-obs-badge-text');
-    if (txt) txt.textContent = isActive ? 'ACTIVE NAVIGATION' : 'OBSERVER MODE · STANDBY';
+    if (txt) txt.textContent = isActive ? 'ACTIVE NAVIGATION' : 'OBSERVER MODE \u00b7 STANDBY';
   }
 
   // Piggyback on the page's own /api/state polling without adding extra requests
@@ -263,10 +304,10 @@ p, small, figcaption, .hint, .note, .meta, .status, .legend {
     wrapper.className = 'vla-obs-header';
     wrapper.innerHTML =
       '<div class="vla-obs-title-group">' +
-        '<span class="vla-obs-eyebrow">ONBOARD MONOCULAR RGB · LIGHTNAV-0 SE(2) TELEMETRY</span>' +
+        '<span class="vla-obs-eyebrow">ONBOARD MONOCULAR RGB \u00b7 LIGHTNAV-0 SE(2) TELEMETRY</span>' +
         '<h1 class="vla-obs-title">Real-Time VLA Navigation Monitor</h1>' +
       '</div>' +
-      '<span id="vlaObsBadge" class="vla-obs-badge"><span class="vla-obs-dot"></span><span class="vla-obs-badge-text">OBSERVER MODE · STANDBY</span></span>';
+      '<span id="vlaObsBadge" class="vla-obs-badge"><span class="vla-obs-dot"></span><span class="vla-obs-badge-text">OBSERVER MODE \u00b7 STANDBY</span></span>';
     if (container) {
       container.replaceWith(wrapper);
     } else if (h1) {
@@ -274,6 +315,10 @@ p, small, figcaption, .hint, .note, .meta, .status, .legend {
     } else if (document.body) {
       document.body.insertBefore(wrapper, document.body.firstChild);
     }
+  }
+
+  function hasMediaDescendant(el) {
+    return !!(el && el.querySelector && el.querySelector('img, canvas, video, svg, section, main'));
   }
 
   function upgradeCardsAndText() {
@@ -291,18 +336,31 @@ p, small, figcaption, .hint, .note, .meta, .status, .legend {
       }
     });
 
-    // Replace verbose "Đọc đơn giản" helper paragraphs with concise English technical caption
-    var blocks = document.querySelectorAll('p, div, small, figcaption');
+    // Suppress beginner helper block ("Doc don gian..." + sibling paragraphs), gauge subtitle, and replace debug footer
+    var blocks = document.querySelectorAll('footer, p, div, small, figcaption, h3, h4, strong, aside, li');
     blocks.forEach(function(el) {
-      if (el.children.length > 2) return;
-      var raw = el.textContent || '';
-      if (/Đọc đơn giản/i.test(raw)) {
-        el.textContent = TECH_CAPTION;
-        el.classList.add('vla-tech-note');
+      if (el.id === 'vlaObsHeader' || el.closest('#vlaObsHeader')) return;
+      if (hasMediaDescendant(el)) return;
+      var raw = (el.textContent || '').trim();
+      if (!raw) return;
+      if (HIDE_HELPER_RE.test(raw) || HIDE_GAUGE_SUB_RE.test(raw)) {
+        el.setAttribute('data-vla-hidden', '1');
+        var parent = el.parentElement;
+        if (parent && parent.tagName === 'DIV' && !hasMediaDescendant(parent)) {
+          var parentTxt = (parent.textContent || '').trim();
+          if (HIDE_HELPER_RE.test(parentTxt) && parent.children.length <= 5) {
+            parent.setAttribute('data-vla-hidden', '1');
+          }
+        }
+        return;
+      }
+      if (FOOTER_DISCLAIMER_RE.test(raw)) {
+        el.textContent = FOOTER_TEXT;
+        el.classList.add('vla-obs-footer');
       }
     });
 
-    // Translate remaining DOM and inline SVG text nodes
+    // Translate all remaining DOM and inline SVG text nodes
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
     var node;
     while ((node = walker.nextNode())) {
@@ -311,6 +369,10 @@ p, small, figcaption, .hint, .note, .meta, .status, .legend {
       var tag = parent.nodeName;
       if (tag === 'SCRIPT' || tag === 'STYLE') continue;
       var before = node.nodeValue;
+      if (HIDE_GAUGE_SUB_RE.test(before)) {
+        node.nodeValue = '';
+        continue;
+      }
       var after = translateText(before);
       if (after !== before) {
         node.nodeValue = after;
@@ -364,12 +426,15 @@ def patch_html(original: str) -> str:
         text = pattern.sub('', text)
 
     static_replacements = (
-        ('LightNav — mũi tên liên tục', 'Real-Time VLA Navigation Monitor'),
-        ('LightNav - mũi tên liên tục', 'Real-Time VLA Navigation Monitor'),
-        ('1. Camera trực tiếp', 'Live Monocular Camera'),
-        ('Camera trực tiếp', 'Live Monocular Camera'),
-        ('3. Hướng và đường dự đoán', 'Predicted Heading & SE(2) Trajectory'),
-        ('Hướng và đường dự đoán', 'Predicted Heading & SE(2) Trajectory'),
+        ('LightNav \u2014 m\u0169i t\u00ean li\u00ean t\u1ee5c', 'Real-Time VLA Navigation Monitor'),
+        ('LightNav - m\u0169i t\u00ean li\u00ean t\u1ee5c', 'Real-Time VLA Navigation Monitor'),
+        ('1. Camera tr\u1ef1c ti\u1ebfp', 'Live Monocular Camera'),
+        ('Camera tr\u1ef1c ti\u1ebfp', 'Live Monocular Camera'),
+        ('3. H\u01b0\u1edbng v\u00e0 \u0111\u01b0\u1eddng d\u1ef1 \u0111o\u00e1n', 'Predicted Heading & SE(2) Trajectory'),
+        ('H\u01b0\u1edbng v\u00e0 \u0111\u01b0\u1eddng d\u1ef1 \u0111o\u00e1n', 'Predicted Heading & SE(2) Trajectory'),
+        ('\u1ea2nh m\u1edbi t\u1eeb Pi, m\u1ee5c ti\u00eau hi\u1ec3n th\u1ecb 10 FPS.', 'Live stream from Raspberry Pi (10 FPS target)'),
+        ('\u0110\u00e1nh d\u1ea5u l\u00fac c\u00f3 v\u1ea5n \u0111\u1ec1', 'Flag Event'),
+        ('\u1ea2nh, k\u1ebft qu\u1ea3 g\u1ed1c v\u00e0 log t\u1ef1 l\u01b0u li\u00ean t\u1ee5c trong:', 'Recording session directory:'),
     )
     for old, new in static_replacements:
         text = text.replace(old, new)
