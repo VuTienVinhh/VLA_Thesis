@@ -352,8 +352,11 @@ class TestVoiceSyncAPI(unittest.TestCase):
             "Ready for voice command.",
         ):
             self.assertIn(phone_label, html_text)
-        # Default voice language on load is English (en-US)
+        # Default voice language on load is English (en-US), zero MutationObserver, synchronous normalizeEn
         self.assertIn('<option value="en-US" selected>en-US</option>', html_text)
+        self.assertIn("function normalizeEn(", html_text)
+        self.assertIn("function setText(", html_text)
+        self.assertNotIn("MutationObserver", html_text)
 
     def test_install_view_obsidian_english_patch_and_idempotency(self):
         sample_html = (
@@ -405,12 +408,24 @@ class TestVoiceSyncAPI(unittest.TestCase):
                 "Recording session directory:",
                 "Flag Event",
                 "LightNav-0 VLA Navigation Console \\u00b7 Dual-Rate Host Telemetry",
+                "LightNav active \\u2014 smoothed heading vector",
+                "function normalizeEn(",
                 "HIDE_HELPER_RE",
                 "HIDE_GAUGE_SUB_RE",
                 '<svg class="vla-ico"',
             ):
                 self.assertIn(expected, patched1)
-            for forbidden in ("fonts.googleapis.com", "cdn.jsdelivr.net", "unpkg.com", "🎙", "📱", "⚠"):
+            for forbidden in (
+                "fonts.googleapis.com",
+                "cdn.jsdelivr.net",
+                "unpkg.com",
+                "MutationObserver",
+                "setInterval(",
+                "setTimeout(",
+                "🎙",
+                "📱",
+                "⚠",
+            ):
                 self.assertNotIn(forbidden, patched1)
 
             # Running install() a second time is strictly idempotent

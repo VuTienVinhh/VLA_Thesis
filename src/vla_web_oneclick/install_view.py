@@ -195,6 +195,9 @@ p, small, figcaption, .hint, .note, .meta, .status, .legend {
   var FOOTER_DISCLAIMER_RE = /Ch\u1ea1y suy lu\u1eadn LightNav|Ctrl\+C.*terminal/i;
 
   var PHRASE_MAP = [
+    [/LightNav \u0111ang ch\u1ea1y\s*[\u2014\u2013-]\s*m\u0169i t\u00ean chuy\u1ec3n g\u00f3c m\u01b0\u1ee3t/gi, 'LightNav active \u2014 smoothed heading vector'],
+    [/LightNav \u0111ang ch\u1ea1y/gi, 'LightNav active'],
+    [/m\u0169i t\u00ean chuy\u1ec3n g\u00f3c m\u01b0\u1ee3t/gi, 'smoothed heading vector'],
     [/LightNav\s*[\u2014\u2013-]\s*m\u0169i t\u00ean li\u00ean t\u1ee5c/gi, 'Real-Time VLA Navigation Monitor'],
     [/1\.\s*Camera tr\u1ef1c ti\u1ebfp/gi, 'Live Monocular Camera'],
     [/Camera tr\u1ef1c ti\u1ebfp/gi, 'Live Monocular Camera'],
@@ -202,16 +205,30 @@ p, small, figcaption, .hint, .note, .meta, .status, .legend {
     [/H\u01b0\u1edbng v\u00e0 \u0111\u01b0\u1eddng d\u1ef1 \u0111o\u00e1n/gi, 'Predicted Heading & SE(2) Trajectory'],
     [/AI \u0111ang Standby/gi, 'AI Standby'],
     [/AI \u0111ang t\u1ea1m d\u1eebng/gi, 'AI Standby'],
+    [/AI t\u1ea1m d\u1eebng/gi, 'AI Standby'],
     [/AI \u0111ang ch\u1ea1y/gi, 'AI Active'],
+    [/\u0110\u00e3 d\u1eebng AI/gi, 'AI Standby'],
+    [/Ch\u01b0a b\u1eaft \u0111\u1ea7u AI/gi, 'AI Idle'],
+    [/Ch\u01b0a ch\u1ea1y AI/gi, 'AI Idle'],
+    [/\u0110\u1ee3i LightNav|Ch\u1edd LightNav/gi, 'Waiting for LightNav'],
+    [/\u0110ang ch\u1edd AI|\u0110ang ch\u1edd k\u1ebft qu\u1ea3/gi, 'Waiting for AI'],
+    [/\u0110ang suy lu\u1eadn/gi, 'Inferring...'],
+    [/\u0110ang t\u1ea3i m\u00f4 h\u00ecnh|\u0110ang n\u1ea1p m\u00f4 h\u00ecnh/gi, 'Loading model...'],
+    [/\u0110ang kh\u1edfi \u0111\u1ed9ng/gi, 'Starting...'],
+    [/K\u1ebft qu\u1ea3 c\u0169|k\u1ebft qu\u1ea3 \u0111\u00e3 c\u0169/gi, 'Stale prediction'],
+    [/Ch\u01b0a c\u00f3 k\u1ebft qu\u1ea3|Ch\u01b0a c\u00f3 d\u1eef li\u1ec7u/gi, 'No prediction yet'],
+    [/Ch\u01b0a c\u00f3 \u1ea3nh/gi, 'No camera frame'],
+    [/M\u1ea5t camera/gi, 'Camera lost'],
+    [/L\u1ed7i camera/gi, 'Camera error'],
     [/(\d+(?:[.,]\d+)?)\s*k\u1ebft qu\u1ea3\/s/gi, '$1 Hz'],
     [/k\u1ebft qu\u1ea3\/s/gi, 'Hz'],
     [/\u0110\u00e3 l\u01b0u\s+(\d+)\s*k\u1ebft qu\u1ea3/gi, '$1 predictions'],
     [/\u1ea2nh m\u1edbi t\u1eeb Pi,\s*m\u1ee5c ti\u00eau hi\u1ec3n th\u1ecb\s*10\s*FPS\.?/gi, 'Live stream from Raspberry Pi (10 FPS target)'],
     [/\u1ea2nh tr\u1ef1c ti\u1ebfp/gi, 'Frame'],
     [/Tu\u1ed5i \u1ea3nh:/gi, 'Latency:'],
+    [/Tu\u1ed5i k\u1ebft qu\u1ea3:/gi, 'Prediction age:'],
+    [/Th\u1eddi gian suy lu\u1eadn:|Suy lu\u1eadn:/gi, 'Inference:'],
     [/Ph\u1ea1m vi/gi, 'Range'],
-    [/Ch\u01b0a b\u1eaft \u0111\u1ea7u AI/gi, 'AI Idle'],
-    [/\u0110\u1ee3i LightNav/gi, 'Waiting for LightNav'],
     [/G\u00f3c g\u1ed1c waypoint \u0111\u1ea7u:/gi, 'Initial Waypoint Heading:'],
     [/H\u01b0\u1edbng waypoint \u0111\u1ea7u(?:\s*ti\u00ean)?/gi, 'Initial Waypoint Heading'],
     [/G\u00f3c h\u01b0\u1edbng ban \u0111\u1ea7u/gi, 'Initial Waypoint Heading'],
@@ -234,48 +251,90 @@ p, small, figcaption, .hint, .note, .meta, .status, .legend {
     [/\u0110ang ghi log/gi, 'Session Telemetry'],
     [/\u1ea2nh,\s*k\u1ebft qu\u1ea3 g\u1ed1c v\u00e0 log t\u1ef1 l\u01b0u li\u00ean t\u1ee5c trong:?/gi, 'Recording session directory:'],
     [/\u0110\u00e1nh d\u1ea5u l\u00fac c\u00f3 v\u1ea5n \u0111\u1ec1/gi, 'Flag Event'],
-    [/\u0110ang ch\u1edd|Ch\u1edd l\u1ec7nh|T\u1ea1m d\u1eebng/gi, 'Standby'],
-    [/\u0110ang ch\u1ea1y/gi, 'Active']
+    [/\u0110\u00e3 \u0111\u00e1nh d\u1ea5u/gi, 'Event flagged'],
+    [/S\u1eb5n s\u00e0ng/gi, 'Ready'],
+    [/\u0110ang ch\u1edd|Ch\u1edd l\u1ec7nh|T\u1ea1m d\u1eebng|\u0110\u00e3 d\u1eebng/gi, 'Standby'],
+    [/\u0110ang ch\u1ea1y/gi, 'Active'],
+    [/L\u1ed7i/gi, 'Error']
   ];
 
   var EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu;
 
-  function translateText(str) {
-    if (typeof str !== 'string' || !str) return str;
-    var out = str.replace(EMOJI_RE, '');
+  function normalizeEn(text) {
+    if (typeof text !== 'string' || !text) return text == null ? '' : String(text);
+    if (HIDE_GAUGE_SUB_RE.test(text)) return '';
+    if (FOOTER_DISCLAIMER_RE.test(text)) return FOOTER_TEXT;
+    var out = text.replace(EMOJI_RE, '');
     for (var i = 0; i < PHRASE_MAP.length; i++) {
       out = out.replace(PHRASE_MAP[i][0], PHRASE_MAP[i][1]);
     }
     return out;
   }
 
-  // Intercept HTML5 canvas text rendering (heading gauge, SE(2) plot labels, and suppress helper subtitle)
+  // Synchronous pre-render textContent & innerText hooks (zero DOM observer, zero flicker)
+  var tcDesc = Object.getOwnPropertyDescriptor(Node.prototype, 'textContent');
+  if (tcDesc && tcDesc.set && tcDesc.get) {
+    Object.defineProperty(Node.prototype, 'textContent', {
+      configurable: true,
+      enumerable: tcDesc.enumerable,
+      get: function() { return tcDesc.get.call(this); },
+      set: function(val) {
+        if (this.nodeName === 'SCRIPT' || this.nodeName === 'STYLE') {
+          return tcDesc.set.call(this, val);
+        }
+        var next = normalizeEn(val == null ? '' : String(val));
+        if (tcDesc.get.call(this) === next) return;
+        return tcDesc.set.call(this, next);
+      }
+    });
+  }
+
+  var itDesc = typeof HTMLElement !== 'undefined' ? Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'innerText') : null;
+  if (itDesc && itDesc.set && itDesc.get) {
+    Object.defineProperty(HTMLElement.prototype, 'innerText', {
+      configurable: true,
+      enumerable: itDesc.enumerable,
+      get: function() { return itDesc.get.call(this); },
+      set: function(val) {
+        if (this.nodeName === 'SCRIPT' || this.nodeName === 'STYLE') {
+          return itDesc.set.call(this, val);
+        }
+        var next = normalizeEn(val == null ? '' : String(val));
+        if (itDesc.get.call(this) === next) return;
+        return itDesc.set.call(this, next);
+      }
+    });
+  }
+
+  // Synchronous HTML5 canvas text hook (heading gauge & SE(2) trajectory labels)
   if (typeof CanvasRenderingContext2D !== 'undefined') {
     var origFill = CanvasRenderingContext2D.prototype.fillText;
     CanvasRenderingContext2D.prototype.fillText = function(text, x, y, maxWidth) {
-      var raw = String(text);
-      if (HIDE_GAUGE_SUB_RE.test(raw)) return;
-      var mapped = translateText(raw);
+      var mapped = normalizeEn(String(text));
+      if (!mapped) return;
       return arguments.length >= 4 ? origFill.call(this, mapped, x, y, maxWidth) : origFill.call(this, mapped, x, y);
     };
     var origStroke = CanvasRenderingContext2D.prototype.strokeText;
     CanvasRenderingContext2D.prototype.strokeText = function(text, x, y, maxWidth) {
-      var raw = String(text);
-      if (HIDE_GAUGE_SUB_RE.test(raw)) return;
-      var mapped = translateText(raw);
+      var mapped = normalizeEn(String(text));
+      if (!mapped) return;
       return arguments.length >= 4 ? origStroke.call(this, mapped, x, y, maxWidth) : origStroke.call(this, mapped, x, y);
     };
   }
 
+  var lastBadgeActive = null;
   function updateBadge(isActive) {
+    if (lastBadgeActive === isActive) return;
     var badge = document.getElementById('vlaObsBadge');
     if (!badge) return;
+    lastBadgeActive = isActive;
     badge.className = 'vla-obs-badge' + (isActive ? ' active' : '');
     var txt = badge.querySelector('.vla-obs-badge-text');
-    if (txt) txt.textContent = isActive ? 'ACTIVE NAVIGATION' : 'OBSERVER MODE \u00b7 STANDBY';
+    var label = isActive ? 'ACTIVE NAVIGATION' : 'OBSERVER MODE \u00b7 STANDBY';
+    if (txt && txt.textContent !== label) txt.textContent = label;
   }
 
-  // Piggyback on the page's own /api/state polling without adding extra requests
+  // Piggyback on the page's own /api/state polling without adding any timer or request
   if (typeof window.fetch === 'function') {
     var origFetch = window.fetch;
     window.fetch = function(input, init) {
@@ -294,49 +353,44 @@ p, small, figcaption, .hint, .note, .meta, .status, .legend {
     };
   }
 
-  function upgradeHeader() {
-    document.title = 'Real-Time VLA Navigation Monitor';
-    if (document.getElementById('vlaObsHeader')) return;
-    var h1 = document.querySelector('header h1, h1');
-    var container = (h1 && h1.closest('header')) || document.querySelector('header');
-    var wrapper = document.createElement('div');
-    wrapper.id = 'vlaObsHeader';
-    wrapper.className = 'vla-obs-header';
-    wrapper.innerHTML =
-      '<div class="vla-obs-title-group">' +
-        '<span class="vla-obs-eyebrow">ONBOARD MONOCULAR RGB \u00b7 LIGHTNAV-0 SE(2) TELEMETRY</span>' +
-        '<h1 class="vla-obs-title">Real-Time VLA Navigation Monitor</h1>' +
-      '</div>' +
-      '<span id="vlaObsBadge" class="vla-obs-badge"><span class="vla-obs-dot"></span><span class="vla-obs-badge-text">OBSERVER MODE \u00b7 STANDBY</span></span>';
-    if (container) {
-      container.replaceWith(wrapper);
-    } else if (h1) {
-      h1.replaceWith(wrapper);
-    } else if (document.body) {
-      document.body.insertBefore(wrapper, document.body.firstChild);
-    }
-  }
-
   function hasMediaDescendant(el) {
     return !!(el && el.querySelector && el.querySelector('img, canvas, video, svg, section, main'));
   }
 
-  function upgradeCardsAndText() {
-    // Decorate card headings with inline SVG icons
+  // One-time initial DOM setup on load (no timers, no DOM observer)
+  function initStaticDomOnce() {
+    document.title = 'Real-Time VLA Navigation Monitor';
+    if (!document.getElementById('vlaObsHeader')) {
+      var h1 = document.querySelector('header h1, h1');
+      var container = (h1 && h1.closest('header')) || document.querySelector('header');
+      var wrapper = document.createElement('div');
+      wrapper.id = 'vlaObsHeader';
+      wrapper.className = 'vla-obs-header';
+      wrapper.innerHTML =
+        '<div class="vla-obs-title-group">' +
+          '<span class="vla-obs-eyebrow">ONBOARD MONOCULAR RGB \u00b7 LIGHTNAV-0 SE(2) TELEMETRY</span>' +
+          '<h1 class="vla-obs-title">Real-Time VLA Navigation Monitor</h1>' +
+        '</div>' +
+        '<span id="vlaObsBadge" class="vla-obs-badge"><span class="vla-obs-dot"></span><span class="vla-obs-badge-text">OBSERVER MODE \u00b7 STANDBY</span></span>';
+      if (container) {
+        container.replaceWith(wrapper);
+      } else if (h1) {
+        h1.replaceWith(wrapper);
+      } else if (document.body) {
+        document.body.insertBefore(wrapper, document.body.firstChild);
+      }
+    }
+
     var headings = document.querySelectorAll('main section h2, main section h3, .card h2, .graph h2');
     headings.forEach(function(h) {
-      if (h.dataset.vlaUpgraded === '1') return;
-      var txt = translateText(h.textContent || '').trim();
+      var txt = normalizeEn(h.textContent || '').trim();
       if (/Live Monocular Camera/i.test(txt)) {
         h.innerHTML = CAM_SVG + '<span>Live Monocular Camera</span>';
-        h.dataset.vlaUpgraded = '1';
       } else if (/Predicted Heading/i.test(txt)) {
         h.innerHTML = TRAJ_SVG + '<span>Predicted Heading &amp; SE(2) Trajectory</span>';
-        h.dataset.vlaUpgraded = '1';
       }
     });
 
-    // Suppress beginner helper block ("Doc don gian..." + sibling paragraphs), gauge subtitle, and replace debug footer
     var blocks = document.querySelectorAll('footer, p, div, small, figcaption, h3, h4, strong, aside, li');
     blocks.forEach(function(el) {
       if (el.id === 'vlaObsHeader' || el.closest('#vlaObsHeader')) return;
@@ -360,7 +414,6 @@ p, small, figcaption, .hint, .note, .meta, .status, .legend {
       }
     });
 
-    // Translate all remaining DOM and inline SVG text nodes
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
     var node;
     while ((node = walker.nextNode())) {
@@ -369,41 +422,17 @@ p, small, figcaption, .hint, .note, .meta, .status, .legend {
       var tag = parent.nodeName;
       if (tag === 'SCRIPT' || tag === 'STYLE') continue;
       var before = node.nodeValue;
-      if (HIDE_GAUGE_SUB_RE.test(before)) {
-        node.nodeValue = '';
-        continue;
-      }
-      var after = translateText(before);
+      var after = normalizeEn(before);
       if (after !== before) {
         node.nodeValue = after;
       }
     }
   }
 
-  var scheduled = false;
-  function applyAll() {
-    scheduled = false;
-    upgradeHeader();
-    upgradeCardsAndText();
-  }
-
-  function startObserver() {
-    applyAll();
-    if (typeof MutationObserver !== 'undefined' && document.body) {
-      var obs = new MutationObserver(function() {
-        if (!scheduled) {
-          scheduled = true;
-          setTimeout(applyAll, 30);
-        }
-      });
-      obs.observe(document.body, { childList: true, subtree: true, characterData: true });
-    }
-  }
-
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', startObserver);
+    document.addEventListener('DOMContentLoaded', initStaticDomOnce, { once: true });
   } else {
-    startObserver();
+    initStaticDomOnce();
   }
 })();
 </script>

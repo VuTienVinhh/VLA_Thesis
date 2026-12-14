@@ -1264,6 +1264,28 @@ let applyingRemoteUi=false;
 const $=sel=>document.querySelector(sel);
 const $$=sel=>Array.from(document.querySelectorAll(sel));
 
+const EN_MAP=[
+  [/LightNav \\u0111ang ch\\u1ea1y\\s*[\\u2014\\u2013-]\\s*m\\u0169i t\\u00ean chuy\\u1ec3n g\\u00f3c m\\u01b0\\u1ee3t/gi,'LightNav active \\u2014 smoothed heading vector'],
+  [/AI \\u0111ang Standby|AI \\u0111ang t\\u1ea1m d\\u1eebng|AI t\\u1ea1m d\\u1eebng/gi,'AI Standby'],
+  [/M\\u1ea5t camera/gi,'Camera lost'],
+  [/L\\u1ed7i camera/gi,'Camera error'],
+  [/Ch\\u01b0a c\\u00f3 \\u1ea3nh/gi,'No camera frame'],
+  [/Ch\\u01b0a c\\u00f3 k\\u1ebft qu\\u1ea3/gi,'No prediction yet'],
+  [/K\\u1ebft qu\\u1ea3 c\\u0169/gi,'Stale prediction'],
+  [/L\\u1ed7i/gi,'Error']
+];
+function normalizeEn(text){
+  if(typeof text!=='string'||!text)return text==null?'':String(text);
+  let out=text;
+  for(const [re,rep] of EN_MAP)out=out.replace(re,rep);
+  return out;
+}
+function setText(el,text){
+  if(!el)return;
+  const next=normalizeEn(text);
+  if(el.textContent!==next)el.textContent=next;
+}
+
 function taskSettings(){
   return {instruction:$('#task').value,history:Number($('#driveHistory').value)};
 }
@@ -1274,11 +1296,13 @@ async function post(path,data={}){
   return x;
 }
 function message(text,isErr=false){
-  $('#msg').textContent=text||'';
+  const clean=normalizeEn(text||'');
+  setText($('#msg'),clean);
   const pm=$('#phoneMsg');
-  if(pm&&text){
-    pm.textContent=text;
-    pm.className='phone-noti-msg'+(isErr?' err':'');
+  if(pm&&clean){
+    setText(pm,clean);
+    const nextCls='phone-noti-msg'+(isErr?' err':'');
+    if(pm.className!==nextCls)pm.className=nextCls;
   }
 }
 function setMicStatus(text,cls){
@@ -1530,18 +1554,19 @@ async function poll(){
 
     $('#pauseAI').disabled=resetting||!s.ai||!s.ai.running;
     $('#resetRun').disabled=resetting||!s.ai||s.active||s.export_state==='WORKING';
-    $('#phase').textContent=s.phase+(s.finished?' · '+s.finished:'');
-    $('#phaseDot').className='dot '+(s.error?'err':s.active?'ok':s.phase==='STOPPING'?'warn':'');
-    $('#events').textContent=s.last.join(String.fromCharCode(10));
-    $('#ai').textContent=s.ai?(s.ai.running?'':'AI Standby · ')+'Cam '+Number(s.ai.camera_age_s||0).toFixed(2)+'s · AI '+Math.round(s.ai.predict_ms||0)+'ms'+(s.stream_plan?' · '+s.stream_plan:'')+(s.ai.error?' · Error: '+s.ai.error:''):'Camera/AI Offline';
+    setText($('#phase'),s.phase+(s.finished?' · '+s.finished:''));
+    const nextDot='dot '+(s.error?'err':s.active?'ok':s.phase==='STOPPING'?'warn':'');
+    if($('#phaseDot').className!==nextDot)$('#phaseDot').className=nextDot;
+    setText($('#events'),s.last.join(String.fromCharCode(10)));
+    setText($('#ai'),s.ai?(s.ai.running?'':'AI Standby · ')+'Cam '+Number(s.ai.camera_age_s||0).toFixed(2)+'s · AI '+Math.round(s.ai.predict_ms||0)+'ms'+(s.stream_plan?' · '+s.stream_plan:'')+(s.ai.error?' · Error: '+s.ai.error:''):'Camera/AI Offline');
     $('#download').hidden=!s.export_ready;
     $('#export').disabled=s.export_state==='WORKING';
-    $('#exportStatus').textContent=s.export_state==='WORKING'?'Exporting logs...':s.export_state==='READY'?'Log archive ready.':s.export_state.startsWith('ERROR')?'Export failed.':'';
+    setText($('#exportStatus'),s.export_state==='WORKING'?'Exporting logs...':s.export_state==='READY'?'Log archive ready.':s.export_state.startsWith('ERROR')?'Export failed.':'');
 
     // Phone status indicators
-    $('#phoneConnDot').className='dot ok';
-    $('#phoneConnText').textContent='Connected';
-    $('#phonePhaseSub').textContent='Status: '+s.phase;
+    if($('#phoneConnDot').className!=='dot ok')$('#phoneConnDot').className='dot ok';
+    setText($('#phoneConnText'),'Connected');
+    setText($('#phonePhaseSub'),'Status: '+s.phase);
     $('#phoneStopBtn').classList.toggle('active-run',!!s.active);
 
     if(s.ai&&!loaded&&!IS_PHONE_VIEW&&VOICE_SOURCE==='pc'){
@@ -1551,8 +1576,8 @@ async function poll(){
     if(s.export_state.startsWith('ERROR'))message(s.export_state,true);
     if(s.error)message(s.error,true);
   }catch(e){
-    $('#phoneConnDot').className='dot err';
-    $('#phoneConnText').textContent='Disconnected';
+    if($('#phoneConnDot').className!=='dot err')$('#phoneConnDot').className='dot err';
+    setText($('#phoneConnText'),'Disconnected');
     message(e.message,true);
   }
 }
