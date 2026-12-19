@@ -1,19 +1,18 @@
 \chapter{Next Steps and Future Work}
 \label{ch:next_steps}
 
-Building on the validated wheeled-platform baseline and the limitations identified in Chapter~\ref{ch:conclusion}, our future roadmap focuses squarely on \textbf{VLA model efficiency, semantic perception, 3D monocular awareness, and cross-embodiment transfer to a quadruped robot dog} rather than low-level wheeled tuning. The workstreams below are ordered from the most immediately actionable software upgrade to our full cross-embodiment platform transfer.
+Building on the validated Phase~1 baseline and the limitations identified in Chapter~\ref{ch:conclusion}, our future roadmap focuses squarely on VLA model efficiency, semantic perception, 3D monocular awareness, and cross-embodiment transfer to a quadruped robot dog rather than low-level wheeled tuning. The workstreams below are ordered from the most immediately actionable software upgrade to our full Phase~2 platform transfer.
 
 \section{Reducing LightNav-0 Inference Latency via Quantization and TensorRT}
 \label{sec:next_edge}
 
 The most immediately actionable performance upgrade is accelerating LightNav-0's $\sim 743\,$ms median inference loop without altering the surrounding control stack:
 \begin{itemize}
-  \item \textbf{Post-Training Quantization and Engine Compilation}: Converting LightNav-0's 4B vision-language backbone from FP16/BF16 to 4-bit weight quantization (AWQ / GPTQ) or FP8/INT8 via \textbf{TensorRT-LLM} and compiling the ViT visual encoder with TensorRT directly reduces memory-bandwidth bottlenecks on a consumer RTX laptop GPU.
+  \item \textbf{Post-Training Quantization and Engine Compilation}: Converting LightNav-0's 4B vision-language backbone from FP16/BF16 to 4-bit weight quantization (AWQ / GPTQ) or FP8/INT8 via TensorRT-LLM and compiling the ViT visual encoder with TensorRT directly reduces memory-bandwidth bottlenecks on a consumer RTX laptop GPU.
   \item \textbf{KV-Cache Reuse for Streaming Histories}: Because consecutive navigation queries share overlapping historical RGB frames, caching historical visual tokens across ticks avoids redundant ViT and prefill passes.
   \item \textbf{Onboard Edge Deployment}: The same quantized 4B engine can execute directly on an onboard edge module (such as NVIDIA Jetson Orin NX), removing Wi-Fi latency jitter and enabling responsive tracking of moving targets.
 \end{itemize}
-\paragraph{Feasibility.}
-\textbf{High (immediate software upgrade).} Both AWQ quantization and TensorRT-LLM are mature, open-source toolchains for 4B-scale transformer backbones, requiring zero hardware changes on the existing PC host and targeting a reduction from $\sim 743\,$ms ($\sim 1.2\,$Hz) to $< 300\,$ms ($\ge 3\,$Hz).
+\paragraph{Feasibility:} This workstream has high feasibility as an immediate software upgrade. Both AWQ quantization and TensorRT-LLM are mature, open-source toolchains for 4B-scale transformer backbones, requiring zero hardware changes on the existing PC host and targeting a reduction from $\sim 743\,$ms ($\sim 1.2\,$Hz) to $< 300\,$ms ($\ge 3\,$Hz).
 
 \section{Improving Same-Class Occlusion and Prompt Grounding via Stateful Semantic Memory}
 \label{sec:next_memory}
@@ -22,10 +21,9 @@ The most immediately actionable performance upgrade is accelerating LightNav-0's
 As demonstrated in Ablation~T2 and T4, stateless LightNav-0 inference can latch a premature \texttt{AI\_STOP} in front of a same-class distractor (a brown chair occluding a blue chair) and loses grounding under complex relational wording. Two complementary perception-level upgrades address this directly:
 \begin{enumerate}
   \item \textbf{Attribute Verification Around \texttt{opos\_id}}: Extracting a small image crop centered on LightNav-0's predicted object-pointing token (\texttt{opos\_id}) and scoring color/attribute consistency (via HSV histogram matching or a lightweight local CLIP/SigLIP crop classifier) filters premature stops when the foreground object does not match the requested color or material attribute.
-  \item \textbf{Short-Term Topological Semantic Memory and Targeted LoRA Tuning}: Maintaining an odometry-anchored graph of recently sighted objects prevents the robot from re-stopping at a rejected distractor. In parallel, because every current session already exports synchronized RGB frames, odometry, and commands in \texttt{VLA\_DEBUG\_*.zip}, curating $300\text{--}500$ local demonstration episodes enables parameter-efficient \textbf{LoRA fine-tuning} of LightNav-0's spatial pointing and RVQ heads on cluttered campus scenes and bilingual instructions without forgetting open-vocabulary priors.
+  \item \textbf{Short-Term Topological Semantic Memory and Targeted LoRA Tuning}: Maintaining an odometry-anchored graph of recently sighted objects prevents the robot from re-stopping at a rejected distractor. In parallel, because every Phase~1 session already exports synchronized RGB frames, odometry, and commands in \texttt{VLA\_DEBUG\_*.zip}, curating $300\text{--}500$ local demonstration episodes enables parameter-efficient LoRA fine-tuning of LightNav-0's spatial pointing and RVQ heads on cluttered campus scenes and bilingual instructions without forgetting open-vocabulary priors.
 \end{enumerate}
-\paragraph{Feasibility.}
-\textbf{High (pure PC software).} Attribute verification adds $< 5\,$ms per VLA prediction on the existing GPU, and the \texttt{VLA\_DEBUG\_*.zip} logging pipeline is already operational for dataset curation.
+\paragraph{Feasibility:} This workstream has high feasibility as a pure PC software extension. Attribute verification adds $< 5\,$ms per VLA prediction on the existing GPU, and the \texttt{VLA\_DEBUG\_*.zip} logging pipeline is already operational for dataset curation.
 
 \section{Lightweight Monocular Depth and 3D Scene Awareness}
 \label{sec:next_depth}
@@ -35,59 +33,57 @@ While CIE~$L^*a^*b^*$ floor segmentation handles solid floor obstacles and suppr
   \item \textbf{Monocular Metric Depth Estimation}: Running a compact neural depth model (e.g., Depth Anything V2 Small) asynchronously on the PC GPU at $10\text{--}15\,$Hz converts each RGB frame into a dense pseudo-depth map that detects thin vertical structures and overhanging table edges independent of floor color.
   \item \textbf{Low-Cost Multi-Zone ToF Fusion}: Adding a compact, low-power multi-zone Time-of-Flight array (e.g., VL53L5CX) or lightweight RGB-D module to the front chassis injects direct metric range measurements into the $12.5\,$Hz local occupancy grid, eliminating close-range blind spots and glass-surface ambiguity.
 \end{itemize}
-\paragraph{Feasibility.}
-\textbf{High.} Compact monocular depth models require under $30\,$ms per frame on the existing laptop GPU, and fusing a ToF array requires only a minor I\textsuperscript{2}C/USB addition to the Raspberry~Pi~4 relay.
+\paragraph{Feasibility:} This workstream has high feasibility on the existing hardware. Compact monocular depth models require under $30\,$ms per frame on the existing laptop GPU, and fusing a ToF array requires only a minor I\textsuperscript{2}C/USB addition to the Raspberry~Pi~4 relay.
 
-\section{Cross-Embodiment Extension: Porting the VLA Stack to a Quadruped Robot}
+\section{Phase~2 Roadmap: Porting the VLA Stack to a Quadruped Robot Dog}
 \label{sec:next_quadruped}
 
-A central architectural advantage of our baseline system is that LightNav-0 outputs \textbf{embodiment-agnostic body-frame $SE(2)$ waypoints} and our Tier~2 controller communicates strictly through planar body-twist commands $(v_x, v_y, \omega_z)$. In the \textbf{subsequent cross-embodiment stage}, we will port this validated navigation stack from the four-wheel testbed onto a \textbf{quadruped robot dog platform} for rough-terrain traversal and practical indoor/outdoor deployment. Figure~\ref{fig:phase2_quadruped} summarizes the retained and swapped tiers.
+A central architectural advantage of our Phase~1 system is that LightNav-0 outputs embodiment-agnostic body-frame $SE(2)$ waypoints and our Tier~2 controller communicates strictly through planar body-twist commands $(v_x, v_y, \omega_z)$. In Phase~2, we will port this validated navigation stack from the Phase~1 four-wheel testbed onto a quadruped robot dog platform for rough-terrain traversal and practical indoor/outdoor deployment.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \resizebox{\linewidth}{!}{%
   \begin{tikzpicture}[
     keep/.style={rectangle,rounded corners=4pt,draw=primary,fill=slatebg,thick,align=center,minimum height=11mm,font=\scriptsize},
     swap/.style={rectangle,rounded corners=4pt,draw=green!50!black,fill=green!10,thick,align=center,minimum height=11mm,font=\scriptsize\bfseries},
-    arr/.style={stdarr,draw=primary},
-    biarr/.style={stdbiarr,draw=primary}
+    arr/.style={-{Stealth[length=2.5mm,width=1.8mm]},thick,draw=primary},
+    biarr/.style={{Stealth[length=2.5mm,width=1.8mm]}-{Stealth[length=2.5mm,width=1.8mm]},thick,draw=primary}
   ]
-    \node[keep,minimum width=44mm] (t1) at (0.0, 0) {\textbf{Tier~1: User Interface}\\PC Console + Smartphone Remote\\(Reused Unchanged)};
-    \node[keep,minimum width=48mm] (t2) at (6.0, 0) {\textbf{Tier~2: PC Host}\\VLA + Dual-Rate FSM + Safety\\(Reused + Quantized/Depth)};
-    \node[swap,minimum width=50mm] (t3) at (13.3, 0) {\textbf{Tier~3--4: Onboard Relay \& Adapter}\\Quadruped Hardware Swap\\$(v_x,v_y,\omega_z)$ $\to$ Gait SDK};
+    \node[keep,minimum width=44mm] (t1) at (0, 0) {\textbf{Tier~1: User Interface}\\PC Console + Smartphone Remote\\(Reused Unchanged)};
+    \node[keep,minimum width=48mm] (t2) at (6.0, 0) {\textbf{Tier~2: PC Host (VLA + Dual-Rate FSM)}\\LightNav-0 + Tracking + Freespace\\(Reused + Quantized/Depth)};
+    \node[swap,minimum width=48mm] (t3) at (13.9, 0) {\textbf{Tier~3--4: Onboard Relay \& Quadruped Adapter}\\Phase~2 Hardware Swap\\$(v_x,v_y,\omega_z)$ $\to$ Gait SDK};
 
-    \draw[arr] (t1.east) -- node[above=3pt,font=\tiny]{Prompt} (t2.west);
-    \draw[biarr] (t2.east) -- node[above=3pt,font=\tiny]{$(v_x,v_y,\omega_z)$} node[below=3pt,font=\tiny]{/ Odom} (t3.west);
+    \draw[arr] (t1.east) -- node[above=2pt,font=\tiny]{Prompt} (t2.west);
+    \draw[arr] ([yshift=2.2mm]t2.east) -- node[above=1.5pt,font=\tiny]{$(v_x,v_y,\omega_z)$ Cmd} ([yshift=2.2mm]t3.west);
+    \draw[arr] ([yshift=-2.2mm]t3.west) -- node[below=1.5pt,font=\tiny]{Legged Odom / IMU} ([yshift=-2.2mm]t2.east);
   \end{tikzpicture}%
   }
-  \caption{Cross-embodiment transfer roadmap from wheeled hub to quadruped locomotion.}
+  \caption{Cross-embodiment transfer roadmap to quadruped platforms.}
   \label{fig:phase2_quadruped}
 \end{figure}
-\FloatBarrier
 
-As illustrated in Figure~\ref{fig:phase2_quadruped}, this extension reuses the foundational engineering directly with minimal rework:
+As illustrated in Figure~\ref{fig:phase2_quadruped}, Phase~2 transfers our Phase~1 engineering directly with minimal rework:
 \begin{enumerate}
-  \item \textbf{Retained Tier~1 and Tier~2 Core}: The bilingual voice console, deterministic prompt normalizer, asynchronous LightNav-0 planner, capture-time odometry projection, hidden-target search FSM, and P0/P1/P2 safety arbiter transfer unchanged because they operate solely on monocular RGB frames, odometry poses, and planar body velocities.
-  \item \textbf{Locomotion Interface Replacement}: Instead of sending \texttt{VLA\_VELOCITY\_V1} lines to the wheeled ORC Control Hub, a thin ROS~2 / SDK bridge forwards the same $(v_x, v_y, \omega_z)$ commands and hardware watchdog lease to the quadruped's onboard gait controller, while reading back legged odometry and IMU body pitch/roll.
-  \item \textbf{Overcoming Wheeled Mechanical Limits}: Legged locomotion naturally eliminates the floor-seam wheel binding (\texttt{TURN\_BIND}) observed on tiled floors, steps cleanly over power cables, door thresholds, and uneven outdoor paving, and pairs naturally with the monocular depth / 3D awareness upgrade in Section~\ref{sec:next_depth} for stairs and curb detection.
+  \item \textbf{Retained Tier~1 and Tier~2 Core}: The bilingual voice console, deterministic prompt normalizer, asynchronous LightNav-0 planner, capture-time odometry projection, hidden-target search FSM, and P2 local obstacle avoidance transfer unchanged because they operate solely on monocular RGB frames, odometry poses, and planar body velocities.
+  \item \textbf{Locomotion Interface Replacement}: Instead of sending \texttt{VLA\_VELOCITY\_V1} lines to the wheeled ORC Control Hub, a thin ROS~2 / SDK bridge forwards the same $(v_x, v_y, \omega_z)$ commands and firmware watchdog lease to the quadruped's onboard gait controller, while reading back legged odometry and IMU body pitch/roll.
+  \item \textbf{Overcoming Phase~1 Mechanical Limits}: Legged locomotion naturally eliminates the floor-seam wheel binding (\texttt{TURN\_BIND}) observed on tiled floors, steps cleanly over power cables, door thresholds, and uneven outdoor paving, and pairs naturally with the monocular depth / 3D awareness upgrade in Section~\ref{sec:next_depth} for stairs and curb detection.
 \end{enumerate}
-\paragraph{Feasibility.}
-\textbf{High (modular interface swap).} Because LightNav-0 was pre-trained across both wheeled and legged embodiments~\cite{lightnav0} and our Tier~2 interface is already decoupled at the $(v_x, v_y, \omega_z)$ velocity boundary, porting to a quadruped requires writing only the Tier~3 locomotion bridge and re-calibrating the camera-to-ground homography for the higher mounting height.
+\paragraph{Feasibility:} This workstream has high feasibility via a modular interface swap. Because LightNav-0 was pre-trained across both wheeled and legged embodiments~\cite{lightnav0} and our Tier~2 interface is already decoupled at the $(v_x, v_y, \omega_z)$ velocity boundary, porting to a quadruped requires writing only the Tier~3 locomotion bridge and re-calibrating the camera-to-ground homography for the higher mounting height.
 
 \section{Parallel Multi-Robot VLA Coordination}
 \label{sec:next_multirobot}
 
 Because Tier~2 centralizes LightNav-0 inference on a PC GPU while keeping each onboard robot computer lightweight, the same LAN topology can coordinate $N = 2\text{--}4$ robots (wheeled or legged) in parallel via dynamic GPU micro-batching and $12.5\,$Hz Optimal Reciprocal Collision Avoidance (ORCA) deconfliction (Figure~\ref{fig:multirobot_arch} and Table~\ref{tab:fleet_scaling}).
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \resizebox{\linewidth}{!}{%
   \begin{tikzpicture}[
     box/.style={rectangle,rounded corners=4pt,draw=primary,fill=slatebg,thick,align=center,minimum height=11mm,font=\scriptsize},
     accent/.style={rectangle,rounded corners=4pt,draw=bkdark,fill=blue!10,thick,align=center,minimum height=11mm,font=\scriptsize\bfseries},
     bot/.style={rectangle,rounded corners=4pt,draw=black!75,fill=gray!10,thick,align=center,minimum height=10mm,minimum width=31mm,font=\scriptsize},
-    arr/.style={stdarr,draw=primary},
-    biarr/.style={stdbiarr,draw=primary}
+    arr/.style={-{Stealth[length=2.5mm,width=1.8mm]},thick,draw=primary},
+    biarr/.style={{Stealth[length=2.5mm,width=1.8mm]}-{Stealth[length=2.5mm,width=1.8mm]},thick,draw=primary}
   ]
     % Top bar
     \node[accent,minimum width=106mm] (ui) at (0, 0)
@@ -109,28 +105,26 @@ Because Tier~2 centralizes LightNav-0 inference on a PC GPU while keeping each o
     \draw[arr] (coord.north |- ui.south) -- (coord.north);
     \draw[arr] (batch.east) -- node[above=2pt,font=\tiny]{Batched Wpts} (coord.west);
 
-    % Orthogonal distribution bus from Fleet Coordinator to all robots
-    \coordinate (bus_mid) at (3.1, -3.55);
-    \draw[thick,draw=primary] (coord.south) -- (bus_mid);
-    \draw[thick,draw=primary] (-3.7, -3.55) -- (3.7, -3.55);
-    \draw[biarr] (-3.7, -3.55) -- (r1.north);
-    \draw[biarr] (0.0, -3.55)  -- (r2.north);
-    \draw[biarr] (3.7, -3.55)  -- (r3.north);
-    \node[font=\tiny,fill=white,inner sep=1.2pt] at (0.0, -3.55) {12.5\,Hz \texttt{VLA\_FLEET\_V2} Cmd / Odom Bus};
+    % Shared multi-drop command/odometry bus (plain bus lines without arrowheads)
+    \draw[line width=1.1pt,draw=primary] (coord.south) -- (3.1, -3.55);
+    \draw[line width=1.1pt,draw=primary] (-3.7, -3.55) -- (3.7, -3.55);
+    \draw[line width=1.1pt,draw=primary] (-3.7, -3.55) -- (r1.north);
+    \draw[line width=1.1pt,draw=primary] (0.0, -3.55)  -- (r2.north);
+    \draw[line width=1.1pt,draw=primary] (3.7, -3.55)  -- (r3.north);
+    \fill[primary] (3.1,-3.55) circle (1.6pt) (0.0,-3.55) circle (1.6pt);
+    \node[font=\tiny,fill=white,inner sep=1.5pt,above=2pt] at (-0.4, -3.55) {12.5\,Hz \texttt{VLA\_FLEET\_V2} Shared Cmd / Odom Bus};
 
     % Left return bus for RGB streams
     \draw[arr] (r1.west) -| (-6.1, -2.2) -- (batch.west);
     \node[font=\tiny,align=center,fill=white,inner sep=1.2pt] at (-6.1, -3.5) {RGB\\Streams};
   \end{tikzpicture}%
   }
-  \caption{Parallel multi-robot orchestration architecture ($N = 2\text{--}4$).}
+  \caption{Proposed parallel multi-robot VLA orchestration architecture.}
   \label{fig:multirobot_arch}
 \end{figure}
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
-  \caption{Projected multi-robot scaling budget using LightNav-0 micro-batching.}
-  \label{tab:fleet_scaling}
   \footnotesize
   \begin{tabularx}{\textwidth}{@{}p{1.6cm}p{2.3cm}p{2.2cm}p{2.2cm}X@{}}
     \toprule
@@ -141,10 +135,11 @@ Because Tier~2 centralizes LightNav-0 inference on a PC GPU while keeping each o
     $N = 4$ & $\sim 1.5\text{--}1.8\,$s & $\sim 0.55\,$Hz & $12.5\,$Hz / robot & Zone-partitioned search + priority locking (4-bit quantized GPU recommended). \\
     \bottomrule
   \end{tabularx}
+  \caption{Projected multi-robot GPU micro-batching scaling budget.}
+  \label{tab:fleet_scaling}
 \end{table}
 
-\paragraph{Feasibility.}
-\textbf{Moderate (depends on FW1 quantization).} Once 4-bit quantization (Section~\ref{sec:next_edge}) lowers single-frame latency, micro-batching $N=2$ robots remains within the existing $1.6\,$s freshness window.
+\paragraph{Feasibility:} This workstream has moderate feasibility and depends on FW1 quantization. Once 4-bit quantization (Section~\ref{sec:next_edge}) lowers single-frame latency, micro-batching $N=2$ robots remains within the existing $1.6\,$s freshness window.
 
 \FloatBarrier
 \section{Consolidated Future Work Prioritization Matrix}
@@ -152,12 +147,10 @@ Because Tier~2 centralizes LightNav-0 inference on a PC GPU while keeping each o
 
 Table~\ref{tab:future_matrix} summarizes the five prioritized workstreams by priority, feasibility, hardware delta, and measurable engineering target.
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
-  \caption{Prioritized future work roadmap and concrete engineering targets.}
-  \label{tab:future_matrix}
   \footnotesize
-  \begin{tabularx}{\textwidth}{@{}p{0.8cm}p{3.2cm}p{1.6cm}p{1.8cm}X@{}}
+  \begin{tabularx}{\textwidth}{@{}p{0.8cm}p{3.2cm}p{1.4cm}p{1.8cm}X@{}}
     \toprule
     \textbf{ID} & \textbf{Workstream} & \textbf{Priority} & \textbf{Feasibility} & \textbf{Concrete Target Metric} \\
     \midrule
@@ -167,10 +160,11 @@ Table~\ref{tab:future_matrix} summarizes the five prioritized workstreams by pri
     \addlinespace[2pt]
     FW3 & Lightweight Monocular Depth / 3D Awareness & High & High (GPU / ToF) & Remove $< 0.18\,$m blind spot and thin-leg / glass misses in the $12.5\,$Hz occupancy grid without changing LightNav-0's RGB input. \\
     \addlinespace[2pt]
-    FW4 & Cross-Embodiment Extension: Quadruped Robot Dog & Next-Stage Core & High (SDK Swap) & Reuse Tier~1 HRI + Tier~2 LightNav-0/FSM unchanged over $(v_x, v_y, \omega_z)$ gait bridge for rough-terrain and threshold traversal. \\
+    FW4 & Phase~2: Porting VLA Stack to Quadruped Robot Dog & Phase~2 Core & High (SDK Swap) & Reuse Tier~1 HRI + Tier~2 LightNav-0/FSM unchanged over $(v_x, v_y, \omega_z)$ gait bridge for rough-terrain and threshold traversal. \\
     \addlinespace[2pt]
     FW5 & Parallel Multi-Robot VLA Coordination & Medium & Moderate (Needs FW1) & Micro-batch $N=2\text{--}4$ robots with $12.5\,$Hz ORCA safety; cut hidden-target room search time by $\ge 40\%$. \\
     \bottomrule
   \end{tabularx}
+  \caption{Prioritized engineering roadmap for VLA improvements and Phase~2 quadruped deployment.}
+  \label{tab:future_matrix}
 \end{table}
-\FloatBarrier

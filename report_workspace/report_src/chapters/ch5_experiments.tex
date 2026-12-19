@@ -4,67 +4,110 @@
 \section{Experimental Setup, Hardware Configuration, and Metrics}
 \label{sec:exp_setup}
 
-Following the four-tier V-model established in Section~\ref{sec:unit_tests}, once all 82 offline unit tests and bench integration gates passed verification in Chapter~\ref{ch:implementation}, we progressed to physical \textbf{System Testing} and \textbf{Acceptance Testing} on the real robot. Table~\ref{tab:hw_spec} summarizes the hardware and software runtime configuration.
+Following the embedded-systems V-model established in Section~\ref{sec:unit_tests}, once all 82 offline unit tests and bench integration gates passed verification in Chapter~\ref{ch:implementation}, we progressed to physical System Validation on the real robot. All 98 logged indoor navigation trials (plus 4 zero-shot outdoor concrete trials in Section~\ref{sec:outdoor_gen}) were executed in a real indoor laboratory/residential room featuring tiled flooring with overhead fluorescent glare, natural furniture clutter (chairs, tables, household appliances such as a rice cooker and a yellow helmet used as mid-path obstacles), and dynamic lighting variations. No pre-built map, LiDAR, depth camera, or fiducial markers were used in any trial. Table~\ref{tab:hw_spec} summarizes the experimental hardware and software configuration.
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
-  \caption{Experimental hardware, sensing, and software runtime configuration.}
-  \label{tab:hw_spec}
   \footnotesize
   \begin{tabularx}{\textwidth}{@{}p{3.6cm}X@{}}
     \toprule
     \textbf{Component} & \textbf{Configuration / Operational Parameter} \\
     \midrule
-    Mobile Robot Platform & Compact four-wheel mobile robot with closed-loop wheel encoders and ORC Control Hub running firmware \texttt{R17\_DIRECTIONAL\_EXIT} ($20\,$Hz / $50\,$ms PI loop, $250\,$ms hardware watchdog). \\
+    Mobile Robot Platform & Compact four-wheel mobile robot with closed-loop wheel encoders and ORC Control Hub running firmware \texttt{R17\_DIRECTIONAL\_EXIT} ($20\,$Hz / $50\,$ms PI loop, $250\,$ms firmware watchdog). \\
     Onboard Relay (Tier~3) & Raspberry~Pi~4 streaming forward $640\times 480$ CSI monocular RGB ($15\,$FPS) and bridging \texttt{VLA\_VELOCITY\_V1} over Wi-Fi LAN SSH stdin/stdout ($0.40\,$s ODOM timeout). \\
     Inference \& Control Host & Consumer GPU laptop running LightNav-0 (4B VLM, port \texttt{8785}, $\sim 1.2\,$Hz) + $12.5\,$Hz ($80\,$ms) \texttt{pc/velocity\_stream.py} + \texttt{control\_web.py} (HTTPS port \texttt{8877}). \\
-    Kinematic Limits & $|v_x| \le 120\,$mm/s, $|v_y| \le 40\,$mm/s, $|\omega_z| \le 350\,$mrad/s; \texttt{TERRAIN\_EXIT} escape speed $85\,$mm/s. \\
+    Kinematic Limits & $|v_x| \le 120\,$mm/s, nominal tracker lateral limit $|v_y| \le 40\,$mm/s (P2 diagonal primitives up to $50\,$mm/s; Hub cap $80\,$mm/s), $|\omega_z| \le 350\,$mrad/s; \texttt{TERRAIN\_EXIT} escape speed $85\,$mm/s. \\
     Primary Target & Blue plastic chair (\textit{``Go to the blue chair and stop.''}), tested under direct sight, mid-path obstacle, hidden $180^\circ$ start, and same-class brown-chair occlusion. \\
     \bottomrule
   \end{tabularx}
+  \caption{Experimental hardware, sensing, and software runtime configuration.}
+  \label{tab:hw_spec}
 \end{table}
 \FloatBarrier
 
-All 98 logged indoor navigation trials (plus 4 zero-shot outdoor concrete trials in Section~\ref{sec:outdoor_gen}) were executed in a real indoor laboratory/residential room featuring tiled flooring with overhead fluorescent glare, natural furniture clutter (chairs, tables, household appliances such as a rice cooker and a yellow helmet used as mid-path obstacles), and dynamic lighting variations. No pre-built map, LiDAR, depth camera, or fiducial markers were used in any trial.
+
+Figure~\ref{fig:indoor_scenarios} illustrates the spatial layout of the three standardized indoor acceptance benchmarks executed in the tiled test room under the normalized command \textit{``Go to the blue chair and stop.''}
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    room/.style={rectangle,rounded corners=4pt,draw=black!50,fill=slatebg!40,thick},
+    robot/.style={rectangle,rounded corners=2pt,draw=primary,fill=blue!18,thick,minimum width=7mm,minimum height=5mm,font=\tiny\bfseries},
+    goal/.style={rectangle,rounded corners=3pt,draw=bkdark,fill=primary,text=white,thick,minimum width=11mm,minimum height=7mm,font=\tiny\bfseries,align=center},
+    obs/.style={circle,draw=coverred,fill=orange!35,thick,minimum size=7mm,font=\tiny\bfseries,align=center},
+    patharr/.style={-{Stealth[length=2.4mm,width=1.7mm]},thick,draw=primary},
+    avoidarr/.style={-{Stealth[length=2.4mm,width=1.7mm]},thick,draw=coverred,dashed},
+    spinarr/.style={-{Stealth[length=2.2mm,width=1.6mm]},thick,draw=bkdark}
+  ]
+    % Panel (a): Case 1 Direct Approach
+    \draw[room] (0,0) rectangle (4.8,3.6);
+    \node[font=\scriptsize\bfseries,anchor=north west] at (0.15,3.48) {(a) Case 1: Direct Sightline};
+    \node[robot] (r1) at (1.0,1.65) {R};
+    \node[goal]  (g1) at (3.9,1.65) {Blue\\Chair};
+    \draw[patharr] (r1.east) -- node[above=2pt,font=\tiny]{\texttt{FOLLOW}} (g1.west);
+    \node[font=\tiny,text=black!70,align=center] at (2.4,0.45) {Glossy tile glare trimmed\\Clean \texttt{AI\_STOP} ($\ge 50\,$cm)};
+
+    % Panel (b): Case 2 Mid-Path Obstacle Avoidance
+    \draw[room] (5.3,0) rectangle (10.1,3.6);
+    \node[font=\scriptsize\bfseries,anchor=north west] at (5.45,3.48) {(b) Case 2: Mid-Path Obstacle};
+    \node[robot] (r2) at (6.2,1.65) {R};
+    \node[obs]   (o2) at (7.7,1.65) {Obs};
+    \node[goal]  (g2) at (9.2,1.65) {Blue\\Chair};
+    \draw[avoidarr] (r2.east) to[out=35,in=145] node[above=1pt,font=\tiny,text=coverred]{\texttt{LOCAL\_AVOID} (P2)} (g2.west);
+    \node[font=\tiny,text=black!70,align=center] at (7.7,0.45) {Yellow helmet in path\\Left-flank freespace detour};
+
+    % Panel (c): Case 3 Hidden Target (180 deg)
+    \draw[room] (10.6,0) rectangle (15.4,3.6);
+    \node[font=\scriptsize\bfseries,anchor=north west] at (10.75,3.48) {(c) Case 3: Hidden Target};
+    \node[robot] (r3) at (12.0,1.65) {R};
+    \draw[spinarr] (11.65,2.10) arc[start angle=140,end angle=-130,radius=0.52];
+    \node[font=\tiny,text=bkdark] at (11.55,2.62) {\texttt{SEARCH\_SPIN}};
+    \node[goal]  (g3) at (14.5,1.65) {Blue\\Chair};
+    \draw[patharr] (r3.east) -- node[above=2pt,font=\tiny]{Re-acquire} (g3.west);
+    \node[font=\tiny,text=black!70,align=center] at (13.0,0.45) {Robot starts facing away ($180^\circ$)\\Active scan + \texttt{TERRAIN\_EXIT}};
+  \end{tikzpicture}%
+  }
+  \caption{Top-down layout of the three standardized indoor acceptance test scenarios.}
+  \label{fig:indoor_scenarios}
+\end{figure}
 
 To ensure objective evaluation across development stages, every trial is scored directly from its archived \texttt{VLA\_DEBUG\_*.zip} log using six quantitative metrics:
 \begin{itemize}
-  \item \textbf{\texttt{AI\_STOP} Completion Rate}: Percentage of trials terminating cleanly with verified LightNav-0 \texttt{stop=True} arrival at the target.
+  \item \textbf{\texttt{AI\_STOP} rate.} The percentage of logged trials ending with \texttt{AI\_STOP}. This metric records the controller's termination decision. Whether the robot stopped at the intended object is assessed separately, as illustrated by T2 in Table~\ref{tab:prompt_ablation}.
   \item \textbf{Encoder Stall Rate}: Percentage of runs encountering a hub wheel-stall fault triggered by mechanical friction or obstacle contact (logged as \texttt{STALL\_CONTEXT} + \texttt{STOPPED}).
   \item \textbf{Wheel-Bind Recovery (\texttt{TERRAIN\_CLEAR} / \texttt{TURN\_BIND})}: Fraction of firmware \texttt{TURN\_BIND} events successfully cleared via \texttt{TERRAIN\_EXIT} without human intervention.
   \item \textbf{Target Visibility Rate (\%)}: Percentage of LightNav-0 inference ticks where the boolean flag \texttt{visible=True}.
   \item \textbf{Mean Inference Latency (ms)}: Average round-trip LightNav-0 prediction time per run.
-  \item \textbf{Local Rollout Ratio (\%)}: Fraction of control ticks handled by P2 \texttt{LOCAL\_AVOID} primitives versus nominal \texttt{FOLLOW} tracking.
+  \item \textbf{Local Rollout Ratio (\%)}: The session rollout ratio is the number of rollout ticks divided by the number of motion ticks counted by the controller (including P2 rollouts during \texttt{EXPLORE\_MOVE}).
 \end{itemize}
 
-\section{Iterative Engineering Progression Across 102 Logged Runs}
+\section{Iterative Engineering Progression}
 \label{sec:progression}
 
-Rather than evaluating only a single final prototype, we conducted \textbf{98 logged indoor trials}\footnote{Two \textit{Baseline VLA} bundles are duplicate ZIP exports of the same underlying session, corresponding to 97 unique indoor runs plus 4 zero-shot outdoor runs (101 unique physical runs across 102 archived ZIP bundles; build summary in Appendix~\ref{app:all_runs}).} grouped into eight chronological indoor development stages plus one zero-shot outdoor stage, matching the stage labels in Figure~\ref{fig:phase_evolution}. Raw archived trial logs and the per-run index are available in the public repository listed in Section~\ref{sec:report_org}.
+Rather than evaluating only a single final prototype, we analyzed 98 archived indoor records\footnote{For full archive transparency, two Baseline VLA bundles are duplicate exports of the same underlying session (\texttt{velocity\_20261206\_151341\_526033.jsonl}, ending in \texttt{AI\_STOP}), corresponding to 97 distinct indoor runs plus 4 zero-shot outdoor runs (101 distinct runs across 102 archived records).} grouped into eight chronological indoor development stages plus one zero-shot outdoor stage, matching the exact stage labels in Figure~\ref{fig:phase_evolution}. Selected development logs and recorded physical demonstration videos are linked in Section~\ref{sec:reproducibility}.
 
 \subsection{Stage-by-Stage Engineering Progression and Failure Resolution}
 \label{sec:chronicle}
 
-Walking chronologically through the nine stages (\textit{Stage~1}--\textit{Stage~9}) shows how each engineering update fixed an active bottleneck and exposed the next real-world edge case until the integrated stack stabilized:
+Walking chronologically through the nine stages (Stage~1--Stage~9) shows how each engineering update fixed an active bottleneck and exposed the next real-world edge case until the integrated stack stabilized:
 
 \begin{enumerate}
-  \item \textbf{Stage~1 --- Baseline VLA ($n=7$)}: Closed-loop LightNav-0 waypoint tracking was first tested in an unobstructed open corridor ($0.73\,$m mean travel). Six of seven runs ($85.7\%$) reached \texttt{AI\_STOP}, but one trial exposed an \textbf{encoder stall} on the rear-left wheel (\texttt{ENCODER\_STALL\_OR\_WRONG\_SIGN\_RL}) during a turn, and the open-corridor baseline had no monocular obstacle protection.
-  \item \textbf{Stage~2 --- Safety Gating ($n=17$)}: Adding initial monocular floor segmentation immediately exposed \textbf{specular glare false stops}: overhead fluorescent reflections on glossy tiles exceeded the naive floor color threshold, halting five consecutive runs at $0.00\,$m (\texttt{LOCAL\_PATH\_BLOCKED}) despite $100\%$ target visibility. Relaxing luminance thresholds restored forward motion (reaching $5/7$ in the final build of this stage), but overall completion dropped to $35.3\%$ ($6/17$) and tight avoidance turns increased \textbf{encoder stalls} to $29.4\%$ ($5/17$ runs) with $0/1$ ($0.0\%$) wheel-bind recovery.
+  \item \textbf{Stage~1 --- Baseline VLA ($n=7$)}: Closed-loop LightNav-0 waypoint tracking was first tested in an unobstructed open corridor ($0.73\,$m mean travel). 6/7 archived records (5/6 distinct runs) ended in \texttt{AI\_STOP}, but one trial exposed an encoder stall on the rear-left wheel (\texttt{ENCODER\_STALL\_OR\_WRONG\_SIGN\_RL}) during a turn, and the open-corridor baseline had no monocular obstacle protection.
+  \item \textbf{Stage~2 --- Safety Gating ($n=17$)}: Adding initial monocular floor segmentation immediately exposed specular glare false stops: overhead fluorescent reflections on glossy tiles exceeded the naive floor color threshold, halting five consecutive runs at $0.00\,$m (\texttt{LOCAL\_PATH\_BLOCKED}) despite $100\%$ target visibility. Relaxing luminance thresholds restored forward motion (reaching $5/7$ in the final build of this stage), but overall completion dropped to $35.3\%$ ($6/17$) and tight avoidance turns increased encoder stalls to $29.4\%$ ($5/17$ runs) with $0/1$ ($0.0\%$) wheel-bind recovery.
   \item \textbf{Stage~3 --- Terrain Recovery ($n=27$)}: Introducing early firmware \texttt{TURN\_BIND} detection and straight-line recovery cut the encoder stall rate sharply from $29.4\%$ down to $7.4\%$ ($2/27$ runs) and lifted wheel-bind recovery to $23/31$ ($74.2\%$) and completion to $59.3\%$ ($16/27$). However, expanding trials to longer rooms ($1.82\,$m mean distance) with out-of-view targets caused repeated \texttt{SEARCH\_TIMEOUT} terminations when the target remained outside the camera field of view.
-  \item \textbf{Stage~4 --- Search \& Explore ($n=6$)}: Adding active $360^\circ$ hidden-target scanning (\texttt{SEARCH\_SPIN}) and corridor alignment (\texttt{EXPLORE\_ALIGN}) increased in-place rotations over floor tile seams. Because straight-line recovery had not yet been coupled to \texttt{R17\_DIRECTIONAL\_EXIT}, high-torque spinning against tile seams caused \textbf{encoder stalls} in $5/6$ ($83.3\%$) of runs and pulled \texttt{AI\_STOP} down to $16.7\%$ ($1/6$), with only $10/15$ ($66.7\%$) binds cleared.
-  \item \textbf{Stage~5 --- Local Rollout ($n=6$)}: Integrating P2 diagonal trajectory rollouts (\texttt{LOCAL\_AVOID}) and stronger directional recovery lifted wheel-bind clearing to $16/18$ ($88.9\%$) and cut stalls from $83.3\%$ to $33.3\%$ ($2/6$), while raising mean travel distance to $2.79\,$m. Two remaining failure modes surfaced here: a \textbf{terrain lock timeout} (\texttt{TERRAIN\_LOCK\_TIMEOUT}, where repeated wheel binds exhausted the escape window) and residual glare-induced detours.
+  \item \textbf{Stage~4 --- Search \& Explore ($n=6$)}: Adding active $360^\circ$ hidden-target scanning (\texttt{SEARCH\_SPIN}) and corridor alignment (\texttt{EXPLORE\_ALIGN}) increased in-place rotations over floor tile seams. Because straight-line recovery had not yet been coupled to \texttt{R17\_DIRECTIONAL\_EXIT}, high-torque spinning against tile seams caused encoder stalls in $5/6$ ($83.3\%$) of runs and pulled \texttt{AI\_STOP} down to $16.7\%$ ($1/6$), with only $10/15$ ($66.7\%$) binds cleared.
+  \item \textbf{Stage~5 --- Local Rollout ($n=6$)}: Integrating P2 diagonal trajectory rollouts (\texttt{LOCAL\_AVOID}) and stronger directional recovery lifted wheel-bind clearing to $16/18$ ($88.9\%$) and cut stalls from $83.3\%$ to $33.3\%$ ($2/6$), while raising mean travel distance to $2.79\,$m. Two remaining failure modes surfaced here: a terrain lock timeout (\texttt{TERRAIN\_LOCK\_TIMEOUT}, where repeated wheel binds exhausted the escape window) and residual glare-induced detours.
   \item \textbf{Stage~6 --- Stabilization ($n=21$)}: Combining top-20\% $L^*$ specular-glare trimming, 2D $(a^*, b^*)$ Mahalanobis shadow rejection, and finalized $85\,$mm/s \texttt{TERRAIN\_EXIT} produced a decisive inflection: completion climbed to $71.4\%$ ($15/21$) with $16/18$ ($88.9\%$) bind recovery, culminating in $7/7$ ($100\%$) stall-free runs across the final two stabilization builds.
-  \item \textbf{Stage~7 --- Prompt Ablation ($n=7$)}: Intentionally testing multi-clause and relational prompts under obstacle clutter dropped completion to $57.1\%$ ($4/7$) while keeping wheel-bind recovery at $5/5$ ($100.0\%$). These stress runs isolated two semantic-control failure boundaries: \textbf{occlusion collapse} (Ablation~T5 dropped visibility to $1.3\%$) and a \textbf{terrain lock timeout} under unstable multi-clause grounding (Ablation~T3, $29.4\%$ visibility).
-  \item \textbf{Stage~8 --- Final Indoor ($n=7$)}: Enforcing deterministic single-target prompt normalization alongside the finalized control stack restored indoor completion to \textbf{85.7\% ($6/7$)} with $6/7$ ($85.7\%$) bind recovery and $3/3$ ($100\%$) stall-free passes on the standardized acceptance suite. The sole remaining edge cases were deliberate same-class brown-chair occlusion tests: an \textbf{early stop} at $0.522\,$m in front of the foreground brown chair (Ablation~T2) and an \textbf{occlusion collapse} plus stall under a relational prompt (Ablation~T4, $23.6\%$ visibility).
-  \item \textbf{Stage~9 --- Outdoor Zero-Shot ($n=4$)}: Moving the finalized stack unchanged onto rough outdoor concrete yielded \textbf{100.0\% ($4/4$)} \texttt{AI\_STOP} completion, \textbf{0\%} encoder stalls, and \textbf{0/0} \texttt{TURN\_BIND} events across direct, 1-obstacle, 2-obstacle, and target-switching runs (Cases~O1--O4).
+  \item \textbf{Stage~7 --- Prompt Ablation ($n=7$)}: Intentionally testing multi-clause and relational prompts under obstacle clutter dropped completion to $57.1\%$ ($4/7$) while keeping wheel-bind recovery at $5/5$ ($100.0\%$). These stress runs isolated two semantic-control failure boundaries: occlusion collapse (Ablation~T5 dropped visibility to $1.3\%$) and a terrain lock timeout under unstable multi-clause grounding (Ablation~T3, $29.4\%$ visibility).
+  \item \textbf{Stage~8 --- Final Indoor ($n=7$)}: Enforcing deterministic single-target prompt normalization alongside the finalized control stack yielded 6/7 archived records (85.7\%) ending in \texttt{AI\_STOP} with $6/7$ ($85.7\%$) bind recovery and $3/3$ stall-free passes on the standardized acceptance suite. The sole remaining edge cases were deliberate same-class brown-chair occlusion tests: an early stop at $0.522\,$m in front of the foreground brown chair (Ablation~T2) and an occlusion collapse plus stall under a relational prompt (Ablation~T4, $23.6\%$ visibility).
+  \item \textbf{Stage~9 --- Outdoor Zero-Shot ($n=4$)}: Moving the finalized stack unchanged onto rough outdoor concrete yielded 100.0\% ($4/4$) \texttt{AI\_STOP} completion, 0\% encoder stalls, and 0/0 \texttt{TURN\_BIND} events across direct, 1-obstacle, 2-obstacle, and target-switching runs (Cases~O1--O4).
 \end{enumerate}
 
-Table~\ref{tab:phase_summary} consolidates all nine stages, and Figure~\ref{fig:phase_evolution} plots their completion, stall, and wheel-bind recovery curves.
+Table~\ref{tab:phase_summary} consolidates all nine stages with their exact metrics and the concrete engineering change resolved at each stage, and Figure~\ref{fig:phase_evolution} plots the completion, stall, and wheel-bind recovery trajectories across all 102 logged runs.
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
-  \caption{Iterative development summary across all 102 logged real-robot trials.}
-  \label{tab:phase_summary}
   \scriptsize
   \setlength{\tabcolsep}{3.5pt}
   \begin{tabularx}{\textwidth}{@{}p{2.35cm}cccccX@{}}
@@ -87,29 +130,28 @@ Table~\ref{tab:phase_summary} consolidates all nine stages, and Figure~\ref{fig:
     \addlinespace[2pt]
     Final Indoor & 7 & 6/7 (85.7\%) & 14.3\% (1/7) & 6/7 & 755.4\,ms & Prompt normalizer + final stack; 3/3 acceptance PASS. \\
     \addlinespace[2pt]
-    \textbf{Outdoor Zero-Shot} & \textbf{4} & \textbf{4/4 (100\%)} & \textbf{0.0\% (0/4)} & \textbf{0/0} & \textbf{747.0\,ms} & \textbf{Zero-shot rough concrete transfer; zero stalls/binds.} \\
+    \textbf{Outdoor Zero-Shot} & \textbf{4} & \textbf{4/4} & \textbf{0.0\% (0/4)} & \textbf{0/0} & \textbf{747.0\,ms} & \textbf{Zero-shot rough concrete transfer; zero stalls/binds.} \\
     \bottomrule
   \end{tabularx}
+  \caption{Iterative development summary across all 102 logged robot trials.}
+  \label{tab:phase_summary}
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/fig1_phase_evolution.png}
-  \caption{Task completion, stall rate, and wheel-bind recovery across nine stages.}
+  \caption{Completion, stall, and wheel-bind recovery rates across 102 trials.}
   \label{fig:phase_evolution}
 \end{figure}
-\FloatBarrier
 
 \FloatBarrier
 \section{Final End-to-End Acceptance Test Cases}
 \label{sec:acceptance}
 
-Table~\ref{tab:final_cases}, Figure~\ref{fig:final_trajectories}, and Figure~\ref{fig:mode_latency} summarize the three standardized indoor acceptance runs under \textit{``Go to the blue chair and stop.''}.
+To validate the complete integrated system (finalized navigation core + cross-device Web and Voice console + Hub \texttt{R17\_DIRECTIONAL\_EXIT}), we executed three standardized indoor acceptance benchmarks of increasing difficulty under the normalized voice/text prompt \textit{``Go to the blue chair and stop.''} Table~\ref{tab:final_cases} summarizes the exact telemetry, Figure~\ref{fig:final_trajectories} plots the 2D odometry trajectories color-coded by active control mode, and Figure~\ref{fig:mode_latency} illustrates control-mode composition alongside the global 98-run inference latency distribution.
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
-  \caption{Results of the three final indoor end-to-end acceptance test cases.}
-  \label{tab:final_cases}
   \scriptsize
   \begin{tabular}{@{}lccccccccc@{}}
     \toprule
@@ -120,19 +162,21 @@ Table~\ref{tab:final_cases}, Figure~\ref{fig:final_trajectories}, and Figure~\re
     Case~3: Hidden   & 86.44\,s & 3.794\,m & 916 & 38.8\% (38/98)  & 822.9\,ms & 11.0\% & 2 / 2 & 0 & \texttt{AI\_STOP} \\
     \bottomrule
   \end{tabular}
+  \caption{Quantitative results of the three final indoor acceptance cases.}
+  \label{tab:final_cases}
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/fig2_final_trajectories.png}
-  \caption{2D odometry trajectories of the three final indoor acceptance runs.}
+  \caption{2D odometry trajectories of the three final acceptance runs.}
   \label{fig:final_trajectories}
 \end{figure}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/fig3_mode_and_latency.png}
-  \caption{Control-mode distribution (a) and global 98-run inference latency (b).}
+  \caption{Acceptance control-mode distribution and 98-run VLA latency.}
   \label{fig:mode_latency}
 \end{figure}
 \FloatBarrier
@@ -141,7 +185,7 @@ Table~\ref{tab:final_cases}, Figure~\ref{fig:final_trajectories}, and Figure~\re
 
 \begin{enumerate}
   \item \textbf{Case~1 --- Direct Target Approach}: Starting with an unobstructed view of the blue chair, LightNav-0 maintained $19/19$ ($100.0\%$) target visibility at $818.1\,$ms mean inference latency. The $12.5\,$Hz controller tracked projected $SE(2)$ waypoints smoothly across $169$ ticks ($16.47\,$s, $1.342\,$m), requiring only $14.6\%$ brief P2 rollout adjustments near corridor edges before latching \texttt{AI\_STOP} with zero stalls.
-  \item \textbf{Case~2 --- Mid-Path Obstacle Avoidance}: With a yellow helmet placed directly along the line of sight to the blue chair, LightNav-0 continued seeing the chair above/beyond the obstacle ($43/43 = 100.0\%$ visible), issuing nominal waypoints straight through the barrier. The local CIE~$L^*a^*b^*$ freespace detector identified the blockage immediately and engaged P2 \texttt{LOCAL\_AVOID} for $64.7\%$ of the run, curving cleanly around the obstacle over $2.436\,$m in $37.45\,$s with zero collisions and zero stalls (per-primitive tick counts are broken down in Section~\ref{sec:latency_rollout}).
+  \item \textbf{Case~2 --- Mid-Path Obstacle Avoidance}: With a yellow helmet placed directly along the line of sight to the blue chair, LightNav-0 continued seeing the chair above/beyond the obstacle ($43/43 = 100.0\%$ visible), issuing nominal waypoints straight through the barrier. The local CIE~$L^*a^*b^*$ freespace detector identified the blockage immediately and engaged P2 \texttt{LOCAL\_AVOID} with a reported session rollout ratio of $64.7\%$, curving cleanly around the obstacle over $2.436\,$m in $37.45\,$s with zero collisions and zero stalls (per-primitive tick counts are broken down in Section~\ref{sec:latency_rollout}).
   \item \textbf{Case~3 --- Hidden Target Search and Terrain Recovery}: Starting with the blue chair completely hidden outside the initial camera field of view, LightNav-0 reported \texttt{visible=False} during the initial $61.2\%$ of predictions ($38/98 = 38.8\%$ overall visible). The controller transitioned through \texttt{SEARCH\_SPIN} and \texttt{EXPLORE\_ALIGN} to scan the room and reposition. Twice during tight maneuvers, the rear-left wheel encountered floor friction and raised \texttt{TURN\_BIND,RL}; both events were cleared autonomously via \texttt{TERRAIN\_EXIT} at $85\,$mm/s in $1.47\,$s each ($2/2 = 100\%$ recovery, $0$ stalls). Once the chair entered the camera frame, the tracker locked onto LightNav-0 waypoints and completed the $3.794\,$m trajectory in $86.44\,$s with a clean \texttt{AI\_STOP}.
 \end{enumerate}
 
@@ -151,10 +195,10 @@ Table~\ref{tab:final_cases}, Figure~\ref{fig:final_trajectories}, and Figure~\re
 
 Figure~\ref{fig:speed_heading} plots the instantaneous linear speed and heading angle derived from wheel odometry across Case~2 and Case~3, overlaid with shaded active control-mode bands.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/fig5_heading_and_speed.png}
-  \caption{Linear speed and heading yaw profiles for Cases~2 and~3.}
+  \caption{Speed and heading profiles for Case~2 and Case~3 acceptance runs.}
   \label{fig:speed_heading}
 \end{figure}
 \FloatBarrier
@@ -164,19 +208,17 @@ Two dynamic behaviors stand out clearly in Figure~\ref{fig:speed_heading}. First
 \section{Prompt Sensitivity and Same-Class Occlusion Ablation}
 \label{sec:prompt_ablation}
 
-Figure~\ref{fig:prompt_ablation} and Table~\ref{tab:prompt_ablation} summarize the five prompt and occlusion ablation trials (T1--T5).
+To characterize the semantic failure boundaries of zero-shot LightNav-0 on physical hardware, we conducted controlled ablation trials during the Prompt Ablation and Final Indoor stages varying both prompt complexity and visual occlusion (placing a brown chair in front of the blue chair, or a household rice cooker in the corridor). Figure~\ref{fig:prompt_ablation} and Table~\ref{tab:prompt_ablation} summarize five representative runs (T1--T5).
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/fig4_prompt_ablation.png}
-  \caption{Prompt sensitivity and same-class occlusion ablation (Ablation~T1--T5).}
+  \caption{Prompt sensitivity and same-class occlusion ablation (T1--T5).}
   \label{fig:prompt_ablation}
 \end{figure}
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
-  \caption{Prompt phrasing and occlusion ablation results (T1--T5).}
-  \label{tab:prompt_ablation}
   \scriptsize
   \begin{tabularx}{\textwidth}{@{}p{1.2cm}p{2.3cm}Xp{1.2cm}p{3.0cm}@{}}
     \toprule
@@ -189,62 +231,61 @@ Figure~\ref{fig:prompt_ablation} and Table~\ref{tab:prompt_ablation} summarize t
     T5 & Brown chair occluding blue chair & \textit{``Go around the right side of the brown wooden chair...''} & 1.3\% & Severe \textbf{occlusion collapse}; robot could not localize target (\texttt{USER\_STOP}). \\
     \bottomrule
   \end{tabularx}
+  \caption{Prompt phrasing and occlusion ablation results (T1--T5).}
+  \label{tab:prompt_ablation}
 \end{table}
 
 These trials yield two engineering conclusions:
 \begin{enumerate}
   \item \textbf{Empirical Validation of the LightNav-0 Prompt Guide}: Short, single-target instructions (T1 and Cases~1--3) consistently outperform relational (T4, $23.6\%$ visible) and multi-clause prompts (T3 at $29.4\%$ visible / \texttt{TERRAIN\_LOCK\_TIMEOUT}; T5 collapsing to $1.3\%$ visible / \texttt{USER\_STOP}). This directly justifies stripping obstacle-avoidance clauses inside \texttt{voice\_normalizer.py} and delegating physical obstacle avoidance to the $12.5\,$Hz local safety controller.
-  \item \textbf{Same-Class Distractor Vulnerability}: When a non-chair obstacle (rice cooker, T1) blocks the path, LightNav-0 never confuses it with the target. However, when a \textit{same-class} distractor (a brown chair) partially occludes the blue chair (T2), the stateless VLM can trigger an early \texttt{AI\_STOP} at $0.522\,$m because the foreground object shares the \textit{``chair''} semantic class. Addressing this via stateful attribute verification is prioritized in Section~\ref{sec:next_memory}.
+  \item \textbf{Same-Class Distractor Vulnerability}: When a non-chair obstacle (rice cooker, T1) blocks the path, LightNav-0 never confuses it with the target. However, when a same-class distractor (a brown chair) partially occludes the blue chair (T2), the stateless VLM can trigger an early \texttt{AI\_STOP} at $0.522\,$m because the foreground object shares the \textit{``chair''} semantic class. Addressing this via stateful attribute verification is prioritized in Section~\ref{sec:next_memory}.
 \end{enumerate}
 
 \FloatBarrier
-\section{Failure Mode Taxonomy Across All 98 Indoor Runs}
+\section{Failure Mode Taxonomy}
 \label{sec:failure_taxonomy}
 
 Table~\ref{tab:failure_taxonomy} consolidates every major failure mode encountered across the 98 indoor trials, its root cause, and the specific software or firmware mitigation implemented.
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
-  \caption{Failure mode taxonomy and engineering mitigations across 98 indoor runs.}
-  \label{tab:failure_taxonomy}
   \footnotesize
   \begin{tabularx}{\textwidth}{@{}p{3.0cm}p{4.0cm}X@{}}
     \toprule
     \textbf{Failure Mode} & \textbf{Root Cause} & \textbf{Implemented Mitigation} \\
     \midrule
-    Specular Glare False Stop & Overhead reflections exceeded floor color threshold ($0.00\,$m halts). & Top-20\% luminance trimming during calibration (\textit{Stage~6}). \\
-    Shadow False Obstacle & Dark furniture shadows shifted $L^*$ brightness sharply. & 2D $(a^*, b^*)$ chromaticity Mahalanobis distance (\textit{Stage~6}). \\
+    Specular Glare False Stop & Overhead reflections exceeded floor color threshold ($0.00\,$m halts). & Top-20\% luminance trimming during calibration (Stage~6). \\
+    Shadow False Obstacle & Dark furniture shadows shifted $L^*$ brightness sharply. & 2D $(a^*, b^*)$ chromaticity Mahalanobis distance (Stage~6). \\
     Encoder Stall / Wheel Bind & Tile-seam friction bound wheels during yaw turns ($83.3\%$ stalls). & \texttt{R17\_DIRECTIONAL\_EXIT} + $85\,$mm/s straight \texttt{TERRAIN\_EXIT}. \\
-    Terrain Lock Timeout & Repeated binds or unstable grounding exceeded escape window (\textit{Stage~5}, T3). & Stabilized $1.47\,$s straight exit + single-target prompt normalization. \\
+    Terrain Lock Timeout & Repeated binds or unstable grounding exceeded escape window (Stage~5, T3). & Stabilized $1.47\,$s straight exit + single-target prompt normalization. \\
     Inference Lag Overshoot & $\sim 743\,$ms latency shifted waypoints when projected at arrival pose. & Capture-time odometry projection + \texttt{FOLLOW\_SLOWDOWN} ramp. \\
     Occlusion / Prompt Collapse & Multi-clause or relational wording degraded pointing (T3: $29.4\%$; T5: $1.3\%$). & Deterministic single-target normalization in \texttt{voice\_normalizer.py}. \\
     Same-Class Early Stop & Foreground brown chair triggered premature stop at $0.522\,$m (T2). & Stateless VLM boundary; addressed via memory in Chapter~\ref{ch:next_steps}. \\
     \bottomrule
   \end{tabularx}
+  \caption{Real-world failure mode taxonomy and engineering mitigations.}
+  \label{tab:failure_taxonomy}
 \end{table}
-\FloatBarrier
-
-Six of the seven failure modes in Table~\ref{tab:failure_taxonomy} are resolved directly by the finalized control, safety, and prompt-normalization stack. The sole remaining semantic limitation—same-class distractor early stops—motivates the attribute-verification and semantic-memory roadmap detailed in Section~\ref{sec:next_memory}.
 
 \section{Voice Control and Cross-Device LAN Verification}
 \label{sec:voice_eval}
 
 Beyond navigation telemetry, the human-robot web and voice interface was validated under real campus/home LAN conditions:
 \begin{itemize}
-  \item \textbf{Offline QR Code Decode Accuracy}: Four generated inline SVG QR codes (covering \texttt{localhost}, LAN IPv4, and \texttt{/?view=phone} URLs) were rasterized and verified with OpenCV's \texttt{QRCodeDetector}, achieving \textbf{4/4 (100\%) exact URL recovery} with zero external network calls.
+  \item \textbf{Offline QR Code Decode Accuracy}: Four generated inline SVG QR codes (covering \texttt{localhost}, LAN IPv4, and \texttt{/?view=phone} URLs) were rasterized and verified with OpenCV's \texttt{QRCodeDetector}, achieving 4/4 exact URL recovery with zero external network calls.
   \item \textbf{Cloudflare WARP Exclusion}: On Windows hosts running Cloudflare WARP (\texttt{172.16.0.2}), earlier naive UDP probes produced unreachable QR links; the hardened \texttt{\_detect\_lan\_ip()} probe successfully bypassed \texttt{172.16.0.2} and resolved the true \texttt{192.168.x.x} LAN address automatically.
-  \item \textbf{Cross-Device Bidirectional Sync}: Switching voice language (\texttt{VI | EN}) or \textit{Auto-Run} on either the smartphone remote or the PC console (Figure~\ref{fig:web_ui_final}) propagated cleanly to the paired device within one $600\,$ms polling cycle without feedback loops.
+  \item \textbf{Cross-Device Bidirectional Sync}: Switching voice language (\texttt{VI | EN}) or Auto-Run on either the smartphone remote or the PC console (Figure~\ref{fig:web_ui_final}) propagated cleanly to the paired device within one $600\,$ms polling cycle without feedback loops.
 \end{itemize}
 
 \section{End-to-End Latency Budget and Local Rollout Primitive Analysis}
 \label{sec:latency_rollout}
 
-Table~\ref{tab:latency_budget} decomposes the sensing-to-actuation latency across both loops, and Figure~\ref{fig:dual_rate_timing} plots the measured multi-tier timing hierarchy.
+To verify how the dual-rate architecture maintains smooth closed-loop motion despite low-frequency neural updates, Table~\ref{tab:latency_budget} decomposes the end-to-end sensing-to-actuation latency across both asynchronous loops, and Figure~\ref{fig:dual_rate_timing} plots the measured multi-tier timing hierarchy alongside per-build LightNav-0 latency stability.
 
-\begin{table}[!htbp]
+In Figure~\ref{fig:dual_rate_timing}(a), the nested timing budget spans over an order of magnitude from bottom to top: the ORC Control Hub executes closed-loop wheel PI regulation every $50\,$ms ($20\,$Hz), the PC arbitration loop targets $80\,$ms ($12.5\,$Hz; measured effective cadence $\approx 10.3\text{--}10.6\,$ticks/s in acceptance logs, e.g., $169$ ticks over $16.47\,$s in Case~1, due to synchronous camera/freespace reads), the hub's $250\,$ms command watchdog tolerates roughly two dropped wireless packets before cutting motor power, and LightNav-0 executes asynchronously at $\sim 1.2\,$Hz. Figure~\ref{fig:dual_rate_timing}(b) confirms that across all 16 indoor builds and the 4 outdoor concrete runs, per-build median LightNav-0 latency remained tightly bounded between $704\,$ms and $848\,$ms (98-run global median $\approx 743\,$ms; outdoor $742\text{--}758\,$ms), verifying that temporal visual-token compression prevents latency drift even during $86\,$s hidden-target search episodes.
+
+\begin{table}[H]
   \centering
-  \caption{End-to-end latency budget across VLA, local safety, and motor-hub loops.}
-  \label{tab:latency_budget}
   \footnotesize
   \begin{tabularx}{\textwidth}{@{}p{3.6cm}p{2.4cm}p{1.9cm}X@{}}
     \toprule
@@ -253,30 +294,29 @@ Table~\ref{tab:latency_budget} decomposes the sensing-to-actuation latency acros
     CSI RGB Capture + LAN & $15\,$FPS stream & $25\text{--}45\,$ms & Bounded by local Wi-Fi jitter; frames stamped at $t_{\text{cap}}$. \\
     LightNav-0 4B Inference & $\sim 1.2\,$Hz async & $704\text{--}848\,$ms & Dominant semantic bottleneck (98-run median $\approx 743\,$ms). \\
     CIE~$L^*a^*b^*$ Floor Freespace & $\approx 8.3\,$Hz ($120\,$ms) & $< 10\,$ms & Runs on PC CPU; updates $3.5\,$s local obstacle memory. \\
-    P0/P1/P2 Rollout Arbiter & $12.5\,$Hz ($80\,$ms) & $< 3\,$ms & Evaluates candidate diagonal arcs against occupancy buffer. \\
+    P2 Local Planner \& Arbiter & $12.5\,$Hz ($80\,$ms) & $< 3\,$ms & Evaluates candidate diagonal arcs against occupancy buffer. \\
     SSH \texttt{VLA\_VELOCITY\_V1} + Hub & $12.5\,$Hz / $20\,$Hz PI & $10\text{--}20\,$ms & Closed-loop $50\,$ms wheel PI on \texttt{R17\_DIRECTIONAL\_EXIT} ($250\,$ms watchdog). \\
     \bottomrule
   \end{tabularx}
+  \caption{End-to-end multi-tier latency budget across control loops.}
+  \label{tab:latency_budget}
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/fig8_dual_rate_timing.png}
-  \caption{Multi-tier timing hierarchy and per-stage LightNav-0 latency stability.}
+  \caption{Multi-tier timing hierarchy and per-build VLA latency stability.}
   \label{fig:dual_rate_timing}
 \end{figure}
-\FloatBarrier
 
-In Figure~\ref{fig:dual_rate_timing}(a), the nested timing budget spans over an order of magnitude from bottom to top: the ORC Control Hub executes closed-loop wheel PI regulation every $50\,$ms ($20\,$Hz), the PC arbitration loop targets $80\,$ms ($12.5\,$Hz; measured effective cadence $\approx 10.3\text{--}10.6\,$ticks/s in acceptance logs, e.g., $169$ ticks over $16.47\,$s in Case~1, due to synchronous camera/freespace reads), the hub's $250\,$ms command watchdog tolerates roughly two dropped wireless packets before cutting motor power, and LightNav-0 executes asynchronously at $\sim 1.2\,$Hz. Figure~\ref{fig:dual_rate_timing}(b) confirms that across all 16 indoor builds and the 4 outdoor concrete runs, per-build median LightNav-0 latency remained tightly bounded between $704\,$ms and $848\,$ms (98-run global median $\approx 743\,$ms; outdoor $742\text{--}758\,$ms), verifying that temporal visual-token compression prevents latency drift even during $86\,$s hidden-target search episodes.
+The session rollout ratio is the number of rollout ticks divided by the number of motion ticks counted by the controller. In Case~2, where a yellow helmet sat directly on the line of sight to the blue chair, the reported rollout ratio was $64.7\%$. Inspecting the logged primitive histogram reveals disciplined, non-oscillatory selection: \texttt{diag\_090\_l050} accounted for $92$ ticks (executing the primary left-side detour around the barrier), \texttt{diag\_075\_r045} accounted for $51$ ticks (curving back inward once the obstacle cleared the right flank), and \texttt{diag\_090\_r050} accounted for $14$ ticks (final corridor re-alignment). By contrast, Case~1 (unobstructed) required only $14.6\%$ rollout ticks, and Case~3 (hidden target) required $11.0\%$ rollout ticks because the primary challenge was room-scale target acquisition (\texttt{SEARCH\_SPIN}/\texttt{EXPLORE\_ALIGN}) and wheel-bind recovery (\texttt{TERRAIN\_EXIT}).
 
-In Case~2, where a yellow helmet sat directly on the line of sight to the blue chair, $64.7\%$ of all $393$ ticks were executed by P2 \texttt{LOCAL\_AVOID}. Inspecting the logged primitive histogram reveals disciplined, non-oscillatory selection: \texttt{diag\_090\_l050} accounted for $92$ ticks (executing the primary left-side detour around the barrier), \texttt{diag\_075\_r045} accounted for $51$ ticks (curving back inward once the obstacle cleared the right flank), and \texttt{diag\_090\_r050} accounted for $14$ ticks (final corridor re-alignment). By contrast, Case~1 (unobstructed) required only $14.6\%$ rollout ticks, and Case~3 (hidden target) required $11.0\%$ rollout ticks because the primary challenge was room-scale target acquisition (\texttt{SEARCH\_SPIN}/\texttt{EXPLORE\_ALIGN}) and wheel-bind recovery (\texttt{TERRAIN\_EXIT}).
-
-\section{Onboard Monocular Visual Evidence of Acceptance Scenarios}
+\section{Onboard Images from the Acceptance Tests}
 \label{sec:visual_evidence}
 
-Figure~\ref{fig:case_cam_evidence} presents synchronized onboard $640\times 480$ CSI camera frames extracted from the three final acceptance runs.
+While the physical robot platform and cross-device PC/smartphone web interfaces are documented in Chapter~\ref{ch:architecture} and Figure~\ref{fig:web_ui_final}, Figure~\ref{fig:case_cam_evidence} presents synchronized onboard $640\times 480$ CSI camera frames extracted directly from the three acceptance ZIP archives (\texttt{lightnav\_session/frames/}). In Case~1 (frame~\texttt{\#2293}), glossy overhead reflections are visible across the foreground floor tiles, confirming that top-20\% $L^*$ glare trimming prevented false stops along the direct approach. In Case~2 (frame~\texttt{\#16186}), the yellow helmet occupies the lower-central ROI while the blue chair remains visible above it, illustrating why LightNav-0 kept \texttt{visible=True} while P2 \texttt{LOCAL\_AVOID} executed the left-flank detour. In Case~3 (frame~\texttt{\#19173}), the robot re-acquires the blue chair from a low oblique angle around the room corner immediately after completing \texttt{SEARCH\_SPIN} and two \texttt{TERRAIN\_EXIT} recoveries.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.32\textwidth}
     \centering
@@ -295,22 +335,17 @@ Figure~\ref{fig:case_cam_evidence} presents synchronized onboard $640\times 480$
     \includegraphics[width=\linewidth,height=3.6cm,keepaspectratio]{figures/case3_hidden.jpg}
     \caption{Case~3 (frame~\texttt{\#19173}).}
   \end{subfigure}
-  \caption{Onboard monocular camera frames from indoor acceptance Cases~1--3.}
+  \caption{Onboard monocular camera frames from the three final acceptance runs.}
   \label{fig:case_cam_evidence}
 \end{figure}
-\FloatBarrier
-
-In Case~1 (frame~\texttt{\#2293}), glossy overhead reflections appear across the foreground floor tiles, confirming that top-20\% $L^*$ glare trimming prevented false stops along the direct approach. In Case~2 (frame~\texttt{\#16186}), the yellow helmet occupies the lower-central ROI while the blue chair remains visible above it, illustrating why LightNav-0 kept \texttt{visible=True} while P2 \texttt{LOCAL\_AVOID} executed the left-flank detour. In Case~3 (frame~\texttt{\#19173}), the robot re-acquires the blue chair from a low oblique angle around the room corner immediately after completing \texttt{SEARCH\_SPIN} and two \texttt{TERRAIN\_EXIT} recoveries.
 
 \section{Statistical Summary of Duration, Distance, Visibility, and Latency}
 \label{sec:stat_summary}
 
-Table~\ref{tab:phase_stats} summarizes the per-stage descriptive statistics across all 98 indoor real-robot trials.
+To complement the completion rates in Table~\ref{tab:phase_summary}, Table~\ref{tab:phase_stats} summarizes the mean duration, mean travel distance, mean target visibility, and median/maximum LightNav-0 inference latency grouped by the same eight indoor development stages.
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
-  \caption{Per-stage descriptive statistics across all 98 indoor trials.}
-  \label{tab:phase_stats}
   \footnotesize
   \begin{tabular}{@{}lcccccc@{}}
     \toprule
@@ -326,21 +361,21 @@ Table~\ref{tab:phase_stats} summarizes the per-stage descriptive statistics acro
     Final Indoor      & 7  & 37.8\,s & 1.99\,m & 69.9\% & 714.0\,ms & 823\,ms \\
     \bottomrule
   \end{tabular}
+  \caption{Per-stage descriptive statistics across 98 indoor trials.}
+  \label{tab:phase_stats}
 \end{table}
 
-Across all eight indoor stages, median LightNav-0 inference latency remained tightly clustered between $704\,$ms and $768\,$ms regardless of trajectory length, confirming consistent GPU compute bounds even during $86\,$s hidden-target search episodes. Meanwhile, average traveled distance grew from $0.73\,$m in \textit{Baseline VLA} open-corridor tests to $2.0\text{--}3.8\,$m in finalized obstacle-avoidance and hidden-target benchmarks, reflecting the progression toward harder real-world scenarios.
+Across all eight indoor stages, median LightNav-0 inference latency remained tightly clustered between $704\,$ms and $768\,$ms regardless of trajectory length, confirming consistent GPU compute bounds even during $86\,$s hidden-target search episodes. Meanwhile, average traveled distance grew from $0.73\,$m in Baseline VLA open-corridor tests to $2.0\text{--}3.8\,$m in finalized obstacle-avoidance and hidden-target benchmarks, reflecting the progression toward harder real-world scenarios.
 
 \section{Outdoor Cross-Domain Generalization on Rough Concrete}
 \label{sec:outdoor_gen}
 
-To verify whether the navigation stack transfers zero-shot outside the indoor tiled room where it was developed, we moved the physical robot onto an unseen \textbf{outdoor rough concrete courtyard} under natural daylight without recalibrating \texttt{floor\_homography.json}, without tuning CIE~$L^*a^*b^*$ thresholds, and without modifying LightNav-0 weights. We ran four progressively harder scenarios on the finalized build: direct approach to the blue chair (O1), one mid-path obstacle (O2), two mid-path obstacles (O3), and two mid-path obstacles while switching the semantic target to a \textbf{brown wooden chair} (O4).
+To verify whether the navigation stack transfers zero-shot outside the indoor tiled room where it was developed, we moved the physical robot onto an unseen outdoor rough concrete courtyard under natural daylight without recalibrating \texttt{floor\_homography.json}, without tuning CIE~$L^*a^*b^*$ thresholds, and without modifying LightNav-0 weights. We ran four progressively harder scenarios on the finalized build: direct approach to the blue chair (O1), one mid-path obstacle (O2), two mid-path obstacles (O3), and two mid-path obstacles while switching the semantic target to a brown wooden chair (O4).
 
-Table~\ref{tab:outdoor_results} summarizes the four outdoor concrete trials (O1--O4), and Figure~\ref{fig:outdoor_trajs} plots their 2D odometry trajectories.
+Table~\ref{tab:outdoor_results} summarizes the exact telemetry from all four outdoor runs (matching \texttt{OUTDOOR\_\allowbreak SUMMARY.txt} tick-span metrics\footnote{Logged prompts were \textit{``Go to the chair and stop.''} for O1 and \textit{``Go to the wooden chair and stop.''} for O4. Full session durations (\texttt{session\_end.duration\_s}) are $\approx 0.73\,$s longer than tick-span durations, and O4's \texttt{session\_end.rollout\_ratio} is $15.85\%$.}), and Figure~\ref{fig:outdoor_trajs} plots the corresponding 2D odometry trajectories. Figure~\ref{fig:outdoor_trajs} demonstrates smooth, oscillation-free planar trajectories across all four uncalibrated rough-concrete runs, showing a brief \texttt{SEARCH\_SPIN} re-acquisition turn in O2 and disciplined \texttt{LOCAL\_AVOID} obstacle detours in O4 without false floor stops. External setup photographs appear in Figure~\ref{fig:outdoor_photos}, onboard monocular frames from O4 in Figure~\ref{fig:outdoor_onboard}, and the indoor-versus-outdoor summary comparison in Figure~\ref{fig:indoor_vs_outdoor}.
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
-  \caption{Outdoor zero-shot generalization results on rough concrete (O1--O4).}
-  \label{tab:outdoor_results}
   \scriptsize
   \begin{tabular}{@{}lccccccccc@{}}
     \toprule
@@ -352,71 +387,67 @@ Table~\ref{tab:outdoor_results} summarizes the four outdoor concrete trials (O1-
     O4: 2-Obs Brown     & 24.59\,s & 2.026\,m & 263 & 77.4\% (24/31)  & 743.6\,ms & 14.8\% & 0 / 0 & 0.072\,m & \texttt{AI\_STOP} \\
     \bottomrule
   \end{tabular}
+  \caption{Outdoor zero-shot generalization results on rough concrete (O1--O4).}
+  \label{tab:outdoor_results}
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/fig7_outdoor_trajectories.png}
-  \caption{2D odometry trajectories of outdoor rough-concrete runs O1--O4.}
+  \caption{2D odometry trajectories of outdoor rough-concrete runs (O1--O4).}
   \label{fig:outdoor_trajs}
 \end{figure}
-\FloatBarrier
 
-Logged prompts were \textit{``Go to the chair and stop.''} for O1 and \textit{``Go to the wooden chair and stop.''} for O4; full session durations (\texttt{session\_end.duration\_s}) are $\approx 0.73\,$s longer than tick-span durations, and O4's \texttt{session\_end.rollout\_ratio} is $15.85\%$. Figure~\ref{fig:outdoor_trajs} demonstrates smooth, oscillation-free planar trajectories across all four uncalibrated rough-concrete runs, showing a brief \texttt{SEARCH\_SPIN} re-acquisition turn in O2 and disciplined \texttt{LOCAL\_AVOID} obstacle detours in O4 without false floor stops. Figure~\ref{fig:outdoor_photos} shows external photographs of the outdoor setup and stopping standoff.
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{figures/outdoor_scene_setup.png}
-    \caption{Outdoor concrete testbench.}
+    \includegraphics[width=\linewidth,height=5.4cm,keepaspectratio]{figures/outdoor_scene_setup.png}
+    \caption{Outdoor concrete testbench with blue chair, brown wooden chair, and small can obstacle.}
   \end{subfigure}
   \hfill
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{figures/outdoor_stop_margin.png}
-    \caption{Terminal \texttt{AI\_STOP} standoff ($\ge 50\,$cm).}
+    \includegraphics[width=\linewidth,height=5.4cm,keepaspectratio]{figures/outdoor_stop_margin.png}
+    \caption{Observed terminal \texttt{AI\_STOP} standoff distance ($\ge 50\,$cm) triggered by \texttt{MODEL\_TARGET\_STOP}.}
   \end{subfigure}
-  \caption{Outdoor rough-concrete test setup and observed stopping standoff.}
+  \caption{Outdoor rough-concrete zero-shot test setup and terminal stop.}
   \label{fig:outdoor_photos}
 \end{figure}
-\FloatBarrier
 
-Figure~\ref{fig:outdoor_onboard} shows onboard CSI frames from O4, and Figure~\ref{fig:indoor_vs_outdoor} compares the indoor acceptance suite ($n=3$) against the outdoor zero-shot suite ($n=4$).
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \includegraphics[width=\linewidth,height=4.8cm,keepaspectratio]{figures/outdoor_avoid_O4.jpg}
+    \includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{figures/outdoor_avoid_O4.jpg}
     \caption{Frame~\texttt{\#14198} (\texttt{LOCAL\_AVOID}).}
   \end{subfigure}
   \hfill
   \begin{subfigure}[b]{0.48\textwidth}
     \centering
-    \includegraphics[width=\linewidth,height=4.8cm,keepaspectratio]{figures/outdoor_stop_O4.jpg}
+    \includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{figures/outdoor_stop_O4.jpg}
     \caption{Frame~\texttt{\#14345} (\texttt{MODEL\_TARGET\_STOP}).}
   \end{subfigure}
-  \caption{Onboard monocular views from outdoor concrete run O4.}
+  \caption{Onboard monocular views from outdoor run O4.}
   \label{fig:outdoor_onboard}
 \end{figure}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/fig9_indoor_vs_outdoor.png}
-  \caption{Cross-domain comparison of indoor acceptance vs.\ outdoor zero-shot runs.}
+  \caption{Cross-domain comparison: Indoor Acceptance vs.\ Outdoor Zero-Shot.}
   \label{fig:indoor_vs_outdoor}
 \end{figure}
 \FloatBarrier
 
-Across Figure~\ref{fig:outdoor_onboard}, frame~\texttt{\#14198} captures O4 bypassing both the foreground blue plastic chair distractor (left) and the metal bucket obstacle (right) on uncalibrated rough concrete without false floor triggers, while frame~\texttt{\#14345} confirms a centered terminal \texttt{MODEL\_TARGET\_STOP} on the brown wooden chair ($24.59\,$s, $2.026\,$m, $77.4\%$ visibility, $0$ \texttt{TURN\_BIND}, $0$ stalls). In Figure~\ref{fig:indoor_vs_outdoor}, cross-domain parity holds tightly between the Indoor Final Acceptance suite (Cases~1--3, $n=3$) and Outdoor Zero-Shot suite (O1--O4, $n=4$): \texttt{AI\_STOP} completion reaches $100.0\%$ vs.\ $100.0\%$, mean target visibility is $79.6\%$ vs.\ $76.8\%$, mean P2 rollout drops from $30.1\%$ indoors to $4.0\%$ outdoors (reflecting wider outdoor clearances), mean LightNav-0 latency stays consistent at $819.8\,$ms vs.\ $747.0\,$ms, and both suites record zero encoder stalls.
+Across Figure~\ref{fig:outdoor_onboard}, frame~\texttt{\#14198} captures O4 bypassing both the foreground blue plastic chair distractor (left) and the metal bucket obstacle (right) on uncalibrated rough concrete without false floor triggers, while frame~\texttt{\#14345} confirms a centered terminal \texttt{MODEL\_TARGET\_STOP} on the brown wooden chair ($24.59\,$s, $2.026\,$m, $77.4\%$ visibility, $0$ \texttt{TURN\_BIND}, $0$ stalls). In Figure~\ref{fig:indoor_vs_outdoor}, both the Indoor Final Acceptance suite (Cases~1--3, $n=3$) and Outdoor Zero-Shot suite (O1--O4, $n=4$) ended in \texttt{AI\_STOP} ($3/3$ and $4/4$), with mean target visibility of $79.6\%$ vs.\ $76.8\%$, mean P2 rollout dropping from $30.1\%$ indoors to $4.0\%$ outdoors (reflecting wider outdoor clearances), and mean LightNav-0 latency at $819.8\,$ms vs.\ $747.0\,$ms. Both test sets recorded zero stalls, although the small sample sizes limit generalization.
 
 \FloatBarrier
-\subsection{Diagnostic Analysis of the Outdoor Standoff Distance ($\ge 50\,$cm)}
+\subsection{Diagnostic Analysis of the Outdoor Standoff Distance}
 
 Field inspection showed smooth motion across all four outdoor trials, with one consistent behavioral trait: the robot stopped roughly $50\text{--}70\,$cm ahead of the chair (Figure~\ref{fig:outdoor_photos}b) rather than driving right up to the legs. Forensic analysis of the \texttt{stop\_decision} and \texttt{safety\_eval} logs rules out any false obstacle block from the rough concrete texture:
 \begin{itemize}
   \item Every run terminated with \texttt{state=LATCHED\_AI\_STOP}, \texttt{reason=MODEL\_TARGET\_STOP}, \texttt{lightnav\_safe=True}, and \texttt{rollout\_active=False}, confirming that LightNav-0 itself emitted \texttt{stop=True} with \texttt{visible=True}.
-  \item Rough concrete actually provided \textit{higher} traction consistency than glossy indoor tiles, yielding \textbf{0 \texttt{TURN\_BIND}} and \textbf{0 encoder stalls} across all $997$ outdoor control ticks and $7.646\,$m of total travel.
+  \item Rough concrete actually provided higher traction consistency than glossy indoor tiles, yielding 0 \texttt{TURN\_BIND} and 0 encoder stalls across all $997$ outdoor control ticks and $7.646\,$m of total travel.
   \item Stopping at $50\text{--}70\,$cm reflects LightNav-0's pre-trained embodied safety radius (standard VLN benchmarks define arrival within $\le 1.0\,$m of the target) and provides a safer operational margin for physical hardware than forcing closer terminal contact.
 \end{itemize}

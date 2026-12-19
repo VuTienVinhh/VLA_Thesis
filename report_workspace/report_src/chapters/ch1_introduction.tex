@@ -3,7 +3,7 @@
 
 \section{Motivation: Natural Human-Robot Interaction for Everyday Navigation}
 
-Everyday \textbf{Human-Robot Interaction (HRI)} in offices, laboratories, and homes demands that a non-expert user be able to command a mobile robot through simple natural speech or text—for example, \textit{``Go to the blue chair and stop''}—without first surveying the room or operating specialized robotics software. Today's reference software for indoor mobile navigation, the \textbf{ROS~2 Navigation Stack (Nav2)}~\cite{macenski2020nav2}, works well in static warehouses and factories, but creates three practical barriers for everyday HRI in changing indoor spaces:
+Everyday Human-Robot Interaction (HRI) in offices, laboratories, and homes demands that a non-expert user be able to command a mobile robot through simple natural speech or text—for example, \textit{``Go to the blue chair and stop''}—without first surveying the room or operating specialized robotics software. Today's reference software for indoor mobile navigation, the ROS~2 Navigation Stack (Nav2)~\cite{macenski2020nav2}, works well in static warehouses and factories, but creates three practical barriers for everyday HRI in changing indoor spaces:
 
 \begin{enumerate}
   \item \textbf{Pre-mapping overhead and map brittleness}: Entering a new room requires a manual teleoperation pass to build a metric occupancy grid via Simultaneous Localization and Mapping (SLAM), followed by Adaptive Monte Carlo Localization (AMCL) tuning. Moving furniture or adding temporary obstacles invalidates the stored grid and degrades localization.
@@ -11,35 +11,33 @@ Everyday \textbf{Human-Robot Interaction (HRI)} in offices, laboratories, and ho
   \item \textbf{Absence of semantic goal understanding}: A purely geometric planner only accepts metric poses $(x, y, \theta)$ in a map frame. Acting on an everyday verbal request requires an external object detector, a semantic map database, and a coordinate-translation pipeline.
 \end{enumerate}
 
-A navigation \textbf{Vision-Language-Action (VLA)} model removes the pre-built map, the range sensor, and the metric coordinate goal from this chain. From a short history of forward monocular RGB frames and a natural-language instruction, the model outputs a short-horizon motion plan directly~\cite{lightnav0,zhang2024navid,shah2023vint}. Because semantic grounding resides inside the pre-trained weights, the same system can operate zero-shot in an unfamiliar room as soon as the user speaks or types a target.
+A navigation Vision-Language-Action (VLA) model removes the pre-built map, the range sensor, and the metric coordinate goal from this chain. From a short history of forward monocular RGB frames and a natural-language instruction, the model outputs a short-horizon motion plan directly~\cite{lightnav0,zhang2024navid,shah2023vint}. Because semantic grounding resides inside the pre-trained weights, the same system can operate zero-shot in an unfamiliar room as soon as the user speaks or types a target.
 
 Moving a navigation VLA from offline benchmarks onto a physical four-wheel mobile robot, however, exposes four real-world engineering challenges that directly motivate the architecture and experiments in the subsequent chapters:
 \begin{itemize}
   \item \textbf{Inference--actuation rate gap}: Running a compact 4B-parameter VLA on a consumer laptop GPU operates at roughly $\sim 1\,$Hz, whereas wheeled motion tracking and reactive obstacle braking require an order-of-magnitude faster control loop ($12.5\,$Hz PC arbitration above a $20\,$Hz motor-hub wheel PI loop).
   \item \textbf{Monocular safety blind zones and visual artifacts}: A learned semantic policy provides no hard geometric clearance guarantee. Low obstacles can lie directly along the line of sight to a visible target, the floor immediately ahead of the front bumper falls outside the camera's field of view, and specular ceiling-lamp glare or cast shadows on glossy tiles can trigger false obstacle detections.
-  \item \textbf{Low-level traction and wheel-binding friction}: Uneven lateral friction on tile seams, floor cables, or carpet edges can bind a wheel during in-place rotation and escalate into encoder stalls unless the controller and motor-hub firmware cooperate on directional recovery and hardware watchdogs.
+  \item \textbf{Low-level traction and wheel-binding friction}: Uneven lateral friction on tile seams, floor cables, or carpet edges can bind a wheel during in-place rotation and escalate into encoder stalls unless the controller and motor-hub firmware cooperate on directional recovery and firmware watchdogs.
   \item \textbf{Prompt sensitivity, occlusion, and operator ergonomics}: Colloquial, multi-clause, or bilingual Vietnamese/English speech lowers target visibility unless normalized into a concise single-target instruction, and targets starting out of view require an active search routine. Field testing also requires a low-latency cross-device remote (PC browser and LAN smartphone voice) paired with synchronized telemetry archives for quantitative debugging.
 \end{itemize}
 
-This project designs, implements, and validates a complete \textbf{Vision-Language-Action Control System for Mobile Robot Navigation} built around \textbf{LightNav-0}~\cite{lightnav0}. The system pairs an asynchronous PC-hosted VLA planner with a $12.5\,$Hz local tracking and monocular floor-freespace safety controller, an onboard Raspberry~Pi~4 camera and command relay, and motor-hub firmware running a $20\,$Hz wheel-speed loop guarded by a $250\,$ms watchdog—all controlled from a synchronized PC console or smartphone voice remote over local Wi-Fi.
+This project designs, implements, and validates a complete Vision-Language-Action Control System for Mobile Robot Navigation built around LightNav-0~\cite{lightnav0}. The system pairs an asynchronous PC-hosted VLA planner with a $12.5\,$Hz local tracking and monocular floor-freespace safety controller, an onboard Raspberry~Pi~4 camera and command relay, and motor-hub firmware running a $20\,$Hz wheel-speed loop guarded by a $250\,$ms watchdog—all controlled from a synchronized PC console or smartphone voice remote over local Wi-Fi.
 
 \section{Project Objectives and Requirement Traceability}
 
-The official HCMUT OISP Engineering Project specification (Project ID: \texttt{HK261-DAGD1-479}) establishes four core project objectives:
+The official HCMUT OISP Engineering Project specification (\texttt{HK261-DAGD1-479}) establishes four core research and engineering objectives:
 
 \begin{enumerate}
   \item \textbf{Survey and architectural selection}: Survey classical navigation baselines and open-source VLA/VLN models (ROS~2 Nav2, ViNT, NaVid, OpenVLA, $\pi_0/\pi_{0.5}$, and LightNav-0), compare their sensing, command, action-space, training, and size profiles, and select an integration architecture for our four-wheel mobile robot platform.
   \item \textbf{Control interface and demonstration data pipeline}: Build a unified remote console operating from both a PC browser and a LAN smartphone, together with a synchronized logging pipeline (\texttt{VLA\_DEBUG\_*.zip}) capturing RGB frames, odometry, velocity commands, and model predictions for offline analysis and future dataset curation.
-  \item \textbf{VLA model integration and control alignment}: Integrate the selected model (\textbf{LightNav-0}) into a real-time dual-rate control stack, and align prompt normalization, coordinate-frame projection, monocular floor-freespace safety, and terrain recovery through iterative physical trials.
+  \item \textbf{VLA model integration and control alignment}: Integrate the selected model (LightNav-0) into a real-time dual-rate control stack, and align prompt normalization, coordinate-frame projection, monocular floor-freespace safety, and terrain recovery through iterative physical trials.
   \item \textbf{Real-hardware integration and quantitative evaluation}: Validate the full software--hardware stack on the physical four-wheel mobile robot and measure task completion, safety margins, timing behavior, and failure boundaries across structured indoor and outdoor scenarios.
 \end{enumerate}
 
-Table~\ref{tab:req_traceability} summarizes the requirement traceability matrix for these four objectives.
+The requirement traceability matrix below maps each project objective to its engineering realization, verification evidence, and report chapters.
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
-  \caption{Project objectives and requirement traceability matrix (Project ID: \texttt{HK261-DAGD1-479}).}
-  \label{tab:req_traceability}
   \footnotesize
   \begin{tabularx}{\textwidth}{@{}p{0.8cm}p{3.4cm}Xp{2.6cm}p{1.3cm}@{}}
     \toprule
@@ -49,23 +47,22 @@ Table~\ref{tab:req_traceability} summarizes the requirement traceability matrix 
     \addlinespace[3pt]
     R2 & Control interface \& demonstration logging workflow & Cross-device Web UI, HTTPS Phone Remote via offline QR, bilingual voice normalizer, synchronized \texttt{VLA\_DEBUG\_*.zip} logger & 82/82 offline unit tests PASS; 4/4 QR decode; 98 logs & Ch.~\ref{ch:architecture}, \ref{ch:implementation} \\
     \addlinespace[3pt]
-    R3 & Model adaptation / alignment for language-guided navigation & Zero-shot LightNav-0 deployment with deterministic prompt normalization, dual-rate $SE(2)$ tracker, and parameter calibration over 16 iterative builds & 16-build ablation; prompt ablation & Ch.~\ref{ch:architecture}, \ref{ch:experiments} \\
+    R3 & Model adaptation / alignment for language-guided navigation & Zero-shot LightNav-0 deployment with deterministic prompt normalization, dual-rate $SE(2)$ tracker, and parameter calibration over 16 iterative builds & Phase 2--6.6 ablation; prompt ablation & Ch.~\ref{ch:architecture}, \ref{ch:experiments} \\
     \addlinespace[3pt]
-    R4 & Full real-hardware integration \& experimental evaluation & 98 real-robot trials across 16 iterative builds; 3 final acceptance tests (Direct, Obstacle, Hidden Target) on Hub \texttt{R17\_DIRECTIONAL\_EXIT} & 85.7\% Final Indoor \texttt{AI\_STOP}; 3/3 final PASS & Ch.~\ref{ch:experiments}, \ref{ch:conclusion} \\
+    R4 & Full real-hardware integration \& experimental evaluation & 98 real-robot trials across 16 iterative builds (Phase~2--6.6); 3 final acceptance tests (Direct, Obstacle, Hidden Target) on Hub \texttt{R17\_\allowbreak DIRECTIONAL\_\allowbreak EXIT} & 85.7\% Phase 6.6 \texttt{AI\_STOP}; 3/3 final PASS & Ch.~\ref{ch:experiments}, \ref{ch:conclusion} \\
     \bottomrule
   \end{tabularx}
+  \caption{Project objectives and requirement traceability matrix (\texttt{HK261-DAGD1-479}).}
+  \label{tab:req_traceability}
 \end{table}
-\FloatBarrier
-
-Each objective in Table~\ref{tab:req_traceability} is paired with concrete verification evidence—ranging from offline unit tests to hardware field trials—and maps cleanly onto the chapters that follow.
 
 \section{Project Scope and Strategic Positioning}
 
 \subsection{Zero-Shot VLA Deployment vs.\ Custom Teleoperation Fine-Tuning}
 
-Early in this study we evaluated whether to deploy a pre-trained VLA zero-shot or fine-tune a model on custom teleoperation logs. Fine-tuning a 4B-parameter VLA typically requires thousands of diverse, cleanly labeled demonstration episodes and multi-GPU compute~\cite{lightnav0,kim2024openvla}. Fine-tuning on a small, single-room dataset risks catastrophic forgetting of open-vocabulary grounding and degrades generalization to unseen lighting and furniture layouts.
+At the outset of this research, we evaluated whether to deploy a pre-trained VLA zero-shot or fine-tune a model on custom teleoperation logs. Fine-tuning a 4B-parameter VLA typically requires thousands of diverse, cleanly labeled demonstration episodes and multi-GPU compute~\cite{lightnav0,kim2024openvla}. Fine-tuning on a small, single-room dataset risks catastrophic forgetting of open-vocabulary grounding and degrades generalization to unseen lighting and furniture layouts.
 
-\textbf{LightNav-0}~\cite{lightnav0}, by contrast, is pre-trained on more than $2{,}000$ indoor and outdoor scenes and $4{,}000$ hours of navigation data, and outputs embodiment-agnostic $SE(2)$ waypoint chunks from monocular RGB. We therefore adopted two foundational priorities:
+LightNav-0~\cite{lightnav0}, by contrast, is pre-trained on more than $2{,}000$ indoor and outdoor scenes and $4{,}000$ hours of navigation data, and outputs embodiment-agnostic $SE(2)$ waypoint chunks from monocular RGB. We therefore adopted two primary engineering priorities:
 \begin{enumerate}
   \item \textbf{Zero-shot physical transfer}: Keep LightNav-0's pre-trained spatial reasoning frozen and focus engineering effort on the real-world systems gap: dual-rate tracking, monocular freespace safety, glare and shadow rejection, hidden-target search, and wheel-bind recovery.
   \item \textbf{Data-ready teleoperation infrastructure}: Instrument every session to export a \texttt{VLA\_DEBUG\_*.zip} archive containing time-aligned RGB frames, odometry, velocity commands, and telemetry. This satisfies the logging requirement and provides a clean foundation for future domain-specific fine-tuning (Chapter~\ref{ch:next_steps}).
@@ -73,21 +70,25 @@ Early in this study we evaluated whether to deploy a pre-trained VLA zero-shot o
 
 \subsection{Four-Wheel Mobile Robot Platform Scope}
 
-This wheeled-platform study targets a compact \textbf{four-wheel mobile robot platform} executing conservative planar velocity commands $(v_x, v_y, \omega_z)$ with bounded forward speed ($v_x \le 120\,$mm/s), tight lateral damping ($|v_y| \le 40\,$mm/s), and regulated yaw rate ($|\omega_z| \le 350\,$mrad/s). Because LightNav-0 is trained predominantly on forward-facing planar trajectories, the current work concentrates on end-to-end task completion, operational stability, collision-avoidance safety margins, and natural operator interaction rather than specialized high-speed maneuvers.
+All experimental design and validation work targets a compact four-wheel mobile robot platform executing conservative planar velocity commands $(v_x, v_y, \omega_z)$ with bounded forward speed ($v_x \le 120\,$mm/s), tight lateral damping ($|v_y| \le 40\,$mm/s), and regulated yaw rate ($|\omega_z| \le 350\,$mrad/s). Because LightNav-0 is trained predominantly on forward-facing planar trajectories, this work concentrates on end-to-end task completion, operational stability, collision-avoidance safety margins, and natural operator interaction rather than specialized high-speed maneuvers.
 
 \section{Key Engineering Contributions}
 
 The main architectural and algorithmic contributions are summarized below; quantitative validation is presented in Chapter~\ref{ch:experiments}:
 \begin{itemize}
-  \item \textbf{Dual-rate VLA control architecture}: LightNav-0 runs asynchronously as a sub-hertz semantic planner while a $12.5\,$Hz ($80\,$ms) PC arbitration loop tracks its waypoints. Each waypoint chunk is anchored to the odometry pose recorded when its source frame was captured rather than when the prediction arrived, preventing motion-induced path shift during inference. A freshness decay ramp slows the robot if predictions stall, while the hub's $20\,$Hz wheel PI loop and $250\,$ms watchdog provide hardware-level protection.
-  \item \textbf{Monocular floor freespace with short-term obstacle memory}: A LiDAR-free CIE~$L^*a^*b^*$ floor classifier trims the brightest $20\%$ of reference pixels to reject ceiling-lamp glare and applies a 2D $(a^*, b^*)$ Mahalanobis test to tolerate cast shadows. Classified pixels are projected through a six-point ground homography into a $20\,$mm robot-frame grid. Occupied cells enter an odometry-anchored short-term memory after 2 consecutive fresh detections and expire after $3.5\,$s, covering the camera's front bumper blind zone without accumulating stale ghosts. A P0/P1/P2 arbiter selects between protective stop, direct tracking, and local detour primitives.
-  \item \textbf{Hub-coupled terrain recovery}: The PC controller and motor-hub firmware (\texttt{R17\_DIRECTIONAL\_EXIT}) cooperate on wheel-bind faults. When the hub raises \texttt{TURN\_BIND}, the PC suspends rotation and executes a short low-speed straight exit until \texttt{TERRAIN\_CLEAR} is reported, preventing in-place binds from escalating into encoder stalls.
+  \item \textbf{Dual-rate VLA control architecture}: LightNav-0 runs asynchronously as a low-frequency semantic planner while a $12.5\,$Hz ($80\,$ms) PC arbitration loop tracks its waypoints. Each waypoint chunk is anchored to the odometry pose recorded when its source frame was captured rather than when the prediction arrived, preventing motion-induced path shift during inference. A freshness decay ramp slows the robot if predictions stall, while the hub's $20\,$Hz wheel PI loop and $250\,$ms watchdog provide hardware-level protection.
+  \item \textbf{Monocular floor freespace with short-term obstacle memory}: A LiDAR-free CIE~$L^*a^*b^*$ floor classifier trims the brightest $20\%$ of reference pixels to reject ceiling-lamp glare and applies a 2D $(a^*, b^*)$ Mahalanobis test to tolerate cast shadows. Classified pixels are projected through a six-point ground homography into a $20\,$mm robot-frame grid. Occupied cells enter an odometry-anchored short-term memory after 2 consecutive fresh detections and expire after $3.5\,$s, covering the camera's front bumper blind zone without accumulating stale ghosts. A four-level command arbiter (P0--P3) coordinates emergency stops, terminal STOP supervision, P2 local obstacle avoidance, and nominal tracking.
+  \item \textbf{Hub-coupled terrain recovery}: The PC controller and motor-hub firmware (\texttt{R17\_\allowbreak DIRECTIONAL\_\allowbreak EXIT}) cooperate on wheel-bind faults. When the hub raises \texttt{TURN\_BIND}, the PC suspends rotation and executes a short low-speed straight exit until \texttt{TERRAIN\_CLEAR} is reported, preventing in-place binds from escalating into encoder stalls.
   \item \textbf{Self-contained cross-device web and bilingual voice console}: \texttt{control\_web.py} serves both the PC console and a smartphone voice remote (\texttt{/?view=phone}) over local self-signed HTTPS with zero external CDN dependencies, pairs smartphones via an offline ISO/IEC~18004 QR code, filters virtual VPN adapters during LAN discovery, synchronizes settings across devices via sequence counters, and normalizes Vietnamese/English speech deterministically into concise LightNav-0 prompts.
   \item \textbf{Instrumented real-world benchmark}: The integrated stack was evaluated across 98 logged indoor runs over 16 iterative builds, three final acceptance benchmarks, a prompt/occlusion ablation, and four zero-shot outdoor runs, with every trial reproducible from its archived telemetry bundle.
 \end{itemize}
 
+\section{Code Repository and Demonstration Videos}
+\label{sec:reproducibility}
+
+The public repository (\url{https://github.com/VuTienVinhh/VLA_Thesis.git}) contains the PC controller, web interface, calibration files, offline tests, and selected development logs. Appendix~\ref{app:all_runs} summarizes the experimental results by build. The repository snapshot does not include the complete trial archive or all device-side dependencies required for hardware replication. Recorded physical demonstration videos covering indoor acceptance benchmarks and outdoor zero-shot runs are accessible at \url{https://drive.google.com/drive/folders/1RwRjZH77R3H7Y3OcRYnHe4MuF44wTpfH?usp=drive_link}.
+
 \section{Report Organization}
-\label{sec:report_org}
 
 The remainder of this report progresses from background to architecture, implementation, and experimental evidence:
 \begin{itemize}
@@ -96,23 +97,18 @@ The remainder of this report progresses from background to architecture, impleme
   \item \textbf{Chapter~\ref{ch:implementation} (System Implementation and Software Verification)} details the software modules, REST API, bilingual prompt normalization, diagnostic archive export, and the 82-test offline verification suite.
   \item \textbf{Chapter~\ref{ch:experiments} (Experimental Results and Evaluation)} reports results from all 98 indoor trials, the 3 final acceptance cases, latency and timing measurements, prompt/occlusion ablations, failure taxonomy, voice/LAN verification, and outdoor generalization.
   \item \textbf{Chapter~\ref{ch:conclusion} (Conclusion)} summarizes verified outcomes, engineering lessons, and current system limitations.
-  \item \textbf{Chapter~\ref{ch:next_steps} (Next Steps and Future Work)} outlines feasible roadmaps for LightNav-0 latency reduction via quantization/TensorRT, stateful semantic memory and prompt grounding, lightweight monocular depth/3D awareness, porting the validated VLA stack to a quadruped robot dog in a cross-embodiment extension, and multi-robot coordination.
-  \item \textbf{Appendices} provide the condensed 16-build experimental summary, protocol and runtime-mode glossary, and deployment reference.
+  \item \textbf{Chapter~\ref{ch:next_steps} (Next Steps and Future Work)} outlines feasible roadmaps for LightNav-0 latency reduction via quantization/TensorRT, stateful semantic memory and prompt grounding, lightweight monocular depth/3D awareness, porting the validated VLA stack to a quadruped robot dog in Phase~2, and multi-robot coordination.
+  \item \textbf{Appendices} provide the condensed 16-build experimental summary (linking to the full per-run CSV on GitHub), protocol and runtime-mode glossary, and deployment reference.
 \end{itemize}
-
-\paragraph{Source Code and Reproducibility.}
-All source code, configuration files, offline unit tests, and complete experimental log indices (\texttt{THESIS\_MASTER\_INDEX\_V2.csv} and \texttt{OUTDOOR\_SUMMARY.txt}) are publicly hosted at \url{https://github.com/VuTienVinhh/VLA_Thesis.git}.
 
 \clearpage
 \section{Team Responsibility and Contribution Matrix}
 \label{sec:team_contrib}
 
-Table~\ref{tab:team_contrib} summarizes the engineering workstream distribution across team members (Class~CC09).
+Table~\ref{tab:team_contrib} summarizes how engineering responsibilities were distributed across the three members of Class~CC09 (\texttt{HK261-DAGD1-479}).
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
-  \caption{Engineering workstream distribution across team members (Class CC09).}
-  \label{tab:team_contrib}
   \footnotesize
   \begin{tabularx}{\textwidth}{@{}p{4.0cm}p{1.9cm}X@{}}
     \toprule
@@ -120,7 +116,9 @@ Table~\ref{tab:team_contrib} summarizes the engineering workstream distribution 
     \midrule
     \vnText{Vũ Tiến Vinh}{Vu Tien Vinh} & 2353334 & LightNav-0 AI pipeline implementation, cross-device web and voice control interface (\texttt{control\_web.py}, \texttt{install\_view.py}, \texttt{voice\_normalizer.py}), end-to-end system integration uniting all tiers into an operational robot stack, automated unit testing (82/82), and experimental log analysis. \\
     \vnText{Phạm Quốc Vương}{Pham Quoc Vuong} & 2353346 & VLA and mobile navigation literature research (Nav2, ViNT, NaVid, OpenVLA, $\pi_0/\pi_{0.5}$, LightNav-0), system architecture design (dual-rate control hierarchy, safety arbitration design, V-Model verification structure), and technical documentation. \\
-    \vnText{Nguyễn Viết Tấn Vương}{Nguyen Viet Tan Vuong} & 2353345 & Physical robot hardware assembly, custom wiring and power distribution, chassis modifications, Raspberry~Pi~4 + CSI camera and ORC Control Hub integration, low-level motor control and calibration (\texttt{motion\_pi\_velocity\_v1.py}, \texttt{motion\_hub\_velocity\_v1.py}, \texttt{R17\_DIRECTIONAL\_EXIT}), and physical field trials. \\
+    \vnText{Nguyễn Viết Tấn Vương}{Nguyen Viet Tan Vuong} & 2353345 & Physical robot hardware assembly, custom wiring and power distribution, chassis modifications, Raspberry~Pi~4 + CSI camera and ORC Control Hub integration, low-level motor control and calibration (\texttt{motion\_pi\_velocity\_v1.py}, \texttt{motion\_hub\_velocity\_v1.py}, \texttt{R17\_\allowbreak DIRECTIONAL\_\allowbreak EXIT}), and physical field trials. \\
     \bottomrule
   \end{tabularx}
+  \caption{Engineering workstream distribution across team members (Class CC09).}
+  \label{tab:team_contrib}
 \end{table}

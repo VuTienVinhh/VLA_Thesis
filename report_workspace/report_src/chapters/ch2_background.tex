@@ -11,17 +11,15 @@ Any mobile robot commanded to navigate an indoor space must answer three questio
   \item \textbf{Vision-Language-Action (VLA) models}~\cite{zhang2024navid,kim2024openvla,black2024pi0,lightnav0} accept natural-language goals and map RGB images plus text directly to robot actions. Because collision avoidance is no longer guaranteed geometrically by construction, real-world deployment requires an explicit local safety layer.
 \end{itemize}
 
-Figure~\ref{fig:nav2_vs_vla} contrasts the classical map-dependent Nav2 stack with our mapless LightNav-0 VLA pipeline.
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \resizebox{\linewidth}{!}{%
   \begin{tikzpicture}[
     classic/.style={rectangle,rounded corners=4pt,draw=black!65,fill=gray!10,thick,align=center,minimum height=13mm,font=\footnotesize},
     vlabox/.style={rectangle,rounded corners=4pt,draw=primary,fill=slatebg,thick,align=center,minimum height=13mm,font=\footnotesize},
     safe/.style={rectangle,rounded corners=4pt,draw=bkdark,fill=blue!10,thick,align=center,minimum height=13mm,font=\footnotesize\bfseries},
-    arr/.style={stdarr,draw=black!75},
-    varr/.style={stdarr,draw=primary}
+    arr/.style={-{Stealth[length=2.5mm,width=1.8mm]},thick,draw=black!75},
+    varr/.style={-{Stealth[length=2.5mm,width=1.8mm]},thick,draw=primary}
   ]
     % (a) Classical Navigation Stack
     \node[font=\small\bfseries,anchor=west] (lbl1) at (0.1, 3.85) {(a) Classical Navigation Stack (Map-Dependent, Coordinate-Driven)};
@@ -48,17 +46,16 @@ Figure~\ref{fig:nav2_vs_vla} contrasts the classical map-dependent Nav2 stack wi
     \node[font=\scriptsize\itshape,text=primary,anchor=center] at (9.1, -1.75) {Goal Specification: Natural Language Instruction (Zero-Shot, No Pre-Built Map)};
   \end{tikzpicture}%
   }
-  \caption{Comparison of classical ROS~2 Nav2 and our mapless LightNav-0 VLA pipeline.}
+  \caption{Comparison of classical ROS~2 Nav2 and mapless LightNav-0 VLA navigation.}
   \label{fig:nav2_vs_vla}
 \end{figure}
-\FloatBarrier
 
-Whereas Nav2 requires explicit sensor fusion, SLAM pre-mapping, and metric coordinate goals prior to execution, the LightNav-0 VLA pipeline maps streaming monocular RGB and natural language straight into short-horizon motion plans protected by a lightweight local safety layer.
+Figure~\ref{fig:nav2_vs_vla} contrasts the classical map-dependent Nav2 pipeline with the mapless, language-driven VLA navigation pipeline adopted in this project.
 
 \section{Classical Navigation: ROS~2 Navigation Stack (Nav2)}
 \label{sec:nav2}
 
-The \textbf{ROS~2 Navigation Stack (Nav2)}~\cite{macenski2020nav2} is the standard open-source framework for autonomous mobile robot navigation. A configurable Behavior Tree (BT) orchestrates four subsystems:
+The ROS~2 Navigation Stack (Nav2)~\cite{macenski2020nav2} is the standard open-source framework for autonomous mobile robot navigation. A configurable Behavior Tree (BT) orchestrates four subsystems:
 \begin{enumerate}
   \item \textbf{Map server and localization}: A static 2D occupancy grid encoding planar obstacle space is built offline via SLAM Toolbox or Cartographer. At runtime, Adaptive Monte Carlo Localization (AMCL) estimates the robot's planar pose including heading/orientation $(x, y, \theta)$ by matching live planar LiDAR scans against that stored grid.
   \item \textbf{Layered costmaps}: Global and local costmaps fuse the static map, live LiDAR scans, and optional depth layers into 2D inflation grids around obstacles.
@@ -72,24 +69,22 @@ In static, mapped facilities, Nav2 offers explicit geometric collision inflation
 \section{Visual Navigation Foundation Models: ViNT}
 \label{sec:vint}
 
-\textbf{ViNT (Visual Navigation Transformer)}~\cite{shah2023vint} is a lightweight ($\sim 31\text{M}$-parameter), embodiment-agnostic foundation model for visual navigation trained across wheeled rovers, quadrupeds, and indoor mobile bases using only monocular RGB images. A Transformer encodes a short history of past RGB observations together with a \textit{goal image} and predicts two outputs: (1)~the temporal distance to the goal, and (2)~an action chunk of \textbf{5 2D $(x, y)$ waypoints} normalized by the robot's speed scale.
+ViNT (Visual Navigation Transformer)~\cite{shah2023vint} is a lightweight ($\sim 31\text{M}$-parameter), embodiment-agnostic foundation model for visual navigation trained across wheeled rovers, quadrupeds, and indoor mobile bases using only monocular RGB images. A Transformer encodes a short history of past RGB observations together with a goal image and predicts two outputs: (1)~the temporal distance to the goal, and (2)~an action chunk of 5 2D $(x, y)$ waypoints normalized by the robot's speed scale.
 
-For long-horizon tasks where the destination is out of view, ViNT constructs a topological graph of previously captured keyframes and uses its distance head to plan sub-goal hops. Although ViNT demonstrated that a single RGB-only policy can transfer zero-shot across embodiments, it is \textbf{image-goal conditioned} rather than language-conditioned: a user cannot issue a natural spoken instruction without an auxiliary vision-language retrieval module, and its 2D $(x, y)$ waypoint representation omits target heading $\theta$ and explicit arrival flags.
+For long-horizon tasks where the destination is out of view, ViNT constructs a topological graph of previously captured keyframes and uses its distance head to plan sub-goal hops. Although ViNT demonstrated that a single RGB-only policy can transfer zero-shot across embodiments, it is image-goal conditioned rather than language-conditioned: a user cannot issue a natural spoken instruction without an auxiliary vision-language retrieval module, and its 2D $(x, y)$ waypoint representation omits target heading $\theta$ and explicit arrival flags.
 
 \section{Vision-Language-Action (VLA) Models}
 \label{sec:general_vla}
 
-Vision-Language-Action (VLA) models represent a paradigm shift from modular robotics pipelines toward unified, end-to-end embodied policies. By extending pre-trained Vision-Language Models (VLMs) with action-generation heads, a single multimodal transformer maps streaming visual observations and open-vocabulary natural-language instructions directly to robot motion. In conventional semantic navigation, developers must stitch together separate subsystems—an object detector, a 3D projection module, a semantic map database, a rule-based task parser, and a geometric planner—where upstream misclassification or coordinate drift compounds silently across module boundaries. A VLA policy replaces this brittle detect-then-plan chain with joint representation learning, allowing spatial affordances, object attributes, and navigable geometry to inform action decisions simultaneously.
-
-Because this unified paradigm removes both the pre-built SLAM map and the range sensor required for zero-setup everyday HRI, VLA control forms the core research focus of this engineering study. Rather than treating VLA models as black boxes, Sections~\ref{sec:vla_paradigm}--\ref{sec:lightnav0_overview} examine the three primary action-head decoding families alongside representative open-source baselines (NaVid, OpenVLA, $\pi_0/\pi_{0.5}$, and LightNav-0) to establish which architecture best fits monocular mobile robot deployment on consumer-GPU hardware.
+Vision-Language-Action (VLA) models extend pre-trained Vision-Language Models (VLMs) with action-generation heads so that a single end-to-end neural network maps streaming visual observations and natural-language instructions directly to robot motion. Unlike modular pipelines that decouple perception, mapping, and planning across hand-engineered interfaces, a VLA policy jointly reasons over visual context and open-vocabulary commands in a unified latent space. Because this paradigm enables mapless, LiDAR-free semantic navigation on accessible hardware, VLA architectures form the core research focus of this project. The subsections below review the main action-decoding paradigms and representative open-source models leading to our selection of LightNav-0.
 
 \subsection{Architectural Paradigm and Action-Head Decoding Families}
 \label{sec:vla_paradigm}
 
-Modern VLA architectures share a common three-stage backbone: (1)~a pre-trained visual encoder (such as a Vision Transformer or SigLIP/DinoV2 stem) that converts RGB frames into spatial patch tokens, (2)~a language tokenizer and transformer reasoning backbone (LLM/VLM) that fuses visual history with the text instruction inside a shared embedding space, and (3)~an \textbf{action head} that translates multimodal latent states into executable robot commands. The primary design trade-off across open-source VLA families lies in how the action head represents and decodes motion:
+Modern VLA architectures share a common three-stage backbone: (1)~a pre-trained visual encoder (such as a Vision Transformer or SigLIP/DinoV2 stem) that converts RGB frames into spatial patch tokens, (2)~a language tokenizer and transformer reasoning backbone (LLM/VLM) that fuses visual history with the text instruction inside a shared embedding space, and (3)~an action head that translates multimodal latent states into executable robot commands. The primary design trade-off across open-source VLA families lies in how the action head represents and decodes motion:
 
 \begin{enumerate}
-  \item \textbf{Autoregressive discrete action tokenization}: The policy predicts discrete action tokens drawn from the LLM vocabulary—either binned scalar increments (e.g., 256 bins per joint axis in OpenVLA~\cite{kim2024openvla}) or fixed navigation macro-actions (e.g., forward step / fixed turn angle in NaVid~\cite{zhang2024navid}). This design integrates seamlessly with standard cross-entropy pre-training and web-scale VLM backbones, but suffers from quantization jitter on continuous paths or stop-and-go motion on wheeled bases.
+  \item \textbf{Autoregressive discrete action tokenization}: The policy predicts discrete action tokens drawn from the LLM vocabulary—either binned scalar increments (e.g., 256 bins per joint axis in OpenVLA~\cite{kim2024openvla}) or fixed navigation macro-actions (e.g., forward step / fixed turn angle in NaVid~\cite{zhang2024navid}). This design integrates with standard cross-entropy pre-training and web-scale VLM backbones, but suffers from quantization jitter on continuous paths or stop-and-go motion on wheeled bases.
   \item \textbf{Continuous conditional flow-matching / diffusion experts}: A dedicated lightweight action expert attached to the VLM backbone iteratively denoises a continuous chunk of future actions (e.g., $\pi_0$ and $\pi_{0.5}$~\cite{black2024pi0,pi05_2025}). Continuous decoding eliminates discretization error and yields smooth high-frequency trajectories, but increases inference compute cost and, in existing open releases, targets multi-camera dexterous manipulation with joint proprioception rather than single-camera wheeled navigation.
   \item \textbf{Spatially anchored Residual Vector Quantization (RVQ) waypoint chunks}: Navigation-specialized VLAs such as LightNav-0~\cite{lightnav0} bridge both extremes by first emitting explicit 2D spatial pointing tokens (\texttt{opos\_id} for target localization and \texttt{apos\_id} for navigable direction) and then decoding a compact sequence of three RVQ tokens into a continuous horizon of 10 body-frame $SE(2)$ waypoints. This preserves the simplicity of autoregressive token generation while outputting smooth, heading-aware geometry at compact 4B-parameter cost.
 \end{enumerate}
@@ -99,33 +94,31 @@ Within open-source robotics, the models surveyed below illustrate this exact pro
 \subsection{Discrete-Action Video-VLM Navigation: NaVid}
 \label{sec:navid}
 
-\textbf{NaVid}~\cite{zhang2024navid} represents an early milestone in monocular Vision-and-Language Navigation (VLN) without odometry, depth sensors, or maps. Built on a 7B-parameter Vicuna video-LLM backbone, NaVid encodes streaming RGB frames into high-resolution \textit{current-observation tokens} and compressed \textit{historical tokens} so the model can reason over multi-step verbal instructions.
+NaVid~\cite{zhang2024navid} represents an early milestone in monocular Vision-and-Language Navigation (VLN) without odometry, depth sensors, or maps. Built on a 7B-parameter Vicuna video-LLM backbone, NaVid encodes streaming RGB frames into high-resolution current-observation tokens and compressed historical tokens so the model can reason over multi-step verbal instructions.
 
-At each decision step, NaVid outputs a \textbf{discrete macro-action}: \textit{move forward $0.25\,$m}, \textit{turn left $30^\circ$}, \textit{turn right $30^\circ$}, or \textit{stop}. NaVid achieves strong zero-shot VLN generalization in unseen indoor environments, but two traits constrain its deployment on a consumer-GPU physical robot: (1)~discrete move-and-turn commands induce stop-and-go motion rather than smooth continuous trajectories, and (2)~the 7B video-LLM backbone demands substantial VRAM and inference latency per step.
+At each decision step, NaVid outputs a discrete macro-action: move forward $0.25\,$m, turn left $30^\circ$, turn right $30^\circ$, or stop. NaVid achieves strong zero-shot VLN generalization in unseen indoor environments, but two traits constrain its deployment on a consumer-GPU physical robot: (1)~discrete move-and-turn commands induce stop-and-go motion rather than smooth continuous trajectories, and (2)~the 7B video-LLM backbone demands substantial VRAM and inference latency per step.
 
 \subsection{Generalist VLA Models: OpenVLA, $\pi_0$, and $\pi_{0.5}$}
 
 Generalist VLA models broaden language-conditioned control across diverse embodiments and tasks:
 \begin{itemize}
-  \item \textbf{OpenVLA}~\cite{kim2024openvla}: A 7B-parameter open-source VLA combining DinoV2 and SigLIP visual encoders with a Llama-2 backbone, trained on $970{,}000$ episodes from Open X-Embodiment. Its native action space discretizes \textbf{7-DoF manipulator actions} (end-effector translation, rotation, and gripper state) into 256 bins per dimension mapped to LLM vocabulary tokens. Because both its pre-training corpus and action representation are manipulation-centric, applying OpenVLA to wheeled mobile navigation requires dedicated navigation fine-tuning (such as OmniVLA-style adaptation), in addition to 7B-scale inference cost.
-  \item \textbf{$\pi_0$ (Pi-Zero)}~\cite{black2024pi0}: Attaches a continuous \textbf{conditional flow-matching action expert} to a pre-trained 3B-scale PaliGemma VLM ($\approx 3.3\text{B}$ total parameters), generating high-frequency continuous action chunks without token quantization artifacts. However, $\pi_0$ expects multi-camera RGB plus joint proprioception for dexterous manipulation and requires navigation-specific adaptation and high GPU throughput.
+  \item \textbf{OpenVLA}~\cite{kim2024openvla}: A 7B-parameter open-source VLA combining DinoV2 and SigLIP visual encoders with a Llama-2 backbone, trained on $970{,}000$ episodes from Open X-Embodiment. Its native action space discretizes 7-DoF manipulator actions (end-effector translation, rotation, and gripper state) into 256 bins per dimension mapped to LLM vocabulary tokens. Because both its pre-training corpus and action representation are manipulation-centric, applying OpenVLA to wheeled mobile navigation requires dedicated navigation fine-tuning (such as OmniVLA-style adaptation), in addition to 7B-scale inference cost.
+  \item \textbf{$\pi_0$ (Pi-Zero)}~\cite{black2024pi0}: Attaches a continuous conditional flow-matching action expert to a pre-trained 3B-scale PaliGemma VLM ($\approx 3.3\text{B}$ total parameters), generating high-frequency continuous action chunks without token quantization artifacts. However, $\pi_0$ expects multi-camera RGB plus joint proprioception for dexterous manipulation and requires navigation-specific adaptation and high GPU throughput.
   \item \textbf{$\pi_{0.5}$ (Pi-Zero-Five)}~\cite{pi05_2025}: Extends $\pi_0$ toward open-world home generalization via co-training on web vision-language data, verbal subtask reasoning, and mobile-manipulation demonstrations. It predicts hierarchical semantic subtasks before conditioning its flow-matching action expert, but its multi-camera input requirements and manipulation-focused training still preclude direct zero-shot deployment on a single-camera wheeled platform.
 \end{itemize}
 
 \subsection{Continuous-Waypoint Navigation VLA: LightNav-0}
 \label{sec:lightnav0_overview}
 
-\textbf{LightNav-0}~\cite{lightnav0} bridges the gap between discrete-action VLN models and continuous generalist VLAs. Designed specifically for mapless monocular indoor and outdoor navigation at a compact \textbf{4B-parameter} scale, LightNav-0 takes a forward RGB frame history and a natural-language instruction and directly outputs a continuous chunk of \textbf{10 body-frame $SE(2)$ waypoints} $\{(x_k^b, y_k^b, \theta_k^b)\}_{k=1}^{10}$ alongside explicit \texttt{visible} and \texttt{stop} flags. Compared directly against ViNT's 5 2D $(x, y)$ image-goal waypoints and NaVid's discrete $0.25\,$m / $30^\circ$ step commands, LightNav-0 provides language-conditioned, heading-aware continuous geometry that any wheeled robot can track smoothly without retraining.
+LightNav-0~\cite{lightnav0} bridges the gap between discrete-action VLN models and continuous generalist VLAs. Designed specifically for mapless monocular indoor and outdoor navigation at a compact 4B-parameter scale, LightNav-0 takes a forward RGB frame history and a natural-language instruction and directly outputs a continuous chunk of 10 body-frame $SE(2)$ waypoints $\{(x_k^b, y_k^b, \theta_k^b)\}_{k=1}^{10}$ alongside explicit \texttt{visible} and \texttt{stop} flags. Compared directly against ViNT's 5 2D $(x, y)$ image-goal waypoints and NaVid's discrete $0.25\,$m / $30^\circ$ step commands, LightNav-0 provides language-conditioned, heading-aware continuous geometry that any wheeled robot can track smoothly without retraining.
 
 \section{Comparative Model Selection}
 \label{sec:selection}
 
-Table~\ref{tab:vla_comparison} compares all surveyed systems across six uniform criteria.
+Table~\ref{tab:vla_comparison} compares all surveyed systems across six uniform criteria: sensing and map requirements, natural-language command support, standardized action space, whether navigation training or fine-tuning is required, and model size. The selected model (LightNav-0) is highlighted in bold.
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
-  \caption{Comparison of classical navigation and open-source visual/VLA models.}
-  \label{tab:vla_comparison}
   \scriptsize
   \begin{tabularx}{\textwidth}{@{}p{2.25cm}p{2.65cm}p{1.9cm}p{2.65cm}p{2.4cm}X@{}}
     \toprule
@@ -144,6 +137,8 @@ Table~\ref{tab:vla_comparison} compares all surveyed systems across six uniform 
     \textbf{LightNav-0}~\cite{lightnav0} & \textbf{Monocular RGB} & \textbf{Yes (Text)} & \textbf{10 $SE(2)$ + stop} & \textbf{No (Zero-Shot)} & \textbf{4B} \\
     \bottomrule
   \end{tabularx}
+  \caption{Comparison of classical and open-source visual/VLA navigation models.}
+  \label{tab:vla_comparison}
 \end{table}
 
 \takeaway{Selection Rationale}{LightNav-0 is selected because it concretely resolves the key deployment bottleneck of every prior family in Table~\ref{tab:vla_comparison}:
@@ -154,17 +149,17 @@ Table~\ref{tab:vla_comparison} compares all surveyed systems across six uniform 
   \item \textbf{Over OpenVLA and $\pi_0/\pi_{0.5}$}: Avoids manipulation-centric 7-DoF arm action spaces, multi-camera proprioceptive rigs, and costly navigation fine-tuning (such as OmniVLA adaptation) by providing strong zero-shot indoor and outdoor planar navigation out of the box.
 \end{itemize}}
 
-\section{Architecture and Core Mechanisms of LightNav-0}
+\section{LightNav-0 Internal Technical Details}
 \label{sec:lightnav0}
 
 Having justified the selection of LightNav-0, this section documents the internal architectural mechanisms of the model that directly govern how our controller interfaces with it:
 
 \begin{enumerate}
-  \item \textbf{Spatially grounded backbone and training corpus}: LightNav-0 is initialized from the spatially grounded \texttt{LightNav-ER} vision-language backbone and trained across more than $2{,}000$ indoor and outdoor scenes totaling $4{,}000$ hours of real and simulated navigation trajectories.
-  \item \textbf{Dual-channel spatial pointing and RVQ action decoding}: Before emitting motion commands, LightNav-0 predicts two explicit spatial pointing tokens: \texttt{opos\_id} (object pointing, localizing the instructed target in image coordinates) and \texttt{apos\_id} (action pointing, indicating the navigable direction). Conditioned on these spatial anchors, the model emits \textbf{three Residual Vector-Quantized (RVQ) action tokens} that decode deterministically into a horizon of \textbf{10 body-frame $SE(2)$ waypoints} $\{(x_k^b, y_k^b, \theta_k^b)\}_{k=1}^{10}$ alongside two boolean state flags: \texttt{visible} (whether the instructed target is currently within the camera view) and \texttt{stop} (whether the robot has reached the stopping standoff).
+  \item \textbf{Spatially grounded backbone and training corpus}: LightNav-0 is initialized from the spatially grounded \texttt{LightNav-ER} (Embodied Reasoning) vision-language backbone~\cite{lightnav0} and trained across more than $2{,}000$ indoor and outdoor scenes totaling $4{,}000$ hours of real and simulated navigation trajectories.
+  \item \textbf{Dual-channel spatial pointing and RVQ action decoding}: Before emitting motion commands, LightNav-0 predicts two explicit spatial pointing tokens: \texttt{opos\_id} (object pointing, localizing the instructed target in image coordinates) and \texttt{apos\_id} (action pointing, indicating the navigable direction). Conditioned on these spatial anchors, the model emits three Residual Vector-Quantized (RVQ) action tokens that decode deterministically into a horizon of 10 body-frame $SE(2)$ waypoints $\{(x_k^b, y_k^b, \theta_k^b)\}_{k=1}^{10}$ alongside two boolean state flags: \texttt{visible} (whether the instructed target is currently within the camera view) and \texttt{stop} (whether the robot has reached the stopping standoff).
   \item \textbf{Temporally aware visual history compression}: After the Vision Transformer (ViT) encodes incoming monocular frames, a temporal token compressor bounds the total visual token count to a configurable pixel budget (\texttt{256K}, \texttt{576K}, or \texttt{1M}) while interleaving explicit timestamp tokens to preserve temporal ordering. This fixed budget keeps GPU inference latency bounded regardless of how long a navigation episode lasts.
   \item \textbf{Embodiment-agnostic body-frame output}: All 10 predicted waypoints are expressed in the robot's instantaneous body frame at the time the input image was captured, decoupling high-level semantic planning from wheel geometry and low-level kinematics.
-  \item \textbf{Empirical prompt sensitivity hierarchy}: The LightNav-0 authors report an empirical \textbf{Prompt Guide}~\cite{lightnav0} ranking instruction phrasing by grounding consistency:
+  \item \textbf{Empirical prompt sensitivity hierarchy}: The LightNav-0 authors report an empirical Prompt Guide~\cite{lightnav0} ranking instruction phrasing by grounding consistency:
   \begin{enumerate}
     \item \textbf{Direction + Object} (highest consistency, e.g., \textit{``Go to the blue chair and stop.''});
     \item \textbf{Relational Anchor} (e.g., \textit{``next to / on / behind''});
@@ -176,28 +171,33 @@ Having justified the selection of LightNav-0, this section documents the interna
 \section{Real-World Deployment Challenges of LightNav-0}
 \label{sec:lit_gaps}
 
-Figure~\ref{fig:challenges_overview} provides an overview of the four real-world deployment challenges and the corresponding Chapter~\ref{ch:architecture} subsystems designed to resolve them.
+Deploying LightNav-0 zero-shot onto a physical four-wheel mobile robot exposes four concrete engineering challenges that the model alone does not solve. Figure~\ref{fig:challenges_overview} provides an overview linking all four challenges to their corresponding architectural mitigations in Chapter~\ref{ch:architecture}:
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \resizebox{\linewidth}{!}{%
   \begin{tikzpicture}[
-    chal/.style={rectangle,rounded corners=4pt,draw=coverred,fill=red!6,thick,align=left,text width=60mm,minimum height=11.5mm,font=\scriptsize},
-    sol/.style={rectangle,rounded corners=4pt,draw=primary,fill=slatebg,thick,align=left,text width=66mm,minimum height=11.5mm,font=\scriptsize},
-    arr/.style={stdarr,draw=primary}
+    core/.style={rectangle,rounded corners=5pt,draw=bkdark,fill=blue!10,thick,align=center,minimum height=14mm,minimum width=34mm,font=\scriptsize\bfseries},
+    chal/.style={rectangle,rounded corners=4pt,draw=coverred,fill=red!6,thick,align=center,minimum height=11mm,minimum width=44mm,font=\scriptsize},
+    sol/.style={rectangle,rounded corners=4pt,draw=primary,fill=slatebg,thick,align=center,minimum height=11mm,minimum width=46mm,font=\scriptsize},
+    arr/.style={-{Stealth[length=2.5mm,width=1.8mm]},thick,draw=primary}
   ]
-    \node[font=\footnotesize\bfseries,text=coverred] at (-4.2, 1.05) {Deployment Challenge (Sec.~\ref{sec:lit_gaps})};
-    \node[font=\footnotesize\bfseries,text=primary]  at ( 4.2, 1.05) {Chapter~\ref{ch:architecture} Subsystem};
+    \node[core] (vla) at (0, 0) {Zero-Shot\\LightNav-0 VLA\\(Monocular RGB + Text)};
 
-    \node[chal] (c1) at (-4.2,  0.00) {\textbf{C1: Inference--Actuation Rate Gap}\\$\sim 1\,$Hz VLA vs.\ tens-of-hertz wheel control};
-    \node[chal] (c2) at (-4.2, -1.55) {\textbf{C2: Blind Zones \& Visual Artifacts}\\Low barriers, bumper zone, tile glare \& shadows};
-    \node[chal] (c3) at (-4.2, -3.10) {\textbf{C3: Traction Friction \& Wheel Bind}\\Tile-seam binding, stalls \& Wi-Fi jitter};
-    \node[chal] (c4) at (-4.2, -4.65) {\textbf{C4: Prompt Sensitivity \& Occlusion}\\Verbose/bilingual speech \& out-of-view targets};
+    \node[chal] (c1) at (5.4,  2.25) {\textbf{C1: Rate Gap}\\$\sim 1.2\,$Hz VLA vs.\ high-rate control};
+    \node[chal] (c2) at (5.4,  0.75) {\textbf{C2: Blind Zones \& Glare}\\Low obstacles \& glossy tile reflections};
+    \node[chal] (c3) at (5.4, -0.75) {\textbf{C3: Friction \& Link Jitter}\\Tile-seam wheel bind \& LAN drops};
+    \node[chal] (c4) at (5.4, -2.25) {\textbf{C4: Prompt \& Occlusion}\\Bilingual phrasing \& hidden targets};
 
-    \node[sol]  (s1) at ( 4.2,  0.00) {\textbf{Sec.~\ref{sec:dual_rate}: Dual-Rate $12.5\,$Hz FSM}\\Capture-time projection \& freshness decay ramp};
-    \node[sol]  (s2) at ( 4.2, -1.55) {\textbf{Sec.~\ref{sec:freespace}: CIE~$L^*a^*b^*$ Freespace}\\Glare trim, homography, memory \& P0/P1/P2 rollout};
-    \node[sol]  (s3) at ( 4.2, -3.10) {\textbf{Sec.~\ref{sec:platform}: Pi~4 Relay \& ORC Hub}\\$20\,$Hz PI loop, $250\,$ms watchdog \& \texttt{TERRAIN\_EXIT}};
-    \node[sol]  (s4) at ( 4.2, -4.65) {\textbf{Sec.~\ref{sec:web_arch} \& \ref{sec:dual_rate}: Normalizer \& Search}\\Bilingual single-target prompt \& \texttt{SEARCH\_SPIN}};
+    \node[sol] (s1) at (11.5,  2.25) {\textbf{Dual-Rate Controller (Sec.~3.3)}\\$12.5\,$Hz FSM + Capture-Time Anchor};
+    \node[sol] (s2) at (11.5,  0.75) {\textbf{Freespace Arbiter (Sec.~3.4)}\\CIE $L^*a^*b^*$ + P2 local obstacle avoidance Rollouts};
+    \node[sol] (s3) at (11.5, -0.75) {\textbf{Motor Hub Guard (Sec.~3.5)}\\$20\,$Hz PI + \texttt{R17} Exit + Watchdog};
+    \node[sol] (s4) at (11.5, -2.25) {\textbf{Voice UI \& Search (Sec.~3.2--3.3)}\\Bilingual Normalizer + \texttt{SEARCH\_SPIN}};
+
+    \draw[arr] (vla.east) -- ++(0.6,0) |- (c1.west);
+    \draw[arr] (vla.east) -- ++(0.6,0) |- (c2.west);
+    \draw[arr] (vla.east) -- ++(0.6,0) |- (c3.west);
+    \draw[arr] (vla.east) -- ++(0.6,0) |- (c4.west);
 
     \draw[arr] (c1.east) -- (s1.west);
     \draw[arr] (c2.east) -- (s2.west);
@@ -205,16 +205,14 @@ Figure~\ref{fig:challenges_overview} provides an overview of the four real-world
     \draw[arr] (c4.east) -- (s4.west);
   \end{tikzpicture}%
   }
-  \caption{Overview of deployment challenges C1--C4 and corresponding Chapter~3 subsystems.}
+  \caption{Overview linking real-world LightNav-0 deployment challenges (C1--C4) to Chapter~\ref{ch:architecture} subsystems.}
   \label{fig:challenges_overview}
 \end{figure}
-\FloatBarrier
 
-Deploying LightNav-0 zero-shot onto a physical four-wheel mobile robot exposes the four concrete engineering gaps mapped above:
 
 \begin{enumerate}
-  \item \textbf{Challenge~1 (C1) --- Inference--Actuation Rate Gap}: On a single consumer laptop GPU, LightNav-0 runs at roughly $\sim 1\,$Hz, whereas physical wheel control and reactive braking require tens of hertz. Executing sub-hertz predictions open-loop causes motion overshoot during the inference window and leaves the robot unresponsive between updates (resolved in Sec.~\ref{sec:dual_rate}).
+  \item \textbf{Challenge~1 (C1) --- Inference--Actuation Rate Gap}: On a single consumer laptop GPU, LightNav-0 runs at roughly $\sim 1\,$Hz, whereas physical wheel control and reactive braking require tens of hertz. Executing low-frequency predictions open-loop causes motion overshoot during the inference window and leaves the robot unresponsive between updates (resolved in Sec.~\ref{sec:dual_rate}).
   \item \textbf{Challenge~2 (C2) --- Monocular Obstacle Blind Zones and Visual Artifacts}: LightNav-0 predicts semantic intent rather than a guaranteed metric clearance corridor. In real indoor rooms, low barriers can sit directly along the path to a visible target, the floor immediately ahead of the front bumper lies outside the forward camera's field of view, and specular ceiling-lamp glare or dark shadows on glossy tiles can corrupt naive monocular floor detection (resolved in Sec.~\ref{sec:freespace}).
-  \item \textbf{Challenge~3 (C3) --- Low-Level Tracking Friction and Wheel Binding}: On physical tiled floors with seams, cables, and surface transitions, uneven lateral friction during in-place rotations can bind an individual wheel and escalate into encoder stalls. Furthermore, operating over wireless LAN introduces network jitter that requires hardware-enforced watchdogs directly on the motor controller (resolved in Sec.~\ref{sec:platform}).
+  \item \textbf{Challenge~3 (C3) --- Low-Level Tracking Friction and Wheel Binding}: On physical tiled floors with seams, cables, and surface transitions, uneven lateral friction during in-place rotations can bind an individual wheel and escalate into encoder stalls. Furthermore, operating over wireless LAN introduces network jitter that requires firmware-enforced watchdogs directly on the motor controller (resolved in Sec.~\ref{sec:platform}).
   \item \textbf{Challenge~4 (C4) --- Prompt Sensitivity and Target Occlusion}: Colloquial, multi-clause, or bilingual Vietnamese/English spoken commands degrade LightNav-0 target visibility relative to concise Direction~+~Object phrasing. In addition, when the target starts behind the robot or around a corner, LightNav-0 outputs \texttt{visible=False}, requiring a dedicated active search behavior rather than blind waypoint tracking (resolved in Sec.~\ref{sec:web_arch} and Sec.~\ref{sec:dual_rate}).
 \end{enumerate}

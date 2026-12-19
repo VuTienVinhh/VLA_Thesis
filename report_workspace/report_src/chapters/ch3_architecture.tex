@@ -4,9 +4,9 @@
 \section{Top-Down System Overview}
 \label{sec:topdown}
 
-Figure~\ref{fig:topdown_arch} shows the complete four-tier system architecture from human interaction down to wheel actuation.
+Figure~\ref{fig:topdown_arch} presents the complete four-tier system architecture from the human operator at the top down to physical wheel actuation at the bottom. Each tier operates at its own nominal rate and isolates a distinct class of failure: the web tier normalizes spoken commands, buffers asynchronous browser events, and enforces deterministic command dispatch; the PC host decouples low-frequency VLA inference from high-rate local tracking and obstacle avoidance; the Raspberry~Pi~4 relay bridges camera frames and velocity commands; and the ORC Control Hub enforces closed-loop wheel regulation and a firmware command watchdog directly above the motors.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \resizebox{\linewidth}{!}{%
   \begin{tikzpicture}[
@@ -15,70 +15,64 @@ Figure~\ref{fig:topdown_arch} shows the complete four-tier system architecture f
     hw/.style={rectangle,rounded corners=4pt,draw=black!70,fill=gray!10,thick,align=center,minimum height=11mm,font=\small},
     grp/.style={rectangle,rounded corners=6pt,draw=black!55,dashed,thick,fill=gray!3},
     grplbl/.style={font=\scriptsize\bfseries,text=black!75,fill=white,inner sep=2.5pt,anchor=west},
-    arr/.style={stdarr,draw=primary},
-    biarr/.style={stdbiarr,draw=primary},
+    arr/.style={-{Stealth[length=2.5mm,width=1.8mm]},thick,draw=primary},
+    biarr/.style={{Stealth[length=2.5mm,width=1.8mm]}-{Stealth[length=2.5mm,width=1.8mm]},thick,draw=primary},
     lbl/.style={font=\scriptsize,text=black!85,fill=white,inner sep=1.5pt}
   ]
-    % Outer dashed hardware/platform containers (drawn on background layer)
+    % Two large outer domain blocks (Software vs. Hardware) and inner tier containers
     \begin{scope}[on background layer]
-      \draw[grp,fill=blue!2]   (-6.5,  0.95) rectangle (6.5, -0.85);
-      \draw[grp,fill=slatebg!55] (-6.5, -1.95) rectangle (6.5, -6.25);
-      \draw[grp,fill=gray!5]   (-6.5, -7.65) rectangle (6.5, -9.65);
-      \draw[grp,fill=gray!5]   (-6.5,-11.05) rectangle (6.5,-13.05);
+      % Large Software enclosure block (Tiers 1-2)
+      \draw[rounded corners=8pt,draw=primary!80,line width=1.4pt,fill=blue!3] (-7.35, 1.55) rectangle (7.35, -6.65);
+      % Large Hardware enclosure block (Tiers 3-4 + Mobile Robot Hardware)
+      \draw[rounded corners=8pt,draw=black!65,line width=1.4pt,fill=gray!6] (-7.35, -7.25) rectangle (7.35, -15.55);
+      % Inner dashed tier containers
+      \draw[grp,fill=white]      (-6.7,  0.95) rectangle (6.7, -0.85);
+      \draw[grp,fill=slatebg!55] (-6.7, -1.95) rectangle (6.7, -6.25);
+      \draw[grp,fill=white]      (-6.7, -7.85) rectangle (6.7, -9.65);
+      \draw[grp,fill=white]      (-6.7,-11.05) rectangle (6.7,-13.05);
     \end{scope}
 
-    % Left-side Software vs. Hardware boundary bars
-    \draw[line width=2.4pt,primary] (-7.05, 0.95) -- (-7.05, -6.25);
-    \node[font=\footnotesize\bfseries,text=primary,rotate=90,anchor=south] at (-7.15, -2.65) {Software};
-    \draw[line width=2.4pt,black!65] (-7.05, -7.65) -- (-7.05, -15.30);
-    \node[font=\footnotesize\bfseries,text=black!75,rotate=90,anchor=south] at (-7.15, -11.48) {Hardware};
-    \draw[dashed,thick,coverred] (-7.25, -6.95) -- (6.75, -6.95);
-    \node[font=\tiny\bfseries,text=coverred,fill=white,inner sep=1.5pt,anchor=center] at (0.0, -6.95) {Software / Hardware Boundary};
-
-    % Right-side Input -> Processing -> Output flow indicator
-    \node[rectangle,rounded corners=3pt,draw=primary,fill=blue!8,font=\scriptsize\bfseries,text=primary,minimum width=20mm,minimum height=8mm,align=center] (flow_in) at (7.95, 0.0) {Input};
-    \node[rectangle,rounded corners=3pt,draw=bkdark,fill=blue!12,font=\scriptsize\bfseries,text=bkdark,minimum width=20mm,minimum height=8mm,align=center] (flow_proc) at (7.95, -4.1) {Processing};
-    \node[rectangle,rounded corners=3pt,draw=black!70,fill=gray!15,font=\scriptsize\bfseries,text=black!80,minimum width=20mm,minimum height=8mm,align=center] (flow_out) at (7.95, -11.5) {Output};
-    \draw[-{Stealth[length=2.8mm,width=2mm]},line width=1.4pt,draw=primary] (flow_in.south) -- (flow_proc.north);
-    \draw[-{Stealth[length=2.8mm,width=2mm]},line width=1.4pt,draw=black!70] (flow_proc.south) -- (flow_out.north);
+    % Domain block headers
+    \node[font=\footnotesize\bfseries,text=primary,fill=white,inner sep=3pt,anchor=west] at (-6.95, 1.55) {Software Domain};
+    \node[font=\footnotesize\bfseries,text=black!80,fill=white,inner sep=3pt,anchor=west] at (-6.95, -7.25) {Hardware Domain};
 
     % Container titles
-    \node[grplbl] at (-6.1,  0.95) {Tier 1: User Interface};
-    \node[grplbl,text=primary] at (-6.1, -1.95) {Tier 2: PC Host};
-    \node[grplbl] at (-6.38, -7.65) {Tier 3: Pi~4 Relay};
-    \node[grplbl] at (-6.1,-11.05) {Tier 4: ORC Control Hub};
+    \node[grplbl] at (-6.3,  0.95) {Tier 1: User Interface};
+    \node[grplbl,text=primary] at (-6.3, -1.95) {Tier 2: PC Host};
+    \node[grplbl] at (-3.15, -7.85) {Tier 3: Raspberry Pi 4};
+    \node[grplbl] at (-6.3,-11.05) {Tier 4: ORC Control Hub};
 
     % Tier 1: User Interface
-    \node[box,minimum width=50mm] (pcui) at (-3.4, 0.0)
+    \node[box,minimum width=48mm] (pcui) at (-3.65, 0.0)
       {\textbf{PC Web Console}\\Prompt, Video \& Logs};
-    \node[box,minimum width=50mm] (phoneui) at (3.4, 0.0)
+    \node[box,minimum width=48mm] (phoneui) at (3.65, 0.0)
       {\textbf{Smartphone Voice Remote}\\Voice Input \& State Sync};
 
     % Tier 2: PC Host
-    \node[accent,minimum width=118mm] (web) at (0.0, -2.90)
+    \node[accent,minimum width=121mm] (web) at (0.0, -2.90)
       {\textbf{Web \& Voice Gateway}\\Prompt Normalization \& Session Sync};
-    \node[box,minimum width=50mm] (ln) at (-3.4, -5.30)
+    \node[box,minimum width=48mm] (ln) at (-3.65, -5.30)
       {\textbf{LightNav-0 Server}\\Vision-Language-Action Policy};
-    \node[accent,minimum width=50mm] (ctrl) at (3.4, -5.30)
+    \node[accent,minimum width=48mm] (ctrl) at (3.65, -5.30)
       {\textbf{Local Controller \& Fallback}\\Tracking, Freespace \& Recovery};
 
     % Tier 3: Raspberry Pi 4
-    \node[hw,minimum width=50mm] (camcap) at (-3.4, -8.70)
+    \node[hw,minimum width=48mm] (camcap) at (-3.65, -8.70)
       {\textbf{Camera Capture}\\Forward Monocular RGB};
-    \node[hw,minimum width=50mm] (relay) at (3.4, -8.70)
+    \node[hw,minimum width=48mm] (relay) at (3.65, -8.70)
       {\textbf{Control Relay}\\Command \& Odometry Bridge};
 
     % Tier 4: ORC Control Hub
-    \node[hw,minimum width=50mm] (pictrl) at (-3.4, -12.10)
+    \node[hw,minimum width=48mm] (pictrl) at (-3.65, -12.10)
       {\textbf{Wheel PI Control}\\Closed-Loop Speed Regulation};
-    \node[hw,minimum width=50mm] (tbg) at (3.4, -12.10)
+    \node[hw,minimum width=48mm] (tbg) at (3.65, -12.10)
       {\textbf{Turn-Bind Guard}\\Watchdog \& Stall Detection};
 
     % Tier 5: Low-level hardware below ORC Control Hub
-    \node[hw,minimum width=118mm,fill=gray!14] (robot) at (0.0, -14.65)
+    \node[hw,minimum width=121mm,fill=gray!14] (robot) at (0.0, -14.65)
       {\textbf{Four-Wheel Mobile Robot Hardware}\\DC Motors $\cdot$ Wheel Encoders $\cdot$ Power \& Sensors};
 
-    % Unified Data / Signal Flow Arrows ONLY (strictly orthogonal, uniform Stealth heads)
+    % Unified Data / Signal Flow Arrows ONLY (strictly orthogonal)
     \draw[arr] (pcui.south) -- node[lbl]{Text / Voice Command} (pcui.south |- web.north);
     \draw[biarr] (phoneui.south) -- node[lbl]{Voice Command / UI Sync} (phoneui.south |- web.north);
 
@@ -98,17 +92,14 @@ Figure~\ref{fig:topdown_arch} shows the complete four-tier system architecture f
     \draw[biarr] (tbg.south) -- node[lbl]{Fault / Sensor Signals} (tbg.south |- robot.north);
   \end{tikzpicture}%
   }
-  \caption{Top-down four-tier system architecture from user interaction to actuation.}
+  \caption{Top-down four-tier VLA navigation system architecture.}
   \label{fig:topdown_arch}
 \end{figure}
-\FloatBarrier
 
-Each tier in Figure~\ref{fig:topdown_arch} operates at its own nominal rate and isolates a distinct class of failure: the web tier normalizes spoken commands, buffers asynchronous browser events, and enforces deterministic command dispatch; the PC host decouples sub-hertz VLA inference from high-rate local tracking and obstacle avoidance; the Raspberry~Pi~4 relay bridges camera frames and velocity commands; and the ORC Control Hub enforces closed-loop wheel regulation and a hardware command watchdog directly above the motors. Table~\ref{tab:challenge_arch_map} maps each deployment challenge from Section~\ref{sec:lit_gaps} to its architectural block below.
+Each deployment challenge identified in Section~\ref{sec:lit_gaps} maps directly onto a dedicated architectural block in Figure~\ref{fig:topdown_arch}, as summarized in Table~\ref{tab:challenge_arch_map}. The remainder of this chapter follows Figure~\ref{fig:topdown_arch} strictly from top to bottom, devoting one section to each major architectural block.
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
-  \caption{Mapping of deployment challenges C1--C4 to four-tier architectural blocks.}
-  \label{tab:challenge_arch_map}
   \footnotesize
   \begin{tabularx}{\textwidth}{@{}p{2.9cm}p{3.4cm}Xp{1.5cm}@{}}
     \toprule
@@ -116,20 +107,22 @@ Each tier in Figure~\ref{fig:topdown_arch} operates at its own nominal rate and 
     \midrule
     C4: Prompt Sensitivity \& HRI Ergonomics & Tier~1 \& Tier~2 Gateway (Web \& Voice Interface) & Self-signed HTTPS phone remote, offline QR pairing, deterministic bilingual prompt normalizer, and emergency voice stop & Sec.~\ref{sec:web_arch} \\
     \addlinespace[3pt]
-    C1: Inference--Actuation Rate Gap; C4: Occlusion & Tier~2 Planner \& Tracker (LightNav-0 + Dual-Rate FSM) & Asynchronous sub-hertz planning above a $12.5\,$Hz FSM with capture-time odometry projection, freshness decay, and active hidden-target search & Sec.~\ref{sec:dual_rate} \\
+    C1: Inference--Actuation Rate Gap; C4: Occlusion & Tier~2 Planner \& Tracker (LightNav-0 + Dual-Rate FSM) & Asynchronous low-frequency planning above a $12.5\,$Hz FSM with capture-time odometry projection, freshness decay, and active hidden-target search & Sec.~\ref{sec:dual_rate} \\
     \addlinespace[3pt]
-    C2: Monocular Obstacle Blind Zones \& Glare & Tier~2 Safety Layer (Local Freespace \& Fallback) & CIE~$L^*a^*b^*$ glare-trimmed floor segmentation, six-point homography, short-term obstacle memory, and P0/P1/P2 trajectory rollout & Sec.~\ref{sec:freespace} \\
+    C2: Monocular Obstacle Blind Zones \& Glare & Tier~2 Safety Layer (Local Freespace \& Fallback) & CIE~$L^*a^*b^*$ glare-trimmed floor segmentation, six-point homography, short-term obstacle memory, and P2 local obstacle avoidance & Sec.~\ref{sec:freespace} \\
     \addlinespace[3pt]
     C3: Wheel Binding \& Wireless Link Faults & Tier~3 \& Tier~4 Hardware (Pi Relay \& ORC Control Hub) & \texttt{VLA\_VELOCITY\_V1} bridge, $20\,$Hz wheel PI loop, $250\,$ms command watchdog, and hub-coupled \texttt{TERRAIN\_EXIT} recovery & Sec.~\ref{sec:platform} \\
     \bottomrule
   \end{tabularx}
+  \caption{Mapping of deployment challenges (C1--C4) to architectural blocks.}
+  \label{tab:challenge_arch_map}
 \end{table}
 
 \FloatBarrier
 Briefly, the nominal responsibilities of the four tiers are:
 \begin{enumerate}
   \item \textbf{Tier~1 --- Web and voice interface}: A self-contained HTTPS server (\texttt{control\_web.py}) on the PC (\texttt{0.0.0.0:8877}) serves both a desktop engineering console and a smartphone voice remote (\texttt{/?view=phone}) paired over LAN via an offline QR code.
-  \item \textbf{Tier~2 --- Dual-rate PC inference and control host}: The LightNav-0 4B server (port \texttt{8785}) runs asynchronously alongside the velocity-streaming controller (\texttt{velocity\_stream.py}), whose $12.5\,$Hz ($80\,$ms) arbitration loop fuses waypoint tracking, monocular freespace safety, hidden-target search, and terrain recovery into one planar velocity command per tick.
+  \item \textbf{Tier~2 --- Dual-rate PC inference and control host}: The LightNav-0 4B server (port \texttt{8785}) runs asynchronously alongside the velocity-streaming controller (\texttt{velocity\_\allowbreak stream.py}), whose $12.5\,$Hz ($80\,$ms) arbitration loop fuses waypoint tracking, monocular freespace safety, hidden-target search, and terrain recovery into one planar velocity command per tick.
   \item \textbf{Tier~3 --- Onboard Raspberry~Pi~4 relay}: The Pi streams $640\times 480$ forward CSI camera frames over HTTP (port \texttt{8080}) and runs \texttt{motion\_pi\_velocity\_v1.py}, bridging the PC's SSH link to the hub's USB serial port via the \texttt{VLA\_VELOCITY\_V1} protocol while returning wheel odometry and hub status flags.
   \item \textbf{Tier~4 --- Motor hub and four-wheel mobile robot}: MicroPython firmware on the ORC Control Hub (\texttt{R17\_DIRECTIONAL\_EXIT}) maps planar body velocities into four wheel targets via four-wheel inverse kinematics, closes a $20\,$Hz ($50\,$ms) per-wheel PI speed loop, enforces a $250\,$ms command watchdog, and reports wheel-bind (\texttt{TURN\_BIND}) faults back to the PC.
 \end{enumerate}
@@ -139,7 +132,7 @@ The nominal control periods are intentionally nested: the hub's $50\,$ms PI loop
 \section{Human-Robot Web and Voice Interface}
 \label{sec:web_arch}
 
-To support everyday HRI while resolving \textbf{Challenge~4} (prompt sensitivity and operator mobility), Tier~1 and the Tier~2 Web \& Voice Gateway (\texttt{control\_web.py}) provide a self-contained browser interface usable from either the PC console or a handheld smartphone walking alongside the robot:
+To support everyday HRI while resolving Challenge~4 (prompt sensitivity and operator mobility), Tier~1 and the Tier~2 Web \& Voice Gateway (\texttt{control\_web.py}) provide a self-contained browser interface usable from either the PC console or a handheld smartphone walking alongside the robot:
 \begin{itemize}
   \item \textbf{Local self-signed HTTPS and offline QR pairing}: Mobile browsers (Chrome on Android, Safari on iOS) only grant microphone access to the Web Speech API inside a secure HTTPS context. The gateway binds \texttt{0.0.0.0:8877}, generates a self-signed TLS certificate covering \texttt{localhost}, \texttt{127.0.0.1}, and the detected LAN IP, and renders an inline SVG pairing QR code using a pure-Python ISO/IEC~18004 encoder with zero external CDN dependencies.
   \item \textbf{LAN discovery hardening}: The host IP detector filters out virtual VPN/tunnel and link-local adapters and selects the local Wi-Fi subnet hosting the onboard relay, ensuring the QR code always encodes a LAN-reachable URL.
@@ -150,20 +143,20 @@ To support everyday HRI while resolving \textbf{Challenge~4} (prompt sensitivity
 \section{LightNav-0 Planning and Dual-Rate Control}
 \label{sec:dual_rate}
 
-To resolve \textbf{Challenge~1} and the occlusion half of \textbf{Challenge~4}, Tier~2 decouples asynchronous LightNav-0 planning from a deterministic $12.5\,$Hz ($80\,$ms) local controller governed by the Finite-State Machine (FSM) shown below.
+To resolve Challenge~1 (the low-frequency inference--actuation rate gap) and the occlusion half of Challenge~4, Tier~2 decouples asynchronous LightNav-0 planning from a deterministic $12.5\,$Hz ($80\,$ms) local controller governed by the Finite-State Machine (FSM) in Figure~\ref{fig:dual_rate_fsm}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \resizebox{\linewidth}{!}{%
   \begin{tikzpicture}[
     st/.style={rectangle,rounded corners=5pt,draw=primary,fill=slatebg,thick,align=center,minimum height=11mm,font=\scriptsize\bfseries},
     warn/.style={rectangle,rounded corners=5pt,draw=coverred,fill=red!8,thick,align=center,minimum height=11mm,font=\scriptsize\bfseries},
     ok/.style={rectangle,rounded corners=5pt,draw=green!50!black,fill=green!10,thick,align=center,minimum height=11mm,font=\scriptsize\bfseries},
-    arr/.style={stdarr,draw=black!75}
+    arr/.style={-{Stealth[length=2.5mm,width=1.8mm]},thick,draw=black!75}
   ]
-    % Initial pseudostate and INIT node (strictly INIT)
+    % Initial pseudostate and WAIT / INIT node
     \node[circle,fill=black,minimum size=4.2mm,inner sep=0pt] (start) at (-2.4, 0.0) {};
-    \node[st,minimum width=24mm]   (wait)    at ( 0.0,  0.0) {INIT};
+    \node[st,minimum width=26mm]   (wait)    at ( 0.0,  0.0) {WAIT /\\INIT};
     \node[st,minimum width=34mm]   (follow)  at ( 4.8,  0.0) {FOLLOW\\(Waypoint Track)};
     \node[st,minimum width=36mm]   (search)  at ( 4.8,  3.0) {SEARCH\_SPIN /\\EXPLORE\_ALIGN};
     \node[st,minimum width=34mm]   (slow)    at ( 4.8, -2.6) {FOLLOW\_\\SLOWDOWN};
@@ -198,23 +191,22 @@ To resolve \textbf{Challenge~1} and the occlusion half of \textbf{Challenge~4}, 
     \draw[arr] ([xshift=14mm]follow.north) -- (6.2, 1.25) -- node[above=2pt,pos=0.55,font=\tiny]{\texttt{stop=True \& visible=True}} (15.4, 1.25) -- (stop.north);
     \draw[arr] (avoid.east) -- node[above=2pt,font=\tiny]{\texttt{stop=True}} (stop.west);
 
-    % Dashed reset edge from AI_STOP back to INIT
+    % Dashed reset edge from AI_STOP back to WAIT / INIT
     \draw[arr,dashed,draw=black!55] (stop.south) -- (15.4, -4.65) -- node[below=2pt,font=\tiny,text=black!70]{New Command / Episode Reset} (0.0, -4.65) -- (wait.south);
   \end{tikzpicture}%
   }
-  \caption{Finite-state machine of the $12.5\,$Hz local controller beneath LightNav-0.}
+  \caption{Finite-state machine of the $12.5\,$Hz local safety controller.}
   \label{fig:dual_rate_fsm}
 \end{figure}
-\FloatBarrier
 
-Every state in Figure~\ref{fig:dual_rate_fsm} corresponds directly to a runtime mode in \texttt{velocity\_stream.py} (where \texttt{visible} and \texttt{stop} are strict Python booleans, \texttt{True}/\texttt{False}). At the start of each navigation episode (or following a reset from \texttt{AI\_STOP}), the FSM initializes once in \texttt{INIT} (logged as \texttt{WAIT} in \texttt{pc\_logs/velocity\_*.jsonl}), holding zero velocity until the first valid LightNav-0 waypoint chunk arrives. The core planning and tracking states (\texttt{FOLLOW}, \texttt{FOLLOW\_SLOWDOWN}, \texttt{SEARCH\_SPIN}/\texttt{EXPLORE\_ALIGN}, and \texttt{AI\_STOP\_CHECK}) are detailed below, while the obstacle-avoidance branch (\texttt{LOCAL\_AVOID}) and hardware-recovery branch (\texttt{TERRAIN\_EXIT}) are detailed in Sections~\ref{sec:freespace} and~\ref{sec:platform}, respectively.
+Every state in Figure~\ref{fig:dual_rate_fsm} corresponds directly to a runtime mode in \texttt{velocity\_\allowbreak stream.py} (where \texttt{visible} and \texttt{stop} are strict Python booleans, \texttt{True}/\texttt{False}). At the start of each navigation episode (or following a reset from \texttt{AI\_STOP}), the FSM initializes once in \texttt{WAIT/INIT} (logged as \texttt{WAIT} in telemetry), holding zero velocity until the first valid LightNav-0 waypoint chunk arrives. The core planning and tracking states (\texttt{FOLLOW}, \texttt{FOLLOW\_SLOWDOWN}, \texttt{SEARCH\_SPIN}/\texttt{EXPLORE\_ALIGN}, and \texttt{AI\_STOP\_CHECK}) are detailed below, while the obstacle-avoidance branch (\texttt{LOCAL\_AVOID}) and hardware-recovery branch (\texttt{TERRAIN\_EXIT}) are detailed in Sections~\ref{sec:freespace} and~\ref{sec:platform}, respectively.
 
 \subsection{Nominal Waypoint Tracking (\texttt{FOLLOW} and \texttt{FOLLOW\_SLOWDOWN})}
 
-Once a valid LightNav-0 waypoint chunk arrives from \texttt{INIT}, the FSM enters \texttt{FOLLOW}. Bridging the inference latency between image capture and prediction arrival requires three coupled steps:
+Once a valid LightNav-0 waypoint chunk arrives from \texttt{WAIT/INIT}, the FSM enters \texttt{FOLLOW}. Bridging the inference latency between image capture and prediction arrival requires three coupled steps:
 
 \paragraph{Capture-Time Odometry Projection.}
-When the Raspberry~Pi captures an RGB frame at time $t_{\text{cap}}$, the controller latches the robot's odometry pose at that exact instant, $\mathbf{p}(t_{\text{cap}}) = (X_c, Y_c, \Psi_c)$. When LightNav-0 returns its 10 body-frame waypoints $\{(x_k^b, y_k^b, \theta_k^b)\}_{k=1}^{10}$ at arrival time $t_{\text{arr}} > t_{\text{cap}}$, each waypoint is projected into the world odometry frame using the \textit{capture-time} pose rather than the arrival-time pose:
+When the Raspberry~Pi captures an RGB frame at time $t_{\text{cap}}$, the controller latches the robot's odometry pose at that exact instant, $\mathbf{p}(t_{\text{cap}}) = (X_c, Y_c, \Psi_c)$. When LightNav-0 returns its 10 body-frame waypoints $\{(x_k^b, y_k^b, \theta_k^b)\}_{k=1}^{10}$ at arrival time $t_{\text{arr}} > t_{\text{cap}}$, each waypoint is projected into the world odometry frame using the capture-time pose rather than the arrival-time pose:
 \begin{equation}
   \begin{bmatrix} X_k \\ Y_k \end{bmatrix}
   =
@@ -258,7 +250,7 @@ Speed remains unattenuated up to $\tau_{\text{fresh}} = T_{\max} - T_{\text{slow
 
 \subsection{Active Hidden-Target Search (\texttt{SEARCH\_SPIN} and \texttt{EXPLORE\_ALIGN})}
 
-When the instructed target starts outside the camera's field of view (behind the robot or around a corner), LightNav-0 outputs \texttt{visible=False}. Unlike nominal tracking---which tracks target-anchored waypoints via analytical kinematic equations (Eq.~\ref{eq:world_proj}--\ref{eq:freshness})---no valid target geometry exists while \texttt{visible=False}, so active search operates as a discrete state-driven behavior:
+When the instructed target starts outside the camera's field of view (behind the robot or around a corner), LightNav-0 outputs \texttt{visible=False}, so active search operates as a discrete state-driven behavior:\footnote{Unlike nominal tracking---which follows target-anchored waypoints via analytical kinematic equations (Eq.~\ref{eq:world_proj}--\ref{eq:freshness})---no valid target geometry exists while \texttt{visible=False}.}
 \begin{enumerate}
   \item \textbf{\texttt{SEARCH\_SPIN}}: Commands a constant in-place rotation $(v_x, v_y, \omega_z) = (0, 0, \pm 300\,\text{mrad/s})$ across a $\ge 320^\circ$ sweep ($30\,$s cycle timeout) so LightNav-0 receives evenly spaced views while the controller logs forward corridor openness per heading.
   \item \textbf{\texttt{EXPLORE\_ALIGN}}: If a full sweep still yields \texttt{visible=False}, the controller rotates toward the widest open freespace heading $\psi_{\text{best}}$ until $|\psi_{\text{best}} - \psi| \le 0.22\,$rad ($12.6^\circ$), then advances in \texttt{EXPLORE\_MOVE} (up to $1.6\,$m, $16\,$s max) to a new vantage point before repeating the scan.
@@ -267,26 +259,26 @@ As soon as LightNav-0 reports \texttt{visible=True}, the FSM transitions immedia
 
 \subsection{Terminal Stop Confirmation (\texttt{AI\_STOP\_CHECK} $\to$ \texttt{AI\_STOP})}
 
-When LightNav-0 outputs \texttt{stop=True} together with \texttt{visible=True} from either \texttt{FOLLOW} or \texttt{LOCAL\_AVOID}, the FSM enters \texttt{AI\_STOP\_CHECK}, commands zero velocity $(0, 0, 0)$, verifies that the stop flag persists across consecutive predictions, and then latches the terminal \texttt{AI\_STOP} state. This two-step latch prevents a single transient false positive from terminating navigation prematurely.
+The STOP supervisor immediately commands zero velocity and latches \texttt{AI\_STOP} when a prediction has \texttt{stop=True}, \texttt{visible=True}, and an integer \texttt{opos\_id} in the range 1--1296. A STOP prediction that fails these checks puts the robot in \texttt{STOP\_UNVERIFIED}, holding zero velocity pending a fresh non-STOP prediction, a valid STOP, or a timeout.
 
 \section{Local Freespace Estimation and Fallback Avoidance}
 \label{sec:freespace}
 
-Because a learned monocular VLA optimizes high-level semantic intent rather than hard metric bumper clearance, its nominal path can still cut directly across low mid-path obstacles, miss objects in the camera's near-bumper blind zone, or react erratically to specular ceiling-lamp reflections on glossy indoor tiles. An explicit local geometric safety layer is therefore required beneath LightNav-0 before velocity commands reach the wheels. To resolve \textbf{Challenge~2} and implement the FSM's \texttt{LOCAL\_AVOID} branch, Tier~2 runs the LiDAR-free monocular floor-freespace detector and P0/P1/P2 arbiter depicted in Figure~\ref{fig:freespace_pipeline}.
+Even when LightNav-0 produces accurate semantic waypoints, a monocular VLA does not guarantee metric clearance around low floor obstacles or reflective surfaces. To resolve Challenge~2 (monocular obstacle blind zones and visual artifacts) and implement the FSM's \texttt{LOCAL\_AVOID} branch, Tier~2 runs a LiDAR-free monocular floor-freespace detector and a P2 local planner within the four-level command arbiter (Figure~\ref{fig:freespace_pipeline}). The freespace poller (\texttt{local\_freespace.py}) samples incoming RGB frames at $0.12\,$s intervals ($\approx 8.3\,$Hz), processes each frame in under $10\,$ms on the PC CPU, and publishes a $2.0 \times 2.0\,$m robot-centric occupancy grid at $20\,$mm cell resolution ($100 \times 100$ cells). The $12.5\,$Hz control loop consumes the latest grid and invalidates any grid older than $1.5\,$s.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \resizebox{\linewidth}{!}{%
   \begin{tikzpicture}[
     node distance=5mm and 5mm,
     blk/.style={rectangle,rounded corners=4pt,draw=primary,fill=slatebg,thick,align=center,minimum height=11mm,minimum width=27mm,font=\scriptsize},
-    arr/.style={stdarr,draw=primary}
+    arr/.style={-{Stealth[length=2.5mm,width=1.8mm]},thick,draw=primary}
   ]
     \node[blk] (rgb) {RGB Frame\\(Lower ROI)};
     \node[blk,right=of rgb] (lab) {CIE $L^*a^*b^*$ Convert\\+ Top-20\% Glare Trim};
     \node[blk,right=of lab] (maha) {2D $(a^*,b^*)$ Color Plane\\Mahalanobis Distance};
     \node[blk,right=of maha] (grid) {Homography Warp\\$\to$ 2D Metric Floor Grid};
-    \node[blk,right=of grid] (arb) {P0 / P1 / P2\\Rollout Arbiter};
+    \node[blk,right=of grid] (arb) {P2 Local Planner\\\& Command Arbiter};
 
     \draw[arr] (rgb) -- (lab);
     \draw[arr] (lab) -- (maha);
@@ -294,16 +286,13 @@ Because a learned monocular VLA optimizes high-level semantic intent rather than
     \draw[arr] (grid) -- (arb);
   \end{tikzpicture}%
   }
-  \caption{Monocular CIE~$L^*a^*b^*$ floor-freespace and P0/P1/P2 rollout pipeline.}
+  \caption{Monocular CIE~$L^*a^*b^*$ floor-freespace estimation and P2 local obstacle avoidance pipeline.}
   \label{fig:freespace_pipeline}
 \end{figure}
-\FloatBarrier
-
-The freespace poller (\texttt{local\_freespace.py}) samples incoming RGB frames at $0.12\,$s intervals ($\approx 8.3\,$Hz), processes each frame in under $10\,$ms on the PC CPU, and publishes a $2.0 \times 2.0\,$m robot-centric occupancy grid at $20\,$mm cell resolution ($100 \times 100$ cells). The $12.5\,$Hz control loop consumes the latest grid and invalidates any grid older than $1.5\,$s.
 
 \subsection{Glare-Trimmed CIE~$L^*a^*b^*$ Segmentation and Short-Term Obstacle Memory}
 
-Note the distinct meanings of the two ``2D'' spaces in Figure~\ref{fig:freespace_pipeline}: floor classification operates in the pixel-level \textbf{2D $(a^*, b^*)$ color chromaticity space}, whereas homography projection populates the robot-frame \textbf{2D metric floor occupancy grid} in ground $(x, y)$ meters. Glossy indoor floors introduce two primary false-obstacle sources: bright specular reflections of overhead lamps and dark shadows cast under furniture. The freespace pipeline suppresses both while covering the front bumper blind zone:
+Note the distinct meanings of the two ``2D'' spaces in Figure~\ref{fig:freespace_pipeline}: floor classification operates in the pixel-level 2D $(a^*, b^*)$ color chromaticity space, whereas homography projection populates the robot-frame 2D metric floor occupancy grid in ground $(x, y)$ meters. Glossy indoor floors introduce two primary false-obstacle sources: bright specular reflections of overhead lamps and dark shadows cast under furniture. The freespace pipeline suppresses both while covering the front bumper blind zone:
 \begin{enumerate}
   \item \textbf{Top-20\% luminance trimming}: The reference floor distribution is sampled from the foreground strip directly ahead of the chassis. Before computing the reference chromaticity mean $\boldsymbol{\mu}_{ab} = [\mu_a, \mu_b]^\top$ and covariance $\boldsymbol{\Sigma}_{ab}$, the brightest $20\%$ of pixels in the $L^*$ channel are discarded so lamp reflections cannot skew the floor model.
   \item \textbf{Shadow-invariant 2D chromaticity Mahalanobis distance}: Each pixel $\mathbf{c}_i = [a^*_i, b^*_i]^\top$ in the lower ROI is scored by
@@ -318,12 +307,10 @@ Note the distinct meanings of the two ``2D'' spaces in Figure~\ref{fig:freespace
 \subsection{Six-Point Ground-Plane Homography Calibration}
 \label{sec:homography}
 
-Table~\ref{tab:homog_pts} lists the six ground-plane homography calibration correspondences stored in \texttt{floor\_homography.json}.
+Projecting image pixels into metric floor coordinates requires an image-to-ground homography $\mathbf{H} \in \mathbb{R}^{3\times 3}$. Rather than assuming an idealized mounting tilt, $\mathbf{H}$ was calibrated directly on the robot (\texttt{calibrate\_floor.py}) using six measured floor landmarks at three forward distances $x \in \{0.40, 0.80, 1.20\}\,$m ahead of the chassis center and symmetric lateral offsets $y = \pm 0.20\,$m to $\pm 0.30\,$m (with $+y$ left and $-y$ right in the robot body frame). Each row in Table~\ref{tab:homog_pts} pairs the landmark's lower-frame pixel location $(u, v)$ in the $640\times 480$ RGB image with its physical tape-measured ground coordinate $(x, y)$, and Figure~\ref{fig:homog_cal} visualizes the resulting mapping.
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
-  \caption{Six-point ground-plane homography calibration data.}
-  \label{tab:homog_pts}
   \footnotesize
   \begin{tabular}{@{}ccccc@{}}
     \toprule
@@ -337,15 +324,14 @@ Table~\ref{tab:homog_pts} lists the six ground-plane homography calibration corr
     P6 & 414.0 & 249.0 & 1.20 & $-0.30$ \\
     \bottomrule
   \end{tabular}
+  \caption{Six-point ground-plane homography calibration data.}
+  \label{tab:homog_pts}
 \end{table}
-\FloatBarrier
 
-Rather than assuming an idealized mounting tilt, $\mathbf{H} \in \mathbb{R}^{3\times 3}$ was calibrated directly on the robot (\texttt{calibrate\_floor.py}) at $640\times 480$ resolution using six tape-measured floor landmarks spanning three forward distances $x \in \{0.40, 0.80, 1.20\}\,$m ahead of the chassis center and symmetric lateral offsets $y = \pm 0.20\,$m to $\pm 0.30\,$m ($+y$ left, $-y$ right in the body frame), with a valid projection horizon of $z_{\max} = 1.6\,$m. Figure~\ref{fig:homog_cal} visualizes the resulting image-to-ground projection.
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/fig6_homography_calibration.png}
-  \caption{Monocular floor homography calibration in camera and robot ground frames.}
+  \caption{Monocular floor homography calibration ($14.42\,$mm RMS error).}
   \label{fig:homog_cal}
 \end{figure}
 \FloatBarrier
@@ -359,62 +345,44 @@ Each lower-ROI pixel $(u, v, 1)^\top$ maps to metric ground coordinates $(x_g, y
 \end{equation}
 Figure~\ref{fig:homog_cal} confirms that the fitted homography maps image-plane floor points tightly onto the physical ground-truth grid across the entire $0.4\text{--}1.2\,$m working corridor. The resulting $14.42\,$mm RMS reprojection error ($23.09\,$mm worst case) is smaller than a single $20\,$mm occupancy grid cell and below $7\%$ of the $215\,$mm track width, verifying that monocular floor detections can be projected into the local metric grid with sufficient accuracy for LiDAR-free collision checking.
 
-\subsection{P0 / P1 / P2 Safety Arbiter and Unified Control Tick}
+\subsection{Command Arbitration and Local Trajectory Selection}
 \label{sec:safety_recovery}
 
-On every $80\,$ms tick, the safety arbiter evaluates the nominal command $\mathbf{u}_{\text{nom}}$ from Section~\ref{sec:dual_rate} against the local occupancy grid using a strict three-level priority hierarchy:
-\begin{itemize}
-  \item \textbf{P0 (imminent-collision guard)}: If an occupied cell enters the front bumper zone ($d < d_{\text{crit}}$), forward velocity is clamped to zero and a protective rotation or reverse escape is commanded.
-  \item \textbf{P1 (direct-path clearance)}: The controller forward-simulates $\mathbf{u}_{\text{nom}}$ over a short horizon $T_H$ and tests the swept chassis footprint against the grid. If clear, $\mathbf{u}_{\text{nom}}$ executes directly in \texttt{FOLLOW}.
-  \item \textbf{P2 (local trajectory rollout, \texttt{LOCAL\_AVOID})}: If the nominal path is blocked, \texttt{local\_planner.py} evaluates a library of curved and diagonal motion primitives (such as \texttt{diag\_090\_l050}, \texttt{diag\_075\_r045}, and \texttt{diag\_090\_r050}) by scoring clearance, heading alignment with LightNav-0, and switching hysteresis:
-  \begin{equation}
-    J(m) = w_{\text{clear}} \, C_{\text{min}}(m) - w_{\text{head}} \, |\Delta \theta(m)| - w_{\text{switch}} \, \mathbb{I}[m \neq m_{\text{prev}}].
-    \label{eq:rollout_score}
-  \end{equation}
-  The highest-scoring collision-free primitive executes until the direct path clears, while the switching penalty prevents rapid left/right oscillation.
-\end{itemize}
+The controller uses four priority levels. P0 handles emergency stops, faults, and hardware interlocks. P1 supervises model STOP decisions and can force the outgoing velocity to zero. P2 checks the swept footprint and selects a local avoidance maneuver when required. P3 computes the nominal tracking command. During a wheel bind, the controller suspends normal tracking. A P1 zero-velocity hold pauses terrain recovery, and a latched STOP terminates the run.
 
-Listing~\ref{lst:ctrl_loop} summarizes the priority order executed on every $80\,$ms control tick.
+When the P2 local planner (\texttt{local\_\allowbreak planner.py}) evaluates candidate motion primitives (such as \texttt{diag\_090\_l050}, \texttt{diag\_075\_r045}, and \texttt{diag\_090\_r050}) against the local occupancy grid, each candidate $m$ is scored by the cost function
+\begin{equation}
+  J(m) = w_p e_p + w_\psi e_\psi + w_c p_c + w_s e_s
+         + p_{\mathrm{flip}} + p_{\mathrm{look}} + b_{\mathrm{hol}} .
+  \label{eq:rollout_score}
+\end{equation}
+Within each candidate group, the planner selects the feasible primitive with the lowest cost. The first four terms measure endpoint position error, yaw error, inverse clipped clearance, and command change. The remaining terms penalize switching sides and insufficient lookahead clearance, and reward suitable diagonal motion through a nonpositive bonus.
 
-\begin{lstlisting}[caption={Pseudocode of one $80\,$ms ($12.5\,$Hz) local safety and navigation tick.},label={lst:ctrl_loop},language=Python]
-def control_tick(odom, rgb_frame, latest_vla, hub_status):   # every 80 ms
-    # 1. Hardware-priority terrain bind recovery (R17_DIRECTIONAL_EXIT)
-    if hub_status.turn_bind or state == "TERRAIN_EXIT":
-        return execute_directional_terrain_exit(hub_status, speed_mm_s=85)
+Listing~\ref{lst:ctrl_loop} illustrates the simplified arbitration flow executed at the nominal $80\,$ms control period.
 
-    # 2. Terminal stop confirmation
-    if latest_vla.stop and latest_vla.visible:
-        return latch_ai_stop_check()
-
-    # 3. Read latest CIE Lab freespace grid (polled every 0.12 s, <10 ms/frame)
-    occ_grid = latest_lab_freespace(trim_glare_pct=20, max_age_s=1.5)
-
-    # 4. Hidden-target active search when target is out of view
-    if not latest_vla.visible and latest_vla.stale_unseen():
-        return execute_search_spin_or_explore_align(occ_grid)
-
-    # 5. Nominal lookahead command from capture-time-projected SE(2) waypoints
-    u_nom = track_world_waypoints(odom, latest_vla.world_wpts, latest_vla.age)
-
-    # 6. P0 / P1 / P2 Hierarchical Safety Arbiter
-    if p0_imminent_collision(occ_grid):
-        return p0_protective_stop_or_turn(occ_grid)
-    if p1_path_is_clear(u_nom, occ_grid):
-        return dispatch_velocity(u_nom, mode="FOLLOW")
-    u_safe = p2_rollout_best_primitive(u_nom, occ_grid)
-    return dispatch_velocity(u_safe, mode="LOCAL_AVOID")
+\begin{lstlisting}[caption={Simplified command arbitration at the nominal 80\,ms control period.},label={lst:ctrl_loop},language=Python]
+def control_tick():
+    if emergency_or_fault_requires_stop():
+        return stop_or_hold_zero()
+    if stop_supervisor_requires_zero():
+        return hold_zero_or_finish()
+    if terrain_recovery_pending():
+        cmd = guarded_terrain_recovery()
+    elif search_or_exploration_active():
+        cmd = guarded_search_or_explore()
+    else:
+        cmd = local_avoidance_or_nominal_tracking()
+    return dispatch_with_final_stop_gate(cmd)
 \end{lstlisting}
-
-As shown in Listing~\ref{lst:ctrl_loop}, hardware-priority terrain recovery executes first so wheel binding never escalates into a stall, followed by terminal stop verification, monocular freespace polling, hidden-target active search, nominal waypoint tracking, and P0/P1/P2 safety arbitration.
 
 \section{Onboard Relay, Motor Hub, and Hardware Layer}
 \label{sec:platform}
 
-On a physical mobile robot, wireless LAN jitter, SSH round-trip delays, and uneven lateral friction across floor tile seams prevent a PC-hosted process from closing high-rate wheel loops directly or stopping motors instantaneously on link loss. Separating network transport from real-time actuation is therefore essential for safe indoor and outdoor operation. To resolve \textbf{Challenge~3}, Tiers~3 and~4 isolate wireless communication on the Raspberry~Pi~4 from deterministic $20\,$Hz closed-loop motor control and hardware watchdogs on the ORC Control Hub.
+Reliable navigation ultimately depends on translating high-level velocity setpoints into deterministic wheel actuation despite floor friction and wireless jitter. To resolve Challenge~3 (low-level tracking friction, wheel binding, and wireless link faults), Tiers~3 and~4 separate network transport on the Raspberry~Pi~4 from deterministic closed-loop motor control and firmware watchdogs on the ORC Control Hub.
 
 \subsection{Communication Relay and Layered Safety Watchdogs}
 
-The four-wheel mobile robot platform uses an ORC Control Hub connected over USB serial ($115200\,$baud) to the onboard Raspberry~Pi~4. The PC communicates with the Pi over an SSH session carrying the ASCII line protocol \texttt{VLA\_VELOCITY\_V1}. On every $80\,$ms tick, the PC transmits \texttt{V,<seq>,<vx>,<vy>,<wz>} in mm/s and mrad/s with a strictly increasing sequence number; the Pi validates syntax and forwards it to the hub, returning incremental \texttt{ODOM} poses $(x, y, \psi)$ and firmware status flags (\texttt{TURN\_BIND}, \texttt{STALL}, \texttt{TERRAIN\_CLEAR}).
+The four-wheel mobile robot platform uses an ORC Control Hub connected over USB serial ($115200\,$baud) to the onboard Raspberry~Pi~4. The PC communicates with the Pi over an SSH session carrying the ASCII line protocol \texttt{VLA\_VELOCITY\_V1}. On every $80\,$ms tick, the PC transmits \texttt{V,<seq>,<vx>,<vy>,<wz>} in mm/s and mrad/s with a strictly increasing sequence number; the Pi validates syntax and forwards it to the hub, returning wheel encoder tick counts and firmware status flags (\texttt{TURN\_BIND}, \texttt{STALL}, \texttt{TERRAIN\_CLEAR}). The PC computes the robot pose from the received encoder data.
 
 Fail-safe stopping is enforced across three independent layers:
 \begin{itemize}
@@ -425,7 +393,7 @@ Fail-safe stopping is enforced across three independent layers:
 
 \subsection{Hub-Coupled Directional Terrain Recovery (\texttt{TERRAIN\_EXIT})}
 
-During in-place rotation on tile seams or floor cables, uneven lateral friction can bind an individual wheel. Continuing to apply high yaw torque against a bound wheel risks escalating the bind into a hard encoder stall. On hub firmware \texttt{R17\_DIRECTIONAL\_EXIT}, whenever the hub detects wheel binding and asserts \texttt{TURN\_BIND}, the PC FSM enters \texttt{TERRAIN\_EXIT} (highest priority in Listing~\ref{lst:ctrl_loop}), suspends rotation, and commands a short low-speed straight exit ($85\,$mm/s, $5\,$s timeout with one retry) until the hub reports \texttt{TERRAIN\_CLEAR}, at which point normal tracking resumes.
+During in-place rotation on tile seams or floor cables, uneven lateral friction can bind an individual wheel. Continuing to apply high yaw torque against a bound wheel risks escalating the bind into a hard encoder stall. On hub firmware \texttt{R17\_DIRECTIONAL\_EXIT}, whenever the hub detects wheel binding and asserts \texttt{TURN\_BIND}, the PC FSM enters \texttt{TERRAIN\_EXIT}, suspends normal tracking and rotation (while remaining gated by P0 faults and P1 STOP holds), and commands a short low-speed straight exit ($85\,$mm/s, $5\,$s timeout with one retry) until the hub reports \texttt{TERRAIN\_CLEAR}, at which point normal tracking resumes.
 
 \subsection{Physical Chassis Geometry and Hardware Interconnect}
 \label{sec:hw_geometry}
@@ -437,27 +405,24 @@ The physical dimensions stored in \texttt{robot\_geometry.json} parameterize bot
   \item \textbf{Track width ($2 L_y$)}: $215\,$mm ($L_y = 107.5\,$mm from chassis center to the left and right wheel lines).
 \end{itemize}
 
-Figure~\ref{fig:robot_hardware} shows the assembled four-wheel mobile robot platform, and Figure~\ref{fig:hw_block} shows the system hardware interconnect.
+Figure~\ref{fig:robot_hardware} shows the assembled four-wheel mobile robot platform used across all trials, and Figure~\ref{fig:hw_block} illustrates the power, sensing, and communication links across all four tiers.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=0.70\textwidth]{figures/robot_hardware.jpg}
-  \caption{Physical four-wheel mobile robot platform (Project ID: \texttt{HK261-DAGD1-479}).}
+  \includegraphics[width=0.72\textwidth]{figures/robot_hardware.jpg}
+  \caption{Physical four-wheel mobile robot platform (\texttt{HK261-DAGD1-479}).}
   \label{fig:robot_hardware}
 \end{figure}
-\FloatBarrier
 
-The chassis ($155\,$mm wheelbase, $215\,$mm track width, $60\,$mm wheels) integrates the front-mounted ORC Control Hub running \texttt{R17\_DIRECTIONAL\_EXIT}, an elevated Raspberry~Pi~4 relay with active cooling, a 12\,V LiPo battery pack, and a forward-facing $640\times 480$ CSI monocular camera.
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \resizebox{\linewidth}{!}{%
   \begin{tikzpicture}[
     blk/.style={rectangle,rounded corners=4pt,draw=primary,fill=slatebg,thick,align=center,minimum height=13mm,font=\scriptsize},
     pwr/.style={rectangle,rounded corners=4pt,draw=coverred,fill=red!7,thick,align=center,minimum height=11mm,font=\scriptsize\bfseries},
-    arr/.style={stdarr,draw=primary},
-    biarr/.style={stdbiarr,draw=primary},
-    parr/.style={stddarr,draw=coverred}
+    arr/.style={-{Stealth[length=2.5mm,width=1.8mm]},thick,draw=primary},
+    biarr/.style={{Stealth[length=2.5mm,width=1.8mm]}-{Stealth[length=2.5mm,width=1.8mm]},thick,draw=primary},
+    parr/.style={-{Stealth[length=2.5mm,width=1.8mm]},thick,draw=coverred,dashed}
   ]
     \node[blk,minimum width=36mm] (pc)     at ( 0.0,  0.0) {\textbf{PC Host (GPU)}\\LightNav-0 Server\\Local Controller \& Web UI};
     \node[blk,minimum width=38mm] (pi)     at ( 7.2,  0.0) {\textbf{Raspberry Pi 4}\\Camera Capture\\Control Relay};
@@ -466,34 +431,28 @@ The chassis ($155\,$mm wheelbase, $215\,$mm track width, $60\,$mm wheels) integr
     \node[blk,minimum width=44mm] (wheels) at (14.8, -2.7) {\textbf{Four-Wheel Mobile Robot Chassis}\\Wheelbase 155\,mm $\cdot$ Track 215\,mm\\Wheel $\varnothing$\,60\,mm};
     \node[pwr,minimum width=42mm] (bat)    at ( 7.2, -2.7) {Onboard 12\,V LiPo Pack\\12\,V Motor Rail / 5\,V Regulated};
 
-    % Clean orthogonal data/control links with uniform filled Stealth arrowheads
+    % Clean orthogonal data/control links with generous horizontal clearance
     \draw[biarr] (pc.east) -- node[above=3pt,font=\scriptsize]{Local Wi-Fi LAN} node[below=3pt,font=\scriptsize]{SSH + MJPEG} (pi.west);
-    \draw[arr]   (cam.south) -- node[right=4pt,font=\scriptsize]{CSI Ribbon (MIPI)} (pi.north);
+    \draw[arr]     (cam.south) -- node[right=4pt,font=\scriptsize]{CSI Ribbon (MIPI)} (pi.north);
     \draw[biarr] (pi.east) -- node[above=3pt,font=\scriptsize]{USB Serial (115200)} node[below=3pt,font=\scriptsize]{Velocity Cmd / Odom} (hub.west);
-    \draw[biarr] (hub.south) -- node[right=4pt,font=\scriptsize]{PWM + Quadrature Enc.} (wheels.north);
+    \draw[arr] (hub.south) -- node[right=4pt,font=\scriptsize]{PWM Drive Signals} (wheels.north);
 
     % Clean orthogonal power rails (zero text/line crossings)
     \draw[parr] (bat.north) -- node[left=4pt,font=\scriptsize,text=coverred]{5\,V DC} (pi.south);
     \draw[parr] (bat.east) -- node[above=2pt,font=\scriptsize,text=coverred]{12\,V DC} (11.4, -2.7) -- (11.4, -1.35) -- (13.4, -1.35) -- ([xshift=-14mm]hub.south);
   \end{tikzpicture}%
   }
-  \caption{Hardware interconnect and power distribution across all four system tiers.}
+  \caption{Hardware interconnect and power distribution block diagram.}
   \label{fig:hw_block}
 \end{figure}
-\FloatBarrier
 
-Power is split onboard from the 12\,V LiPo pack into a regulated 5\,V rail for the Raspberry~Pi~4 and a direct 12\,V rail for the ORC Control Hub and motors, while sensor and command paths remain cleanly isolated over MIPI CSI, USB serial, and local Wi-Fi.
-
-\FloatBarrier
 \subsection{Runtime Fault-Tolerance Matrix}
 \label{sec:fault_tolerance}
 
-Table~\ref{tab:fault_matrix} consolidates the runtime fault-handling rules enforced across Tiers~1--4.
+Table~\ref{tab:fault_matrix} consolidates the runtime fault-handling rules enforced across Tiers~1--4 so every communication, perception, and actuation anomaly triggers a deterministic safe response.
 
 \begin{table}[H]
   \centering
-  \caption{Runtime fault-tolerance matrix across Tiers~1--4.}
-  \label{tab:fault_matrix}
   \footnotesize
   \begin{tabularx}{\textwidth}{@{}p{2.8cm}p{2.6cm}p{2.8cm}X@{}}
     \toprule
@@ -504,11 +463,41 @@ Table~\ref{tab:fault_matrix} consolidates the runtime fault-handling rules enfor
     Late Hub Control Sample & Tier~4 (Motor Hub) & PI sample delayed $> 150\,$ms & Hub stops with \texttt{SAMPLE\_DELAY}. \\
     LightNav-0 Slow / Stale & Tier~2 (PC Host) & Plan age $> 1.6\,$s (zero at $2.0\,$s) & Enters \texttt{FOLLOW\_SLOWDOWN}, ramping speed to zero until a fresh chunk arrives. \\
     Emergency Voice Stop & Tier~1 (UI) & Keyword match (\textit{``stop''}/\textit{``\vnText{dừng lại}{dung lai}''}) & Highest-priority interrupt bypasses normalizer and dispatches zero velocity. \\
-    Imminent Front Obstacle & Tier~2 (PC Host) & P0 safety zone occupied & Clamps $v_x = 0$ and triggers protective P0 turn or P2 rollout escape. \\
+    Imminent Front Obstacle & Tier~2 (PC Host) & Swept footprint blocked & P2 local planner clamps forward motion or selects a collision-free \texttt{LOCAL\_AVOID} primitive. \\
     Wheel Encoder Bind & Tier~4 $\to$ Tier~2 & Hub \texttt{TURN\_BIND} flag & Suspends yaw rotation and executes $85\,$mm/s straight \texttt{TERRAIN\_EXIT}. \\
     Cross-Site Request & Tier~1 (UI) & Invalid CSRF or Origin & Rejects HTTP POST with \texttt{403 Forbidden} before touching robot state. \\
     \bottomrule
   \end{tabularx}
+  \caption{Runtime fault-tolerance matrix across system tiers.}
+  \label{tab:fault_matrix}
 \end{table}
 
-Together, these four architectural tiers (Tier~1--Tier~4, aligned consistently with Figure~\ref{fig:topdown_arch} and the cross-embodiment extension roadmap in Figure~\ref{fig:phase2_quadruped}) map directly onto the modular software implementation and V-model verification suite presented in Chapter~\ref{ch:implementation}.
+
+\subsection{Onboard Hardware Bill of Materials (BOM) and Cost Profile}
+\label{sec:hw_bom}
+
+A core design goal of this project is demonstrating mapless VLA navigation on accessible university-laboratory hardware without expensive 2D LiDAR or RGB-D depth arrays. All physical robot components used in this project were supplied by the AC-LAB (HCMUT); Table~\ref{tab:hw_bom} summarizes the onboard bill of materials alongside estimated retail market reference ranges for replication budgeting.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}p{3.8cm}p{2.2cm}p{2.2cm}X@{}}
+    \toprule
+    \textbf{Component} & \textbf{Tier} & \textbf{Est.\ Ref.\ (USD)} & \textbf{Role in Navigation Stack} \\
+    \midrule
+    Raspberry~Pi~4 Model~B + Active Cooling & Tier~3 (Relay) & \$55--\$75 & CSI RGB capture ($15\,$FPS), MJPEG stream, SSH-to-USB serial bridge. \\
+    Monocular CSI Camera + Ribbon Cable & Tier~3 (Sensor) & \$15--\$25 & Forward $640\times 480$ RGB stream for both LightNav-0 and CIE~$L^*a^*b^*$ freespace. \\
+    ORC Control Hub (MicroPython MCU) & Tier~4 (Hub) & \$45--\$65 & $20\,$Hz closed-loop wheel PI control, \texttt{TURN\_BIND} guard, $250\,$ms watchdog. \\
+    4-Wheel Chassis, DC Motors \& Encoders & Tier~4 (Plant) & \$50--\$65 & $155\,$mm wheelbase $\times 215\,$mm track, $60\,$mm wheels, quadrature encoders. \\
+    12\,V LiPo Pack + 5\,V Regulated BEC & Power Rail & \$20--\$30 & Dual-rail onboard supply (12\,V motor bus / regulated 5\,V Pi~4 rail). \\
+    \midrule
+    \textbf{Total Onboard Robot BOM} & \textbf{Tiers~3--4} & \textbf{\$185--\$260} & \textbf{LiDAR-free, depth-free onboard platform (PC GPU laptop reused offboard).} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Onboard robot hardware bill of materials (AC-LAB hardware; estimated retail reference ranges).}
+  \label{tab:hw_bom}
+\end{table}
+
+Offloading LightNav-0 inference to an existing consumer GPU laptop eliminates onboard GPU module cost while keeping the entire physical robot platform within an approximate \$185--\$260 educational budget---less than the standalone price of many commercial 2D LiDAR scanners (\$150--\$600).
+
+Together, these four architectural tiers (Tier~1--Tier~4, aligned consistently with Figure~\ref{fig:topdown_arch} and the Phase~2 roadmap in Figure~\ref{fig:phase2_quadruped}) map directly onto the modular software implementation and V-model verification suite presented in Chapter~\ref{ch:implementation}.

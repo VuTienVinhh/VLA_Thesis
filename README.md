@@ -46,9 +46,10 @@ The system is structured into four tiers using a **Single Command Arbitrator** d
 ## Key Validation Results
 
 - **Offline Software Verification:** **82/82** automated unit tests passing (`tests/`).
-- **Indoor Hardware Validation:** **98 indoor runs** across **16 iterative builds** (8 development stages), achieving **85.7%** `AI_STOP` rate in the final indoor build (median LightNav-0 inference latency ≈ 743 ms).
-- **Acceptance Benchmarks:** **3/3** stall-free acceptance runs across direct, obstacle-avoidance, and hidden-target scenarios.
-- **Zero-Shot Outdoor Generalization:** **4/4** outdoor runs on rough concrete with zero stalls and zero `TURN_BIND` faults.
+- **Indoor Hardware Validation:** **98 archived records** (97 distinct runs) across **16 iterative builds**, with **6/7 (85.7%)** `AI_STOP` in Phase 6.6 (Final Indoor) and a 98-run global median LightNav-0 inference latency of **≈ 743 ms**.
+- **Acceptance Benchmarks:** **3/3** stall-free indoor acceptance runs (Direct, Mid-Path Obstacle, Hidden Target) ending in `AI_STOP`.
+- **Zero-Shot Outdoor Generalization:** **4/4** outdoor trials on rough concrete ending in `AI_STOP` with zero encoder stalls and zero `TURN_BIND` faults.
+- **Demonstration Videos:** [Google Drive Folder](https://drive.google.com/drive/folders/1RwRjZH77R3H7Y3OcRYnHe4MuF44wTpfH?usp=drive_link)
 
 ---
 
@@ -56,8 +57,9 @@ The system is structured into four tiers using a **Single Command Arbitrator** d
 
 ```text
 VLA_Thesis/
-├── CO4041_VLA_Report_FINAL_v7.pdf   # Final engineering project report (PDF)
-├── docs/                            # System architecture & Phase 0 audit docs
+├── CO4041_VLA_Report_FINAL.pdf          # Final signed engineering project report (PDF)
+├── CO4041_VLA_Report_FINAL_Overleaf.zip # Final Overleaf LaTeX package (tex + figures)
+├── docs/                                # System architecture & Phase 0 audit docs
 │   ├── ARCHITECTURE.md
 │   └── PHASE0_AUDIT.md
 ├── src/
@@ -86,7 +88,7 @@ VLA_Thesis/
 ### 1. Run Offline Unit Tests
 
 ```bash
-python -m pytest tests/
+python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
 ### 2. Launch the Web Control Console (Windows PC)
@@ -103,4 +105,4 @@ Or launch directly with Python:
 python src/vla_web_oneclick/start.py
 ```
 
-For detailed architecture specifications and hardware calibration notes, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`CO4041_VLA_Report_FINAL_v7.pdf`](CO4041_VLA_Report_FINAL_v7.pdf).
+For detailed architecture specifications and hardware calibration notes, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`CO4041_VLA_Report_FINAL.pdf`](CO4041_VLA_Report_FINAL.pdf).

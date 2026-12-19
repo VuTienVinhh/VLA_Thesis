@@ -1,13 +1,11 @@
 \appendix
-\chapter{Build-Level Experimental Summary (102 Runs)}
+\chapter{Build-Level Experimental Summary}
 \label{app:all_runs}
 
-To keep the appendices concise while preserving full reproducibility, Table~\ref{tab:all_98_runs} condenses all 16 indoor development builds (\texttt{VLA\_DEV\_PHASE2}--\texttt{VLA\_DEV\_PHASE6\_6}, 98 logged indoor runs)\footnote{Two \texttt{PHASE2} archives are duplicate ZIP exports of the same underlying session (97 unique indoor + 4 outdoor = 101 unique physical runs across 102 archived ZIPs).} plus the 4 zero-shot outdoor concrete runs into a single summary view. The complete per-run dataset (\texttt{logs/THESIS\_MASTER\_INDEX\_V2.csv}, \texttt{logs/OUTDOOR\_SUMMARY.txt}, and raw archived logs) is hosted in the public repository listed in Section~\ref{sec:report_org}.
+To keep the appendices concise while preserving full reproducibility, Table~\ref{tab:all_98_runs} condenses all 16 indoor development builds (\texttt{VLA\_DEV\_PHASE2}--\texttt{VLA\_DEV\_PHASE6\_6}, 98 logged indoor runs)\footnote{Two \texttt{PHASE2} archives are duplicate ZIP exports of the same underlying session (97 unique indoor + 4 outdoor = 101 unique physical runs across 102 archived ZIPs).} plus the 4 zero-shot outdoor concrete runs into a single summary view. Selected development logs, calibration files, and the PC controller are hosted in the public repository referenced in Section~\ref{sec:reproducibility}.
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
-  \caption{Build-level aggregate of all 102 logged real-robot trials.}
-  \label{tab:all_98_runs}
   \scriptsize
   \setlength{\tabcolsep}{4pt}
   \begin{tabular}{@{}lrrrrrrrr@{}}
@@ -34,6 +32,8 @@ To keep the appendices concise while preserving full reproducibility, Table~\ref
     \textbf{Outdoor Zero-Shot}  & \textbf{4} & \textbf{4/4 (100.0\%)} & \textbf{0} & \textbf{0/0} & \textbf{23.3\,s} & \textbf{1.91\,m} & \textbf{76.8\%} & \textbf{744\,ms} \\
     \bottomrule
   \end{tabular}
+  \caption{Build-level aggregate of all 102 logged real-robot trials.}
+  \label{tab:all_98_runs}
 \end{table}
 
 \chapter{Communication Protocol, State Glossary, and Calibration}
@@ -41,13 +41,13 @@ To keep the appendices concise while preserving full reproducibility, Table~\ref
 
 \section{\texttt{VLA\_VELOCITY\_V1} Wire Protocol and Archive Layout}
 
-The PC controller (\texttt{pc/velocity\_stream.py}) exchanges newline-delimited JSON frames with the Raspberry~Pi~4 relay (\texttt{pi/motion\_pi\_velocity\_v1.py}) over SSH at $12.5\,$Hz ($80\,$ms period).
+The PC and Raspberry~Pi exchange newline-delimited ASCII messages over SSH. Velocity commands carry a sequence number, forward and lateral velocities in mm/s, and yaw rate in mrad/s. Odometry messages carry the sequence number and four wheel tick counts. The PC computes the robot pose and records structured telemetry in JSONL files.
 
-\begin{lstlisting}[caption={Representative \texttt{VLA\_VELOCITY\_V1} frames and diagnostic archive tree.}]
-// PC -> Raspberry Pi 4 (12.5 Hz)
-{"proto":"VLA_VELOCITY_V1","seq":142,"vx_mm_s":90.0,"vy_mm_s":25.0,"wz_mrad_s":-110.0,"mode":"LOCAL_AVOID","primitive":"diag_090_l050"}
-// Raspberry Pi 4 -> PC (odometry & hub R17_DIRECTIONAL_EXIT flags)
-{"proto":"VLA_VELOCITY_V1","seq":142,"x_m":1.142,"y_m":0.218,"yaw_rad":-0.145,"turn_bind":false,"terrain_clear":true,"stall":false,"hub_build":"R17_DIRECTIONAL_EXIT"}
+\begin{lstlisting}[caption={Structure of \texttt{VLA\_VELOCITY\_V1} ASCII messages and diagnostic archive tree.}]
+// PC -> Raspberry Pi 4 (newline-delimited ASCII over SSH)
+V,<seq>,<vx_mm_s>,<vy_mm_s>,<wz_mrad_s>
+// Raspberry Pi 4 -> PC (wheel encoder tick telemetry)
+ODOM,<seq>,<FL_ticks>,<FR_ticks>,<RL_ticks>,<RR_ticks>
 
 // Exported archive layout
 VLA_DEBUG_<YYYYMMDD>_<HHMMSS>_<runid>.zip
@@ -61,10 +61,8 @@ VLA_DEBUG_<YYYYMMDD>_<HHMMSS>_<runid>.zip
 
 Table~\ref{tab:mode_glossary} documents every runtime state name logged in \texttt{pc\_logs/velocity\_*.jsonl} and referenced in Chapter~\ref{ch:architecture} (Figure~\ref{fig:dual_rate_fsm}) and Chapter~\ref{ch:experiments}.
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
-  \caption{Glossary of $12.5\,$Hz controller modes and firmware flags.}
-  \label{tab:mode_glossary}
   \scriptsize
   \setlength{\tabcolsep}{4pt}
   \begin{tabularx}{\textwidth}{@{}p{3.9cm}X@{}}
@@ -82,10 +80,12 @@ Table~\ref{tab:mode_glossary} documents every runtime state name logged in \text
     \texttt{TERRAIN\_ARM} & Brief confirmation pause as the hub asserts a wheel-bind event before recovery starts. \\
     \texttt{TERRAIN\_EXIT} & $85\,$mm/s straight escape maneuver clearing a wheel bind until \texttt{TERRAIN\_CLEAR}. \\
     \texttt{TURN\_BIND} / \texttt{TERRAIN\_CLEAR} & Hub firmware flags asserting asymmetric wheel resistance and cleared rotation status. \\
-    \texttt{AI\_STOP\_CHECK} / \texttt{AI\_STOP} & Terminal stop verification and latched zero-velocity arrival on LightNav-0 \texttt{stop=True}. \\
+    \texttt{STOP\_UNVERIFIED} / \texttt{AI\_STOP} & Zero-velocity hold on unverified STOP predictions and latched terminal stop when \texttt{stop=True}, \texttt{visible=True}, and integer \texttt{opos\_id} $\in [1, 1296]$. \\
     \texttt{USER\_STOP} & Immediate operator-initiated stop via console button or emergency voice keyword. \\
     \bottomrule
   \end{tabularx}
+  \caption{Glossary of $12.5\,$Hz controller modes and firmware flags.}
+  \label{tab:mode_glossary}
 \end{table}
 
 \section{Calibrated Geometry and Floor Homography Summary}
@@ -104,17 +104,10 @@ Table~\ref{tab:mode_glossary} documents every runtime state name logged in \text
 \chapter{Deployment and Reproducibility Reference}
 \label{app:deploy}
 
-All source code, calibration JSONs, automated unit tests, and CSV experiment indices are available in the public repository listed in Section~\ref{sec:report_org}. On Windows, the PC host stack (LightNav-0 on port \texttt{8785}, self-signed TLS gateway on \texttt{https://<LAN\_IP>:8877}, LAN discovery filtering virtual VPN adapters, and browser UI) starts with the one-click launcher:
-\begin{lstlisting}[language=bash]
-cd src\vla_web_oneclick
-.\01_MO_WEB_DIEU_KHIEN.cmd
-\end{lstlisting}
-All 82 offline unit tests execute cleanly via \texttt{python -m unittest discover -s tests -p "test\_*.py" -v} ($20.777\,$s, 82/82 PASS).
+The public repository snapshot (PC controller, web interface, calibration JSONs, offline unit tests, and selected development logs) and recorded demonstration videos are linked in Section~\ref{sec:reproducibility}. On Windows, the PC host stack (LightNav-0 on port \texttt{8785}, self-signed TLS gateway on \texttt{https://<LAN\_IP>:8877}, LAN discovery filtering virtual VPN adapters, and browser UI) starts via \texttt{src\textbackslash\allowbreak vla\_\allowbreak web\_\allowbreak oneclick\textbackslash\allowbreak 01\_\allowbreak MO\_\allowbreak WEB\_\allowbreak DIEU\_\allowbreak KHIEN.cmd}. All 82 offline unit tests execute cleanly via \texttt{python -m unittest discover -s tests -p "test\_*.py" -v} ($20.777\,$s, 82/82 PASS).
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
-  \caption{Quick-reference field troubleshooting guide.}
-  \label{tab:troubleshoot}
   \scriptsize
   \setlength{\tabcolsep}{4pt}
   \begin{tabularx}{\textwidth}{@{}p{3.2cm}p{3.6cm}X@{}}
@@ -128,12 +121,12 @@ All 82 offline unit tests execute cleanly via \texttt{python -m unittest discove
     $250\,$ms mid-run stop & Wi-Fi/SSH stall tripped watchdog & Check local Wi-Fi signal and inspect latest \texttt{velocity\_*.jsonl}. \\
     \bottomrule
   \end{tabularx}
+  \caption{Quick-reference field troubleshooting guide.}
+  \label{tab:troubleshoot}
 \end{table}
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
-  \caption{Core software module inventory across Tiers~1--4.}
-  \label{tab:software_modules}
   \scriptsize
   \setlength{\tabcolsep}{3.5pt}
   \begin{tabularx}{\textwidth}{@{}p{4.3cm}p{1.6cm}X@{}}
@@ -148,12 +141,14 @@ All 82 offline unit tests execute cleanly via \texttt{python -m unittest discove
     \texttt{pc/lightnav\_client.py} & Tier~2 & Async HTTP/WS client decoding 10-point $SE(2)$ chunks and boolean flags. \\
     \texttt{pc/local\_freespace.py} & Tier~2 & Glare-trimmed CIE~$L^*a^*b^*$ floor classifier and homography projection ($\approx 8.3\,$Hz). \\
     \texttt{pc/obstacle\_memory.py} & Tier~2 & $3.5\,$s odometry-anchored local obstacle persistence buffer. \\
-    \texttt{pc/local\_planner.py} & Tier~2 & P0/P1/P2 safety arbiter scoring diagonal avoidance primitives. \\
-    \texttt{pc/stop\_supervisor.py} & Tier~2 & Two-step \texttt{AI\_STOP\_CHECK} $\to$ \texttt{AI\_STOP} terminal latch. \\
+    \texttt{pc/local\_planner.py} & Tier~2 & P2 swept-footprint checks and local trajectory selection. \\
+    \texttt{pc/stop\_supervisor.py} & Tier~2 & P1 STOP validation, zero-velocity hold, and terminal latch. \\
     \texttt{pc/calibrate\_floor.py} & Tool & Six-point ground-plane homography calibration utility. \\
-    \texttt{pi/motion\_pi\_velocity\_v1.py} & Tier~3 & Raspberry~Pi~4 CSI camera streamer and \texttt{VLA\_VELOCITY\_V1} SSH/serial relay. \\
-    \texttt{hub/motion\_hub\_velocity\_v1.py} & Tier~4 & Hub firmware (\texttt{R17\_DIRECTIONAL\_EXIT}): $20\,$Hz PI loop and $250\,$ms watchdog. \\
+    \texttt{pi/motion\_pi\_velocity\_v1.py} & Tier~3 & SSH-to-USB serial relay for velocity commands and wheel telemetry. \\
+    \texttt{hub/motion\_hub\_velocity\_v1.py} & Tier~4 & Wheel PI controller and command watchdog. The published module alone does not establish the deployed R17 terrain-recovery behavior. \\
     \texttt{tests/test\_phase*.py} & QA & 82/82 offline \texttt{unittest} checks across core control, voice, TLS, QR, and sync. \\
     \bottomrule
   \end{tabularx}
+  \caption{Core software module inventory across Tiers~1--4 and offline test suites.}
+  \label{tab:software_modules}
 \end{table}
