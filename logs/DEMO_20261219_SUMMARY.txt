@@ -1,0 +1,52 @@
+DEMO_20261219 summary
+========================================================================
+VLA_DEBUG_20261219_131158_41803c.zip
+build=R17_DIRECTIONAL_EXIT dur=24.03s ticks=256 path=0.916m
+identity=['a7b15ec878444dc493ec9cbaabd0e7fc', 35, 'Go to the blue chair and stop.']
+end=TERRAIN_LOCK_TIMEOUT stop_ok=True nz=0
+modes={'WAIT': 16, 'LOCAL_AVOID': 77, 'FOLLOW': 48, 'FOLLOW_SLOWDOWN': 6, 'TERRAIN_ARM': 2, 'TERRAIN_EXIT': 107}
+prims={'diag_075_l045': 11, 'straight_100': 37, 'diag_090_l050': 7, 'diag_090_r050': 4, 'arc_050_l320': 1, 'arc_080_r250': 3, 'arc_080_r350': 1, 'arc_080_r150': 4, 'turn_r280': 9, 'terrain_exit_rev': 53, 'terrain_exit_fwd': 7, 'terrain_exit_hold': 46}
+vis={True: 30} ln=30 stop=0 wlag=18
+relays=['TURN_BIND,147,RL,457,50', 'TERRAIN_AXIS,203,85,0', 'STOPPED,COMMAND', 'STOPPED,QUIT']
+EVT: t+ 17.47s tk=187 MOTION_STALL_WATCHDOG {"at": 185641.359, "tick": 187, "event": "motion_stall_watchdog", "mode": "TERRAIN_EXIT", "cmd_sent": [-85, 0, 0], "terrain_exit_active": true, "elapsed_s": 3.563, "delta_pos_m": 0.0, "delta_yaw_rad": 0.0, "pose_odom": [0.8067, -0.125, -0.6932]}
+EVT: t+ 18.88s tk=202 TERRAIN_EXIT_RETRY {"at": 185642.765, "tick": 202, "event": "terrain_exit_retry", "retry": 1, "reason": "timeout", "prev_sign": -1, "next_sign": 0, "elapsed_s": 5.062, "hold_elapsed_s": 0.0, "neutral_seq": 202, "pose_odom": [0.8067, -0.125, -0.6932]}
+EVT: t+ 23.94s tk=256 TERRAIN_EXIT_TIMEOUT {"at": 185647.828, "tick": 256, "event": "terrain_exit_timeout", "elapsed_s": 5.063, "retries": 1, "pose_odom": [0.834, -0.1544, -0.6552]}
+EVT: t+ 24.03s tk=256 SESSION_END {"at": 185647.921, "tick": 256, "event": "session_end", "reason": "TERRAIN_LOCK_TIMEOUT", "stop_confirmed": true, "duration_s": 24.671, "nonzero_cmds_after_stop": 0, "rollout_ratio": 0.5878}
+========================================================================
+VLA_DEBUG_20261219_131456_c04ef7.zip
+build=R17_DIRECTIONAL_EXIT dur=17.34s ticks=185 path=0.141m
+identity=['a7b15ec878444dc493ec9cbaabd0e7fc', 36, 'Go to the go find Black Bottle and come to it and stop.']
+end=TERRAIN_LOCK_TIMEOUT stop_ok=True nz=0
+modes={'WAIT': 15, 'SEARCH_SPIN': 98, 'TERRAIN_ARM': 2, 'TERRAIN_EXIT': 70}
+prims={}
+vis={False: 22} ln=22 stop=0 wlag=14
+relays=['TURN_BIND,112,RL,458,34', 'TERRAIN_AXIS,115,85,0', 'STOPPED,COMMAND', 'STOPPED,QUIT']
+EVT: t+ 12.20s tk=131 TERRAIN_EXIT_RETRY {"at": 185824.015, "tick": 131, "event": "terrain_exit_retry", "retry": 1, "reason": "hold_blocked", "prev_sign": 1, "next_sign": -1, "elapsed_s": 1.594, "hold_elapsed_s": 1.219, "neutral_seq": 131, "pose_odom": [-0.059, 0.0823, 2.0743]}
+EVT: t+ 15.86s tk=170 MOTION_STALL_WATCHDOG {"at": 185827.671, "tick": 170, "event": "motion_stall_watchdog", "mode": "TERRAIN_EXIT", "cmd_sent": [-85, 0, 0], "terrain_exit_active": true, "elapsed_s": 3.562, "delta_pos_m": 0.0, "delta_yaw_rad": 0.0, "pose_odom": [-0.059, 0.0823, 2.0743]}
+EVT: t+ 17.27s tk=185 TERRAIN_EXIT_TIMEOUT {"at": 185829.078, "tick": 185, "event": "terrain_exit_timeout", "elapsed_s": 5.063, "retries": 1, "pose_odom": [-0.059, 0.0823, 2.0743]}
+EVT: t+ 17.34s tk=185 SESSION_END {"at": 185829.156, "tick": 185, "event": "session_end", "reason": "TERRAIN_LOCK_TIMEOUT", "stop_confirmed": true, "duration_s": 17.969, "nonzero_cmds_after_stop": 0, "rollout_ratio": 0.0}
+========================================================================
+VLA_DEBUG_20261219_131700_aed121.zip
+build=R17_DIRECTIONAL_EXIT dur=23.36s ticks=249 path=1.849m
+identity=['db5d32f2cc55428381c75cdc0e4c14e5', 38, 'Go to the wooden chair and stop.']
+end=AI_STOP stop_ok=True nz=0
+modes={'WAIT': 14, 'FOLLOW': 145, 'FOLLOW_SLOWDOWN': 28, 'LOCAL_AVOID': 59, 'LOCAL_BLOCKED': 2, 'AI_STOP_CHECK': 1}
+prims={'diag_090_l050': 38, 'diag_075_l045': 7, 'turn_l280': 6, 'standstill': 2, 'straight_100': 4, 'arc_080_r350': 4}
+vis={True: 30} ln=30 stop=1 wlag=20
+relays=['STOPPED,COMMAND', 'STOPPED,QUIT']
+EVT: t+ 23.25s tk=248 STOP_DECISION {"at": 185955.859, "tick": 248, "event": "stop_decision", "state": "LATCHED_AI_STOP", "reason": "MODEL_TARGET_STOP", "job_id": "9cbd3db6ca99421a9604f131a98d75dd", "visible": true, "opos_id": 313}
+EVT: t+ 23.36s tk=249 SESSION_END {"at": 185955.968, "tick": 249, "event": "session_end", "reason": "AI_STOP", "stop_confirmed": true, "duration_s": 24.0, "nonzero_cmds_after_stop": 0, "rollout_ratio": 0.2543}
+========================================================================
+VLA_DEBUG_20261219_132307_ff0823.zip
+build=R17_DIRECTIONAL_EXIT dur=43.53s ticks=465 path=3.042m
+identity=['db5d32f2cc55428381c75cdc0e4c14e5', 41, 'Go to the blue chair and stop.']
+end=AI_STOP stop_ok=True nz=0
+modes={'WAIT': 14, 'FOLLOW': 153, 'FOLLOW_SLOWDOWN': 27, 'LOCAL_AVOID': 218, 'SEARCH_SPIN': 35, 'STOP_UNVERIFIED': 17, 'AI_STOP_CHECK': 1}
+prims={'diag_090_l050': 87, 'diag_075_l045': 3, 'arc_080_l250': 4, 'arc_050_l320': 1, 'arc_080_l350': 5, 'straight_100': 42, 'diag_090_r050': 65, 'diag_075_r045': 1, 'arc_050_r320': 2, 'arc_080_l150': 8}
+vis={True: 40, False: 15} ln=55 stop=3 wlag=29
+relays=['STALL_CONTEXT,RL,429,512,28', 'STALL_RECOVERY,RL,28,25.9,0.0,0,150', 'STALL_RECOVERY_RESUME,430', 'STOPPED,COMMAND', 'STOPPED,QUIT']
+EVT: t+ 24.11s tk=257 EXPLORE_PHASE_CHANGE {"at": 186247.656, "tick": 257, "event": "explore_phase_change", "pose_odom": [1.2381, 0.8435, 0.2872], "from": "SEARCH_SPIN", "to": "IDLE", "reason": "visible", "cycle": 0, "swept_deg": 41.65, "explore_dist_m": 0.0, "search_elapsed_s": 3.235, "paused_total_s": 0.0}
+EVT: t+ 41.91s tk=447 STOP_DECISION {"at": 186265.453, "tick": 447, "event": "stop_decision", "state": "HOLD_UNVERIFIED", "reason": "MODEL_STOP_TARGET_UNVERIFIED", "job_id": "3ffa8e2d0bc94d67a379417f38ea6eef", "visible": false, "opos_id": 0}
+EVT: t+ 42.66s tk=455 STOP_DECISION {"at": 186266.203, "tick": 455, "event": "stop_decision", "state": "HOLD_UNVERIFIED", "reason": "MODEL_STOP_TARGET_UNVERIFIED", "job_id": "b455672b8493451bbf8d8e194db34231", "visible": false, "opos_id": 0}
+EVT: t+ 43.45s tk=464 STOP_DECISION {"at": 186267.0, "tick": 464, "event": "stop_decision", "state": "LATCHED_AI_STOP", "reason": "MODEL_TARGET_STOP", "job_id": "392a8c87953e478485ab9843531b4d22", "visible": true, "opos_id": 24}
+EVT: t+ 43.53s tk=465 SESSION_END {"at": 186267.078, "tick": 465, "event": "session_end", "reason": "AI_STOP", "stop_confirmed": true, "duration_s": 44.172, "nonzero_cmds_after_stop": 0, "rollout_ratio": 0.5035}

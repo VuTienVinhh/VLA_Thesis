@@ -1,0 +1,36 @@
+Phase 6.6 summary
+========================================================================
+VLA_DEBUG_20261210_160033_c9137e.zip
+build=VLA_DEV_PHASE6_6 dur=6.80s ticks=72 path=0.522m
+identity=['5519ff03e8484f9f8d965b5c0f317c0c', 61, 'Go to the blue plastic chair and stop.']
+end=AI_STOP stop_ok=True nz=0
+modes={'WAIT': 13, 'FOLLOW': 46, 'FOLLOW_SLOWDOWN': 3, 'LOCAL_AVOID': 9, 'AI_STOP_CHECK': 1}
+prims={'diag_090_r050': 9}
+vis={True: 9, False: 1} ln=10 stop=1 wlag=4
+relays=['STOPPED,COMMAND', 'STOPPED,QUIT']
+EVT: t+  6.72s tk=71 STOP_DECISION {"at": 87683.109, "tick": 71, "event": "stop_decision", "state": "LATCHED_AI_STOP", "reason": "MODEL_TARGET_STOP", "job_id": "eb1f55e085b443128bae030530bf5c54", "visible": true, "opos_id": 217}
+EVT: t+  6.80s tk=72 SESSION_END {"at": 87683.187, "tick": 72, "event": "session_end", "reason": "AI_STOP", "stop_confirmed": true, "duration_s": 7.437, "nonzero_cmds_after_stop": 0, "rollout_ratio": 0.1552}
+========================================================================
+VLA_DEBUG_20261210_160309_9f96e1.zip
+build=VLA_DEV_PHASE6_6 dur=53.73s ticks=573 path=2.284m
+identity=['5519ff03e8484f9f8d965b5c0f317c0c', 64, 'Go around the brown wooden chair to reach the blue plastic chair behind it, then stop.']
+end=STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RL stop_ok=True nz=0
+modes={'WAIT': 13, 'SEARCH_SPIN': 288, 'FOLLOW': 184, 'FOLLOW_SLOWDOWN': 5, 'LOCAL_AVOID': 45, 'TERRAIN_ARM': 2, 'TERRAIN_EXIT': 25, 'WAIT_NEW_VIEW': 11}
+prims={'diag_090_l050': 41, 'straight_100': 4, 'terrain_exit_fwd': 25}
+vis={False: 55, True: 17} ln=72 stop=0 wlag=68
+relays=['TURN_BIND,461,RR,454,34', 'TERRAIN_AXIS,463,85,0', 'TERRAIN_CLEAR,476,91,79', 'TURN_BIND,562,RL,454,50', 'TERRAIN_AXIS,564,85,0', 'STALL_CONTEXT,RL,572,507,50', 'STALL_DETAIL,RL,50,27.1,0.0,0', 'STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RL', 'STOPPED,COMMAND', 'STOPPED,QUIT', 'RuntimeError: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RL']
+EVT: t+  3.61s tk=38 EXPLORE_PHASE_CHANGE {"at": 87785.734, "tick": 38, "event": "explore_phase_change", "pose_odom": [0.0081, 0.019, 0.4066], "from": "SEARCH_SPIN", "to": "IDLE", "reason": "visible", "cycle": 0, "swept_deg": 23.3, "explore_dist_m": 0.0, "search_elapsed_s": 2.359, "paused_total_s": 0.0}
+EVT: t+ 27.83s tk=296 EXPLORE_PHASE_CHANGE {"at": 87809.953, "tick": 296, "event": "explore_phase_change", "pose_odom": [1.4653, 0.2147, -1.0633], "from": "SEARCH_SPIN", "to": "IDLE", "reason": "visible", "cycle": 0, "swept_deg": 76.91, "explore_dist_m": 0.0, "search_elapsed_s": 5.313, "paused_total_s": 0.0}
+EVT: t+ 53.73s tk=573 SESSION_END {"at": 87835.859, "tick": 573, "event": "session_end", "reason": "STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RL", "stop_confirmed": true, "duration_s": 54.359, "nonzero_cmds_after_stop": 0, "rollout_ratio": 0.0862}
+========================================================================
+VLA_DEBUG_20261210_161452_46ca8d.zip
+build=VLA_DEV_PHASE6_6 dur=45.39s ticks=486 path=2.089m
+identity=['a13c47dca7b04f5da35cec7239a4f66b', 73, 'Go to the blue plastic chair and stop.']
+end=AI_STOP stop_ok=True nz=0
+modes={'WAIT': 13, 'SEARCH_SPIN': 207, 'TERRAIN_ARM': 3, 'TERRAIN_EXIT': 47, 'WAIT_NEW_VIEW': 41, 'FOLLOW': 109, 'FOLLOW_SLOWDOWN': 7, 'LOCAL_AVOID': 58, 'AI_STOP_CHECK': 1}
+prims={'terrain_exit_fwd': 46, 'terrain_exit_hold': 1, 'diag_090_l050': 24, 'diag_090_r050': 18, 'turn_r280': 9, 'turn_l280': 7}
+vis={False: 38, True: 22} ln=60 stop=1 wlag=48
+relays=['TURN_BIND,122,RR,453,34', 'TERRAIN_AXIS,125,85,0', 'TERRAIN_CLEAR,139,90,77', 'TURN_BIND,179,RR,457,50', 'TERRAIN_AXIS,181,85,0', 'TERRAIN_CLEAR,196,95,86', 'TURN_BIND,226,RR,453,50', 'TERRAIN_AXIS,228,85,0', 'TERRAIN_CLEAR,242,92,88', 'STOPPED,COMMAND', 'STOPPED,QUIT']
+EVT: t+ 29.02s tk=311 EXPLORE_PHASE_CHANGE {"at": 88519.937, "tick": 311, "event": "explore_phase_change", "pose_odom": [-0.3552, 0.0078, 4.3885], "from": "SEARCH_SPIN", "to": "IDLE", "reason": "visible", "cycle": 0, "swept_deg": 250.36, "explore_dist_m": 0.0, "search_elapsed_s": 19.171, "paused_total_s": 8.532}
+EVT: t+ 45.31s tk=485 STOP_DECISION {"at": 88536.234, "tick": 485, "event": "stop_decision", "state": "LATCHED_AI_STOP", "reason": "MODEL_TARGET_STOP", "job_id": "f62ab99b594a4077b3b174620dfd818c", "visible": true, "opos_id": 263}
+EVT: t+ 45.39s tk=486 SESSION_END {"at": 88536.312, "tick": 486, "event": "session_end", "reason": "AI_STOP", "stop_confirmed": true, "duration_s": 46.0, "nonzero_cmds_after_stop": 0, "rollout_ratio": 0.1522}

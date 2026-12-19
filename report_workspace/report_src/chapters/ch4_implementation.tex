@@ -1,0 +1,337 @@
+\chapter{System Implementation and Software Verification}
+\label{ch:implementation}
+
+\section{Runtime Implementation Flow Across Subsystems}
+\label{sec:modules}
+\label{sec:module_interactions}
+
+The four-tier architecture from Chapter~\ref{ch:architecture} is implemented as a modular Python and MicroPython stack that separates web/voice transport, asynchronous LightNav-0 inference, $12.5\,$Hz local safety control, Raspberry~Pi~4 relay transport, and motor-hub firmware. Keeping each responsibility behind a narrow pure-Python interface allows field debugging to stay localized and allows all 82 unit tests to execute offline without powering on the robot. The complete implementation and test suite are available in the public repository listed in Section~\ref{sec:report_org}, and the source-file inventory is summarized in Appendix~\ref{app:deploy} (Table~\ref{tab:software_modules}).
+
+During a live navigation run, execution proceeds across four concurrent subsystems:
+\begin{enumerate}
+  \item \textbf{Web and Voice Gateway (Tier~1 / Tier~2)}: A local HTTPS server (\texttt{control\_web.py}) serves both the desktop console and the smartphone remote (\texttt{/?view=phone}), parses spoken commands through \texttt{voice\_normalizer.py}, and synchronizes operator settings across devices.
+  \item \textbf{Asynchronous LightNav-0 Client (Tier~2)}: A background worker continuously polls the Raspberry~Pi camera stream ($640\times 480$ JPEG) and submits frame histories plus the normalized prompt to the LightNav-0 4B server (port \texttt{8785}), decoding each returned 10-point $SE(2)$ waypoint chunk together with its capture-time odometry pose $\mathbf{p}(t_{\text{cap}})$.
+  \item \textbf{Local Safety and Tracking Loop at $12.5\,$Hz (Tier~2)}: On every $80\,$ms tick, \texttt{velocity\_stream.py} reads the latest CIE~$L^*a^*b^*$ floor-freespace grid (updated at $\approx 8.3\,$Hz and fused into the $3.5\,$s odometry-anchored obstacle memory), evaluates the active world-frame LightNav-0 waypoints through the local planar waypoint tracker (SQP horizon, $dt_s = 0.10\,$s), checks terminal stop stability (\texttt{AI\_STOP\_CHECK}), and runs the P0/P1/P2 rollout arbiter before logging the tick to \texttt{pc\_logs/velocity\_*.jsonl}.
+  \item \textbf{Onboard Relay and Motor Hub (Tier~3 / Tier~4)}: The Raspberry~Pi~4 bridges each \texttt{VLA\_VELOCITY\_V1} command over USB serial to the ORC Control Hub running \texttt{R17\_DIRECTIONAL\_EXIT}, which executes the $20\,$Hz ($50\,$ms) wheel PI loop behind a $250\,$ms hardware watchdog and returns incremental wheel odometry and \texttt{TURN\_BIND} flags.
+\end{enumerate}
+
+\section{Web Control Console, REST API, and Smartphone Remote Interface}
+\label{sec:web_ui}
+
+\subsection{Cross-Device Web Interface Design}
+
+The operator interface is implemented as a high-contrast dark-themed web application using inline SVG icons and zero external CDN or font dependencies so rendering stays consistent across Windows, Android, and iOS browsers on an offline LAN. A companion script (\texttt{install\_view.py}) idempotently aligns LightNav's embedded observer viewport with the same dark layout and English telemetry labels.
+
+Figure~\ref{fig:web_ui_final} shows the two responsive layouts served from the same gateway based on device detection or explicit routing (\texttt{/?view=phone}).
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{subfigure}[b]{0.66\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=6.2cm,keepaspectratio]{figures/ui_pc_final.png}
+    \caption{Desktop PC Console.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.30\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=6.2cm,keepaspectratio]{figures/ui_phone_final.jpg}
+    \caption{Smartphone Voice Remote.}
+  \end{subfigure}
+  \caption{Cross-device web operator console and synchronized smartphone voice remote.}
+  \label{fig:web_ui_final}
+\end{figure}
+\FloatBarrier
+
+Both interfaces share live state over local LAN HTTPS (\texttt{:8877}):
+\begin{itemize}
+  \item \textbf{Desktop PC Console}: Single-row navigation bar displaying live camera and inference status (\texttt{Cam}, \texttt{AI} latency), a collapsible \textit{Phone Mic (LAN)} QR popover, a \textit{Log Details} drawer, an integrated prompt bar with segmented \texttt{VI | EN} language toggles (defaulting to \texttt{EN}), an \textit{Auto-Run} toggle (\texttt{voice\_auto\_start}), an \texttt{8 frames} history selector, diagnostic bundle export, and a live $640\times 480$ camera viewport ($9.5\,$FPS stream, $1.17\,$Hz / $699\,$ms LightNav-0 updates) paired with an $SE(2)$ trajectory/heading overlay.
+  \item \textbf{Smartphone Remote (\texttt{/?view=phone})}: Minimalist handheld layout omitting camera iframes and log controls to conserve Wi-Fi bandwidth and screen space. A centered $136\times 136\,$px circular \textit{Tap to Speak} button sits above a full-width \textit{Emergency Stop} control, paired with compact \texttt{VI | EN} and \textit{Auto-Run} toggles and a \texttt{LAST HEARD} / \texttt{PC PROMPT} status card.
+\end{itemize}
+
+\subsection{REST API Endpoints and Security Controls}
+
+All state-mutating HTTP endpoints enforce both \textbf{CSRF token validation} (\texttt{X-VLA-CSRF} header) and strict \textbf{Origin / Host matching} to prevent unauthorized cross-site triggers on shared campus or lab Wi-Fi networks. The \texttt{control\_web.py} gateway organizes its endpoints into four functional groups:
+\begin{itemize}
+  \item \textbf{Telemetry polling}: \texttt{GET /api/status}, \texttt{/api/voice\_state}, and \texttt{/api/ui\_settings} return live robot mode, odometry, voice transcripts, and monotonic sequence counters (\texttt{voice\_seq}, \texttt{ui\_seq}) for $600\,$ms LAN polling.
+  \item \textbf{Voice and motion control}: \texttt{POST /api/voice\_command} and \texttt{/api/voice\_audio} run \texttt{voice\_normalizer.py} (with fallback audio capture), while \texttt{/api/start}, \texttt{/api/stop}, \texttt{/api/pause-ai}, \texttt{/api/reset-run}, and \texttt{/api/services} manage episode execution and background services.
+  \item \textbf{CSRF-protected state sync}: \texttt{POST /api/ui\_settings} validates incoming \texttt{voice\_lang}, \texttt{drive\_history}, and \texttt{voice\_auto\_start} updates, incrementing \texttt{ui\_seq} only on actual value changes to avoid polling echo loops.
+  \item \textbf{Diagnostic archive export}: \texttt{POST /api/export} triggers asynchronous packaging of the active session's telemetry bundle, and \texttt{GET /api/download} streams the completed archive to the browser.
+\end{itemize}
+
+\subsection{Voice Capture Lifecycle, Sync, and Audio Fallback}
+\label{sec:voice_details}
+
+Voice control uses the browser-native \textbf{Web Speech API} (\texttt{window.SpeechRecognition} / \texttt{webkitSpeechRecognition}) rather than streaming raw audio to an external cloud transcription server. Running speech recognition inside the client browser keeps host overhead low and operates across desktop Chrome/Edge and Android/iOS browsers over our local self-signed HTTPS origin. For browsers without Web Speech API support, the client falls back to \texttt{MediaRecorder} audio capture posted to \texttt{POST /api/voice\_audio}.
+
+To keep hands-free operation stable and predictable during live robot movement, the voice front-end enforces four runtime safeguards:
+\begin{itemize}
+  \item \textbf{Single-Utterance Capture (\texttt{continuous=false})}: Pressing the circular \textit{Tap to Speak} button captures one focused command per turn, displaying interim transcripts live and automatically resetting the recognizer after final delivery or silence timeout so background conversation cannot steer the robot.
+  \item \textbf{Auto-Run vs.\ Review Mode}: When \textit{Auto-Run} (\texttt{voice\_auto\_start}) is enabled---synchronized across PC and Phone via \texttt{/api/ui\_settings}---a normalized navigation command dispatches \texttt{POST /api/voice\_command} and starts LightNav-0 immediately. Disabling \textit{Auto-Run} populates the PC prompt box for manual review before motion begins.
+  \item \textbf{Duplicate Suppression and Error Recovery}: Each accepted voice command increments the monotonic \texttt{voice\_seq} counter on the server and locks the submit control during inflight HTTP requests, preventing double-starts on congested Wi-Fi. If a browser blocks the microphone (e.g., plain HTTP access or denied permission), the UI surfaces an actionable warning instead of failing silently.
+  \item \textbf{Emergency-Stop Precedence}: Before any translation or template rule runs, \texttt{voice\_normalizer.py} intercepts Vietnamese or English stop keywords and routes them straight to the zero-velocity stop handler; the five-stage normalization pipeline and lexical rules are detailed in Section~\ref{sec:voice_pipeline}.
+\end{itemize}
+
+\section{Synchronized Diagnostic Logging}
+\label{sec:logging}
+
+Every live robot execution can be exported as a self-contained forensic ZIP archive via the diagnostic export endpoints to enable deterministic post-mortem analysis and preserve a multimodal dataset container for future imitation learning or fine-tuning. Each archive bundles the web gateway console log, structured $12.5\,$Hz tick records (\texttt{pc\_logs/velocity\_*.jsonl}) storing timestamps, odometry, commanded velocities, FSM modes, rollout primitives, and embedded \texttt{lightnav\_pred} outputs, onboard Raspberry~Pi~4/hub diagnostics, and timestamped $640\times 480$ CSI keyframes under \texttt{lightnav\_session/frames/} (the exact directory schema is documented in Appendix~\ref{app:protocol}).
+
+\section{Embedded-Systems Verification Workflow (V-Model)}
+\label{sec:unit_tests}
+
+Figure~\ref{fig:vmodel_vv} presents the four-tier V-model workflow separating verification along the left leg from validation along the right leg.
+
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{0.96\linewidth}{!}{%
+  \begin{tikzpicture}[
+    vbi/.style={{Stealth[length=2.5mm,width=1.8mm]}-{Stealth[length=2.5mm,width=1.8mm]},line width=1.4pt,draw=black},
+    slbl/.style={font=\scriptsize\bfseries,text=white,align=center},
+    leglbl/.style={font=\small,text=black!85,align=center}
+  ]
+    % Left descending leg: 4 tightly stacked blue trapezoid slabs (slope dx/dy = -0.36)
+    % Tier 1 (top): y in [4.56, 5.76]
+    \fill[primary] (-6.50,5.76) -- (-2.80,5.76) -- (-2.37,4.56) -- (-6.07,4.56) -- cycle;
+    \node[slbl] at (-4.44,5.16) {Requirements Analysis\\[-1pt]{\tiny Mapless VLA Nav (Ch.~1--2)}};
+    % Tier 2: y in [3.16, 4.36]
+    \fill[primary] (-6.00,4.36) -- (-2.30,4.36) -- (-1.87,3.16) -- (-5.57,3.16) -- cycle;
+    \node[slbl] at (-3.94,3.76) {System Design\\[-1pt]{\tiny 4-Tier Architecture (Ch.~3)}};
+    % Tier 3: y in [1.76, 2.96]
+    \fill[primary] (-5.50,2.96) -- (-1.80,2.96) -- (-1.37,1.76) -- (-5.07,1.76) -- cycle;
+    \node[slbl] at (-3.44,2.36) {Software Design\\[-1pt]{\tiny Dual-Rate FSM \& Safety (Ch.~3--4)}};
+    % Tier 4: y in [0.36, 1.56]
+    \fill[primary] (-5.00,1.56) -- (-1.30,1.56) -- (-0.87,0.36) -- (-4.57,0.36) -- cycle;
+    \node[slbl] at (-2.94,0.96) {Module Design\\[-1pt]{\tiny Python \& Hub FW (Ch.~4)}};
+
+    % Bottom base trapezoid: Coding
+    \fill[bkdark] (-4.46,0.14) -- (4.46,0.14) -- (3.85,-1.26) -- (-3.85,-1.26) -- cycle;
+    \node[font=\normalsize\bfseries,text=white,align=center] at (0.0,-0.56) {Coding\\[-1pt]{\scriptsize Implementation: PC Host + Pi~4 Relay + \texttt{R17\_DIRECTIONAL\_EXIT}}};
+
+    % Right ascending leg: 4 symmetric blue trapezoid slabs (mirror of left)
+    % Tier 1 (top): Acceptance Testing
+    \fill[primary] (6.50,5.76) -- (2.80,5.76) -- (2.37,4.56) -- (6.07,4.56) -- cycle;
+    \node[slbl] at (4.44,5.16) {Acceptance Testing\\[-1pt]{\tiny 3 Indoor + 4 Outdoor PASS (Ch.~5)}};
+    % Tier 2: System Testing
+    \fill[primary] (6.00,4.36) -- (2.30,4.36) -- (1.87,3.16) -- (5.57,3.16) -- cycle;
+    \node[slbl] at (3.94,3.76) {System Testing\\[-1pt]{\tiny 98 Indoor Trials (Ch.~5)}};
+    % Tier 3: Integration Testing
+    \fill[primary] (5.50,2.96) -- (1.80,2.96) -- (1.37,1.76) -- (5.07,1.76) -- cycle;
+    \node[slbl] at (3.44,2.36) {Integration Testing\\[-1pt]{\tiny Homography, QR, TLS, Sync (Sec.~4.4.2)}};
+    % Tier 4: Unit Testing
+    \fill[primary] (5.00,1.56) -- (1.30,1.56) -- (0.87,0.36) -- (4.57,0.36) -- cycle;
+    \node[slbl] at (2.94,0.96) {Unit Testing\\[-1pt]{\tiny 82/82 Offline PASS (Sec.~4.4.1)}};
+
+    % 4 bold horizontal double-headed Stealth arrows pairing each level
+    \draw[vbi] (-2.42,5.16) -- (2.42,5.16);
+    \draw[vbi] (-1.92,3.76) -- (1.92,3.76);
+    \draw[vbi] (-1.42,2.36) -- (1.42,2.36);
+    \draw[vbi] (-0.92,0.96) -- (0.92,0.96);
+
+    % Outer diagonal leg labels
+    \node[leglbl,rotate=-70] at (-6.45,2.95) {\textbf{Verification Phase}\\(Verification)};
+    \node[leglbl,rotate=70]  at ( 6.45,2.95) {\textbf{Validation Phase}\\(Validation)};
+  \end{tikzpicture}%
+  }
+  \caption{Four-tier V-model verification and validation workflow.}
+  \label{fig:vmodel_vv}
+\end{figure}
+\FloatBarrier
+
+Following standard embedded-systems engineering practice, Figure~\ref{fig:vmodel_vv} pairs every design stage on the descending \textit{Verification Phase} leg directly with its matching test stage on the ascending \textit{Validation Phase} leg around the bottom \textit{Coding} base: \textit{Module Design} pairs with offline \textit{Unit Testing} (82/82 PASS, Section~\ref{sec:unit_testing}), \textit{Software Design} pairs with bench \textit{Integration Testing} (Section~\ref{sec:integration_verif}), \textit{System Design} pairs with \textit{System Testing} across 98 indoor robot trials (Chapter~\ref{ch:experiments}), and \textit{Requirements Analysis} pairs with \textit{Acceptance Testing} across the finalized indoor and zero-shot outdoor benchmarks.
+
+\subsection{Unit Testing: Offline Module Verification (82/82 PASS)}
+\label{sec:unit_testing}
+
+Table~\ref{tab:unit_tests} summarizes the offline unit test coverage executed via Python's automated \texttt{unittest} discovery runner.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Automated offline unit test verification summary (82/82 PASS).}
+  \label{tab:unit_tests}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}p{3.8cm}p{1.2cm}p{1.4cm}X@{}}
+    \toprule
+    \textbf{Test Suite File} & \textbf{Tests} & \textbf{Status} & \textbf{Verified Properties} \\
+    \midrule
+    \texttt{test\_phase2.py} & 18 & PASS & Capture-time $SE(2)$ projection, lookahead velocity saturation, hub protocol framing, and base safety bounds. \\
+    \texttt{test\_phase3.py} & 15 & PASS & Monocular CIE~$L^*a^*b^*$ floor calibration, glare/shadow rejection, homography grid mapping, and occupancy memory. \\
+    \texttt{test\_phase4.py} & 34 & PASS & P0/P1/P2 diagonal rollout scoring, \texttt{SEARCH\_SPIN}, \texttt{TURN\_BIND} $\to$ \texttt{TERRAIN\_CLEAR} recovery, and terminal stop supervision. \\
+    \texttt{test\_phase7\_voice.py} & 15 & PASS & Bilingual \texttt{vi-VN}/\texttt{en-US} normalization, emergency-stop precedence, self-signed TLS SAN cert, offline QR SVG, WARP (\texttt{172.16.0.2}) IP filter, bidirectional \texttt{/api/ui\_settings} sync, Final English UI, and \texttt{install\_view.py} idempotency. \\
+    \midrule
+    \textbf{Total Automated Suite} & \textbf{82} & \textbf{100\% PASS} & All 82 tests executed 100\% offline in $20.777\,$s prior to hardware validation. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+\FloatBarrier
+
+\subsection{Subsystem and Interface Integration Verification}
+\label{sec:integration_verif}
+
+Table~\ref{tab:integ_verif} summarizes the five bench-level integration gates verified prior to live field trials.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Bench-level subsystem and interface integration verification gates.}
+  \label{tab:integ_verif}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}p{3.3cm}p{2.7cm}p{1.5cm}X@{}}
+    \toprule
+    \textbf{Integration Gate} & \textbf{Measured Result} & \textbf{Status} & \textbf{Verification Method} \\
+    \midrule
+    Floor Homography Calibration & $14.42\,$mm RMS ($23.09\,$mm max) & PASS & 6-point physical tape grid verified via \texttt{calibrate\_floor.py} ($640\times 480$, $z_{\max}=1.6\,$m). \\
+    Offline QR SVG Decoding & 4/4 (100\%) exact URLs & PASS & Generated inline SVG QR codes rasterized and decoded via OpenCV \texttt{QRCodeDetector}. \\
+    LAN Discovery \& WARP Filter & True \texttt{192.168.x.x} selected & PASS & Verified exclusion of Cloudflare WARP (\texttt{172.16.0.2}) and link-local (\texttt{169.254.*}) adapters. \\
+    HTTPS TLS + CSRF/Origin & \texttt{403} on forged POST & PASS & Verified self-signed SAN cert on Android/iOS browsers and \texttt{X-VLA-CSRF} rejection on mutating APIs. \\
+    Bidirectional UI State Sync & $\le 600\,$ms convergence & PASS & Verified \texttt{VI | EN} and \textit{Auto-Run} (\texttt{voice\_auto\_start}) sync between PC and Phone with zero POST loops. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\FloatBarrier
+\section{Bidirectional PC--Phone Synchronization and LAN Discovery Hardening}
+\label{sec:sync_lan}
+
+Figure~\ref{fig:sync_seq} illustrates the monotonic sequence-counter synchronization protocol (\texttt{ui\_seq}, \texttt{voice\_seq}) implemented in \texttt{control\_web.py}.
+
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    node distance=6mm and 14mm,
+    actor/.style={rectangle,rounded corners=4pt,draw=primary,fill=slatebg,thick,minimum width=28mm,minimum height=8mm,font=\scriptsize\bfseries,align=center},
+    arr/.style={stdarr,draw=primary},
+    darr/.style={stddarr,draw=black!70}
+  ]
+    \node[actor] (phone) {Phone Remote\\(\texttt{/?view=phone})};
+    \node[actor,right=26mm of phone] (srv) {\texttt{control\_web.py}\\(\texttt{ui\_seq}, \texttt{voice\_seq})};
+    \node[actor,right=26mm of srv] (pc) {PC Console\\(Desktop Browser)};
+
+    \draw[thick,draw=slateborder] (phone.south) -- ++(0,-48mm);
+    \draw[thick,draw=slateborder] (srv.south) -- ++(0,-48mm);
+    \draw[thick,draw=slateborder] (pc.south) -- ++(0,-48mm);
+
+    \draw[arr] ($(phone.south)+(0,-7mm)$) -- node[above,font=\tiny]{\texttt{POST /api/ui\_settings} (\texttt{lang=en-US})} ($(srv.south)+(0,-7mm)$);
+    \node[fill=blue!8,draw=primary,rounded corners=2pt,font=\tiny,align=center] at ($(srv.south)+(0,-15mm)$) {Validate CSRF + Origin\\Change detected $\Rightarrow$ \texttt{ui\_seq++}};
+    \draw[darr] ($(srv.south)+(0,-23mm)$) -- node[above,font=\tiny]{\texttt{200 OK} (\texttt{ui\_seq=k+1})} ($(phone.south)+(0,-23mm)$);
+
+    \draw[arr] ($(pc.south)+(0,-30mm)$) -- node[above,font=\tiny]{\texttt{GET /api/status} (600\,ms poll)} ($(srv.south)+(0,-30mm)$);
+    \draw[darr] ($(srv.south)+(0,-37mm)$) -- node[above,font=\tiny]{\texttt{ui\_settings} + \texttt{ui\_seq=k+1}} ($(pc.south)+(0,-37mm)$);
+    \node[fill=green!10,draw=green!50!black,rounded corners=2pt,font=\tiny,align=center] at ($(pc.south)+(0,-44mm)$) {\texttt{ui\_seq > lastUiSeq}:\\Update DOM (No POST)};
+  \end{tikzpicture}%
+  }
+  \caption{Bidirectional PC--smartphone state synchronization via monotonic \texttt{ui\_seq}.}
+  \label{fig:sync_seq}
+\end{figure}
+\FloatBarrier
+
+Using monotonic counters resolves early LAN state drift (e.g., switching language on the phone while the PC stayed stale) without creating HTTP POST echo loops during $600\,$ms polling. Listing~\ref{lst:lan_ip} shows the accompanying LAN IPv4 discovery helper.
+
+\begin{lstlisting}[caption={Hardened LAN IPv4 discovery filtering virtual tunnel adapters.},label={lst:lan_ip},language=Python]
+def _detect_lan_ip():
+    # Probe robot subnet and common LAN gateways before public internet
+    for target in ("192.168.1.45", "192.168.1.1", "192.168.0.1", "10.255.255.255", "8.8.8.8"):
+        ip = _udp_probe(target)
+        if ip and not _is_virtual_or_link_local(ip):  # rejects 172.16.0.2, 169.254.*
+            return ip
+    # Fallback: enumerate host IPv4 interfaces preferring 192.168.* and 10.*
+    for ip in _enumerate_host_ipv4():
+        if ip.startswith(("192.168.", "10.")) and not _is_virtual_or_link_local(ip):
+            return ip
+    return "127.0.0.1"
+\end{lstlisting}
+
+Windows developer laptops frequently run VPN or tunnel adapters such as Cloudflare WARP (\texttt{172.16.0.2}) or link-local interfaces (\texttt{169.254.x.x}) that hijack default UDP route probes to \texttt{8.8.8.8}, rendering QR pairing URLs unreachable on the local Wi-Fi subnet. Listing~\ref{lst:lan_ip} avoids this by probing the robot's LAN subnet first and falling back to filtered \texttt{socket.getaddrinfo()} enumeration.
+
+\section{System Configuration and Tuned Control Parameters}
+\label{sec:params}
+
+Table~\ref{tab:sys_params} summarizes the finalized runtime configuration parameters across Tiers~1--4.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Finalized runtime configuration parameters across Tiers~1--4.}
+  \label{tab:sys_params}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}p{3.8cm}p{2.4cm}X@{}}
+    \toprule
+    \textbf{Parameter} & \textbf{Final Value} & \textbf{Engineering Role} \\
+    \midrule
+    LightNav-0 Endpoint & Port \texttt{8785} & Local GPU inference server ($\sim 1.2\,$Hz, median $743\,$ms). \\
+    Web / Voice Gateway & \texttt{0.0.0.0:8877} & Self-signed HTTPS TLS server with SAN + offline QR SVG. \\
+    UI Poll Interval & $600\,$ms & Bidirectional \texttt{ui\_seq}/\texttt{voice\_seq} state synchronization. \\
+    Local Control Rate & $12.5\,$Hz ($80\,$ms) & PC arbitration loop (\texttt{PERIOD = 0.08\,s}); hub PI runs at $20\,$Hz ($50\,$ms), freespace poll at $0.12\,$s, SQP $dt_s = 0.10\,$s. \\
+    Max Linear Speed ($v_{x,\max}$) & $120\,$mm/s & Safe indoor forward ceiling for monocular reaction margin. \\
+    Max Lateral Speed ($v_{y,\max}$) & $40\,$mm/s & Conservative lateral cap for general four-wheel stability. \\
+    Max Yaw Rate ($\omega_{\max}$) & $350\,$mrad/s & Bounded yaw speed to minimize motion blur and wheel bind. \\
+    Specular Glare Trim & Top $20\%$ $L^*$ & Removes overhead lamp reflections during floor calibration. \\
+    Terrain Exit Speed & $85\,$mm/s & Straight directional escape clearing \texttt{TURN\_BIND} in $\approx 1.47\,$s. \\
+    Hub Safety Watchdog & $250\,$ms & Hardware zero-PWM stop if Wi-Fi/SSH command stream stalls (\texttt{WATCHDOG\_MS = 250}; Pi ODOM timeout $400\,$ms). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\FloatBarrier
+\section{Deterministic Bilingual Voice Normalization Pipeline}
+\label{sec:voice_pipeline}
+
+Figure~\ref{fig:voice_pipe} shows the five-stage local bilingual normalization pipeline implemented in \texttt{voice\_normalizer.py}.
+
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    node distance=4.5mm and 5mm,
+    blk/.style={rectangle,rounded corners=4pt,draw=primary,fill=slatebg,thick,align=center,minimum height=9.5mm,minimum width=25mm,font=\scriptsize},
+    stopb/.style={rectangle,rounded corners=4pt,draw=coverred,fill=red!10,thick,align=center,minimum height=8.5mm,minimum width=28mm,font=\scriptsize\bfseries},
+    arr/.style={stdarr,draw=primary},
+    sarr/.style={stdarr,draw=coverred}
+  ]
+    \node[blk] (s1) {Raw STT\\(\texttt{vi-VN} / \texttt{en-US})};
+    \node[blk,right=of s1] (s2) {Stop Keyword\\Check (P0)};
+    \node[blk,right=of s2] (s3) {Clause Trim \&\\Filler Strip};
+    \node[blk,right=of s3] (s4) {VI$\to$EN Color /\\Object Map};
+    \node[blk,right=of s4] (s5) {``Go to the X\\and stop.''};
+    \node[stopb,below=6mm of s2] (estp) {Immediate Zero-Vel\\Emergency Stop};
+
+    \draw[arr] (s1) -- (s2);
+    \draw[arr] (s2) -- node[above,font=\tiny]{No} (s3);
+    \draw[sarr] (s2) -- node[right,font=\tiny,text=coverred]{Match} (estp);
+    \draw[arr] (s3) -- (s4);
+    \draw[arr] (s4) -- (s5);
+  \end{tikzpicture}%
+  }
+  \caption{Five-stage offline bilingual voice normalization pipeline.}
+  \label{fig:voice_pipe}
+\end{figure}
+\FloatBarrier
+
+Early field demos showed that passing raw browser Speech-to-Text (STT) transcripts directly to LightNav-0 caused erratic behavior whenever an operator spoke Vietnamese, added conversational filler, or appended obstacle-avoidance instructions. Rather than calling an external cloud LLM (which would add internet latency and break offline LAN operation), \texttt{voice\_normalizer.py} processes every transcript locally in under $1\,$ms:
+\begin{enumerate}
+  \item \textbf{Unicode Normalization and Lowercasing}: Strips extra whitespace, punctuation artifacts, and diacritic spacing inconsistencies from Chrome/Safari Web Speech API output.
+  \item \textbf{Priority Emergency-Stop Intercept}: Matches Vietnamese (\textit{``\vnText{dừng lại}{dung lai}''}, \textit{``\vnText{ngừng}{ngung}''}) and English (\textit{``stop''}, \textit{``halt''}, \textit{``abort''}) stop tokens before any navigation rule runs, triggering an immediate zero-velocity interrupt.
+  \item \textbf{Clause Trimming}: Removes secondary obstacle or relational clauses (e.g., \textit{``avoid the obstacle in the middle''}) that our Chapter~\ref{ch:experiments} ablation showed can collapse LightNav-0 visibility down to $1.3\%$ (Ablation~T5).
+  \item \textbf{Bilingual Object and Color Canonicalization}: Maps Vietnamese furniture/color phrases (e.g., \textit{``\vnText{ghế nhựa màu xanh}{ghe nhua mau xanh}''} $\to$ \textit{``blue plastic chair''}) into clean English noun phrases.
+  \item \textbf{LightNav-0 Template Assembly}: Emits a uniform single-target command (\textit{``Go to the <target> and stop.''}) aligned with LightNav-0's highest-consistency prompt category.
+\end{enumerate}
+
+Table~\ref{tab:voice_rules} lists representative bilingual mappings verified in \texttt{tests/test\_phase7\_voice.py}.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Representative bilingual (\texttt{vi-VN}/\texttt{en-US}) voice normalization rules.}
+  \label{tab:voice_rules}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}p{1.3cm}p{4.5cm}p{1.7cm}X@{}}
+    \toprule
+    \textbf{Lang} & \textbf{Raw Spoken Transcript} & \textbf{Action} & \textbf{Normalized LightNav-0 Output} \\
+    \midrule
+    \texttt{vi-VN} & \textit{``\vnText{dừng lại ngay}{dung lai ngay}''} & \texttt{STOP} & Immediate zero-velocity emergency stop (highest priority). \\
+    \texttt{en-US} & \textit{``stop robot halt''} & \texttt{STOP} & Immediate zero-velocity emergency stop. \\
+    \texttt{vi-VN} & \textit{``\vnText{đi tới cái ghế nhựa màu xanh rồi dừng lại}{di toi cai ghe nhua mau xanh roi dung lai}''} & \texttt{NAVIGATE} & \textit{``Go to the blue plastic chair and stop.''} \\
+    \texttt{vi-VN} & \textit{``\vnText{đi tới ghế xanh tránh vật cản ở giữa}{di toi ghe xanh tranh vat can o giua}''} & \texttt{NAVIGATE} & \textit{``Go to the blue chair and stop.''} (multi-clause obstacle phrase stripped). \\
+    \texttt{vi-VN} & \textit{``\vnText{tìm cái ghế gỗ màu nâu}{tim cai ghe go mau nau}''} & \texttt{NAVIGATE} & \textit{``Go to the brown wooden chair and stop.''} \\
+    \texttt{en-US} & \textit{``please navigate over to the blue chair and stop''} & \texttt{NAVIGATE} & \textit{``Go to the blue chair and stop.''} \\
+    \texttt{en-US} & \textit{``uh... go to the doorway''} & \texttt{NAVIGATE} & \textit{``Go to the doorway and stop.''} (filler stripped, terminal stop appended). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

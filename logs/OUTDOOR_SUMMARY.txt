@@ -1,0 +1,68 @@
+========================================================================
+CASE: Outdoor_Direct_BlueChair | ZIP: VLA_DEBUG_20261212_173417_1e3b76.zip | LOG: velocity_20261212_103341_616576.jsonl
+Prompt:  | Build: VLA_DEV_PHASE6_6 / HUB_BUILD,R17_DIRECTIONAL_EXIT
+Duration: 13.81s | Distance: 1.318m | Ticks: 148 | End: AI_STOP
+Preds: 18 | Visible: 18/18 (100.0%) | Avg Lat: 744.7ms
+Rollout: 0.0% | TB: 0 | TC: 0 | Stalls: 0
+Top Modes: [('FOLLOW', 108), ('FOLLOW_SLOWDOWN', 24), ('WAIT', 15), ('AI_STOP_CHECK', 1)]
+Top Primitives: []
+Last 5 Predictions:
+  t=112 vis=True stop=False lat=765.101599987247 keys={}
+  t=120 vis=True stop=False lat=746.3769000023603 keys={}
+  t=129 vis=True stop=False lat=743.978500002413 keys={}
+  t=138 vis=True stop=False lat=744.654799986165 keys={}
+  t=147 vis=True stop=True lat=748.5992000001715 keys={}
+Last 5 Stop Decisions:
+  t=147 vis=True stop=None reason=MODEL_TARGET_STOP raw={'tick': 147, 'state': 'LATCHED_AI_STOP', 'reason': 'MODEL_TARGET_STOP', 'job_id': 'c93a9d3d61094f12b93cf438d3e22084', 'visible': True, 'opos_id': 312}
+Last Safety Eval: {'tick': 147, 'lightnav_safe': True, 'min_clearance_m': 0.2312, 'occupied_cells': 13, 'memory_cells': 67, 'free_ratio': 0.2671, 'unknown_ratio': 0.7316, 'rollout_active': False, 'chosen_primitive': None, 'handback_count': 0}
+========================================================================
+CASE: Outdoor_1Obs_BlueChair | ZIP: VLA_DEBUG_20261212_174000_31a7f3.zip | LOG: velocity_20261212_103918_723869.jsonl
+Prompt:  | Build: VLA_DEV_PHASE6_6 / HUB_BUILD,R17_DIRECTIONAL_EXIT
+Duration: 19.00s | Distance: 1.299m | Ticks: 203 | End: AI_STOP
+Preds: 24 | Visible: 12/24 (50.0%) | Avg Lat: 757.6ms
+Rollout: 0.0% | TB: 0 | TC: 0 | Stalls: 0
+Top Modes: [('FOLLOW', 115), ('SEARCH_SPIN', 44), ('FOLLOW_SLOWDOWN', 29), ('WAIT', 14), ('AI_STOP_CHECK', 1)]
+Top Primitives: []
+Last 5 Predictions:
+  t=166 vis=True stop=False lat=773.7429999979213 keys={}
+  t=176 vis=False stop=False lat=764.1063000046415 keys={}
+  t=184 vis=False stop=False lat=756.1661999934586 keys={}
+  t=194 vis=False stop=False lat=762.4063999974169 keys={}
+  t=202 vis=True stop=True lat=745.2704000024823 keys={}
+Last 5 Stop Decisions:
+  t=202 vis=True stop=None reason=MODEL_TARGET_STOP raw={'tick': 202, 'state': 'LATCHED_AI_STOP', 'reason': 'MODEL_TARGET_STOP', 'job_id': '84fa9445f7f5428494af6432daa33654', 'visible': True, 'opos_id': 312}
+Last Safety Eval: {'tick': 202, 'lightnav_safe': True, 'min_clearance_m': 0.0994, 'occupied_cells': 17, 'memory_cells': 78, 'free_ratio': 0.2526, 'unknown_ratio': 0.7457, 'rollout_active': False, 'chosen_primitive': None, 'handback_count': 0}
+========================================================================
+CASE: Outdoor_2Obs_BlueChair | ZIP: VLA_DEBUG_20261212_173642_455982.zip | LOG: velocity_20261212_103601_167725.jsonl
+Prompt:  | Build: VLA_DEV_PHASE6_6 / HUB_BUILD,R17_DIRECTIONAL_EXIT
+Duration: 35.86s | Distance: 3.003m | Ticks: 383 | End: AI_STOP
+Preds: 45 | Visible: 36/45 (80.0%) | Avg Lat: 742.1ms
+Rollout: 1.0% | TB: 0 | TC: 0 | Stalls: 0
+Top Modes: [('FOLLOW', 280), ('FOLLOW_SLOWDOWN', 48), ('SEARCH_SPIN', 36), ('WAIT', 14), ('LOCAL_AVOID', 4), ('AI_STOP_CHECK', 1)]
+Top Primitives: []
+Last 5 Predictions:
+  t=347 vis=True stop=False lat=728.6475000000792 keys={}
+  t=356 vis=True stop=False lat=721.5162000065902 keys={}
+  t=364 vis=True stop=False lat=734.1155000030994 keys={}
+  t=374 vis=True stop=False lat=743.283399991924 keys={}
+  t=382 vis=True stop=True lat=751.4138999977149 keys={}
+Last 5 Stop Decisions:
+  t=382 vis=True stop=None reason=MODEL_TARGET_STOP raw={'tick': 382, 'state': 'LATCHED_AI_STOP', 'reason': 'MODEL_TARGET_STOP', 'job_id': '5b08f0aa73504577b7344ac120828666', 'visible': True, 'opos_id': 265}
+Last Safety Eval: {'tick': 382, 'lightnav_safe': True, 'min_clearance_m': 0.191, 'occupied_cells': 11, 'memory_cells': 71, 'free_ratio': 0.2649, 'unknown_ratio': 0.734, 'rollout_active': False, 'chosen_primitive': None, 'handback_count': 0}
+========================================================================
+CASE: Outdoor_2Obs_BrownChair | ZIP: VLA_DEBUG_20261212_174148_4c5611.zip | LOG: velocity_20261212_104047_671370.jsonl
+Prompt:  | Build: VLA_DEV_PHASE6_6 / HUB_BUILD,R17_DIRECTIONAL_EXIT
+Duration: 24.59s | Distance: 2.026m | Ticks: 263 | End: AI_STOP
+Preds: 31 | Visible: 24/31 (77.4%) | Avg Lat: 743.6ms
+Rollout: 14.8% | TB: 0 | TC: 0 | Stalls: 0
+Top Modes: [('FOLLOW', 179), ('LOCAL_AVOID', 39), ('FOLLOW_SLOWDOWN', 28), ('WAIT', 16), ('AI_STOP_CHECK', 1)]
+Top Primitives: []
+Last 5 Predictions:
+  t=227 vis=True stop=False lat=766.5821999980835 keys={}
+  t=235 vis=True stop=False lat=730.0782999955118 keys={}
+  t=244 vis=True stop=False lat=743.6699999962002 keys={}
+  t=253 vis=True stop=False lat=745.4017999989446 keys={}
+  t=262 vis=True stop=True lat=765.4398000013316 keys={}
+Last 5 Stop Decisions:
+  t=262 vis=True stop=None reason=MODEL_TARGET_STOP raw={'tick': 262, 'state': 'LATCHED_AI_STOP', 'reason': 'MODEL_TARGET_STOP', 'job_id': '93ed66186fd24c82a02665f0d33a33e2', 'visible': True, 'opos_id': 411}
+Last Safety Eval: {'tick': 262, 'lightnav_safe': True, 'min_clearance_m': 0.0723, 'occupied_cells': 0, 'memory_cells': 3, 'free_ratio': 0.2797, 'unknown_ratio': 0.7203, 'rollout_active': False, 'chosen_primitive': None, 'handback_count': 0}

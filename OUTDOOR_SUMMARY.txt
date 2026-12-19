@@ -1,0 +1,4 @@
+[MISSING] 1e3b76 (Outdoor_Direct_BlueChair) in D:\VLA_Thesis\logs
+[MISSING] 31a7f3 (Outdoor_1Obs_BlueChair) in D:\VLA_Thesis\logs
+[MISSING] 455982 (Outdoor_2Obs_BlueChair) in D:\VLA_Thesis\logs
+[MISSING] 4c5611 (Outdoor_2Obs_BrownChair) in D:\VLA_Thesis\logs

@@ -1,0 +1,251 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\newif\ifhastfive
+\IfFileExists{t5enc.def}{\hastfivetrue}{\hastfivefalse}
+\ifhastfive
+  \usepackage[T5,T1]{fontenc}
+  \newcommand{\vnText}[2]{{\fontencoding{T5}\fontfamily{ptm}\selectfont #1}}
+\else
+  \usepackage[T1]{fontenc}
+  \newcommand{\vnText}[2]{#2}
+\fi
+
+\usepackage[a4paper,left=30mm,right=25mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{flafter}
+\IfFileExists{footmisc.sty}{\usepackage[bottom]{footmisc}}{}
+\IfFileExists{placeins.sty}{%
+  \usepackage[section]{placeins}%
+}{%
+  \newcommand{\FloatBarrier}{}%
+}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\tikzset{
+  stdarr/.style={-{Stealth[length=2.5mm,width=1.8mm]},thick},
+  stdbiarr/.style={{Stealth[length=2.5mm,width=1.8mm]}-{Stealth[length=2.5mm,width=1.8mm]},thick},
+  stddarr/.style={-{Stealth[length=2.2mm,width=1.6mm]},thick,dashed},
+  stdbidarr/.style={{Stealth[length=2.2mm,width=1.6mm]}-{Stealth[length=2.2mm,width=1.6mm]},thick,dashed}
+}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\definecolor{primary}{RGB}{24,78,158}
+\definecolor{coverred}{RGB}{217,38,28}
+\definecolor{bkdark}{RGB}{8,44,132}
+\definecolor{bklight}{RGB}{45,134,214}
+\definecolor{slatebg}{RGB}{244,247,251}
+\definecolor{slateborder}{RGB}{148,163,184}
+
+\onehalfspacing
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\emergencystretch=2em
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
+
+\pagestyle{fancy}
+\setlength{\headheight}{14.5pt}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\nouppercase{\leftmark}}
+\fancyhead[R]{\footnotesize CO4041 Project Report}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{slatebg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1:}\hspace{0.4em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{slatebg},
+  frame=single,
+  rulecolor=\color{slateborder},
+  breaklines=true,
+  columns=fullflexible
+}
+
+\begin{document}
+
+% ==================== OISP HCMUT COVER PAGE ====================
+\begin{titlepage}
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=2.2pt,black]
+      ($(current page.north west)+(16mm,-16mm)$)
+      rectangle
+      ($(current page.south east)+(-16mm,16mm)$);
+    \draw[line width=0.8pt,black]
+      ($(current page.north west)+(18.2mm,-18.2mm)$)
+      rectangle
+      ($(current page.south east)+(-18.2mm,18.2mm)$);
+  \end{tikzpicture}
+
+  \centering
+  \vspace*{3mm}
+  {\large\bfseries HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY\par}
+  \vspace{2mm}
+  {\normalsize\bfseries Office for International Study Programs\par}
+
+  \vspace{9mm}
+  % Official HCMUT emblem (figures/hcmut_logo.png); the box is capped at 3.8 cm x 3.8 cm
+  % so the cover always stays on a single page. The TikZ BK mark is only a fallback.
+  \IfFileExists{figures/hcmut_logo.png}{%
+    \includegraphics[width=3.8cm,height=3.8cm,keepaspectratio]{figures/hcmut_logo.png}\par%
+  }{%
+    \begin{tikzpicture}[scale=0.95]
+      \fill[bkdark]  (0,1.65) -- (-0.95,1.10) -- (-0.95,0.22) -- (0,0.77) -- cycle;
+      \fill[bklight] (0,1.65) -- (0.95,1.10) -- (0.95,0.22) -- (0,0.77) -- cycle;
+      \fill[bklight] (-0.95,0.22) -- (-1.65,-0.18) -- (-1.65,-1.06) -- (-0.70,-1.60) -- (-0.70,-0.72) -- (-0.95,-0.58) -- cycle;
+      \fill[bkdark]  (0.95,0.22) -- (1.65,-0.18) -- (1.65,-1.06) -- (0.70,-1.60) -- (0.70,-0.72) -- (0.95,-0.58) -- cycle;
+      \fill[bkdark]  (-0.70,-1.60) -- (0,-1.20) -- (0,-0.45) -- (-0.70,-0.72) -- cycle;
+      \fill[bklight] (0.70,-1.60) -- (0,-1.20) -- (0,-0.45) -- (0.70,-0.72) -- cycle;
+      \fill[white]   (0,0.77) -- (0.85,0.28) -- (0.85,-0.68) -- (0,-1.18) -- (-0.85,-0.68) -- (-0.85,0.28) -- cycle;
+      \node[font=\sffamily\bfseries\LARGE,text=bkdark] at (0,0.02) {BK};
+      \node[font=\sffamily\bfseries\scriptsize,text=bkdark] at (0,-0.52) {TP.HCM};
+    \end{tikzpicture}%
+  }
+
+  \vspace{10mm}
+  {\Large\bfseries (CO4041) ENGINEERING PROJECT REPORT\par}
+
+  \vspace{6mm}
+  {\color{gray!60}\rule{0.78\textwidth}{0.6pt}}\par
+  \vspace{5mm}
+  {\LARGE\bfseries\color{coverred} Research on Vision-Language-Action Control\\for Mobile Robot Navigation\par}
+  \vspace{5mm}
+  {\color{gray!60}\rule{0.78\textwidth}{0.6pt}}\par
+
+  \vspace{9mm}
+  \begin{flushleft}
+    \hspace{18mm}\begin{tabular}{@{}ll@{}}
+      \textbf{Supervisor:} & \vnText{Dr. Nguyễn Hòa Hưng}{Dr. Nguyen Hoa Hung} \\[4pt]
+      \textbf{Class:}      & CC09 \\[4pt]
+      \textbf{Project ID:} & HK261-DAGD1-479 \\[4pt]
+      \textbf{Major:}      & Computer Engineering
+    \end{tabular}
+  \end{flushleft}
+
+  \vspace{6mm}
+  \begin{flushleft}
+    \hspace{34mm}\begin{tabular}{@{}p{5.8cm}r@{}}
+      \vnText{Vũ Tiến Vinh}{Vu Tien Vinh}                   & 2353334 \\[4pt]
+      \vnText{Phạm Quốc Vương}{Pham Quoc Vuong}             & 2353346 \\[4pt]
+      \vnText{Nguyễn Viết Tấn Vương}{Nguyen Viet Tan Vuong} & 2353345
+    \end{tabular}
+  \end{flushleft}
+
+  \vfill
+  {\small Ho Chi Minh City, 2026\par}
+  \vspace*{1mm}
+\end{titlepage}
+
+% ==================== FRONT MATTER ====================
+\pagenumbering{roman}
+
+\chapter*{Declaration of Originality}
+\addcontentsline{toc}{chapter}{Declaration of Originality}
+We hereby declare that this engineering project report, titled \textit{``Research on Vision-Language-Action Control for Mobile Robot Navigation''}, is the result of our own research, software engineering, and real-robot experimentation conducted under the supervision of \vnText{Dr. Nguyễn Hòa Hưng}{Dr. Nguyen Hoa Hung} at the Office for International Study Programs (OISP), Ho Chi Minh City University of Technology (HCMUT). All external models, open-source frameworks, and published literature referenced in this work have been properly cited.
+
+\vspace{12mm}
+\noindent
+\begin{tabular}{@{}p{6.5cm}l@{}}
+  \textbf{Student Signatures:} & \\[18pt]
+  \vnText{Vũ Tiến Vinh}{Vu Tien Vinh} (2353334)                   & \underline{\hspace{4.5cm}} \\[14pt]
+  \vnText{Phạm Quốc Vương}{Pham Quoc Vuong} (2353346)             & \underline{\hspace{4.5cm}} \\[14pt]
+  \vnText{Nguyễn Viết Tấn Vương}{Nguyen Viet Tan Vuong} (2353345) & \underline{\hspace{4.5cm}}
+\end{tabular}
+
+\chapter*{Acknowledgments}
+\addcontentsline{toc}{chapter}{Acknowledgments}
+We would like to express our sincere gratitude to our supervisor, \vnText{Dr. Nguyễn Hòa Hưng}{Dr. Nguyen Hoa Hung}, for his continuous guidance, constructive critique, and encouragement throughout the design, field testing, and evaluation of this project. We also thank the Faculty of Computer Science and Engineering and the Office for International Study Programs at Ho Chi Minh City University of Technology for providing the academic environment and curriculum foundation that made this work possible. Finally, we acknowledge the open-source robotics community—particularly the authors of LightNav-0, Nav2, ViNT, and NaVid—whose research enabled real-world deployment on accessible hardware.
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Everyday human-robot interaction (HRI) in homes, laboratories, and offices calls for robots that follow natural speech or text commands without prior setup. Classical indoor navigation stacks such as ROS~2 Nav2 instead require a pre-built SLAM map, a range sensor, and goals expressed as metric poses. Vision-Language-Action (VLA) models remove all three prerequisites by mapping a monocular RGB stream and a text instruction directly to motion, but running one on a physical mobile robot exposes problems that simulation benchmarks hide: sub-hertz inference (per-phase median $704\text{--}848\,$ms, 98-run median $\approx 743\,$ms), specular floor glare, close-range obstacles, wheel binding on tile seams, and sensitivity to how the instruction is phrased.
+
+This report describes the design, implementation, and hardware validation of a VLA navigation system built on the open-source \textbf{LightNav-0} model~\cite{lightnav0}. The system has four tiers: a self-contained web and bilingual voice console served to the PC and to LAN smartphones over self-signed HTTPS with offline QR pairing; a dual-rate PC host that pairs $\sim 1.2\,$Hz LightNav-0 planning with a $12.5\,$Hz ($80\,$ms) arbitration loop built on CIE~$L^*a^*b^*$ floor freespace and a P0/P1/P2 rollout arbiter; a Raspberry~Pi~4 relay carrying the CSI camera stream and the \texttt{VLA\_VELOCITY\_V1} command link; and motor-hub firmware (\texttt{R17\_DIRECTIONAL\_EXIT}) running a $20\,$Hz wheel PI loop behind a $250\,$ms command watchdog.
+
+Software was verified offline with \textbf{82/82 automated unit tests}. Hardware validation covered \textbf{98 indoor runs across 16 iterative builds} (across eight indoor development stages), reaching \textbf{85.7\%} \texttt{AI\_STOP} in the final indoor build, followed by \textbf{3/3} stall-free acceptance runs on direct, obstacle, and hidden-target benchmarks and \textbf{4/4} zero-shot outdoor runs on rough concrete with no stalls and no \texttt{TURN\_BIND} faults.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+  \toprule
+  \textbf{Abbreviation} & \textbf{Meaning} \\
+  \midrule
+  API   & Application Programming Interface \\
+  CIE Lab & Commission Internationale de l'\'Eclairage $L^*a^*b^*$ Color Space \\
+  CSRF  & Cross-Site Request Forgery \\
+  FOV   & Field of View \\
+  FSM   & Finite-State Machine \\
+  HRI   & Human-Robot Interaction \\
+  HTTPS & Hypertext Transfer Protocol Secure \\
+  LAN   & Local Area Network \\
+  LiDAR & Light Detection and Ranging \\
+  LLM   & Large Language Model \\
+  Nav2  & ROS~2 Navigation Stack \\
+  OISP  & Office for International Study Programs (HCMUT) \\
+  QR    & Quick Response (2D Matrix Barcode) \\
+  RGB   & Red--Green--Blue (Monocular Color Image) \\
+  ROS~2 & Robot Operating System 2 \\
+  RVQ   & Residual Vector Quantization \\
+  SLAM  & Simultaneous Localization and Mapping \\
+  STT   & Speech-to-Text \\
+  TLS   & Transport Layer Security \\
+  VLA   & Vision-Language-Action \\
+  VLM   & Vision-Language Model \\
+  VLN   & Vision-and-Language Navigation \\
+  \bottomrule
+\end{tabularx}
+
+% ==================== MAIN CHAPTERS ====================
+\clearpage
+\pagenumbering{arabic}
+
+\input{chapters/ch1_introduction}
+\input{chapters/ch2_background}
+\input{chapters/ch3_architecture}
+\input{chapters/ch4_implementation}
+\input{chapters/ch5_experiments}
+\input{chapters/ch6_conclusion}
+\input{chapters/ch7_next_steps}
+
+\IfFileExists{IEEEtran.bst}{%
+  \bibliographystyle{IEEEtran}%
+}{%
+  \bibliographystyle{unsrt}%
+}
+\bibliography{references}
+
+\appendix
+\input{chapters/appendix}
+
+\end{document}

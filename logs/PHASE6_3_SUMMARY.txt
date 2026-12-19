@@ -1,0 +1,55 @@
+Phase 6.3 summary (4 runs)
+============================================================================
+VLA_DEBUG_20261209_155650_22a679.zip
+  build=VLA_DEV_PHASE6_3 hub=R17_DIRECTIONAL_EXIT identity=['80455a0ff4ce423d94aefa44a640b247', 5, 'Go to the blue chair and stop.']
+  cal={'mode': 'homography', 'reproj_err_mm': 14.423, 'calibrated': True, 'z_max_m': 1.6} geo={'circumference_mm': 188, 'arm_mm': 185, 'body_width_mm': 233, 'body_length_mm': 230, 'safety_margin_mm': 35, 'geometry_estimated': False}
+  end=AI_STOP dur=39.766s rollout_ratio=0.3693 stop_ok=True nz_after_stop=0
+  modes={'WAIT': 18, 'SEARCH_SPIN': 49, 'FOLLOW': 131, 'FOLLOW_SLOWDOWN': 71, 'LOCAL_AVOID': 147, 'AI_STOP_CHECK': 1}
+  prims={'diag_090_r050': 4, 'diag_075_r045': 4, 'arc_080_r150': 6, 'straight_100': 73, 'straight_060': 42, 'diag_090_l050': 18}
+  mecanum_vy_nz_ticks=141 diag_eval_ticks=26
+  visible={} avg_occ=27.4 avg_mem=61.8 avg_free_ratio=0.253
+  relays(0)=[]
+  EVT: {"at": 1022.609, "tick": 47, "event": "explore_phase_change", "pose_odom": [0.0175, 0.012, 0.4208], "from": "SEARCH_SPIN", "to": "IDLE", "reason": "visible", "cycle": 0, "swept_deg": 24.11, "explore_dist_m": 0.0, "search_elapsed_s": 2.672, "paused_total_s": 0.0}
+  EVT: {"at": 1028.093, "tick": 105, "event": "explore_phase_change", "pose_odom": [0.1636, 0.0456, 0.0023], "from": "SEARCH_SPIN", "to": "IDLE", "reason": "visible", "cycle": 0, "swept_deg": 22.4, "explore_dist_m": 0.0, "search_elapsed_s": 1.875, "paused_total_s": 0.0}
+  EVT: {"at": 1057.234, "tick": 416, "event": "stop_decision", "state": "LATCHED_AI_STOP", "reason": "MODEL_TARGET_STOP", "job_id": "803dcbfc82a547eb851a19b8e6d9169d", "visible": true, "opos_id": 217}
+============================================================================
+VLA_DEBUG_20261209_155815_d6adb7.zip
+  build=VLA_DEV_PHASE6_3 hub=R17_DIRECTIONAL_EXIT identity=['80455a0ff4ce423d94aefa44a640b247', 7, 'Go to the blue chair and stop.']
+  cal={'mode': 'homography', 'reproj_err_mm': 14.423, 'calibrated': True, 'z_max_m': 1.6} geo={'circumference_mm': 188, 'arm_mm': 185, 'body_width_mm': 233, 'body_length_mm': 230, 'safety_margin_mm': 35, 'geometry_estimated': False}
+  end=AI_STOP dur=54.891s rollout_ratio=0.1144 stop_ok=True nz_after_stop=0
+  modes={'WAIT': 15, 'FOLLOW': 198, 'FOLLOW_SLOWDOWN': 103, 'LOCAL_AVOID': 58, 'SEARCH_SPIN': 148, 'STOP_UNVERIFIED': 20, 'TERRAIN_ARM': 1, 'TERRAIN_EXIT': 16, 'WAIT_NEW_VIEW': 19, 'AI_STOP_CHECK': 1}
+  prims={'diag_090_l050': 40, 'diag_075_l045': 2, 'arc_080_l350': 4, 'straight_100': 6, 'terrain_exit_fwd': 16, 'diag_090_r050': 5, 'arc_080_l250': 1}
+  mecanum_vy_nz_ticks=263 diag_eval_ticks=47
+  visible={} avg_occ=32.7 avg_mem=70.2 avg_free_ratio=0.255
+  relays(0)=[]
+  EVT: {"at": 1116.75, "tick": 276, "event": "stop_decision", "state": "HOLD_UNVERIFIED", "reason": "MODEL_STOP_TARGET_UNVERIFIED", "job_id": "90ac6a8d74d2450589afe73794748b66", "visible": false, "opos_id": 0}
+  EVT: {"at": 1116.75, "tick": 276, "event": "explore_phase_change", "pose_odom": [1.4727, 0.08, -0.4767], "from": "SEARCH_SPIN", "to": "IDLE", "reason": "stop", "cycle": 0, "swept_deg": 57.14, "explore_dist_m": 0.0, "search_elapsed_s": 5.422, "paused_total_s": 0.0}
+  EVT: {"at": 1118.546, "tick": 296, "event": "stop_decision", "state": "CLEARED", "reason": "FRESH_NON_STOP_RESUME", "job_id": "fc580d269310407da23b316613f6b3b0", "visible": false, "opos_id": 0}
+  EVT: {"at": 1123.156, "tick": 345, "event": "explore_phase_change", "pose_odom": [1.4743, 0.1214, 0.333], "from": "SEARCH_SPIN", "to": "IDLE", "reason": "visible", "cycle": 0, "swept_deg": 47.34, "explore_dist_m": 0.0, "search_elapsed_s": 11.828, "paused_total_s": 0.0}
+  EVT: {"at": 1134.015, "tick": 461, "event": "explore_phase_change", "pose_odom": [1.7438, 0.2631, 0.0083], "from": "SEARCH_SPIN", "to": "IDLE", "reason": "visible", "cycle": 0, "swept_deg": 33.32, "explore_dist_m": 0.0, "search_elapsed_s": 3.812, "paused_total_s": 3.375}
+  EVT: {"at": 1144.953, "tick": 578, "event": "stop_decision", "state": "LATCHED_AI_STOP", "reason": "MODEL_TARGET_STOP", "job_id": "b0404361873342c4be84523147943955", "visible": true, "opos_id": 121}
+============================================================================
+VLA_DEBUG_20261209_155935_c2a688.zip
+  build=VLA_DEV_PHASE6_3 hub=R17_DIRECTIONAL_EXIT identity=['80455a0ff4ce423d94aefa44a640b247', 8, 'Go to the blue chair and stop.']
+  cal={'mode': 'homography', 'reproj_err_mm': 14.423, 'calibrated': True, 'z_max_m': 1.6} geo={'circumference_mm': 188, 'arm_mm': 185, 'body_width_mm': 233, 'body_length_mm': 230, 'safety_margin_mm': 35, 'geometry_estimated': False}
+  end=AI_STOP dur=10.578s rollout_ratio=0.25 stop_ok=True nz_after_stop=0
+  modes={'WAIT': 17, 'FOLLOW': 47, 'FOLLOW_SLOWDOWN': 19, 'LOCAL_AVOID': 22, 'AI_STOP_CHECK': 1}
+  prims={'diag_090_l050': 5, 'diag_090_r050': 14, 'straight_100': 2, 'diag_075_r045': 1}
+  mecanum_vy_nz_ticks=48 diag_eval_ticks=20
+  visible={} avg_occ=8.0 avg_mem=0.9 avg_free_ratio=0.271
+  relays(0)=[]
+  EVT: {"at": 1219.515, "tick": 105, "event": "stop_decision", "state": "LATCHED_AI_STOP", "reason": "MODEL_TARGET_STOP", "job_id": "00d4e3fc8f9a48a5a16a6182486b71dc", "visible": true, "opos_id": 169}
+============================================================================
+VLA_DEBUG_20261209_160215_48bf0f.zip
+  build=VLA_DEV_PHASE6_3 hub=R17_DIRECTIONAL_EXIT identity=['80455a0ff4ce423d94aefa44a640b247', 10, 'Go to the blue chair and stop.']
+  cal={'mode': 'homography', 'reproj_err_mm': 14.423, 'calibrated': True, 'z_max_m': 1.6} geo={'circumference_mm': 188, 'arm_mm': 185, 'body_width_mm': 233, 'body_length_mm': 230, 'safety_margin_mm': 35, 'geometry_estimated': False}
+  end=AI_STOP dur=44.953s rollout_ratio=0.1953 stop_ok=True nz_after_stop=0
+  modes={'WAIT': 17, 'FOLLOW': 76, 'FOLLOW_SLOWDOWN': 32, 'LOCAL_AVOID': 67, 'STOP_UNVERIFIED': 20, 'TERRAIN_ARM': 3, 'TERRAIN_EXIT': 49, 'WAIT_NEW_VIEW': 41, 'SEARCH_SPIN': 168, 'AI_STOP_CHECK': 1}
+  prims={'diag_075_l045': 8, 'diag_090_l050': 20, 'arc_080_r350': 5, 'arc_080_r250': 4, 'arc_080_r150': 9, 'diag_090_r050': 1, 'arc_080_l350': 1, 'arc_080_l150': 2, 'straight_100': 3, 'turn_l280': 12, 'turn_r280': 2, 'terrain_exit_fwd': 48, 'terrain_exit_hold': 1}
+  mecanum_vy_nz_ticks=118 diag_eval_ticks=29
+  visible={} avg_occ=34.0 avg_mem=129.5 avg_free_ratio=0.239
+  relays(0)=[]
+  EVT: {"at": 1353.343, "tick": 171, "event": "stop_decision", "state": "HOLD_UNVERIFIED", "reason": "MODEL_STOP_TARGET_UNVERIFIED", "job_id": "09bfbbe711f045c39a8c88de2c170ae1", "visible": false, "opos_id": 0}
+  EVT: {"at": 1355.14, "tick": 191, "event": "stop_decision", "state": "CLEARED", "reason": "FRESH_NON_STOP_RESUME", "job_id": "76d1ade7b19d4331b9eeecd89c9f4f5c", "visible": false, "opos_id": 0}
+  EVT: {"at": 1381.5, "tick": 473, "event": "stop_decision", "state": "LATCHED_AI_STOP", "reason": "MODEL_TARGET_STOP", "job_id": "0023cecbd4864feebf13a037fd9300fe", "visible": true, "opos_id": 25}
+  EVT: {"at": 1381.5, "tick": 473, "event": "explore_phase_change", "pose_odom": [0.8875, -0.2078, -3.1479], "from": "SEARCH_SPIN", "to": "IDLE", "reason": "stop", "cycle": 0, "swept_deg": 178.25, "explore_dist_m": 0.0, "search_elapsed_s": 15.75, "paused_total_s": 4.968}

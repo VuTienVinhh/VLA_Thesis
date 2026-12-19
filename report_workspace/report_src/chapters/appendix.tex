@@ -1,0 +1,159 @@
+\appendix
+\chapter{Build-Level Experimental Summary (102 Runs)}
+\label{app:all_runs}
+
+To keep the appendices concise while preserving full reproducibility, Table~\ref{tab:all_98_runs} condenses all 16 indoor development builds (\texttt{VLA\_DEV\_PHASE2}--\texttt{VLA\_DEV\_PHASE6\_6}, 98 logged indoor runs)\footnote{Two \texttt{PHASE2} archives are duplicate ZIP exports of the same underlying session (97 unique indoor + 4 outdoor = 101 unique physical runs across 102 archived ZIPs).} plus the 4 zero-shot outdoor concrete runs into a single summary view. The complete per-run dataset (\texttt{logs/THESIS\_MASTER\_INDEX\_V2.csv}, \texttt{logs/OUTDOOR\_SUMMARY.txt}, and raw archived logs) is hosted in the public repository listed in Section~\ref{sec:report_org}.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Build-level aggregate of all 102 logged real-robot trials.}
+  \label{tab:all_98_runs}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrrrrrrr@{}}
+    \toprule
+    \textbf{Build / Suite} & \textbf{Runs} & \textbf{\texttt{AI\_STOP}} & \textbf{Stall Runs} & \textbf{TC/TB} & \textbf{Mean Dur.} & \textbf{Mean Dist.} & \textbf{Mean Vis.} & \textbf{Med. Lat.} \\
+    \midrule
+    \texttt{VLA\_DEV\_PHASE2}   & 7 & 6/7 (85.7\%)   & 1 & 0/0   & 11.5\,s  & 0.73\,m & 54.5\%  & 768\,ms \\
+    \texttt{VLA\_DEV\_PHASE3}   & 5 & 0/5 (0.0\%)    & 0 & 0/0   & 10.6\,s  & 0.00\,m & 100.0\% & 848\,ms \\
+    \texttt{VLA\_DEV\_PHASE3\_1}& 5 & 1/5 (20.0\%)   & 3 & 0/1   & 119.1\,s & 1.03\,m & 45.9\%  & 740\,ms \\
+    \texttt{VLA\_DEV\_PHASE3\_2}& 7 & 5/7 (71.4\%)   & 2 & 0/0   & 17.9\,s  & 1.12\,m & 74.8\%  & 738\,ms \\
+    \texttt{VLA\_DEV\_PHASE4}   & 9 & 6/9 (66.7\%)   & 1 & 1/3   & 48.5\,s  & 1.36\,m & 67.8\%  & 739\,ms \\
+    \texttt{VLA\_DEV\_PHASE4\_1}& 7 & 5/7 (71.4\%)   & 0 & 4/6   & 42.3\,s  & 1.96\,m & 56.4\%  & 731\,ms \\
+    \texttt{VLA\_DEV\_PHASE4\_2}& 6 & 1/6 (16.7\%)   & 0 & 9/13  & 70.6\,s  & 1.20\,m & 36.4\%  & 734\,ms \\
+    \texttt{VLA\_DEV\_PHASE4\_3}& 5 & 4/5 (80.0\%)   & 1 & 9/9   & 72.9\,s  & 3.20\,m & 65.4\%  & 738\,ms \\
+    \texttt{VLA\_DEV\_PHASE5}   & 6 & 1/6 (16.7\%)   & 5 & 10/15 & 78.1\,s  & 2.40\,m & 33.8\%  & 727\,ms \\
+    \texttt{VLA\_DEV\_PHASE6}   & 6 & 2/6 (33.3\%)   & 2 & 16/18 & 85.3\,s  & 2.79\,m & 39.2\%  & 704\,ms \\
+    \texttt{VLA\_DEV\_PHASE6\_1}& 7 & 5/7 (71.4\%)   & 2 & 4/4   & 61.9\,s  & 2.83\,m & 40.5\%  & 733\,ms \\
+    \texttt{VLA\_DEV\_PHASE6\_2}& 7 & 3/7 (42.9\%)   & 4 & 8/9   & 45.2\,s  & 1.74\,m & 76.1\%  & 737\,ms \\
+    \texttt{VLA\_DEV\_PHASE6\_3}& 4 & 4/4 (100.0\%)  & 0 & 4/4   & 37.5\,s  & 1.88\,m & 66.8\%  & 828\,ms \\
+    \texttt{VLA\_DEV\_PHASE6\_4}& 3 & 3/3 (100.0\%)  & 0 & 0/1   & 20.6\,s  & 1.26\,m & 81.6\%  & 729\,ms \\
+    \texttt{VLA\_DEV\_PHASE6\_5}& 7 & 4/7 (57.1\%)   & 1 & 5/5   & 31.2\,s  & 1.59\,m & 64.9\%  & 724\,ms \\
+    \texttt{VLA\_DEV\_PHASE6\_6}& 7 & 6/7 (85.7\%)   & 1 & 6/7   & 37.7\,s  & 1.99\,m & 69.9\%  & 714\,ms \\
+    \midrule
+    \textbf{Outdoor Zero-Shot}  & \textbf{4} & \textbf{4/4 (100.0\%)} & \textbf{0} & \textbf{0/0} & \textbf{23.3\,s} & \textbf{1.91\,m} & \textbf{76.8\%} & \textbf{744\,ms} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\chapter{Communication Protocol, State Glossary, and Calibration}
+\label{app:protocol}
+
+\section{\texttt{VLA\_VELOCITY\_V1} Wire Protocol and Archive Layout}
+
+The PC controller (\texttt{pc/velocity\_stream.py}) exchanges newline-delimited JSON frames with the Raspberry~Pi~4 relay (\texttt{pi/motion\_pi\_velocity\_v1.py}) over SSH at $12.5\,$Hz ($80\,$ms period).
+
+\begin{lstlisting}[caption={Representative \texttt{VLA\_VELOCITY\_V1} frames and diagnostic archive tree.}]
+// PC -> Raspberry Pi 4 (12.5 Hz)
+{"proto":"VLA_VELOCITY_V1","seq":142,"vx_mm_s":90.0,"vy_mm_s":25.0,"wz_mrad_s":-110.0,"mode":"LOCAL_AVOID","primitive":"diag_090_l050"}
+// Raspberry Pi 4 -> PC (odometry & hub R17_DIRECTIONAL_EXIT flags)
+{"proto":"VLA_VELOCITY_V1","seq":142,"x_m":1.142,"y_m":0.218,"yaw_rad":-0.145,"turn_bind":false,"terrain_clear":true,"stall":false,"hub_build":"R17_DIRECTIONAL_EXIT"}
+
+// Exported archive layout
+VLA_DEBUG_<YYYYMMDD>_<HHMMSS>_<runid>.zip
+|-- web_run/console.txt                         # Gateway stdout/stderr
+|-- pc_logs/velocity_<timestamp>_<runid>.jsonl  # 12.5 Hz ticks + embedded lightnav_pred
+|-- pi_logs/                                    # Pi relay & hub firmware logs
+`-- lightnav_session/{session.json,events.jsonl,frames.jsonl,frames/*.jpg,jobs/,results/}
+\end{lstlisting}
+
+\section{Controller Mode and Firmware Flag Glossary}
+
+Table~\ref{tab:mode_glossary} documents every runtime state name logged in \texttt{pc\_logs/velocity\_*.jsonl} and referenced in Chapter~\ref{ch:architecture} (Figure~\ref{fig:dual_rate_fsm}) and Chapter~\ref{ch:experiments}.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Glossary of $12.5\,$Hz controller modes and firmware flags.}
+  \label{tab:mode_glossary}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}p{3.9cm}X@{}}
+    \toprule
+    \textbf{Mode / Flag} & \textbf{Operational Definition} \\
+    \midrule
+    \texttt{WAIT} (FSM \texttt{INIT}) & Episode startup/idle mode holding zero velocity until the first valid LightNav-0 chunk arrives. \\
+    \texttt{FOLLOW} & Nominal $12.5\,$Hz lookahead tracking along fresh capture-time-projected LightNav-0 waypoints. \\
+    \texttt{FOLLOW\_SLOWDOWN} & Linear speed attenuation when prediction age exceeds freshness threshold ($\tau_{\text{fresh}} = 1.6\,$s). \\
+    \texttt{LOCAL\_AVOID} & P2 rollout selecting collision-free diagonal arcs around monocular obstacles. \\
+    \texttt{LOCAL\_BLOCKED} & Protective zero-velocity hold when all candidate local arcs are blocked. \\
+    \texttt{SEARCH\_SPIN} & Constant in-place rotation ($\pm 300\,$mrad/s) scanning the room while \texttt{visible=False}. \\
+    \texttt{EXPLORE\_ALIGN} & Heading rotation toward the widest open freespace corridor ($\psi_{\text{best}}$). \\
+    \texttt{EXPLORE\_MOVE} & Short forward advance (up to $1.6\,$m) to acquire a new vantage point after a full scan. \\
+    \texttt{TERRAIN\_ARM} & Brief confirmation pause as the hub asserts a wheel-bind event before recovery starts. \\
+    \texttt{TERRAIN\_EXIT} & $85\,$mm/s straight escape maneuver clearing a wheel bind until \texttt{TERRAIN\_CLEAR}. \\
+    \texttt{TURN\_BIND} / \texttt{TERRAIN\_CLEAR} & Hub firmware flags asserting asymmetric wheel resistance and cleared rotation status. \\
+    \texttt{AI\_STOP\_CHECK} / \texttt{AI\_STOP} & Terminal stop verification and latched zero-velocity arrival on LightNav-0 \texttt{stop=True}. \\
+    \texttt{USER\_STOP} & Immediate operator-initiated stop via console button or emergency voice keyword. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Calibrated Geometry and Floor Homography Summary}
+
+\begin{lstlisting}[caption={Verified \texttt{robot\_geometry.json} and \texttt{floor\_homography.json} parameters.},label={lst:cal_json}]
+// robot_geometry.json
+{"wheel_circumference_mm": 188.496, "wheelbase_mm": 155, "track_width_mm": 215}
+
+// floor_homography.json (6 points, RMS = 14.423 mm, max = 23.087 mm, z_max = 1.6 m)
+{"mode": "homography", "image_size": [640, 480],
+ "H_img_to_ground": [[ 1.36094598e-05, -4.95205620e-04,  3.47913356e-01],
+                     [-5.97687894e-04, -3.66020526e-05,  2.00259856e-01],
+                     [ 1.32594447e-04,  4.56363491e-03, -1.00000000e+00]]}
+\end{lstlisting}
+
+\chapter{Deployment and Reproducibility Reference}
+\label{app:deploy}
+
+All source code, calibration JSONs, automated unit tests, and CSV experiment indices are available in the public repository listed in Section~\ref{sec:report_org}. On Windows, the PC host stack (LightNav-0 on port \texttt{8785}, self-signed TLS gateway on \texttt{https://<LAN\_IP>:8877}, LAN discovery filtering virtual VPN adapters, and browser UI) starts with the one-click launcher:
+\begin{lstlisting}[language=bash]
+cd src\vla_web_oneclick
+.\01_MO_WEB_DIEU_KHIEN.cmd
+\end{lstlisting}
+All 82 offline unit tests execute cleanly via \texttt{python -m unittest discover -s tests -p "test\_*.py" -v} ($20.777\,$s, 82/82 PASS).
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Quick-reference field troubleshooting guide.}
+  \label{tab:troubleshoot}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}p{3.2cm}p{3.6cm}X@{}}
+    \toprule
+    \textbf{Symptom} & \textbf{Likely Cause} & \textbf{Resolution} \\
+    \midrule
+    QR URL unreachable & VPN/tunnel adapter hijacked UDP probe & Confirm \texttt{\_detect\_lan\_ip()} skips virtual/link-local adapters. \\
+    Phone mic blocked & Accessed over plain \texttt{http://} & Open \texttt{https://<LAN\_IP>:8877/?view=phone} and trust local cert once. \\
+    Glossy-tile false stop & Specular glare skewed floor sample & Verify top-20\% $L^*$ trim; re-run \texttt{calibrate\_floor.py} if moved. \\
+    Repeated \texttt{TURN\_BIND} & Tile-seam friction during yaw spin & Confirm hub firmware \texttt{R17\_DIRECTIONAL\_EXIT} is active. \\
+    $250\,$ms mid-run stop & Wi-Fi/SSH stall tripped watchdog & Check local Wi-Fi signal and inspect latest \texttt{velocity\_*.jsonl}. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Core software module inventory across Tiers~1--4.}
+  \label{tab:software_modules}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\textwidth}{@{}p{4.3cm}p{1.6cm}X@{}}
+    \toprule
+    \textbf{Module / File} & \textbf{Tier} & \textbf{Primary Responsibility} \\
+    \midrule
+    \texttt{control\_web.py} & Tier~1 & Zero-CDN HTTPS server, phone remote, offline QR SVG, CSRF API, \texttt{ui\_seq} sync. \\
+    \texttt{install\_view.py} & Tier~1 & Idempotently aligns LightNav's embedded observer viewport and English labels. \\
+    \texttt{voice\_normalizer.py} & Tier~1 & Deterministic bilingual (\texttt{vi-VN}/\texttt{en-US}) prompt normalizer and stop intercept. \\
+    \texttt{start.py} & Launcher & Boots LightNav-0 server, Pi~4 CSI streamer, and control processes. \\
+    \texttt{pc/velocity\_stream.py} & Tier~2 & $12.5\,$Hz FSM orchestrator, SSH velocity dispatch, and telemetry logging. \\
+    \texttt{pc/lightnav\_client.py} & Tier~2 & Async HTTP/WS client decoding 10-point $SE(2)$ chunks and boolean flags. \\
+    \texttt{pc/local\_freespace.py} & Tier~2 & Glare-trimmed CIE~$L^*a^*b^*$ floor classifier and homography projection ($\approx 8.3\,$Hz). \\
+    \texttt{pc/obstacle\_memory.py} & Tier~2 & $3.5\,$s odometry-anchored local obstacle persistence buffer. \\
+    \texttt{pc/local\_planner.py} & Tier~2 & P0/P1/P2 safety arbiter scoring diagonal avoidance primitives. \\
+    \texttt{pc/stop\_supervisor.py} & Tier~2 & Two-step \texttt{AI\_STOP\_CHECK} $\to$ \texttt{AI\_STOP} terminal latch. \\
+    \texttt{pc/calibrate\_floor.py} & Tool & Six-point ground-plane homography calibration utility. \\
+    \texttt{pi/motion\_pi\_velocity\_v1.py} & Tier~3 & Raspberry~Pi~4 CSI camera streamer and \texttt{VLA\_VELOCITY\_V1} SSH/serial relay. \\
+    \texttt{hub/motion\_hub\_velocity\_v1.py} & Tier~4 & Hub firmware (\texttt{R17\_DIRECTIONAL\_EXIT}): $20\,$Hz PI loop and $250\,$ms watchdog. \\
+    \texttt{tests/test\_phase*.py} & QA & 82/82 offline \texttt{unittest} checks across core control, voice, TLS, QR, and sync. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

@@ -1,0 +1,30 @@
+\chapter{Conclusion}
+\label{ch:conclusion}
+
+This thesis designed, implemented, and physically validated a mapless, LiDAR-free mobile robot navigation stack powered by \textbf{LightNav-0}~\cite{lightnav0}. Across 16 iterative software builds spanning eight indoor development stages, 98 logged indoor runs (97 unique physical runs), 4 zero-shot outdoor concrete runs, and 82 offline unit tests, the system progressed from a $16.7\%$ \texttt{AI\_STOP} completion rate in \textit{Search \& Explore} to $85.7\%$ ($6/7$) in \textit{Final Indoor}, $3/3$ ($100\%$) on the finalized indoor acceptance suite, and $4/4$ ($100\%$) outdoors on rough concrete with zero encoder stalls.
+
+\section{Summary of Verified Achievements}
+
+Evaluating the final system against the four core project objectives (\texttt{HK261-DAGD1-479}):
+\begin{enumerate}
+  \item \textbf{Grounded VLA Selection over Classical Nav2}: Our comparative evaluation of ROS~2 Nav2, ViNT, NaVid, OpenVLA, $\pi_0/\pi_{0.5}$, and LightNav-0 established why LightNav-0's 4B VLM architecture---combining monocular RGB input, natural-language goal conditioning, 10-point $SE(2)$ RVQ waypoint chunks, and sub-second consumer-GPU inference ($704\text{--}848\,$ms per-build median, $743\,$ms global median)---provides the strongest zero-shot fit for mapless mobile navigation.
+  \item \textbf{Dual-Rate Safety and Physical Validation}: Coupling LightNav-0 ($\sim 1.2\,$Hz) with a $12.5\,$Hz ($80\,$ms) local controller and $20\,$Hz ($50\,$ms) hub PI loop---featuring capture-time odometry projection, glare-trimmed CIE~$L^*a^*b^*$ floor freespace estimation, P0/P1/P2 trajectory rollouts, active hidden-target search, and firmware-coupled \texttt{TERRAIN\_EXIT} recovery---elevated physical task completion from $16.7\%$ in \textit{Search \& Explore} to \textbf{85.7\% (6/7)} in \textit{Final Indoor} and \textbf{3/3 (100\%)} across the final indoor acceptance benchmarks, plus \textbf{4/4 (100\%)} zero-shot outdoor generalization runs on rough concrete (including multi-obstacle and target-switching tests) with \textbf{zero encoder stalls} and \textbf{zero \texttt{TURN\_BIND} events}.
+  \item \textbf{Self-Contained Cross-Device Web, Voice, and Logging Platform}: We delivered a zero-CDN HTTPS console (\texttt{control\_web.py} + \texttt{install\_view.py}) and dedicated smartphone remote (\texttt{/?view=phone}) featuring offline QR pairing, Cloudflare WARP IP filtering, bidirectional \texttt{VI | EN} and \textit{Auto-Run} state sync, deterministic bilingual Vietnamese/English LightNav-0 prompt normalization, and synchronized \texttt{VLA\_DEBUG\_*.zip} diagnostic archives, verified by \textbf{82/82 offline unit tests (100\% PASS)}.
+  \item \textbf{Empirical Characterization of Failure Boundaries}: Controlled ablation trials quantitatively confirmed the LightNav-0 Prompt Guide hierarchy on real hardware, showing why deterministic single-target prompt normalization prevents multi-clause visibility collapse ($29.4\%$ in Ablation~T3; $1.3\%$ in Ablation~T5) and documenting the exact boundary of stateless VLMs under same-class occlusion (Ablation~T2).
+\end{enumerate}
+
+\section{Key Engineering Lessons and Current Limitations}
+
+Two primary engineering lessons emerged from the 98 logged indoor runs. First, \textbf{a capable VLA model alone is insufficient for safe physical deployment}: more than $60\%$ of the task-completion gain between \textit{Search \& Explore} and \textit{Final Indoor} came not from changing neural weights, but from resolving cyber-physical bottlenecks---capture-time latency compensation, top-20\% specular-glare trimming, P2 local rollouts, and firmware-coupled wheel-bind recovery. Second, \textbf{prompt hygiene directly governs VLM grounding}: normalizing colloquial spoken commands into concise single-target English prevented visibility collapse during live operation.
+
+Three practical limitations remain in the current wheeled-platform baseline: (1)~sub-hertz LightNav-0 inference ($\sim 743\,$ms median on a laptop GPU) and wireless LAN offloading limit responsiveness to fast-moving targets and constrain fully self-contained onboard autonomy; (2)~stateless VLM inference cannot disambiguate same-class distractors without persistent semantic memory, while monocular floor segmentation has a close-range blind spot below $\sim 0.18\,$m and cannot consistently detect thin chair legs or transparent glass; and (3)~the compact four-wheel chassis is restricted to relatively flat indoor tiles and smooth concrete, unable to step over cables, thresholds, or uneven outdoor terrain. Chapter~\ref{ch:next_steps} defines feasible VLA-centric upgrades and our cross-embodiment quadruped transfer roadmap to address each limitation.
+
+\section{Engineering Standards, Realistic Constraints, and Impact}
+\label{sec:standards}
+
+In line with HCMUT OISP Computer Engineering design criteria, the system was engineered under explicit real-world constraints and open technical standards:
+\begin{itemize}
+  \item \textbf{Applicable Standards}: Offline QR pairing conforms to \textbf{ISO/IEC~18004}; local browser microphone access uses \textbf{TLS / X.509} self-signed certificates with Subject Alternative Names (\textbf{RFC~5280}); host-to-Pi and REST telemetry follow \textbf{RFC~8259} JSON framing; and state-mutating endpoints enforce \texttt{X-VLA-CSRF} token and Origin/Host validation.
+  \item \textbf{Economic and Hardware Constraints}: Replacing a \$150--\$600 2D LiDAR with a $640\times 480$ monocular CSI ribbon-cable camera and offloading LightNav-0 inference to an existing laptop GPU keeps the onboard robot bill of materials compact and accessible for university laboratory instruction.
+  \item \textbf{Safety and Privacy}: Physical speeds are bounded conservatively ($v_{x,\max} = 120\,$mm/s) with a $250\,$ms hardware motor-hub watchdog (\texttt{WATCHDOG\_MS = 250}) and highest-priority bilingual voice stop (\textit{``stop''} / \textit{``\vnText{dừng lại}{dung lai}''}). All camera frames, voice transcripts, and diagnostic logs remain strictly on the local LAN rather than uploading indoor video to external cloud servers.
+\end{itemize}

@@ -1,0 +1,93 @@
+========================================================================
+[Direct_Target] VLA_DEBUG_20261210_223435_d500eb.zip
+Build: VLA_DEV_TEST | Prompt: 
+Duration: 0.0s | Distance: 0.0m | Ticks: 169 | Visible: 0.0% | AI_STOP: 0 | TURN_BIND: 0 | TERRAIN_CLEAR: 0 | Stalls: 0
+Top Modes: FOLLOW:97, FOLLOW_SLOWDOWN:32, LOCAL_AVOID:22, WAIT:17, AI_STOP_CHECK:1
+End: FINISHED,AI_STOP
+  [CONSOLE] PHASE,CAMERA
+  [CONSOLE] PHASE,AI_PREFLIGHT
+  [CONSOLE] VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_DEV_TEST\vla_web_oneclick\pc\logs\velocity_20261210_153412_724454.jsonl
+  [CONSOLE] PHASE,VELOCITY_STREAM
+  [CONSOLE] PHASE,Xe đang chờ dự đoán mới
+  [CONSOLE] STREAM_PLAN,frame=2293,yaw_deg=0.0,predict_ms=809.5761000004131
+  [CONSOLE] PHASE,Đang bám quỹ đạo LightNav
+  [CONSOLE] PHASE,Đang giảm tốc chờ cập nhật LightNav
+  [CONSOLE] STREAM_PLAN,frame=2302,yaw_deg=15.0,predict_ms=817.5034000014421
+  [CONSOLE] PHASE,Đang bám quỹ đạo LightNav
+  [CONSOLE] PHASE,Đang giảm tốc chờ cập nhật LightNav
+  [CONSOLE] STREAM_PLAN,frame=2311,yaw_deg=0.0,predict_ms=813.1837999972049
+  [CONSOLE] PHASE,Đang bám quỹ đạo LightNav
+  [CONSOLE] PHASE,Đang giảm tốc chờ cập nhật LightNav
+  [CONSOLE] STREAM_PLAN,frame=2320,yaw_deg=0.0,predict_ms=822.4195999937365
+  [CONSOLE] PHASE,Đang bám quỹ đạo LightNav
+  [CONSOLE] PHASE,Đang giảm tốc chờ cập nhật LightNav
+  [CONSOLE] STREAM_PLAN,frame=2328,yaw_deg=-0.0,predict_ms=820.8222999965074
+  [CONSOLE] PHASE,Đang bám quỹ đạo LightNav
+  [CONSOLE] PHASE,Đang giảm tốc chờ cập nhật LightNav
+  [CONSOLE] STREAM_PLAN,frame=2337,yaw_deg=-0.0,predict_ms=819.142100008321
+  [CONSOLE] PHASE,Đang bám quỹ đạo LightNav
+  [CONSOLE] PHASE,Đang giảm tốc chờ cập nhật LightNav
+  [CONSOLE] STREAM_PLAN,frame=2346,yaw_deg=-0.0,predict_ms=834.5448000036413
+  [CONSOLE] PHASE,Đang bám quỹ đạo LightNav
+========================================================================
+[Obstacle_Avoidance] VLA_DEBUG_20261210_225813_ddc391.zip
+Build: VLA_DEV_TEST | Prompt: 
+Duration: 0.0s | Distance: 0.0m | Ticks: 393 | Visible: 0.0% | AI_STOP: 0 | TURN_BIND: 0 | TERRAIN_CLEAR: 0 | Stalls: 0
+Top Modes: LOCAL_AVOID:244, FOLLOW:94, FOLLOW_SLOWDOWN:39, WAIT:15, AI_STOP_CHECK:1
+End: FINISHED,AI_STOP
+  [CONSOLE] PHASE,CAMERA
+  [CONSOLE] PHASE,AI_PREFLIGHT
+  [CONSOLE] VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_DEV_TEST\vla_web_oneclick\pc\logs\velocity_20261210_155714_059470.jsonl
+  [CONSOLE] PHASE,VELOCITY_STREAM
+  [CONSOLE] PHASE,Xe đang chờ dự đoán mới
+  [CONSOLE] STREAM_PLAN,frame=16053,yaw_deg=15.0,predict_ms=820.3025999973761
+  [CONSOLE] PHASE,Đang bám quỹ đạo LightNav
+  [CONSOLE] PHASE,Đang giảm tốc chờ cập nhật LightNav
+  [CONSOLE] STREAM_PLAN,frame=16061,yaw_deg=15.0,predict_ms=816.0274000110803
+  [CONSOLE] PHASE,Đang bám quỹ đạo LightNav
+  [CONSOLE] PHASE,Đang giảm tốc chờ cập nhật LightNav
+  [CONSOLE] STREAM_PLAN,frame=16070,yaw_deg=15.0,predict_ms=789.3550000007963
+  [CONSOLE] PHASE,Đang né vật cản cục bộ (Mecanum rollout)
+  [CONSOLE] STREAM_PLAN,frame=16079,yaw_deg=-0.0,predict_ms=802.489699999569
+  [CONSOLE] STREAM_PLAN,frame=16087,yaw_deg=-15.0,predict_ms=827.3536000051536
+  [CONSOLE] STREAM_PLAN,frame=16096,yaw_deg=-15.0,predict_ms=819.7744000062812
+  [CONSOLE] STREAM_PLAN,frame=16106,yaw_deg=-1.2,predict_ms=830.4476000048453
+  [CONSOLE] PHASE,Đang bám quỹ đạo LightNav
+  [CONSOLE] PHASE,Đang giảm tốc chờ cập nhật LightNav
+  [CONSOLE] STREAM_PLAN,frame=16114,yaw_deg=-18.0,predict_ms=823.9249000034761
+  [CONSOLE] PHASE,Đang né vật cản cục bộ (Mecanum rollout)
+  [CONSOLE] STREAM_PLAN,frame=16123,yaw_deg=-18.0,predict_ms=815.040899993619
+  [CONSOLE] STREAM_PLAN,frame=16132,yaw_deg=-18.0,predict_ms=800.6928999966476
+  [CONSOLE] STREAM_PLAN,frame=16141,yaw_deg=-18.0,predict_ms=840.3652999986662
+  [CONSOLE] PHASE,Đang bám quỹ đạo LightNav
+========================================================================
+[Hidden_Target_Search] VLA_DEBUG_20261210_230317_949b3c.zip
+Build: VLA_DEV_TEST | Prompt: 
+Duration: 0.0s | Distance: 0.0m | Ticks: 916 | Visible: 0.0% | AI_STOP: 0 | TURN_BIND: 2 | TERRAIN_CLEAR: 2 | Stalls: 0
+Top Modes: SEARCH_SPIN:404, FOLLOW:216, LOCAL_AVOID:92, FOLLOW_SLOWDOWN:88, EXPLORE_ALIGN:33
+End: FINISHED,AI_STOP
+  [CONSOLE] PHASE,CAMERA
+  [CONSOLE] PHASE,AI_PREFLIGHT
+  [CONSOLE] VELOCITY_LOG,C:\Users\TAN VUONG\Downloads\VLA_DEV_TEST\vla_web_oneclick\pc\logs\velocity_20261210_160138_814776.jsonl
+  [CONSOLE] PHASE,VELOCITY_STREAM
+  [CONSOLE] PHASE,Xe đang chờ dự đoán mới
+  [CONSOLE] STREAM_PLAN,frame=18689,yaw_deg=17.4,predict_ms=818.6220000061439
+  [CONSOLE] PHASE,Đang xoay tại chỗ tìm mục tiêu
+  [CONSOLE] STREAM_PLAN,frame=18698,yaw_deg=17.4,predict_ms=826.110099995276
+  [CONSOLE] STREAM_PLAN,frame=18707,yaw_deg=17.4,predict_ms=827.3221999988891
+  [CONSOLE] PI: TURN_BIND,41,RL,456,44
+  [CONSOLE] PHASE,Hub phát hiện bánh bị ghì, đang xác nhận dừng
+  [CONSOLE] MOTION_MODE,TERRAIN_ARM,frame=18707
+  [CONSOLE] PHASE,Đang nhích thẳng/lùi chậm để mở khóa hướng từ Hub
+  [CONSOLE] MOTION_MODE,TERRAIN_EXIT,frame=18707
+  [CONSOLE] PI: TERRAIN_AXIS,43,85,0
+  [CONSOLE] STREAM_PLAN,frame=18716,yaw_deg=-18.2,predict_ms=831.0039000061806
+  [CONSOLE] STREAM_PLAN,frame=18725,yaw_deg=17.4,predict_ms=820.025799999712
+  [CONSOLE] PI: TERRAIN_CLEAR,57,94,85
+  [CONSOLE] PHASE,Đang chờ ảnh mới sau chuyển động
+  [CONSOLE] STREAM_PLAN,frame=18734,yaw_deg=17.4,predict_ms=814.5759000035468
+  [CONSOLE] STREAM_PLAN,frame=18742,yaw_deg=17.4,predict_ms=790.4027000040514
+  [CONSOLE] PHASE,Đang xoay tại chỗ tìm mục tiêu
+  [CONSOLE] STREAM_PLAN,frame=18751,yaw_deg=17.4,predict_ms=817.4320999969495
+  [CONSOLE] STREAM_PLAN,frame=18760,yaw_deg=17.4,predict_ms=821.515300005558
+  [CONSOLE] STREAM_PLAN,frame=18768,yaw_deg=0.0,predict_ms=814.0111000102479

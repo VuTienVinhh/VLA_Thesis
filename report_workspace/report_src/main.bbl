@@ -1,0 +1,39 @@
+\begin{thebibliography}{1}
+
+\bibitem{lightnav0}
+Shaoan Wang, Aocheng Luo, Fei Huang, Jingyi Xu, Xiaoyang Wang, Yueyu Wang, Qianli Ma, Fan Yang, Ran Mei, Jia Wei, Jiangpeng Hu, Xuhao Liu, Hongming Chen, Yuanbin Shao, Yiyang Lin, Ziliang Li, Liang Pan, Xinhang Liu, Yuntao Ma, and Tingxiang Fan.
+\newblock {LightNav-0}: Eliciting {VLM} spatial intelligence for generalist embodied navigation.
+\newblock {\em arXiv preprint arXiv:2608.30935}, 2026.
+\newblock Light Origins; code and weights released as \texttt{lightorigins/LightNav-0}.
+
+\bibitem{macenski2020nav2}
+Steve Macenski, Francisco Mart{\'i}n, Ruffin White, and Jonatan~Gin{\'e}s Clavero.
+\newblock The marathon 2: A navigation system.
+\newblock In {\em 2020 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, pages 2718--2725. IEEE, 2020.
+
+\bibitem{zhang2024navid}
+Jiazhao Zhang, Kunyu Wang, Rongtao Xu, Gengze Zhou, Yicong Hong, Xiaomeng Fang, Qi~Wu, Zhizheng Zhang, and He~Wang.
+\newblock {NaVid}: Video-based {VLM} plans the next step for vision-and-language navigation.
+\newblock {\em arXiv preprint arXiv:2402.15852}, 2024.
+
+\bibitem{shah2023vint}
+Dhruv Shah, Ajay Sridhar, Nitish Dashora, Kyle Stachowicz, Kevin Black, Noriaki Hirose, and Sergey Levine.
+\newblock {ViNT}: A foundation model for visual navigation.
+\newblock In {\em Proceedings of the 7th Conference on Robot Learning (CoRL)}, volume 229 of {\em Proceedings of Machine Learning Research}, pages 711--733. PMLR, 2023.
+
+\bibitem{kim2024openvla}
+Moo~Jin Kim, Karl Pertsch, Siddharth Karamcheti, Ted Xiao, Ashwin Balakrishna, Suraj Nair, Rafael Rafailov, Ethan Foster, Grace Lam, Pannag Sanketi, Quan Vuong, Thomas Kollar, Benjamin Burchfiel, Russ Tedrake, Dorsa Sadigh, Sergey Levine, Percy Liang, and Chelsea Finn.
+\newblock {OpenVLA}: An open-source vision-language-action model.
+\newblock In {\em Proceedings of the 8th Conference on Robot Learning (CoRL), PMLR}, volume 270, pages 2679--2713, 2025.
+
+\bibitem{black2024pi0}
+Kevin Black, Noah Brown, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Lachy Groom, Karol Hausman, Brian Ichter, Szymon Jakubczak, Tim Jones, Liyiming Ke, Sergey Levine, Adrian Li-Bell, Mohith Mothukuri, Suraj Nair, Karl Pertsch, Lucy~Xiaoyang Shi, James Tanner, Quan Vuong, Anna Walling, Haohuan Wang, and Ury Zhilinsky.
+\newblock $\pi_0$: A vision-language-action flow model for general robot control.
+\newblock {\em arXiv preprint arXiv:2410.24164}, 2024.
+
+\bibitem{pi05_2025}
+{Physical Intelligence}, Kevin Black, Noah Brown, James Darpinian, Karan Dhabalia, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Sergey Levine, et~al.
+\newblock $\pi_{0.5}$: A vision-language-action model with open-world generalization.
+\newblock {\em arXiv preprint arXiv:2504.16054}, 2025.
+
+\end{thebibliography}

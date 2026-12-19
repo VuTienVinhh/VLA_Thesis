@@ -1,0 +1,36 @@
+========================================================================
+[Direct_Target] VLA_DEBUG_20261210_223435_d500eb.zip
+Build: VLA_DEV_PHASE6_6 | Hub: R17_DIRECTIONAL_EXIT | Prompt: Go to the blue chair and stop.
+Duration: 16.47s | Distance: 1.342m | Ticks: 169 | Preds: 19 (visible 19/19 = 100.0%) | Avg predict: 818.1 ms
+End: AI_STOP | AI_STOP: 1 | RolloutRatio: 0.146 | TURN_BIND: 0 | TERRAIN_CLEAR: 0 | Stalls: 0
+Modes: FOLLOW:97, FOLLOW_SLOWDOWN:32, LOCAL_AVOID:22, WAIT:17, AI_STOP_CHECK:1
+Primitives: diag_090_r050:14, arc_080_r350:8
+Key Pi/Hub events:
+  t=15.76s tk=169 STOPPED,COMMAND
+  t=15.76s tk=169 STOPPED,QUIT
+========================================================================
+[Obstacle_Avoidance] VLA_DEBUG_20261210_225813_ddc391.zip
+Build: VLA_DEV_PHASE6_6 | Hub: R17_DIRECTIONAL_EXIT | Prompt: Go to the blue chair and stop.
+Duration: 37.45s | Distance: 2.436m | Ticks: 393 | Preds: 43 (visible 43/43 = 100.0%) | Avg predict: 818.4 ms
+End: AI_STOP | AI_STOP: 1 | RolloutRatio: 0.647 | TURN_BIND: 0 | TERRAIN_CLEAR: 0 | Stalls: 0
+Modes: LOCAL_AVOID:244, FOLLOW:94, FOLLOW_SLOWDOWN:39, WAIT:15, AI_STOP_CHECK:1
+Primitives: diag_090_l050:92, diag_075_r045:51, arc_080_r350:36, straight_100:33, diag_090_r050:14, arc_050_r320:10
+Key Pi/Hub events:
+  t=36.75s tk=393 STOPPED,COMMAND
+  t=36.77s tk=393 STOPPED,QUIT
+========================================================================
+[Hidden_Target_Search] VLA_DEBUG_20261210_230317_949b3c.zip
+Build: VLA_DEV_PHASE6_6 | Hub: R17_DIRECTIONAL_EXIT | Prompt: Go to the blue chair and stop.
+Duration: 86.44s | Distance: 3.794m | Ticks: 916 | Preds: 98 (visible 38/98 = 38.8%) | Avg predict: 822.9 ms
+End: AI_STOP | AI_STOP: 1 | RolloutRatio: 0.11 | TURN_BIND: 2 | TERRAIN_CLEAR: 2 | Stalls: 0
+Modes: SEARCH_SPIN:404, FOLLOW:216, LOCAL_AVOID:92, FOLLOW_SLOWDOWN:88, EXPLORE_ALIGN:33, TERRAIN_EXIT:30
+Primitives: diag_090_l050:40, terrain_exit_fwd:30, turn_r280:21, diag_090_r050:11, arc_050_r320:10, straight_060:6
+Key Pi/Hub events:
+  t=3.92s tk=41 TURN_BIND,41,RL,456,44
+  t=4.05s tk=43 TERRAIN_AXIS,43,85,0
+  t=5.39s tk=57 TERRAIN_CLEAR,57,94,85
+  t=24.42s tk=260 TURN_BIND,260,RL,456,48
+  t=24.55s tk=262 TERRAIN_AXIS,262,85,0
+  t=25.89s tk=276 TERRAIN_CLEAR,276,90,72
+  t=85.75s tk=916 STOPPED,COMMAND
+  t=85.75s tk=916 STOPPED,QUIT

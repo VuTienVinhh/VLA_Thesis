@@ -1,0 +1,355 @@
+Phase 6.6 detail
+========================================================================
+FILE: VLA_DEBUG_20261210_160033_c9137e.zip | build=VLA_DEV_PHASE6_6 | id=['5519ff03e8484f9f8d965b5c0f317c0c', 61, 'Go to the blue plastic chair and stop.']
+t+  0.06s tk=0 LN vis=True stop=False apos=1080 opos=360 wp=[1.502, -0.0, -0.0]
+t+  0.06s tk=1 MODE P3_TRACKER/WAIT cmd=[0, 0, 0] pose=[0.0, 0.0, 0.0]
+t+  0.50s tk=5 LN vis=True stop=False apos=1273 opos=361 wp=[1.508, 0.0, 0.001]
+t+  1.24s tk=13 LN vis=True stop=False apos=1273 opos=361 wp=[1.508, 0.0, 0.001]
+t+  1.28s tk=14 MODE P3_TRACKER/FOLLOW cmd=[22, 0, 0] pose=[0.0, 0.0, 0.0]
+t+  1.99s tk=21 LN vis=True stop=False apos=1273 opos=361 wp=[1.508, 0.0, 0.001]
+t+  2.78s tk=30 MODE P3_TRACKER/FOLLOW_SLOWDOWN cmd=[103, -1, -4] pose=[0.138, -0.002, 0.015]
+t+  2.80s tk=30 LN vis=True stop=False apos=1273 opos=409 wp=[1.508, 0.0, 0.001]
+t+  2.88s tk=31 MODE P3_TRACKER/FOLLOW cmd=[120, 0, 0] pose=[0.151, -0.002, 0.016]
+t+  3.53s tk=37 LN vis=True stop=False apos=1080 opos=361 wp=[1.411, -0.0, -0.002]
+t+  4.28s tk=46 MODE P3_TRACKER/FOLLOW_SLOWDOWN cmd=[103, 0, 0] pose=[0.323, -0.001, 0.024]
+t+  4.34s tk=46 LN vis=True stop=False apos=1080 opos=362 wp=[1.405, 0.004, -0.311]
+t+  4.38s tk=47 MODE P3_TRACKER/FOLLOW cmd=[120, 1, 0] pose=[0.328, -0.001, 0.024]
+t+  4.75s tk=51 MODE P2_ROLLOUT/LOCAL_AVOID cmd=[108, -20, 0] pose=[0.373, 0.0, 0.027]
+t+  5.09s tk=54 LN vis=True stop=False apos=1273 opos=266 wp=[1.27, 0.002, -0.015]
+t+  5.12s tk=55 SE safe=False prim=diag_090_r050 clr=-0.0296 occ=9 mem=22
+t+  5.59s tk=60 MODE P3_TRACKER/FOLLOW cmd=[99, -29, 24] pose=[0.443, -0.014, -0.032]
+t+  5.88s tk=63 MODE P3_TRACKER/FOLLOW_SLOWDOWN cmd=[112, 17, 32] pose=[0.465, -0.018, -0.047]
+t+  5.91s tk=63 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+  5.97s tk=64 MODE P3_TRACKER/FOLLOW cmd=[90, 12, 103] pose=[0.475, -0.018, -0.04]
+t+  6.72s tk=71 LN vis=True stop=True apos=1299 opos=217 wp=None
+t+  6.72s tk=71 STOP_DECISION {"at": 87683.109, "tick": 71, "event": "stop_decision", "state": "LATCHED_AI_STOP", "reason": "MODEL_TARGET_STOP", "job_id": "eb1f55e085b443128bae030530bf5c54", "visible": true, "opos_id": 217}
+t+  6.72s tk=72 MODE P1_STOP/AI_STOP_CHECK cmd=[0, 0, 0] pose=[0.519, -0.014, 0.068]
+t+  6.74s tk=72 RELAY STOPPED,COMMAND
+t+  6.74s tk=72 RELAY STOPPED,QUIT
+t+  6.80s tk=72 SESSION_END {"at": 87683.187, "tick": 72, "event": "session_end", "reason": "AI_STOP", "stop_confirmed": true, "duration_s": 7.437, "nonzero_cmds_after_stop": 0, "rollout_ratio": 0.1552}
+========================================================================
+FILE: VLA_DEBUG_20261210_160309_9f96e1.zip | build=VLA_DEV_PHASE6_6 | id=['5519ff03e8484f9f8d965b5c0f317c0c', 64, 'Go around the brown wooden chair to reach the blue plastic chair behind it, then stop.']
+t+  0.08s tk=0 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+  0.08s tk=1 MODE P3_TRACKER/WAIT cmd=[0, 0, 0] pose=[0.0, 0.0, 0.0]
+t+  0.50s tk=5 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+  1.25s tk=13 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+  1.30s tk=14 MODE P3_TRACKER/SEARCH_SPIN cmd=[0, 0, 71] pose=[0.0, 0.0, 0.0]
+t+  2.06s tk=22 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+  2.81s tk=30 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+  3.61s tk=38 LN vis=True stop=False apos=943 opos=415 wp=[1.455, -0.387, -0.245]
+t+  3.61s tk=38 EXPLORE_PHASE_CHANGE {"at": 87785.734, "tick": 38, "event": "explore_phase_change", "pose_odom": [0.0081, 0.019, 0.4066], "from": "SEARCH_SPIN", "to": "IDLE", "reason": "visible", "cycle": 0, "swept_deg": 23.3, "explore_dist_m": 0.0, "search_elapsed_s": 2.359, "paused_total_s": 0.0}
+t+  3.64s tk=39 MODE P3_TRACKER/FOLLOW cmd=[20, -10, 187] pose=[0.008, 0.02, 0.419]
+t+  4.30s tk=46 MODE P3_TRACKER/FOLLOW_SLOWDOWN cmd=[74, -39, -117] pose=[0.028, 0.023, 0.417]
+t+  4.41s tk=47 LN vis=True stop=False apos=994 opos=371 wp=[1.232, -0.62, -0.519]
+t+  4.48s tk=48 MODE P3_TRACKER/FOLLOW cmd=[79, -19, -164] pose=[0.043, 0.022, 0.382]
+t+  5.14s tk=55 MODE P3_TRACKER/FOLLOW_SLOWDOWN cmd=[107, 0, -222] pose=[0.092, 0.029, 0.294]
+t+  5.22s tk=55 LN vis=True stop=False apos=901 opos=422 wp=[1.232, -0.62, -0.519]
+t+  5.23s tk=56 MODE P3_TRACKER/FOLLOW cmd=[116, 0, -194] pose=[0.103, 0.032, 0.279]
+t+  5.97s tk=63 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+  6.70s tk=71 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+  7.45s tk=79 LN vis=True stop=False apos=1091 opos=368 wp=[1.232, -0.62, -0.519]
+t+  8.20s tk=87 LN vis=True stop=False apos=994 opos=371 wp=[1.232, -0.62, -0.519]
+t+  8.95s tk=95 LN vis=True stop=False apos=1043 opos=372 wp=[1.232, -0.62, -0.519]
+t+  9.70s tk=103 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 10.45s tk=111 LN vis=False stop=False apos=1296 opos=0 wp=[0.931, -0.846, -1.286]
+t+ 11.23s tk=120 MODE P3_TRACKER/FOLLOW_SLOWDOWN cmd=[73, 0, -242] pose=[0.521, 0.068, 0.177]
+t+ 11.25s tk=120 LN vis=False stop=False apos=1273 opos=0 wp=[0.967, -0.636, -1.29]
+t+ 11.33s tk=121 MODE P3_TRACKER/FOLLOW cmd=[92, -12, -171] pose=[0.528, 0.067, 0.16]
+t+ 12.00s tk=128 LN vis=True stop=False apos=896 opos=417 wp=[1.455, -0.387, -0.245]
+t+ 12.08s tk=129 MODE P2_ROLLOUT/LOCAL_AVOID cmd=[108, 20, -206] pose=[0.605, 0.061, 0.046]
+t+ 12.17s tk=130 SE safe=False prim=diag_090_l050 clr=-0.1245 occ=15 mem=1
+t+ 12.64s tk=135 SE safe=True prim=diag_090_l050 clr=0.3848 occ=20 mem=1
+t+ 12.73s tk=136 MODE P3_TRACKER/FOLLOW_SLOWDOWN cmd=[97, 28, -63] pose=[0.657, 0.068, 0.053]
+t+ 12.75s tk=136 LN vis=False stop=False apos=1296 opos=0 wp=[0.931, -0.846, -1.286]
+t+ 12.83s tk=137 MODE P3_TRACKER/FOLLOW cmd=[81, 13, -134] pose=[0.663, 0.071, 0.064]
+t+ 13.48s tk=143 LN vis=True stop=False apos=844 opos=463 wp=[1.454, 0.388, 0.256]
+t+ 14.23s tk=151 LN vis=True stop=False apos=891 opos=414 wp=[1.506, -0.011, -0.088]
+t+ 14.61s tk=156 MODE P2_ROLLOUT/LOCAL_AVOID cmd=[109, 8, 0] pose=[0.807, 0.084, 0.066]
+t+ 14.98s tk=159 LN vis=True stop=False apos=891 opos=414 wp=[1.506, -0.011, -0.088]
+t+ 14.98s tk=160 SE safe=True prim=diag_090_l050 clr=0.2763 occ=11 mem=15
+t+ 15.17s tk=162 MODE P3_TRACKER/FOLLOW cmd=[100, 30, -71] pose=[0.864, 0.094, 0.114]
+t+ 15.26s tk=163 MODE P2_ROLLOUT/LOCAL_AVOID cmd=[90, 50, 0] pose=[0.87, 0.097, 0.134]
+t+ 15.45s tk=165 SE safe=False prim=diag_090_l050 clr=-0.0313 occ=14 mem=14
+t+ 15.73s tk=167 LN vis=True stop=False apos=893 opos=416 wp=[1.504, -0.042, -0.201]
+t+ 15.92s tk=170 SE safe=True prim=diag_090_l050 clr=0.2664 occ=20 mem=16
+t+ 16.39s tk=175 SE safe=True prim=diag_090_l050 clr=0.2737 occ=30 mem=31
+t+ 16.48s tk=175 LN vis=True stop=False apos=992 opos=419 wp=[1.516, -0.134, -0.403]
+t+ 16.58s tk=177 MODE P3_TRACKER/FOLLOW cmd=[98, 29, -64] pose=[0.976, 0.14, 0.324]
+t+ 17.23s tk=183 LN vis=True stop=False apos=997 opos=376 wp=[1.388, -0.56, -0.533]
+t+ 17.97s tk=191 LN vis=True stop=False apos=952 opos=378 wp=[1.232, -0.62, -0.519]
+t+ 18.08s tk=193 MODE P2_ROLLOUT/LOCAL_AVOID cmd=[105, 12, -97] pose=[1.129, 0.165, 0.181]
+t+ 18.26s tk=195 SE safe=False prim=diag_090_l050 clr=-0.0015 occ=41 mem=94
+t+ 18.72s tk=199 LN vis=True stop=False apos=999 opos=375 wp=[1.232, -0.62, -0.519]
+t+ 18.73s tk=200 SE safe=False prim=diag_090_l050 clr=-0.0066 occ=42 mem=109
+t+ 19.20s tk=205 SE safe=False prim=diag_090_l050 clr=-0.0065 occ=44 mem=125
+t+ 19.47s tk=207 LN vis=True stop=False apos=1047 opos=375 wp=[1.232, -0.62, -0.519]
+t+ 19.67s tk=210 SE safe=True prim=straight_100 clr=0.0585 occ=46 mem=141
+t+ 19.76s tk=211 MODE P3_TRACKER/FOLLOW cmd=[77, 0, -71] pose=[1.281, 0.221, 0.351]
+t+ 20.22s tk=215 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 21.03s tk=224 LN vis=False stop=False apos=1296 opos=0 wp=[0.931, -0.846, -1.286]
+t+ 21.78s tk=232 LN vis=False stop=False apos=1296 opos=0 wp=[0.931, -0.846, -1.286]
+t+ 22.51s tk=240 LN vis=False stop=False apos=1296 opos=0 wp=[0.931, -0.846, -1.286]
+t+ 22.58s tk=241 MODE P3_TRACKER/SEARCH_SPIN cmd=[51, 0, -260] pose=[1.44, 0.271, 0.279]
+t+ 23.28s tk=248 LN vis=False stop=False apos=1296 opos=0 wp=[0.931, -0.846, -1.286]
+t+ 24.03s tk=256 LN vis=False stop=False apos=1296 opos=0 wp=[0.931, -0.846, -1.286]
+t+ 24.78s tk=264 LN vis=False stop=False apos=1296 opos=0 wp=[0.931, -0.846, -1.286]
+t+ 25.59s tk=273 LN vis=False stop=False apos=1296 opos=0 wp=[0.931, -0.846, -1.286]
+t+ 26.33s tk=281 LN vis=False stop=False apos=1296 opos=0 wp=[0.931, -0.846, -1.286]
+t+ 27.08s tk=288 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 27.83s tk=296 LN vis=True stop=False apos=1068 opos=351 wp=[1.235, 0.631, 0.54]
+t+ 27.83s tk=296 EXPLORE_PHASE_CHANGE {"at": 87809.953, "tick": 296, "event": "explore_phase_change", "pose_odom": [1.4653, 0.2147, -1.0633], "from": "SEARCH_SPIN", "to": "IDLE", "reason": "visible", "cycle": 0, "swept_deg": 76.91, "explore_dist_m": 0.0, "search_elapsed_s": 5.313, "paused_total_s": 0.0}
+t+ 27.83s tk=297 MODE P3_TRACKER/FOLLOW cmd=[23, 0, -229] pose=[1.465, 0.215, -1.063]
+t+ 28.58s tk=304 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 29.33s tk=312 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 30.00s tk=320 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 30.75s tk=328 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 30.83s tk=329 MODE P3_TRACKER/SEARCH_SPIN cmd=[73, 0, 295] pose=[1.597, 0.066, -0.798]
+t+ 31.51s tk=336 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 32.25s tk=344 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 33.01s tk=352 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 33.75s tk=360 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 34.50s tk=368 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 35.25s tk=376 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 36.00s tk=384 LN vis=False stop=False apos=1296 opos=0 wp=[0.931, -0.846, -1.286]
+t+ 36.73s tk=391 LN vis=False stop=False apos=1296 opos=0 wp=[0.931, -0.846, -1.286]
+t+ 37.50s tk=400 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 38.25s tk=408 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 39.00s tk=416 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 39.73s tk=423 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 40.48s tk=431 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 41.23s tk=439 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 41.97s tk=447 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 42.80s tk=456 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 43.23s tk=461 RELAY TURN_BIND,461,RR,454,34
+t+ 43.23s tk=462 MODE P0_FAULT/TERRAIN_ARM cmd=[0, 0, 0] pose=[1.566, 0.097, 2.244]
+t+ 43.33s tk=463 SE safe=True prim=terrain_exit_fwd clr=0.4163 occ=33 mem=338
+t+ 43.33s tk=463 MODE P2_TERRAIN/TERRAIN_EXIT cmd=[85, 0, 0] pose=[1.565, 0.097, 2.25]
+t+ 43.34s tk=463 RELAY TERRAIN_AXIS,463,85,0
+t+ 43.42s tk=464 SE safe=True prim=terrain_exit_fwd clr=0.4167 occ=30 mem=332
+t+ 43.51s tk=465 SE safe=True prim=terrain_exit_fwd clr=0.4166 occ=29 mem=331
+t+ 43.53s tk=465 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 43.61s tk=466 SE safe=True prim=terrain_exit_fwd clr=0.4152 occ=29 mem=320
+t+ 43.70s tk=467 SE safe=True prim=terrain_exit_fwd clr=0.4131 occ=30 mem=322
+t+ 43.80s tk=468 SE safe=True prim=terrain_exit_fwd clr=0.4126 occ=29 mem=316
+t+ 43.89s tk=469 SE safe=True prim=terrain_exit_fwd clr=0.4113 occ=35 mem=318
+t+ 43.98s tk=470 SE safe=True prim=terrain_exit_fwd clr=0.4108 occ=35 mem=304
+t+ 44.08s tk=471 SE safe=True prim=terrain_exit_fwd clr=0.4099 occ=35 mem=302
+t+ 44.17s tk=472 SE safe=True prim=terrain_exit_fwd clr=0.4088 occ=34 mem=300
+t+ 44.26s tk=473 SE safe=True prim=terrain_exit_fwd clr=0.4071 occ=34 mem=300
+t+ 44.28s tk=473 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 44.36s tk=474 SE safe=True prim=terrain_exit_fwd clr=0.4045 occ=30 mem=294
+t+ 44.45s tk=475 SE safe=True prim=terrain_exit_fwd clr=0.4032 occ=33 mem=297
+t+ 44.55s tk=476 SE safe=True prim=terrain_exit_fwd clr=0.4004 occ=26 mem=282
+t+ 44.64s tk=477 SE safe=True prim=terrain_exit_fwd clr=0.3981 occ=29 mem=293
+t+ 44.64s tk=477 RELAY TERRAIN_CLEAR,476,91,79
+t+ 44.73s tk=478 MODE P3_TRACKER/WAIT_NEW_VIEW cmd=[0, 0, 0] pose=[1.502, 0.168, 2.244]
+t+ 44.97s tk=480 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 45.72s tk=488 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 45.76s tk=489 MODE P3_TRACKER/SEARCH_SPIN cmd=[0, 0, 71] pose=[1.492, 0.182, 2.246]
+t+ 46.45s tk=496 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 47.26s tk=504 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 48.01s tk=512 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 48.76s tk=520 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 49.51s tk=528 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 50.33s tk=537 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 51.08s tk=545 LN vis=False stop=False apos=1013 opos=0 wp=[1.125, 0.809, 0.794]
+t+ 51.83s tk=553 LN vis=False stop=False apos=970 opos=0 wp=[1.235, 0.631, 0.54]
+t+ 52.62s tk=562 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 52.66s tk=562 RELAY TURN_BIND,562,RL,454,50
+t+ 52.67s tk=563 MODE P0_FAULT/TERRAIN_ARM cmd=[0, 0, 0] pose=[1.467, 0.114, 3.892]
+t+ 52.76s tk=564 SE safe=True prim=terrain_exit_fwd clr=0.0298 occ=15 mem=19
+t+ 52.76s tk=564 MODE P2_TERRAIN/TERRAIN_EXIT cmd=[85, 0, 0] pose=[1.468, 0.114, 3.895]
+t+ 52.78s tk=564 RELAY TERRAIN_AXIS,564,85,0
+t+ 52.86s tk=565 SE safe=True prim=terrain_exit_fwd clr=0.0298 occ=15 mem=19
+t+ 52.95s tk=566 SE safe=True prim=terrain_exit_fwd clr=0.0298 occ=15 mem=20
+t+ 53.05s tk=567 SE safe=True prim=terrain_exit_fwd clr=0.0274 occ=8 mem=20
+t+ 53.14s tk=568 SE safe=True prim=terrain_exit_fwd clr=0.0231 occ=8 mem=20
+t+ 53.23s tk=569 SE safe=True prim=terrain_exit_fwd clr=0.0213 occ=14 mem=19
+t+ 53.33s tk=570 SE safe=True prim=terrain_exit_fwd clr=0.0187 occ=9 mem=9
+t+ 53.38s tk=570 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 53.42s tk=571 SE safe=True prim=terrain_exit_fwd clr=0.0173 occ=9 mem=9
+t+ 53.51s tk=572 SE safe=True prim=terrain_exit_fwd clr=0.0149 occ=22 mem=9
+t+ 53.61s tk=573 SE safe=True prim=terrain_exit_fwd clr=0.0135 occ=8 mem=16
+t+ 53.62s tk=573 RELAY STALL_CONTEXT,RL,572,507,50
+t+ 53.62s tk=573 RELAY STALL_DETAIL,RL,50,27.1,0.0,0
+t+ 53.62s tk=573 RELAY STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RL
+t+ 53.64s tk=573 RELAY STOPPED,COMMAND
+t+ 53.64s tk=573 RELAY STOPPED,QUIT
+t+ 53.70s tk=573 RELAY RuntimeError: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RL
+t+ 53.73s tk=573 SESSION_END {"at": 87835.859, "tick": 573, "event": "session_end", "reason": "STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RL", "stop_confirmed": true, "duration_s": 54.359, "nonzero_cmds_after_stop": 0, "rollout_ratio": 0.0862}
+========================================================================
+FILE: VLA_DEBUG_20261210_161452_46ca8d.zip | build=VLA_DEV_PHASE6_6 | id=['a13c47dca7b04f5da35cec7239a4f66b', 73, 'Go to the blue plastic chair and stop.']
+t+  0.09s tk=0 LN vis=False stop=False apos=1297 opos=0 wp=[-0.005, 0.18, 1.46]
+t+  0.09s tk=1 MODE P3_TRACKER/WAIT cmd=[0, 0, 0] pose=[0.0, 0.0, 0.0]
+t+  0.56s tk=6 LN vis=False stop=False apos=1297 opos=0 wp=[-0.005, 0.18, 1.46]
+t+  1.31s tk=13 LN vis=False stop=False apos=1297 opos=0 wp=[-0.005, 0.18, 1.46]
+t+  1.31s tk=14 MODE P3_TRACKER/SEARCH_SPIN cmd=[0, 0, 71] pose=[0.0, 0.0, 0.0]
+t+  2.12s tk=22 LN vis=False stop=False apos=1297 opos=0 wp=[-0.005, 0.18, 1.46]
+t+  2.94s tk=31 LN vis=False stop=False apos=1249 opos=0 wp=[0.867, 0.792, 1.307]
+t+  3.67s tk=39 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+  4.49s tk=47 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+  5.24s tk=55 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+  6.05s tk=64 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+  6.80s tk=72 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+  7.53s tk=80 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+  8.34s tk=88 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+  9.09s tk=97 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+  9.86s tk=105 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 10.66s tk=113 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 11.41s tk=121 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 11.53s tk=123 RELAY TURN_BIND,122,RR,453,34
+t+ 11.55s tk=124 MODE P0_FAULT/TERRAIN_ARM cmd=[0, 0, 0] pose=[-0.072, 0.021, 2.485]
+t+ 11.64s tk=125 SE safe=True prim=terrain_exit_fwd clr=0.642 occ=42 mem=194
+t+ 11.64s tk=125 MODE P2_TERRAIN/TERRAIN_EXIT cmd=[85, 0, 0] pose=[-0.073, 0.021, 2.49]
+t+ 11.64s tk=125 RELAY TERRAIN_AXIS,125,85,0
+t+ 11.74s tk=126 SE safe=True prim=terrain_exit_fwd clr=0.642 occ=42 mem=194
+t+ 11.83s tk=127 SE safe=False prim=terrain_exit_fwd clr=-0.0151 occ=52 mem=190
+t+ 11.92s tk=128 SE safe=True prim=terrain_exit_fwd clr=0.6403 occ=49 mem=189
+t+ 12.02s tk=129 SE safe=True prim=terrain_exit_fwd clr=0.6315 occ=48 mem=193
+t+ 12.11s tk=130 SE safe=True prim=terrain_exit_fwd clr=0.6231 occ=48 mem=183
+t+ 12.16s tk=130 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 12.20s tk=131 SE safe=True prim=terrain_exit_fwd clr=0.6176 occ=46 mem=186
+t+ 12.30s tk=132 SE safe=True prim=terrain_exit_fwd clr=0.6154 occ=43 mem=186
+t+ 12.39s tk=133 SE safe=True prim=terrain_exit_fwd clr=0.6101 occ=51 mem=189
+t+ 12.49s tk=134 SE safe=True prim=terrain_exit_fwd clr=0.6031 occ=51 mem=187
+t+ 12.58s tk=135 SE safe=True prim=terrain_exit_fwd clr=0.5949 occ=47 mem=193
+t+ 12.67s tk=136 SE safe=True prim=terrain_exit_fwd clr=0.5866 occ=52 mem=195
+t+ 12.77s tk=137 SE safe=True prim=terrain_exit_fwd clr=0.5781 occ=46 mem=197
+t+ 12.86s tk=138 SE safe=True prim=terrain_exit_fwd clr=0.5691 occ=46 mem=197
+t+ 12.95s tk=138 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 12.95s tk=139 SE safe=True prim=terrain_exit_fwd clr=0.5653 occ=42 mem=196
+t+ 13.05s tk=140 SE safe=True prim=terrain_exit_fwd clr=0.5569 occ=44 mem=194
+t+ 13.05s tk=140 RELAY TERRAIN_CLEAR,139,90,77
+t+ 13.14s tk=141 MODE P3_TRACKER/WAIT_NEW_VIEW cmd=[0, 0, 0] pose=[-0.151, 0.075, 2.481]
+t+ 13.70s tk=147 LN vis=False stop=False apos=1249 opos=0 wp=[1.029, 0.903, 0.977]
+t+ 14.45s tk=154 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 14.45s tk=155 MODE P3_TRACKER/SEARCH_SPIN cmd=[0, 0, 71] pose=[-0.164, 0.085, 2.485]
+t+ 15.12s tk=162 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 15.89s tk=170 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 16.70s tk=178 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 16.72s tk=179 RELAY TURN_BIND,179,RR,457,50
+t+ 16.72s tk=180 MODE P0_FAULT/TERRAIN_ARM cmd=[0, 0, 0] pose=[-0.164, 0.059, 2.863]
+t+ 16.81s tk=181 SE safe=True prim=terrain_exit_fwd clr=0.5025 occ=33 mem=163
+t+ 16.81s tk=181 MODE P2_TERRAIN/TERRAIN_EXIT cmd=[85, 0, 0] pose=[-0.165, 0.058, 2.87]
+t+ 16.84s tk=181 RELAY TERRAIN_AXIS,181,85,0
+t+ 16.91s tk=182 SE safe=True prim=terrain_exit_fwd clr=0.5024 occ=36 mem=173
+t+ 17.00s tk=183 SE safe=True prim=terrain_exit_fwd clr=0.5023 occ=36 mem=173
+t+ 17.09s tk=184 SE safe=True prim=terrain_exit_fwd clr=0.5 occ=32 mem=174
+t+ 17.19s tk=185 SE safe=True prim=terrain_exit_fwd clr=0.4765 occ=31 mem=174
+t+ 17.28s tk=186 SE safe=True prim=terrain_exit_fwd clr=0.4722 occ=31 mem=174
+t+ 17.38s tk=187 SE safe=True prim=terrain_exit_fwd clr=0.4809 occ=33 mem=180
+t+ 17.44s tk=187 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 17.47s tk=188 SE safe=True prim=terrain_exit_fwd clr=0.475 occ=37 mem=182
+t+ 17.56s tk=189 SE safe=True prim=terrain_exit_fwd clr=0.4689 occ=37 mem=182
+t+ 17.66s tk=190 SE safe=True prim=terrain_exit_fwd clr=0.4617 occ=36 mem=195
+t+ 17.75s tk=191 SE safe=True prim=terrain_exit_fwd clr=0.0022 occ=37 mem=193
+t+ 17.84s tk=192 SE safe=False prim=terrain_exit_fwd clr=-0.0017 occ=37 mem=193
+t+ 17.94s tk=193 SE safe=True prim=terrain_exit_fwd clr=0.4493 occ=39 mem=194
+t+ 18.03s tk=194 SE safe=False prim=terrain_exit_fwd clr=-0.015 occ=35 mem=188
+t+ 18.12s tk=195 SE safe=False prim=terrain_exit_hold clr=-0.0235 occ=35 mem=188
+t+ 18.22s tk=196 SE safe=True prim=terrain_exit_fwd clr=0.4291 occ=32 mem=188
+t+ 18.24s tk=196 RELAY TERRAIN_CLEAR,196,95,86
+t+ 18.25s tk=196 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 18.31s tk=197 MODE P3_TRACKER/WAIT_NEW_VIEW cmd=[0, 0, 0] pose=[-0.259, 0.08, 2.869]
+t+ 18.94s tk=203 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 19.74s tk=212 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 19.81s tk=213 MODE P3_TRACKER/SEARCH_SPIN cmd=[0, 0, 71] pose=[-0.259, 0.08, 2.869]
+t+ 20.55s tk=220 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 21.08s tk=226 RELAY TURN_BIND,226,RR,453,50
+t+ 21.08s tk=227 MODE P0_FAULT/TERRAIN_ARM cmd=[0, 0, 0] pose=[-0.261, 0.066, 3.078]
+t+ 21.17s tk=228 SE safe=True prim=terrain_exit_fwd clr=0.4458 occ=25 mem=136
+t+ 21.17s tk=228 MODE P2_TERRAIN/TERRAIN_EXIT cmd=[85, 0, 0] pose=[-0.261, 0.065, 3.085]
+t+ 21.19s tk=228 RELAY TERRAIN_AXIS,228,85,0
+t+ 21.27s tk=229 SE safe=True prim=terrain_exit_fwd clr=0.4458 occ=25 mem=133
+t+ 21.30s tk=229 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 21.36s tk=230 SE safe=False prim=terrain_exit_fwd clr=-0.0151 occ=27 mem=127
+t+ 21.45s tk=231 SE safe=True prim=terrain_exit_fwd clr=0.4436 occ=24 mem=127
+t+ 21.55s tk=232 SE safe=True prim=terrain_exit_fwd clr=0.0232 occ=22 mem=120
+t+ 21.64s tk=233 SE safe=True prim=terrain_exit_fwd clr=0.0125 occ=22 mem=117
+t+ 21.74s tk=234 SE safe=True prim=terrain_exit_fwd clr=0.023 occ=27 mem=121
+t+ 21.83s tk=235 SE safe=True prim=terrain_exit_fwd clr=0.4507 occ=23 mem=122
+t+ 21.92s tk=236 SE safe=True prim=terrain_exit_fwd clr=0.4442 occ=23 mem=122
+t+ 22.02s tk=237 SE safe=True prim=terrain_exit_fwd clr=0.4368 occ=20 mem=125
+t+ 22.03s tk=237 LN vis=False stop=False apos=913 opos=0 wp=[1.125, 0.809, 0.794]
+t+ 22.11s tk=238 SE safe=True prim=terrain_exit_fwd clr=0.4213 occ=26 mem=127
+t+ 22.20s tk=239 SE safe=True prim=terrain_exit_fwd clr=0.3978 occ=23 mem=134
+t+ 22.30s tk=240 SE safe=True prim=terrain_exit_fwd clr=0.3914 occ=23 mem=134
+t+ 22.39s tk=241 SE safe=True prim=terrain_exit_fwd clr=0.0202 occ=21 mem=134
+t+ 22.49s tk=242 SE safe=True prim=terrain_exit_fwd clr=0.0236 occ=26 mem=135
+t+ 22.53s tk=242 RELAY TERRAIN_CLEAR,242,92,88
+t+ 22.58s tk=243 MODE P3_TRACKER/WAIT_NEW_VIEW cmd=[0, 0, 0] pose=[-0.354, 0.067, 3.089]
+t+ 22.84s tk=245 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 23.59s tk=253 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 23.61s tk=254 MODE P3_TRACKER/SEARCH_SPIN cmd=[0, 0, 71] pose=[-0.37, 0.068, 3.092]
+t+ 24.41s tk=262 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 25.16s tk=270 LN vis=False stop=False apos=1249 opos=0 wp=[0.946, 0.83, 1.128]
+t+ 25.91s tk=278 LN vis=False stop=False apos=1009 opos=0 wp=[1.125, 0.809, 0.794]
+t+ 26.72s tk=287 LN vis=False stop=False apos=1105 opos=0 wp=[1.125, 0.809, 0.794]
+t+ 27.47s tk=295 LN vis=False stop=False apos=913 opos=0 wp=[1.125, 0.809, 0.794]
+t+ 28.20s tk=302 LN vis=False stop=False apos=867 opos=0 wp=[1.125, 0.809, 0.794]
+t+ 29.02s tk=311 LN vis=True stop=False apos=821 opos=388 wp=[1.125, 0.809, 0.794]
+t+ 29.02s tk=311 EXPLORE_PHASE_CHANGE {"at": 88519.937, "tick": 311, "event": "explore_phase_change", "pose_odom": [-0.3552, 0.0078, 4.3885], "from": "SEARCH_SPIN", "to": "IDLE", "reason": "visible", "cycle": 0, "swept_deg": 250.36, "explore_dist_m": 0.0, "search_elapsed_s": 19.171, "paused_total_s": 8.532}
+t+ 29.05s tk=312 MODE P3_TRACKER/FOLLOW cmd=[22, 1, 229] pose=[-0.355, 0.007, 4.405]
+t+ 29.70s tk=319 MODE P3_TRACKER/FOLLOW_SLOWDOWN cmd=[117, 5, 68] pose=[-0.363, -0.031, 4.467]
+t+ 29.81s tk=320 LN vis=True stop=False apos=873 opos=442 wp=[1.235, 0.631, 0.54]
+t+ 29.89s tk=321 MODE P3_TRACKER/FOLLOW cmd=[115, 0, 105] pose=[-0.367, -0.049, 4.479]
+t+ 30.55s tk=328 MODE P3_TRACKER/FOLLOW_SLOWDOWN cmd=[102, 21, 96] pose=[-0.383, -0.116, 4.564]
+t+ 30.61s tk=328 LN vis=True stop=False apos=874 opos=445 wp=[1.235, 0.631, 0.54]
+t+ 30.64s tk=329 MODE P3_TRACKER/FOLLOW cmd=[85, 6, 159] pose=[-0.386, -0.125, 4.587]
+t+ 31.39s tk=337 MODE P3_TRACKER/FOLLOW_SLOWDOWN cmd=[94, 25, 52] pose=[-0.383, -0.183, 4.705]
+t+ 31.42s tk=337 LN vis=True stop=False apos=878 opos=399 wp=[1.235, 0.631, 0.54]
+t+ 31.49s tk=338 MODE P3_TRACKER/FOLLOW cmd=[109, 7, 123] pose=[-0.383, -0.188, 4.71]
+t+ 32.14s tk=345 MODE P3_TRACKER/FOLLOW_SLOWDOWN cmd=[110, 24, 61] pose=[-0.376, -0.262, 4.803]
+t+ 32.19s tk=345 LN vis=True stop=False apos=981 opos=404 wp=[1.454, 0.388, 0.256]
+t+ 32.24s tk=346 MODE P3_TRACKER/FOLLOW cmd=[118, 24, 68] pose=[-0.373, -0.273, 4.815]
+t+ 32.94s tk=353 LN vis=True stop=False apos=888 opos=407 wp=[1.507, 0.0, 0.0]
+t+ 33.74s tk=361 LN vis=True stop=False apos=1033 opos=409 wp=[1.505, -0.0, -0.0]
+t+ 34.49s tk=370 LN vis=True stop=False apos=1033 opos=409 wp=[1.502, -0.0, -0.0]
+t+ 34.77s tk=373 MODE P2_ROLLOUT/LOCAL_AVOID cmd=[108, 20, 0] pose=[-0.323, -0.579, 4.873]
+t+ 34.95s tk=375 SE safe=True prim=diag_090_l050 clr=1.1012 occ=14 mem=0
+t+ 35.30s tk=378 LN vis=True stop=False apos=889 opos=409 wp=[1.507, 0.0, 0.0]
+t+ 35.42s tk=380 SE safe=True prim=diag_090_l050 clr=0.9685 occ=12 mem=0
+t+ 35.52s tk=381 MODE P3_TRACKER/FOLLOW cmd=[99, 29, -36] pose=[-0.301, -0.642, 4.946]
+t+ 36.05s tk=386 LN vis=True stop=False apos=1033 opos=362 wp=[1.505, -0.0, -0.0]
+t+ 36.83s tk=395 SE safe=False prim=diag_090_l050 clr=-0.0987 occ=14 mem=26
+t+ 36.83s tk=395 MODE P2_ROLLOUT/LOCAL_AVOID cmd=[105, 16, 0] pose=[-0.282, -0.787, 4.929]
+t+ 36.84s tk=395 LN vis=True stop=False apos=1085 opos=364 wp=[1.305, -0.354, -0.277]
+t+ 37.20s tk=399 MODE P3_TRACKER/FOLLOW cmd=[96, 28, -71] pose=[-0.272, -0.82, 4.95]
+t+ 37.59s tk=403 LN vis=True stop=False apos=1085 opos=365 wp=[1.305, -0.354, -0.277]
+t+ 38.33s tk=411 MODE P3_TRACKER/FOLLOW_SLOWDOWN cmd=[107, -36, -97] pose=[-0.26, -0.91, 4.86]
+t+ 38.41s tk=411 LN vis=True stop=False apos=1230 opos=366 wp=[1.137, -0.294, -0.271]
+t+ 38.42s tk=412 MODE P3_TRACKER/FOLLOW cmd=[90, -21, -39] pose=[-0.26, -0.92, 4.847]
+t+ 38.99s tk=418 MODE P2_ROLLOUT/LOCAL_AVOID cmd=[110, 7, 0] pose=[-0.256, -0.973, 4.815]
+t+ 39.17s tk=420 SE safe=True prim=diag_090_l050 clr=0.3673 occ=23 mem=46
+t+ 39.20s tk=420 LN vis=True stop=False apos=1181 opos=364 wp=[1.305, -0.354, -0.277]
+t+ 39.45s tk=423 MODE P3_TRACKER/FOLLOW cmd=[96, 28, -71] pose=[-0.247, -1.018, 4.834]
+t+ 39.92s tk=428 MODE P3_TRACKER/FOLLOW_SLOWDOWN cmd=[84, -32, -71] pose=[-0.243, -1.056, 4.827]
+t+ 39.95s tk=428 LN vis=True stop=False apos=1080 opos=361 wp=[1.411, -0.0, -0.002]
+t+ 40.02s tk=429 MODE P3_TRACKER/FOLLOW cmd=[101, -17, 0] pose=[-0.245, -1.065, 4.809]
+t+ 40.70s tk=436 LN vis=True stop=False apos=1129 opos=362 wp=[1.505, -0.0, -0.0]
+t+ 41.05s tk=440 SE safe=False prim=diag_090_l050 clr=-0.1604 occ=55 mem=81
+t+ 41.05s tk=440 MODE P2_ROLLOUT/LOCAL_AVOID cmd=[107, 25, 0] pose=[-0.237, -1.179, 4.804]
+t+ 41.52s tk=444 LN vis=True stop=False apos=1129 opos=361 wp=[1.062, -0.004, -0.009]
+t+ 41.52s tk=445 SE safe=True prim=diag_090_l050 clr=0.485 occ=52 mem=103
+t+ 41.70s tk=447 MODE P3_TRACKER/FOLLOW cmd=[100, 30, -71] pose=[-0.223, -1.237, 4.869]
+t+ 41.89s tk=449 MODE P2_ROLLOUT/LOCAL_AVOID cmd=[102, -12, 0] pose=[-0.22, -1.244, 4.883]
+t+ 41.99s tk=450 SE safe=False prim=diag_090_r050 clr=-0.0194 occ=67 mem=131
+t+ 42.25s tk=452 LN vis=True stop=False apos=1273 opos=362 wp=[1.27, 0.002, -0.015]
+t+ 42.36s tk=454 MODE P3_TRACKER/FOLLOW cmd=[105, -33, -71] pose=[-0.214, -1.283, 4.892]
+t+ 42.55s tk=456 MODE P2_ROLLOUT/LOCAL_AVOID cmd=[104, -34, -23] pose=[-0.215, -1.302, 4.864]
+t+ 42.92s tk=460 SE safe=False prim=diag_090_r050 clr=-0.0115 occ=64 mem=184
+t+ 43.06s tk=461 LN vis=True stop=False apos=1229 opos=317 wp=[0.748, -0.2, -0.253]
+t+ 43.39s tk=465 MODE P3_TRACKER/FOLLOW cmd=[101, -30, -71] pose=[-0.222, -1.364, 4.792]
+t+ 43.49s tk=466 MODE P2_ROLLOUT/LOCAL_AVOID cmd=[90, -50, 0] pose=[-0.223, -1.373, 4.782]
+t+ 43.81s tk=469 LN vis=True stop=False apos=1273 opos=316 wp=[1.136, -0.006, -0.158]
+t+ 43.86s tk=470 SE safe=False prim=turn_r280 clr=-0.1521 occ=48 mem=213
+t+ 44.33s tk=475 SE safe=False prim=turn_r280 clr=-0.1521 occ=48 mem=232
+t+ 44.56s tk=477 LN vis=True stop=False apos=1273 opos=265 wp=[0.944, 0.001, -0.009]
+t+ 44.80s tk=480 SE safe=False prim=turn_l280 clr=-0.1563 occ=38 mem=236
+t+ 45.27s tk=485 SE safe=False prim=turn_l280 clr=-0.1565 occ=43 mem=230
+t+ 45.31s tk=485 LN vis=True stop=True apos=1299 opos=263 wp=None
+t+ 45.31s tk=485 STOP_DECISION {"at": 88536.234, "tick": 485, "event": "stop_decision", "state": "LATCHED_AI_STOP", "reason": "MODEL_TARGET_STOP", "job_id": "f62ab99b594a4077b3b174620dfd818c", "visible": true, "opos_id": 263}
+t+ 45.31s tk=486 MODE P1_STOP/AI_STOP_CHECK cmd=[0, 0, 0] pose=[-0.247, -1.44, 4.52]
+t+ 45.33s tk=486 RELAY STOPPED,COMMAND
+t+ 45.33s tk=486 RELAY STOPPED,QUIT
+t+ 45.39s tk=486 SESSION_END {"at": 88536.312, "tick": 486, "event": "session_end", "reason": "AI_STOP", "stop_confirmed": true, "duration_s": 46.0, "nonzero_cmds_after_stop": 0, "rollout_ratio": 0.1522}

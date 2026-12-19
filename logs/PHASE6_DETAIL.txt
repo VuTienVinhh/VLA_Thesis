@@ -1,0 +1,720 @@
+================================================================================
+VLA_DEBUG_20261208_162604_e12a97.zip
+t=  0.00 tk=   0 relay: READY,VLA_VELOCITY_V1
+t=  0.02 tk=   0 relay: STREAM_READY
+t=  0.09 tk=   1 WAIT            cmd=[0, 0, 0] pose=[0.0, 0.0, 0.0] prim=None clr=None occ=None mem=None free=None vis=(True, False, 792, 10)
+t=  1.41 tk=  15 FOLLOW          cmd=[23, 0, 0] pose=[0.0, 0.0, 0.0] prim=None clr=0.2614 occ=65 mem=0 free=0.243 vis=(True, False, 792, 10)
+t=  2.06 tk=  22 FOLLOW_SLOWDOWN cmd=[112, 0, 0] pose=[0.0293, -0.0018, 0.0144] prim=None clr=0.2925 occ=69 mem=62 free=0.2445 vis=(True, False, 792, 10)
+t=  2.16 tk=  23 FOLLOW          cmd=[120, 0, -18] pose=[0.0395, -0.002, 0.0166] prim=None clr=0.2825 occ=65 mem=67 free=0.2451 vis=(True, False, 792, 10)
+t=  2.34 tk=  25 FOLLOW          cmd=[120, -1, -31] pose=[0.0622, -0.0014, 0.0231] prim=None clr=0.2647 occ=64 mem=70 free=0.242 vis=(True, False, 792, 10)
+t=  4.69 tk=  50 FOLLOW          cmd=[120, -1, 0] pose=[0.3251, 0.0067, 0.0308] prim=None clr=0.021 occ=64 mem=304 free=0.2085 vis=(True, False, 889, 10)
+t=  7.03 tk=  75 FOLLOW          cmd=[120, 0, 0] pose=[0.5989, 0.0167, 0.0501] prim=None clr=0.0432 occ=51 mem=238 free=0.2168 vis=(True, False, 889, 10)
+t=  9.00 tk=  96 LOCAL_AVOID     cmd=[100, 0, 0] pose=[0.837, 0.0284, 0.0696] prim=straight_100 clr=-0.0359 occ=45 mem=224 free=0.2459 vis=(True, False, 890, 10)
+t=  9.38 tk= 100 LOCAL_AVOID     cmd=[80, 0, -71] pose=[0.8736, 0.0301, 0.0719] prim=arc_080_r250 clr=-0.0895 occ=56 mem=210 free=0.2428 vis=(True, False, 890, 10)
+t=  9.75 tk= 104 LOCAL_AVOID     cmd=[100, 0, -179] pose=[0.9059, 0.0275, 0.0458] prim=straight_100 clr=-0.0021 occ=57 mem=199 free=0.2421 vis=(True, False, 986, 10)
+t=  9.94 tk= 106 LOCAL_AVOID     cmd=[80, 0, -178] pose=[0.9145, 0.0234, 0.0234] prim=arc_080_r250 clr=-0.0857 occ=56 mem=187 free=0.241 vis=(True, False, 986, 10)
+t= 10.03 tk= 107 LOCAL_AVOID     cmd=[100, 0, -106] pose=[0.922, 0.0216, 0.0138] prim=straight_100 clr=0.0299 occ=50 mem=192 free=0.2398 vis=(True, False, 986, 10)
+t= 10.31 tk= 110 LOCAL_AVOID     cmd=[80, 0, -71] pose=[0.9435, 0.0168, -0.0095] prim=arc_080_r150 clr=-0.1109 occ=49 mem=193 free=0.2436 vis=(True, False, 986, 10)
+t= 10.69 tk= 114 LOCAL_AVOID     cmd=[80, 0, -221] pose=[0.9694, 0.0126, -0.0334] prim=arc_080_r350 clr=-0.0533 occ=52 mem=181 free=0.2359 vis=(True, False, 1035, 10)
+t= 11.16 tk= 119 FOLLOW_SLOWDOWN cmd=[103, 0, -279] pose=[0.9949, -0.0011, -0.0972] prim=None clr=0.0107 occ=42 mem=174 free=0.2415 vis=(True, False, 1035, 10)
+t= 11.25 tk= 120 FOLLOW          cmd=[116, 18, -207] pose=[0.9988, -0.0058, -0.1203] prim=None clr=0.0069 occ=37 mem=173 free=0.2438 vis=(True, False, 1273, 10)
+t= 11.53 tk= 123 LOCAL_AVOID     cmd=[99, 13, -136] pose=[1.0179, -0.0127, -0.1442] prim=arc_080_r350 clr=-0.1396 occ=44 mem=182 free=0.2395 vis=(True, False, 1273, 10)
+t= 11.72 tk= 125 LOCAL_AVOID     cmd=[80, 0, -279] pose=[1.039, -0.0153, -0.1426] prim=arc_080_r350 clr=0.0342 occ=43 mem=182 free=0.2409 vis=(True, False, 1273, 10)
+t= 12.09 tk= 129 LOCAL_AVOID     cmd=[57, 0, -320] pose=[1.0711, -0.0278, -0.2296] prim=arc_050_r320 clr=-0.106 occ=42 mem=185 free=0.2368 vis=(True, False, 1034, 10)
+t= 12.56 tk= 134 FOLLOW          cmd=[28, 0, -249] pose=[1.094, -0.0369, -0.3543] prim=None clr=0.0524 occ=49 mem=214 free=0.228 vis=(True, False, 1034, 10)
+t= 12.84 tk= 137 LOCAL_AVOID     cmd=[53, -9, -35] pose=[1.1018, -0.041, -0.4014] prim=diag_080_r035 clr=-0.0674 occ=47 mem=215 free=0.2203 vis=(True, False, 1273, 10)
+t= 13.12 tk= 140 LOCAL_AVOID     cmd=[60, -30, 0] pose=[1.1103, -0.0457, -0.3952] prim=diag_060_r030 clr=-0.0941 occ=56 mem=211 free=0.2152 vis=(True, False, 1273, 10)
+t= 13.31 tk= 142 LOCAL_AVOID     cmd=[78, -17, 0] pose=[1.1186, -0.0523, -0.3943] prim=straight_100 clr=0.3687 occ=52 mem=201 free=0.2156 vis=(True, False, 1273, 10)
+t= 13.59 tk= 145 LOCAL_AVOID     cmd=[89, -20, 0] pose=[1.1336, -0.0593, -0.4059] prim=diag_080_r035 clr=-0.0442 occ=50 mem=193 free=0.2144 vis=(True, False, 1125, 10)
+t= 13.97 tk= 149 LOCAL_AVOID     cmd=[80, -12, -71] pose=[1.1551, -0.0722, -0.4093] prim=arc_080_r350 clr=-0.1392 occ=53 mem=184 free=0.2123 vis=(True, False, 1125, 10)
+t= 14.06 tk= 150 LOCAL_AVOID     cmd=[80, 0, -142] pose=[1.16, -0.0752, -0.4162] prim=arc_080_r350 clr=-0.1393 occ=53 mem=178 free=0.2123 vis=(True, False, 1125, 10)
+t= 14.44 tk= 154 LOCAL_AVOID     cmd=[58, 0, -320] pose=[1.1831, -0.0871, -0.4576] prim=arc_050_r320 clr=-0.1003 occ=62 mem=170 free=0.2063 vis=(True, False, 981, 10)
+t= 14.53 tk= 155 LOCAL_AVOID     cmd=[80, 0, -250] pose=[1.1924, -0.0947, -0.4922] prim=arc_080_r250 clr=-0.0105 occ=56 mem=170 free=0.2095 vis=(True, False, 981, 10)
+t= 15.66 tk= 167 FOLLOW          cmd=[57, 0, -179] pose=[1.2555, -0.1421, -0.7206] prim=None clr=0.0103 occ=63 mem=155 free=0.1928 vis=(True, False, 932, 10)
+t= 16.41 tk= 175 FOLLOW          cmd=[116, 30, 123] pose=[1.3049, -0.1851, -0.753] prim=None clr=0.0133 occ=77 mem=190 free=0.1758 vis=(True, False, 1070, 10)
+t= 18.09 tk= 193 LOCAL_AVOID     cmd=[96, 22, 33] pose=[1.4435, -0.2552, -0.5043] prim=arc_050_r320 clr=-0.0929 occ=82 mem=237 free=0.1839 vis=(True, False, 1018, 10)
+t= 18.38 tk= 196 LOCAL_AVOID     cmd=[78, 0, -181] pose=[1.4694, -0.2658, -0.4858] prim=arc_080_r350 clr=-0.074 occ=85 mem=248 free=0.1833 vis=(True, False, 1018, 10)
+t= 18.75 tk= 200 LOCAL_AVOID     cmd=[80, 0, -350] pose=[1.4892, -0.2777, -0.5337] prim=arc_080_r350 clr=-0.0416 occ=90 mem=261 free=0.1835 vis=(True, False, 1018, 10)
+t= 18.84 tk= 201 LOCAL_AVOID     cmd=[75, 0, -279] pose=[1.4954, -0.2818, -0.5637] prim=arc_080_r250 clr=-0.0399 occ=90 mem=260 free=0.1835 vis=(True, False, 1018, 10)
+t= 19.22 tk= 205 LOCAL_AVOID     cmd=[67, -19, -179] pose=[1.5179, -0.2992, -0.6505] prim=diag_060_r030 clr=-0.1162 occ=89 mem=270 free=0.1665 vis=(True, False, 1164, 10)
+t= 20.53 tk= 219 LOCAL_AVOID     cmd=[80, -35, 0] pose=[1.5558, -0.348, -0.7696] prim=diag_080_r035 clr=-0.0914 occ=87 mem=315 free=0.1552 vis=(True, False, 1254, 10)
+t= 20.62 tk= 220 LOCAL_AVOID     cmd=[65, -18, 71] pose=[1.5585, -0.3517, -0.7755] prim=arc_050_l320 clr=-0.0914 occ=90 mem=309 free=0.1524 vis=(True, False, 1254, 10)
+t= 20.81 tk= 222 LOCAL_AVOID     cmd=[57, -22, 72] pose=[1.5645, -0.3618, -0.7722] prim=diag_060_r030 clr=-0.0914 occ=91 mem=309 free=0.1539 vis=(True, False, 1254, 10)
+t= 21.09 tk= 225 LOCAL_AVOID     cmd=[60, -30, 0] pose=[1.5702, -0.3685, -0.7457] prim=diag_060_r030 clr=-0.0914 occ=91 mem=319 free=0.1577 vis=(True, False, 1254, 10)
+t= 21.19 tk= 226 LOCAL_AVOID     cmd=[53, -9, 71] pose=[1.5721, -0.3737, -0.7577] prim=arc_050_l320 clr=-0.1264 occ=91 mem=316 free=0.1577 vis=(False, False, 1249, 10)
+t= 21.28 tk= 227 LOCAL_AVOID     cmd=[74, -2, 142] pose=[1.5738, -0.3772, -0.7653] prim=arc_080_l350 clr=-0.1266 occ=90 mem=329 free=0.1587 vis=(False, False, 1249, 10)
+t= 21.47 tk= 229 LOCAL_AVOID     cmd=[57, 0, 285] pose=[1.5821, -0.3847, -0.7574] prim=arc_050_l320 clr=-0.1262 occ=90 mem=329 free=0.1595 vis=(False, False, 1249, 10)
+t= 21.75 tk= 232 LOCAL_AVOID     cmd=[27, 0, 280] pose=[1.5946, -0.396, -0.6829] prim=turn_l280 clr=-0.1266 occ=92 mem=310 free=0.1861 vis=(False, False, 1249, 10)
+t= 22.03 tk= 235 LOCAL_AVOID     cmd=[23, 0, 320] pose=[1.5995, -0.3992, -0.6099] prim=arc_050_l320 clr=-0.1112 occ=80 mem=296 free=0.1934 vis=(False, False, 1249, 10)
+t= 22.31 tk= 238 LOCAL_AVOID     cmd=[28, 0, 280] pose=[1.6069, -0.3973, -0.5461] prim=turn_l280 clr=-0.1112 occ=84 mem=303 free=0.1899 vis=(False, False, 1249, 10)
+t= 23.44 tk= 250 LOCAL_AVOID     cmd=[0, 0, 280] pose=[1.6205, -0.3912, -0.2839] prim=turn_l280 clr=-0.1618 occ=93 mem=328 free=0.1998 vis=(True, False, 1257, 10)
+t= 23.81 tk= 254 LOCAL_AVOID     cmd=[22, 0, 320] pose=[1.6215, -0.3853, -0.1809] prim=arc_050_l320 clr=-0.1613 occ=82 mem=333 free=0.2082 vis=(True, False, 1257, 10)
+t= 24.56 tk= 262 LOCAL_AVOID     cmd=[57, 21, 249] pose=[1.6497, -0.3774, -0.018] prim=diag_060_l030 clr=-0.1111 occ=80 mem=364 free=0.2164 vis=(True, False, 1260, 10)
+t= 24.66 tk= 263 LOCAL_AVOID     cmd=[50, 0, 178] pose=[1.6548, -0.3769, 0.0095] prim=arc_050_r320 clr=-0.111 occ=89 mem=360 free=0.2191 vis=(True, False, 1260, 10)
+t= 24.75 tk= 264 LOCAL_AVOID     cmd=[27, 0, 106] pose=[1.6604, -0.3761, 0.0401] prim=turn_r280 clr=-0.1111 occ=89 mem=351 free=0.2191 vis=(True, False, 1260, 10)
+t= 25.78 tk= 274 relay: TURN_BIND,274,RL,460,48
+t= 25.78 tk= 275 TERRAIN_ARM     cmd=[0, 0, 0] pose=[1.6606, -0.3753, -0.0173] prim=turn_r280 clr=-0.0072 occ=72 mem=323 free=0.223 vis=(True, False, 1273, 10)
+t= 25.88 tk= 276 TERRAIN_EXIT    cmd=[0, 0, 0] pose=[1.6601, -0.376, -0.0225] prim=terrain_exit_hold clr=-0.0533 occ=85 mem=317 free=0.2139 vis=(True, False, 1273, 10)
+t= 26.53 tk= 282 stop_decision: {"at": 16449.765, "tick": 282, "event": "stop_decision", "state": "LATCHED_AI_STOP", "reason": "MODEL_TARGET_STOP", "job_id": "f3c6034ec3364356891dfedb3b8bd1a2", "visible": true, "opos_id": 313}
+t= 26.53 tk= 283 AI_STOP_CHECK   cmd=[0, 0, 0] pose=[1.66, -0.3761, -0.0232] prim=terrain_exit_hold clr=-0.0531 occ=78 mem=283 free=0.2191 vis=(True, True, 1299, 0)
+t= 26.55 tk= 283 relay: STOPPED,COMMAND
+t= 26.55 tk= 283 relay: STOPPED,QUIT
+t= 26.61 tk= 283 relay: BRIDGE_EOF
+t= 26.61 tk= 283 session_end: {"at": 16449.843, "tick": 283, "event": "session_end", "reason": "AI_STOP", "stop_confirmed": true, "duration_s": 27.218, "nonzero_cmds_after_stop": 0, "rollout_ratio": 0.5615}
+================================================================================
+VLA_DEBUG_20261208_162848_00e474.zip
+t=  0.00 tk=   0 relay: READY,VLA_VELOCITY_V1
+t=  0.00 tk=   0 relay: STREAM_READY
+t=  0.08 tk=   1 WAIT            cmd=[0, 0, 0] pose=[0.0, 0.0, 0.0] prim=None clr=None occ=None mem=None free=None vis=(False, False, 1297, 10)
+t=  1.49 tk=  16 SEARCH_SPIN     cmd=[0, 0, 71] pose=[0.0, 0.0, 0.0] prim=None clr=0.1262 occ=87 mem=0 free=0.1326 vis=(False, False, 1273, 10)
+t=  2.33 tk=  25 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.0019, 0.0066, 0.1258] prim=None clr=0.1272 occ=87 mem=148 free=0.1282 vis=(False, False, 1249, 10)
+t=  3.08 tk=  32 relay: TURN_BIND,32,RR,455,50
+t=  3.08 tk=  33 TERRAIN_ARM     cmd=[0, 0, 0] pose=[-0.0059, 0.0164, 0.295] prim=None clr=0.1264 occ=88 mem=213 free=0.1096 vis=(False, False, 1266, 10)
+t=  3.17 tk=  34 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[-0.0061, 0.0172, 0.298] prim=terrain_exit_fwd clr=0.1038 occ=84 mem=226 free=0.1102 vis=(False, False, 1266, 10)
+t=  3.19 tk=  34 relay: TERRAIN_AXIS,34,85,0
+t=  4.59 tk=  49 relay: TERRAIN_CLEAR,49,90,87
+t=  4.67 tk=  50 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[0.0835, 0.048, 0.313] prim=terrain_exit_fwd clr=0.0359 occ=75 mem=289 free=0.0878 vis=(False, False, 1249, 10)
+t=  6.08 tk=  65 SEARCH_SPIN     cmd=[0, 0, 71] pose=[0.0912, 0.0488, 0.3256] prim=None clr=0.0516 occ=72 mem=194 free=0.0792 vis=(False, False, 1273, 10)
+t=  7.02 tk=  75 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.0973, 0.0539, 0.438] prim=None clr=0.0459 occ=77 mem=199 free=0.0749 vis=(False, False, 1273, 10)
+t=  9.36 tk= 100 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.0827, 0.0773, 1.0304] prim=None clr=0.0613 occ=93 mem=351 free=0.0692 vis=(False, False, 1249, 10)
+t= 11.70 tk= 125 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.0594, 0.0862, 1.5977] prim=None clr=0.1142 occ=97 mem=639 free=0.084 vis=(False, False, 1249, 10)
+t= 13.72 tk= 146 explore_phase_change: {"at": 16594.484, "tick": 146, "event": "explore_phase_change", "pose_odom": [0.0468, 0.0852, 2.1494], "from": "SEARCH_SPIN", "to": "IDLE", "reason": "visible", "cycle": 0, "swept_deg": 121.4, "explore_dist_m": 0.0, "search_elapsed_s": 9.266, "paused_total_s": 3.0}
+t= 13.77 tk= 147 LOCAL_AVOID     cmd=[23, 0, 320] pose=[0.0461, 0.0848, 2.1629] prim=arc_050_l320 clr=-0.1637 occ=67 mem=470 free=0.1391 vis=(True, False, 868, 10)
+t= 14.05 tk= 150 LOCAL_AVOID     cmd=[50, 0, 320] pose=[0.0423, 0.0867, 2.2238] prim=arc_050_l320 clr=-0.1615 occ=58 mem=435 free=0.1467 vis=(True, False, 868, 10)
+t= 15.36 tk= 164 LOCAL_AVOID     cmd=[73, 0, 250] pose=[-0.0053, 0.1063, 2.5259] prim=arc_080_l250 clr=-0.0609 occ=54 mem=290 free=0.1891 vis=(True, False, 977, 10)
+t= 15.55 tk= 166 LOCAL_AVOID     cmd=[80, 0, 179] pose=[-0.0139, 0.11, 2.5741] prim=arc_080_r250 clr=-0.085 occ=67 mem=280 free=0.1948 vis=(True, False, 977, 10)
+t= 15.64 tk= 167 LOCAL_AVOID     cmd=[57, 0, 107] pose=[-0.0191, 0.1118, 2.5955] prim=arc_050_r320 clr=-0.0902 occ=67 mem=280 free=0.1948 vis=(True, False, 977, 10)
+t= 16.39 tk= 175 LOCAL_AVOID     cmd=[50, 0, -320] pose=[-0.0432, 0.132, 2.5647] prim=arc_050_r320 clr=-0.1377 occ=70 mem=260 free=0.1984 vis=(True, False, 981, 10)
+t= 16.86 tk= 180 LOCAL_AVOID     cmd=[73, 0, -249] pose=[-0.0497, 0.1486, 2.4835] prim=arc_080_r150 clr=-0.047 occ=76 mem=244 free=0.1928 vis=(True, False, 891, 10)
+t= 17.05 tk= 182 LOCAL_AVOID     cmd=[80, 0, -249] pose=[-0.0526, 0.1551, 2.4487] prim=arc_080_r250 clr=-0.0615 occ=77 mem=230 free=0.1922 vis=(True, False, 891, 10)
+t= 17.33 tk= 185 LOCAL_AVOID     cmd=[100, 0, -179] pose=[-0.0599, 0.1677, 2.4368] prim=straight_100 clr=-0.0838 occ=74 mem=242 free=0.1945 vis=(True, False, 891, 10)
+t= 18.74 tk= 200 LOCAL_AVOID     cmd=[100, 0, 0] pose=[-0.14, 0.252, 2.4131] prim=straight_100 clr=-0.1424 occ=67 mem=177 free=0.1937 vis=(True, False, 889, 10)
+t= 19.02 tk= 203 LOCAL_AVOID     cmd=[80, 0, -71] pose=[-0.1586, 0.2686, 2.4158] prim=arc_080_r250 clr=-0.1342 occ=60 mem=170 free=0.1927 vis=(True, False, 889, 10)
+t= 19.20 tk= 205 LOCAL_AVOID     cmd=[58, 0, -214] pose=[-0.1727, 0.2813, 2.4147] prim=arc_050_r320 clr=-0.1341 occ=69 mem=169 free=0.1904 vis=(True, False, 889, 10)
+t= 19.77 tk= 211 LOCAL_AVOID     cmd=[57, -21, -249] pose=[-0.1932, 0.3064, 2.2951] prim=diag_060_r030 clr=-0.1298 occ=54 mem=168 free=0.1787 vis=(True, False, 889, 10)
+t= 20.52 tk= 219 LOCAL_AVOID     cmd=[53, -9, 71] pose=[-0.2091, 0.34, 2.195] prim=arc_050_l320 clr=-0.1181 occ=43 mem=183 free=0.1582 vis=(True, False, 889, 10)
+t= 21.08 tk= 225 LOCAL_AVOID     cmd=[50, 0, 320] pose=[-0.2262, 0.3637, 2.2815] prim=arc_050_l320 clr=-0.1574 occ=41 mem=175 free=0.1567 vis=(True, False, 1079, 10)
+t= 21.27 tk= 227 LOCAL_AVOID     cmd=[73, 0, 350] pose=[-0.2319, 0.3699, 2.3273] prim=arc_080_l350 clr=-0.158 occ=38 mem=193 free=0.1663 vis=(True, False, 1079, 10)
+t= 21.36 tk= 228 LOCAL_AVOID     cmd=[50, 0, 320] pose=[-0.2362, 0.3744, 2.361] prim=arc_050_l320 clr=-0.1159 occ=40 mem=190 free=0.1704 vis=(True, False, 931, 10)
+t= 21.83 tk= 233 LOCAL_AVOID     cmd=[28, 0, 280] pose=[-0.2589, 0.3929, 2.5191] prim=turn_l280 clr=-0.1171 occ=54 mem=191 free=0.1818 vis=(True, False, 931, 10)
+t= 23.42 tk= 250 LOCAL_AVOID     cmd=[0, 0, 280] pose=[-0.2747, 0.3874, 2.861] prim=turn_l280 clr=-0.1389 occ=55 mem=244 free=0.1956 vis=(True, False, 1036, 10)
+t= 23.70 tk= 253 LOCAL_AVOID     cmd=[22, 0, 180] pose=[-0.2759, 0.3832, 2.9195] prim=arc_050_r320 clr=-0.1017 occ=59 mem=232 free=0.1949 vis=(True, False, 992, 10)
+t= 23.89 tk= 255 LOCAL_AVOID     cmd=[22, 0, 37] pose=[-0.2788, 0.382, 2.9488] prim=turn_r280 clr=-0.1019 occ=66 mem=213 free=0.197 vis=(True, False, 992, 10)
+t= 24.08 tk= 257 LOCAL_AVOID     cmd=[22, 0, -105] pose=[-0.2832, 0.3822, 2.9695] prim=arc_050_r320 clr=-0.1081 occ=68 mem=203 free=0.1931 vis=(True, False, 992, 10)
+t= 24.64 tk= 263 LOCAL_AVOID     cmd=[27, 0, -280] pose=[-0.3017, 0.3865, 2.8665] prim=turn_r280 clr=0.0246 occ=50 mem=164 free=0.1899 vis=(True, False, 1298, 10)
+t= 24.74 tk= 264 FOLLOW          cmd=[5, 0, -350] pose=[-0.3068, 0.3879, 2.8377] prim=None clr=0.0186 occ=50 mem=155 free=0.1899 vis=(True, False, 1298, 10)
+t= 25.20 tk= 269 LOCAL_AVOID     cmd=[-13, 7, -279] pose=[-0.2988, 0.3861, 2.7003] prim=diag_060_l030 clr=-0.163 occ=58 mem=129 free=0.1851 vis=(True, False, 1296, 10)
+t= 25.30 tk= 270 LOCAL_AVOID     cmd=[10, 4, -208] pose=[-0.2977, 0.386, 2.6614] prim=arc_050_l320 clr=-0.1617 occ=57 mem=120 free=0.1837 vis=(True, False, 1296, 10)
+t= 25.77 tk= 275 LOCAL_AVOID     cmd=[50, 0, 149] pose=[-0.3004, 0.3874, 2.6547] prim=arc_050_l320 clr=-0.1647 occ=62 mem=84 free=0.1822 vis=(True, False, 1296, 10)
+t= 25.86 tk= 276 LOCAL_AVOID     cmd=[27, 0, 220] pose=[-0.3069, 0.3914, 2.6548] prim=turn_l280 clr=-0.163 occ=62 mem=80 free=0.1811 vis=(True, False, 1296, 10)
+t= 27.83 tk= 297 LOCAL_AVOID     cmd=[22, 0, 209] pose=[-0.3269, 0.3814, 2.9715] prim=arc_050_r320 clr=-0.1217 occ=82 mem=87 free=0.1753 vis=(True, False, 994, 10)
+t= 28.11 tk= 300 LOCAL_AVOID     cmd=[50, 0, -5] pose=[-0.3284, 0.3775, 3.0096] prim=arc_050_r320 clr=-0.1218 occ=87 mem=94 free=0.1796 vis=(True, False, 994, 10)
+t= 28.14 tk= 300 relay: STALL_CONTEXT,RR,300,510,50
+t= 28.16 tk= 300 relay: STALL_RECOVERY,RR,27,15.7,0.0,0,150
+t= 28.28 tk= 301 relay: STALL_RECOVERY_RESUME,301
+t= 28.67 tk= 306 LOCAL_AVOID     cmd=[27, 0, -280] pose=[-0.3357, 0.3737, 3.0133] prim=turn_r280 clr=-0.1508 occ=84 mem=96 free=0.1769 vis=(True, False, 1045, 10)
+t= 29.25 tk= 312 relay: STALL_CONTEXT,FR,311,603,31
+t= 29.25 tk= 312 relay: STALL_RECOVERY,FR,-31,-16.5,0.0,0,150
+t= 29.33 tk= 313 LOCAL_AVOID     cmd=[22, 0, -320] pose=[-0.3506, 0.3749, 2.9202] prim=arc_050_r320 clr=-0.164 occ=57 mem=86 free=0.1785 vis=(True, False, 1047, 10)
+t= 29.39 tk= 313 relay: STALL_RECOVERY_RESUME,313
+t= 29.89 tk= 319 LOCAL_AVOID     cmd=[27, 0, -280] pose=[-0.3625, 0.3782, 2.8536] prim=turn_r280 clr=-0.1636 occ=56 mem=80 free=0.1745 vis=(True, False, 1273, 10)
+t= 30.45 tk= 325 LOCAL_AVOID     cmd=[0, 0, -280] pose=[-0.3681, 0.3846, 2.7347] prim=turn_r280 clr=-0.1635 occ=47 mem=79 free=0.1666 vis=(True, False, 1273, 10)
+t= 31.02 tk= 331 LOCAL_AVOID     cmd=[0, 0, -209] pose=[-0.3683, 0.3905, 2.6212] prim=turn_l280 clr=-0.1606 occ=61 mem=83 free=0.1609 vis=(True, False, 1046, 10)
+t= 32.05 tk= 342 LOCAL_AVOID     cmd=[23, 0, 320] pose=[-0.3683, 0.3886, 2.6647] prim=arc_050_l320 clr=-0.1532 occ=53 mem=119 free=0.1599 vis=(True, False, 942, 10)
+t= 32.42 tk= 346 LOCAL_AVOID     cmd=[27, 0, 280] pose=[-0.3783, 0.3884, 2.7503] prim=turn_l280 clr=-0.1532 occ=60 mem=112 free=0.1607 vis=(True, False, 942, 10)
+t= 32.80 tk= 350 LOCAL_AVOID     cmd=[0, 0, 280] pose=[-0.3815, 0.388, 2.8278] prim=turn_l280 clr=-0.161 occ=47 mem=116 free=0.1607 vis=(True, False, 894, 10)
+t= 33.17 tk= 354 LOCAL_AVOID     cmd=[23, 0, 209] pose=[-0.3792, 0.3857, 2.9029] prim=arc_050_r320 clr=-0.1608 occ=43 mem=107 free=0.1786 vis=(True, False, 894, 10)
+t= 34.86 tk= 372 LOCAL_AVOID     cmd=[27, 0, -280] pose=[-0.4054, 0.394, 2.8253] prim=turn_r280 clr=-0.1564 occ=2 mem=87 free=0.2772 vis=(True, False, 1273, 10)
+t= 35.14 tk= 375 LOCAL_AVOID     cmd=[0, 0, -280] pose=[-0.4059, 0.3987, 2.7623] prim=turn_r280 clr=0.014 occ=19 mem=78 free=0.2279 vis=(True, False, 1298, 10)
+t= 35.42 tk= 378 FOLLOW          cmd=[-23, 0, -350] pose=[-0.4065, 0.4031, 2.7059] prim=None clr=0.0049 occ=44 mem=68 free=0.1829 vis=(True, False, 1298, 10)
+t= 35.89 tk= 383 LOCAL_AVOID     cmd=[4, 0, -279] pose=[-0.3956, 0.4041, 2.5814] prim=arc_050_l320 clr=-0.1625 occ=40 mem=71 free=0.1624 vis=(True, False, 1273, 10)
+t= 36.27 tk= 387 LOCAL_AVOID     cmd=[27, 0, 6] pose=[-0.397, 0.4103, 2.5046] prim=turn_l280 clr=-0.1623 occ=46 mem=92 free=0.15 vis=(True, False, 1273, 10)
+t= 36.55 tk= 390 LOCAL_AVOID     cmd=[23, 0, 220] pose=[-0.4002, 0.4127, 2.5115] prim=arc_050_l320 clr=-0.1634 occ=48 mem=95 free=0.1475 vis=(True, False, 1273, 10)
+t= 36.92 tk= 394 LOCAL_AVOID     cmd=[27, 0, 280] pose=[-0.403, 0.4147, 2.5372] prim=turn_l280 clr=-0.163 occ=48 mem=99 free=0.1465 vis=(True, False, 1273, 10)
+t= 37.49 tk= 400 LOCAL_AVOID     cmd=[23, 0, 320] pose=[-0.4091, 0.4175, 2.6096] prim=arc_050_l320 clr=-0.1113 occ=48 mem=116 free=0.1478 vis=(True, False, 889, 10)
+t= 38.05 tk= 406 LOCAL_AVOID     cmd=[27, 0, 280] pose=[-0.4246, 0.4169, 2.7157] prim=turn_l280 clr=-0.1118 occ=49 mem=131 free=0.1423 vis=(True, False, 889, 10)
+t= 38.52 tk= 411 LOCAL_AVOID     cmd=[20, 10, 209] pose=[-0.4234, 0.4139, 2.7849] prim=diag_060_l030 clr=-0.1156 occ=50 mem=163 free=0.1501 vis=(True, False, 892, 10)
+t= 38.61 tk= 412 LOCAL_AVOID     cmd=[42, 3, 137] pose=[-0.4237, 0.4124, 2.7931] prim=arc_050_r320 clr=-0.1157 occ=49 mem=165 free=0.1569 vis=(True, False, 892, 10)
+t= 38.84 tk= 414 relay: STALL_CONTEXT,RR,414,512,50
+t= 38.84 tk= 414 relay: STALL_DETAIL,RR,50,15.7,0.0,0
+t= 38.84 tk= 414 relay: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RR
+t= 38.86 tk= 414 relay: STOPPED,COMMAND
+t= 38.86 tk= 414 relay: STOPPED,QUIT
+t= 38.91 tk= 414 relay: raise RuntimeError(line)
+t= 38.91 tk= 414 relay: RuntimeError: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RR
+t= 38.97 tk= 414 relay: BRIDGE_EOF
+t= 38.97 tk= 414 session_end: {"at": 16619.734, "tick": 414, "event": "session_end", "reason": "STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RR", "stop_confirmed": true, "duration_s": 39.594, "nonzero_cmds_after_stop": 0, "rollout_ratio": 0.703}
+================================================================================
+VLA_DEBUG_20261208_163313_10839c.zip
+t=  0.00 tk=   0 relay: READY,VLA_VELOCITY_V1
+t=  0.02 tk=   0 relay: STREAM_READY
+t=  0.08 tk=   1 WAIT            cmd=[0, 0, 0] pose=[0.0, 0.0, 0.0] prim=None clr=None occ=None mem=None free=None vis=(True, False, 841, 10)
+t=  1.39 tk=  15 FOLLOW          cmd=[23, 0, 0] pose=[0.0, 0.0, 0.0] prim=None clr=0.2751 occ=69 mem=0 free=0.241 vis=(True, False, 841, 10)
+t=  2.33 tk=  25 FOLLOW          cmd=[120, -3, -30] pose=[0.0746, 0.0006, 0.0189] prim=None clr=0.1956 occ=59 mem=75 free=0.2437 vis=(True, False, 841, 10)
+t=  3.27 tk=  35 LOCAL_AVOID     cmd=[100, 0, 0] pose=[0.1832, 0.0016, 0.0211] prim=straight_100 clr=-0.0177 occ=71 mem=153 free=0.2202 vis=(True, False, 840, 10)
+t=  3.92 tk=  42 LOCAL_AVOID     cmd=[80, 0, -71] pose=[0.2491, 0.0037, 0.0263] prim=arc_080_r150 clr=-0.0676 occ=71 mem=218 free=0.2162 vis=(True, False, 891, 10)
+t=  4.02 tk=  43 LOCAL_AVOID     cmd=[80, 0, -143] pose=[0.259, 0.0041, 0.0261] prim=arc_080_r250 clr=-0.0722 occ=69 mem=234 free=0.2186 vis=(True, False, 891, 10)
+t=  4.11 tk=  44 LOCAL_AVOID     cmd=[80, 0, -72] pose=[0.268, 0.0043, 0.0235] prim=arc_080_l150 clr=-0.0701 occ=68 mem=242 free=0.2191 vis=(True, False, 891, 10)
+t=  4.67 tk=  50 LOCAL_AVOID     cmd=[80, 0, 150] pose=[0.3089, 0.004, 0.0467] prim=arc_080_l150 clr=-0.1201 occ=64 mem=274 free=0.217 vis=(True, False, 843, 10)
+t=  5.52 tk=  59 FOLLOW          cmd=[100, 10, 79] pose=[0.3766, 0.0097, 0.1763] prim=None clr=0.0801 occ=60 mem=285 free=0.2165 vis=(True, False, 888, 10)
+t=  6.08 tk=  65 LOCAL_AVOID     cmd=[100, 0, 0] pose=[0.4378, 0.0268, 0.2203] prim=straight_100 clr=-0.0004 occ=65 mem=262 free=0.2119 vis=(True, False, 942, 10)
+t=  6.73 tk=  72 LOCAL_AVOID     cmd=[80, 0, -71] pose=[0.5025, 0.0399, 0.2268] prim=arc_080_r150 clr=-0.076 occ=61 mem=276 free=0.2074 vis=(True, False, 945, 10)
+t=  7.02 tk=  75 LOCAL_AVOID     cmd=[80, 0, -150] pose=[0.5234, 0.0438, 0.2167] prim=arc_080_r150 clr=-0.0761 occ=58 mem=292 free=0.2045 vis=(True, False, 945, 10)
+t=  7.20 tk=  77 LOCAL_AVOID     cmd=[60, 0, -79] pose=[0.5388, 0.0462, 0.188] prim=straight_060 clr=-0.076 occ=69 mem=281 free=0.2056 vis=(True, False, 945, 10)
+t=  9.36 tk= 100 LOCAL_AVOID     cmd=[60, 0, 0] pose=[0.6588, 0.066, 0.1817] prim=straight_060 clr=-0.0277 occ=53 mem=196 free=0.2245 vis=(True, False, 994, 10)
+t= 11.70 tk= 125 LOCAL_AVOID     cmd=[60, 0, 0] pose=[0.7951, 0.0906, 0.1772] prim=straight_060 clr=-0.0419 occ=52 mem=147 free=0.2229 vis=(True, False, 995, 10)
+t= 12.73 tk= 136 LOCAL_AVOID     cmd=[71, -19, 0] pose=[0.8566, 0.101, 0.1806] prim=diag_080_r035 clr=0.3801 occ=56 mem=143 free=0.2214 vis=(True, False, 948, 10)
+t= 12.92 tk= 138 LOCAL_AVOID     cmd=[80, -12, 0] pose=[0.8659, 0.1013, 0.1829] prim=diag_080_l035 clr=-0.029 occ=63 mem=150 free=0.2129 vis=(True, False, 948, 10)
+t= 13.11 tk= 140 LOCAL_AVOID     cmd=[80, 0, 71] pose=[0.879, 0.098, 0.185] prim=arc_080_l250 clr=-0.0228 occ=58 mem=150 free=0.2138 vis=(True, False, 948, 10)
+t= 13.48 tk= 144 FOLLOW          cmd=[81, 0, 179] pose=[0.9066, 0.1018, 0.2332] prim=None clr=0.2126 occ=56 mem=157 free=0.2098 vis=(True, False, 1044, 10)
+t= 13.67 tk= 146 LOCAL_AVOID     cmd=[77, 22, 36] pose=[0.9225, 0.106, 0.2759] prim=diag_080_l035 clr=-0.0875 occ=63 mem=168 free=0.1926 vis=(True, False, 1044, 10)
+t= 13.86 tk= 148 LOCAL_AVOID     cmd=[91, 16, 0] pose=[0.937, 0.1104, 0.2971] prim=straight_100 clr=0.2812 occ=68 mem=174 free=0.1977 vis=(True, False, 1044, 10)
+t= 13.95 tk= 149 LOCAL_AVOID     cmd=[80, 35, 0] pose=[0.9426, 0.1125, 0.3151] prim=diag_080_l035 clr=-0.0772 occ=73 mem=184 free=0.1781 vis=(True, False, 1044, 10)
+t= 14.05 tk= 150 LOCAL_AVOID     cmd=[80, 35, 0] pose=[0.9459, 0.1137, 0.3218] prim=diag_080_l035 clr=-0.0754 occ=68 mem=192 free=0.1864 vis=(True, False, 1044, 10)
+t= 15.55 tk= 166 LOCAL_AVOID     cmd=[60, 30, 0] pose=[1.051, 0.1751, 0.4704] prim=diag_060_l030 clr=-0.078 occ=72 mem=272 free=0.1444 vis=(True, False, 1142, 10)
+t= 15.73 tk= 168 LOCAL_AVOID     cmd=[57, 8, 0] pose=[1.0632, 0.184, 0.488] prim=straight_060 clr=-0.0749 occ=75 mem=289 free=0.1384 vis=(True, False, 1142, 10)
+t= 15.92 tk= 170 LOCAL_AVOID     cmd=[60, 23, 0] pose=[1.0706, 0.1891, 0.4962] prim=diag_060_l030 clr=-0.1039 occ=67 mem=287 free=0.1372 vis=(True, False, 1093, 10)
+t= 16.39 tk= 175 LOCAL_AVOID     cmd=[60, 30, 0] pose=[1.0913, 0.2044, 0.5112] prim=diag_060_l030 clr=-0.1149 occ=69 mem=348 free=0.1335 vis=(True, False, 1093, 10)
+t= 16.67 tk= 178 LOCAL_AVOID     cmd=[80, 35, 0] pose=[1.1063, 0.2189, 0.5245] prim=diag_080_l035 clr=-0.113 occ=78 mem=379 free=0.1288 vis=(True, False, 1096, 10)
+t= 17.14 tk= 183 LOCAL_AVOID     cmd=[91, 15, 0] pose=[1.1251, 0.2351, 0.5651] prim=straight_100 clr=-0.113 occ=71 mem=393 free=0.1194 vis=(True, False, 1096, 10)
+t= 17.52 tk= 187 LOCAL_AVOID     cmd=[77, 0, 0] pose=[1.1514, 0.2537, 0.5835] prim=straight_060 clr=-0.0592 occ=79 mem=403 free=0.0973 vis=(False, False, 1296, 10)
+t= 18.36 tk= 196 LOCAL_AVOID     cmd=[50, 0, 71] pose=[1.1921, 0.2799, 0.5865] prim=arc_050_l320 clr=-0.1396 occ=75 mem=400 free=0.0806 vis=(False, False, 1296, 10)
+t= 18.64 tk= 199 LOCAL_AVOID     cmd=[73, 0, 250] pose=[1.2055, 0.2895, 0.6013] prim=arc_080_l250 clr=-0.1392 occ=66 mem=400 free=0.0776 vis=(False, False, 1296, 10)
+t= 18.73 tk= 200 LOCAL_AVOID     cmd=[80, 0, 179] pose=[1.2093, 0.2938, 0.6192] prim=arc_080_l150 clr=-0.1392 occ=66 mem=393 free=0.0776 vis=(False, False, 1296, 10)
+t= 18.83 tk= 201 LOCAL_AVOID     cmd=[67, 18, 108] pose=[1.2138, 0.2999, 0.6421] prim=diag_060_l030 clr=-0.1392 occ=64 mem=382 free=0.0781 vis=(False, False, 1296, 10)
+t= 18.92 tk= 202 LOCAL_AVOID     cmd=[45, 12, 179] pose=[1.2168, 0.3031, 0.6498] prim=turn_l280 clr=-0.1645 occ=73 mem=358 free=0.0752 vis=(False, False, 1296, 10)
+t= 19.30 tk= 206 LOCAL_AVOID     cmd=[0, 0, 209] pose=[1.2306, 0.3173, 0.7013] prim=turn_r280 clr=-0.1645 occ=52 mem=226 free=0.1396 vis=(False, False, 1296, 10)
+t= 19.77 tk= 211 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[1.2299, 0.3208, 0.7507] prim=standstill clr=-0.0262 occ=0 mem=94 free=0.2763 vis=(False, False, 1297, 10)
+t= 21.08 tk= 225 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[1.2299, 0.3208, 0.7507] prim=standstill clr=-0.0262 occ=2 mem=47 free=0.2771 vis=(False, False, 1297, 10)
+t= 21.45 tk= 229 SEARCH_SPIN     cmd=[0, 0, -71] pose=[1.2299, 0.3208, 0.7507] prim=None clr=0.0198 occ=0 mem=2 free=0.277 vis=(False, False, 1297, 10)
+t= 23.42 tk= 250 SEARCH_SPIN     cmd=[0, 0, 15] pose=[1.2289, 0.3247, 0.8471] prim=None clr=0.0174 occ=0 mem=3 free=0.2777 vis=(False, False, 1297, 10)
+t= 25.77 tk= 275 SEARCH_SPIN     cmd=[0, 0, -300] pose=[1.2341, 0.3175, 0.4558] prim=None clr=1.3478 occ=8 mem=0 free=0.2771 vis=(False, False, 1297, 10)
+t= 28.11 tk= 299 explore_phase_change: {"at": 16866.968, "tick": 299, "event": "explore_phase_change", "pose_odom": [1.2331, 0.2919, -0.1778], "from": "SEARCH_SPIN", "to": "IDLE", "reason": "visible", "cycle": 0, "swept_deg": 73.12, "explore_dist_m": 0.0, "search_elapsed_s": 8.343, "paused_total_s": 0.0}
+t= 28.11 tk= 300 FOLLOW          cmd=[22, -4, -229] pose=[1.2331, 0.2919, -0.1778] prim=None clr=-0.018 occ=85 mem=146 free=0.1729 vis=(True, False, 1144, 10)
+t= 28.20 tk= 301 LOCAL_AVOID     cmd=[44, -1, -301] pose=[1.2317, 0.2902, -0.1957] prim=arc_050_r320 clr=-0.018 occ=85 mem=146 free=0.1729 vis=(True, False, 1144, 10)
+t= 28.30 tk= 302 LOCAL_AVOID     cmd=[67, 0, -350] pose=[1.2324, 0.2888, -0.2058] prim=arc_080_r350 clr=-0.018 occ=87 mem=150 free=0.1727 vis=(True, False, 1144, 10)
+t= 28.39 tk= 303 LOCAL_AVOID     cmd=[80, 0, -279] pose=[1.2331, 0.2879, -0.2104] prim=arc_080_r250 clr=-0.018 occ=75 mem=153 free=0.1767 vis=(True, False, 1144, 10)
+t= 29.14 tk= 311 FOLLOW          cmd=[103, 0, -179] pose=[1.2564, 0.2638, -0.2868] prim=None clr=0.0004 occ=84 mem=222 free=0.1782 vis=(True, False, 1091, 10)
+t= 29.52 tk= 315 LOCAL_AVOID     cmd=[100, 0, -89] pose=[1.2834, 0.2488, -0.3195] prim=straight_100 clr=-0.0014 occ=91 mem=266 free=0.1834 vis=(True, False, 1091, 10)
+t= 30.45 tk= 325 LOCAL_AVOID     cmd=[100, 0, 0] pose=[1.3666, 0.2186, -0.3265] prim=straight_100 clr=-0.0259 occ=77 mem=279 free=0.1849 vis=(True, False, 1138, 10)
+t= 32.23 tk= 344 FOLLOW          cmd=[78, 0, -71] pose=[1.5342, 0.1627, -0.3158] prim=None clr=0.0045 occ=108 mem=265 free=0.1686 vis=(True, False, 1187, 10)
+t= 32.80 tk= 350 FOLLOW          cmd=[116, -31, -105] pose=[1.5645, 0.149, -0.3722] prim=None clr=0.0701 occ=113 mem=243 free=0.1727 vis=(True, False, 1236, 10)
+t= 35.14 tk= 375 FOLLOW          cmd=[116, -22, -229] pose=[1.7199, 0.0469, -0.5911] prim=None clr=0.0502 occ=116 mem=333 free=0.1978 vis=(True, False, 1281, 10)
+t= 36.45 tk= 389 LOCAL_AVOID     cmd=[99, -18, -150] pose=[1.8097, -0.0337, -0.7664] prim=arc_080_r250 clr=-0.0374 occ=105 mem=331 free=0.1756 vis=(True, False, 1278, 10)
+t= 36.64 tk= 391 LOCAL_AVOID     cmd=[80, 0, -150] pose=[1.8191, -0.0455, -0.7888] prim=arc_080_r150 clr=-0.0536 occ=90 mem=331 free=0.1729 vis=(True, False, 1278, 10)
+t= 36.92 tk= 394 LOCAL_AVOID     cmd=[80, 0, -221] pose=[1.8347, -0.0647, -0.8316] prim=arc_080_r350 clr=-0.0476 occ=101 mem=325 free=0.1694 vis=(True, False, 1278, 10)
+t= 37.48 tk= 400 LOCAL_AVOID     cmd=[80, 0, -350] pose=[1.8548, -0.1026, -0.9495] prim=arc_080_r350 clr=-0.1176 occ=110 mem=333 free=0.1617 vis=(True, False, 1273, 10)
+t= 38.00 tk= 405 stop_decision: {"at": 16876.859, "tick": 405, "event": "stop_decision", "state": "LATCHED_AI_STOP", "reason": "MODEL_TARGET_STOP", "job_id": "8f6f308ffd8d4267837ea3e04ebd7429", "visible": true, "opos_id": 264}
+t= 38.00 tk= 406 AI_STOP_CHECK   cmd=[0, 0, 0] pose=[1.8688, -0.137, -1.1204] prim=arc_080_r350 clr=-0.124 occ=101 mem=354 free=0.1682 vis=(True, True, 1299, 0)
+t= 38.00 tk= 406 relay: STOPPED,COMMAND
+t= 38.02 tk= 406 relay: STOPPED,QUIT
+t= 38.06 tk= 406 relay: BRIDGE_EOF
+t= 38.08 tk= 406 session_end: {"at": 16876.937, "tick": 406, "event": "session_end", "reason": "AI_STOP", "stop_confirmed": true, "duration_s": 38.672, "nonzero_cmds_after_stop": 0, "rollout_ratio": 0.6005}
+================================================================================
+VLA_DEBUG_20261208_163913_32c304.zip
+t=  0.00 tk=   0 relay: READY,VLA_VELOCITY_V1
+t=  0.00 tk=   0 relay: STREAM_READY
+t=  0.08 tk=   1 WAIT            cmd=[0, 0, 0] pose=[0.0, 0.0, 0.0] prim=None clr=None occ=None mem=None free=None vis=(False, False, 1273, 10)
+t=  1.30 tk=  14 SEARCH_SPIN     cmd=[0, 0, 71] pose=[0.0, 0.0, 0.0] prim=None clr=0.1205 occ=102 mem=0 free=0.1449 vis=(False, False, 1273, 10)
+t=  2.33 tk=  25 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.0031, 0.0109, 0.1604] prim=None clr=0.1344 occ=92 mem=161 free=0.1568 vis=(False, False, 1249, 10)
+t=  4.67 tk=  50 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.0012, 0.0515, 0.7144] prim=None clr=0.168 occ=78 mem=247 free=0.2222 vis=(False, False, 1249, 10)
+t=  7.02 tk=  75 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.0139, 0.0748, 1.3446] prim=None clr=0.0278 occ=57 mem=107 free=0.2522 vis=(False, False, 913, 10)
+t=  9.36 tk= 100 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.0314, 0.0759, 1.962] prim=None clr=0.0026 occ=58 mem=48 free=0.25 vis=(False, False, 1009, 10)
+t= 11.70 tk= 125 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.0516, 0.0697, 2.5468] prim=None clr=0.0086 occ=48 mem=187 free=0.2118 vis=(False, False, 1249, 10)
+t= 14.05 tk= 150 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.0489, 0.0561, 3.1679] prim=None clr=0.073 occ=89 mem=373 free=0.129 vis=(False, False, 1249, 10)
+t= 16.39 tk= 175 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.0427, 0.0427, 3.7943] prim=None clr=0.2541 occ=90 mem=510 free=0.1158 vis=(False, False, 1249, 10)
+t= 18.74 tk= 200 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.0282, 0.0356, 4.388] prim=None clr=0.2853 occ=101 mem=484 free=0.1524 vis=(False, False, 1249, 10)
+t= 21.08 tk= 225 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.0059, 0.0328, 5.0099] prim=None clr=0.3235 occ=90 mem=517 free=0.143 vis=(False, False, 1249, 10)
+t= 23.41 tk= 249 explore_phase_change: {"at": 17160.453, "tick": 249, "event": "explore_phase_change", "pose_odom": [0.0053, 0.0524, 5.5918], "from": "SEARCH_SPIN", "to": "EXPLORE_ALIGN", "reason": "sweep_done", "cycle": 0, "swept_deg": 320.39, "explore_dist_m": 0.0, "search_elapsed_s": 22.172, "paused_total_s": 0.0, "best_corridor_yaw_rad": 0.6131, "best_corridor_score": 0.5849}
+t= 23.42 tk= 250 EXPLORE_ALIGN   cmd=[0, 0, 300] pose=[0.0053, 0.0524, 5.5918] prim=None clr=0.1274 occ=106 mem=619 free=0.097 vis=(False, False, 1273, 10)
+t= 25.77 tk= 275 EXPLORE_ALIGN   cmd=[0, 0, 300] pose=[0.0118, 0.0787, 6.1228] prim=None clr=0.0369 occ=108 mem=483 free=0.1249 vis=(False, False, 1249, 10)
+t= 28.06 tk= 299 explore_phase_change: {"at": 17165.109, "tick": 299, "event": "explore_phase_change", "pose_odom": [0.0104, 0.1049, 6.6826], "from": "EXPLORE_ALIGN", "to": "EXPLORE_MOVE", "reason": "aligned_open_corridor", "cycle": 0, "swept_deg": 320.39, "explore_dist_m": 0.0, "search_elapsed_s": 26.828, "paused_total_s": 0.0, "best_corridor_yaw_rad": 0.6131, "best_corridor_score": 0.5849}
+t= 28.11 tk= 300 EXPLORE_MOVE    cmd=[23, 0, 229] pose=[0.0104, 0.1049, 6.6826] prim=arc_050_r320 clr=-0.1373 occ=90 mem=315 free=0.1893 vis=(False, False, 1249, 10)
+t= 28.67 tk= 306 EXPLORE_MOVE    cmd=[60, 0, -57] pose=[0.0217, 0.1145, 6.7298] prim=straight_060 clr=-0.0938 occ=107 mem=274 free=0.1995 vis=(False, False, 1009, 10)
+t= 28.95 tk= 309 EXPLORE_MOVE    cmd=[50, 0, -71] pose=[0.0284, 0.1191, 6.7321] prim=arc_050_r320 clr=-0.1078 occ=79 mem=253 free=0.2035 vis=(False, False, 1009, 10)
+t= 29.33 tk= 313 EXPLORE_MOVE    cmd=[27, 0, -280] pose=[0.0436, 0.1262, 6.704] prim=turn_r280 clr=-0.1078 occ=96 mem=227 free=0.2015 vis=(False, False, 1009, 10)
+t= 30.36 tk= 324 EXPLORE_MOVE    cmd=[23, 0, -320] pose=[0.0549, 0.1194, 6.4887] prim=arc_050_r320 clr=-0.028 occ=84 mem=156 free=0.1746 vis=(False, False, 1009, 10)
+t= 30.45 tk= 325 EXPLORE_MOVE    cmd=[45, 0, -300] pose=[0.0549, 0.1179, 6.4629] prim=arc_050_r320 clr=-0.0253 occ=80 mem=157 free=0.1718 vis=(False, False, 1009, 10)
+t= 30.92 tk= 330 EXPLORE_MOVE    cmd=[50, 0, -249] pose=[0.0754, 0.1196, 6.3494] prim=arc_050_l320 clr=-0.1309 occ=95 mem=145 free=0.1527 vis=(False, False, 1009, 10)
+t= 31.11 tk= 332 EXPLORE_MOVE    cmd=[27, 0, -106] pose=[0.0849, 0.1197, 6.2982] prim=turn_l280 clr=-0.1309 occ=101 mem=166 free=0.1423 vis=(False, False, 1009, 10)
+t= 32.80 tk= 350 EXPLORE_MOVE    cmd=[0, 0, 280] pose=[0.0871, 0.132, 6.4951] prim=turn_l280 clr=-0.1566 occ=93 mem=211 free=0.1507 vis=(False, False, 1249, 10)
+t= 32.89 tk= 351 EXPLORE_MOVE    cmd=[23, 0, 209] pose=[0.0854, 0.1331, 6.5139] prim=arc_050_r320 clr=-0.1388 occ=94 mem=214 free=0.158 vis=(False, False, 1249, 10)
+t= 33.08 tk= 353 EXPLORE_MOVE    cmd=[23, 0, 66] pose=[0.0881, 0.1368, 6.5564] prim=turn_r280 clr=-0.1545 occ=103 mem=217 free=0.1556 vis=(False, False, 1249, 10)
+t= 33.92 tk= 362 EXPLORE_MOVE    cmd=[20, 9, -209] pose=[0.0913, 0.1344, 6.5101] prim=diag_080_l035 clr=0.0747 occ=91 mem=218 free=0.1675 vis=(False, False, 1249, 10)
+t= 34.05 tk= 363 explore_phase_change: {"at": 17171.093, "tick": 363, "event": "explore_phase_change", "pose_odom": [0.0913, 0.1344, 6.5101], "from": "EXPLORE_MOVE", "to": "SEARCH_SPIN", "reason": "explore_no_progress", "cycle": 1, "swept_deg": 0.0, "explore_dist_m": 0.1432, "search_elapsed_s": 32.812, "paused_total_s": 0.0}
+t= 34.11 tk= 364 SEARCH_SPIN     cmd=[20, 9, -66] pose=[0.0914, 0.1344, 6.5096] prim=None clr=0.0826 occ=86 mem=217 free=0.1631 vis=(False, False, 1249, 10)
+t= 35.14 tk= 375 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.0997, 0.1393, 6.5413] prim=None clr=0.0783 occ=104 mem=204 free=0.1635 vis=(False, False, 1249, 10)
+t= 37.49 tk= 400 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.0905, 0.1768, 7.0476] prim=None clr=0.1436 occ=105 mem=215 free=0.2287 vis=(False, False, 1249, 10)
+t= 39.83 tk= 425 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.0747, 0.2053, 7.6556] prim=None clr=0.0273 occ=58 mem=158 free=0.2481 vis=(False, False, 1009, 10)
+t= 41.89 tk= 447 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[0.0583, 0.2159, 8.2011] prim=standstill clr=-0.0021 occ=53 mem=57 free=0.261 vis=(False, False, 817, 10)
+t= 42.17 tk= 450 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[0.0574, 0.2157, 8.235] prim=standstill clr=-0.0019 occ=54 mem=60 free=0.2572 vis=(False, False, 1249, 10)
+t= 44.52 tk= 475 SEARCH_SPIN     cmd=[0, 0, -71] pose=[0.0574, 0.2157, 8.235] prim=None clr=0.0083 occ=57 mem=16 free=0.2564 vis=(False, False, 1249, 10)
+t= 46.58 tk= 497 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[0.0592, 0.224, 8.2204] prim=standstill clr=-0.0009 occ=59 mem=22 free=0.2599 vis=(False, False, 1296, 10)
+t= 46.86 tk= 500 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[0.058, 0.2277, 8.2411] prim=standstill clr=-0.0055 occ=57 mem=22 free=0.2568 vis=(False, False, 1296, 10)
+t= 49.20 tk= 525 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[0.058, 0.2277, 8.2411] prim=standstill clr=-0.0051 occ=58 mem=15 free=0.2549 vis=(False, False, 1249, 10)
+t= 49.67 tk= 530 SEARCH_SPIN     cmd=[0, 0, -71] pose=[0.058, 0.2277, 8.2411] prim=None clr=0.0042 occ=58 mem=16 free=0.2554 vis=(False, False, 1273, 10)
+t= 51.55 tk= 550 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.057, 0.2356, 8.1807] prim=None clr=0.0004 occ=54 mem=17 free=0.2612 vis=(False, False, 1273, 10)
+t= 51.64 tk= 551 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[0.0559, 0.2379, 8.1944] prim=standstill clr=-0.0024 occ=54 mem=17 free=0.2612 vis=(False, False, 1273, 10)
+t= 53.89 tk= 575 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[0.0549, 0.2416, 8.2147] prim=standstill clr=-0.0022 occ=55 mem=17 free=0.2604 vis=(False, False, 1249, 10)
+t= 54.45 tk= 581 SEARCH_SPIN     cmd=[0, 0, 71] pose=[0.0549, 0.2416, 8.2147] prim=None clr=0.0082 occ=61 mem=12 free=0.2607 vis=(False, False, 1249, 10)
+t= 56.24 tk= 600 SEARCH_SPIN     cmd=[0, 0, -300] pose=[0.0524, 0.2457, 8.307] prim=None clr=0.0037 occ=60 mem=40 free=0.2502 vis=(False, False, 1249, 10)
+t= 58.58 tk= 625 SEARCH_SPIN     cmd=[0, 0, -300] pose=[0.0673, 0.2488, 7.8811] prim=None clr=0.0031 occ=51 mem=64 free=0.2589 vis=(False, False, 1249, 10)
+t= 60.92 tk= 650 SEARCH_SPIN     cmd=[0, 0, -300] pose=[0.0913, 0.2371, 7.2326] prim=None clr=0.0182 occ=87 mem=145 free=0.2385 vis=(False, False, 1249, 10)
+t= 63.27 tk= 675 SEARCH_SPIN     cmd=[0, 0, -300] pose=[0.1009, 0.2222, 6.5698] prim=None clr=0.0699 occ=97 mem=199 free=0.1941 vis=(False, False, 1249, 10)
+t= 64.06 tk= 683 explore_phase_change: {"at": 17201.109, "tick": 683, "event": "explore_phase_change", "pose_odom": [0.0997, 0.2172, 6.3432], "from": "SEARCH_SPIN", "to": "EXPLORE_ALIGN", "reason": "spin_cycle_timeout", "cycle": 1, "swept_deg": 255.68, "explore_dist_m": 0.1432, "search_elapsed_s": 62.828, "paused_total_s": 0.0, "best_corridor_yaw_rad": 0.8766, "best_corridor_score": 0.6594}
+t= 64.11 tk= 684 EXPLORE_ALIGN   cmd=[0, 0, -229] pose=[0.0997, 0.2175, 6.3259] prim=None clr=0.0959 occ=92 mem=203 free=0.164 vis=(False, False, 1249, 10)
+t= 65.61 tk= 700 EXPLORE_ALIGN   cmd=[0, 0, 300] pose=[0.1026, 0.2277, 6.4696] prim=None clr=0.0026 occ=106 mem=249 free=0.1685 vis=(False, False, 1249, 10)
+t= 67.42 tk= 719 explore_phase_change: {"at": 17204.468, "tick": 719, "event": "explore_phase_change", "pose_odom": [0.0903, 0.2538, 6.9414], "from": "EXPLORE_ALIGN", "to": "EXPLORE_MOVE", "reason": "aligned_open_corridor", "cycle": 1, "swept_deg": 255.68, "explore_dist_m": 0.0, "search_elapsed_s": 66.187, "paused_total_s": 0.0, "best_corridor_yaw_rad": 0.8766, "best_corridor_score": 0.6594}
+t= 67.49 tk= 720 EXPLORE_MOVE    cmd=[23, 1, 229] pose=[0.0902, 0.2552, 6.9517] prim=None clr=0.255 occ=112 mem=302 free=0.2299 vis=(False, False, 1009, 10)
+t= 67.95 tk= 725 EXPLORE_MOVE    cmd=[120, 2, 47] pose=[0.1004, 0.2668, 7.0304] prim=None clr=0.255 occ=112 mem=287 free=0.2343 vis=(False, False, 1009, 10)
+t= 70.30 tk= 750 EXPLORE_MOVE    cmd=[116, 32, 112] pose=[0.2361, 0.4807, 7.3923] prim=None clr=0.3416 occ=111 mem=606 free=0.1535 vis=(False, False, 1249, 10)
+t= 72.64 tk= 775 EXPLORE_MOVE    cmd=[115, 34, 108] pose=[0.2774, 0.7246, 7.828] prim=None clr=0.1005 occ=86 mem=587 free=0.1396 vis=(False, False, 1249, 10)
+t= 73.77 tk= 787 EXPLORE_MOVE    cmd=[50, 0, 201] pose=[0.2693, 0.7979, 7.9817] prim=arc_050_l320 clr=-0.0826 occ=75 mem=579 free=0.1281 vis=(False, False, 1249, 10)
+t= 74.05 tk= 790 EXPLORE_MOVE    cmd=[72, 0, 350] pose=[0.2703, 0.816, 8.0221] prim=arc_080_l350 clr=0.0937 occ=71 mem=562 free=0.1264 vis=(False, False, 1249, 10)
+t= 74.14 tk= 791 EXPLORE_MOVE    cmd=[95, 0, 279] pose=[0.2697, 0.8225, 8.057] prim=None clr=0.0223 occ=73 mem=548 free=0.124 vis=(False, False, 1249, 10)
+t= 74.33 tk= 793 EXPLORE_MOVE    cmd=[92, 0, 279] pose=[0.2669, 0.8345, 8.1219] prim=arc_050_l320 clr=-0.0228 occ=75 mem=541 free=0.1229 vis=(False, False, 1249, 10)
+t= 74.42 tk= 794 EXPLORE_MOVE    cmd=[80, 0, 250] pose=[0.2624, 0.8425, 8.1517] prim=arc_080_l250 clr=-0.0222 occ=72 mem=533 free=0.1294 vis=(False, False, 1249, 10)
+t= 74.91 tk= 799 relay: STALL_CONTEXT,FL,798,759,28
+t= 74.91 tk= 799 relay: STALL_RECOVERY,FL,21,10.8,0.0,0,150
+t= 74.99 tk= 800 EXPLORE_MOVE    cmd=[80, 0, 179] pose=[0.2491, 0.8673, 8.2665] prim=arc_080_l150 clr=0.0844 occ=62 mem=470 free=0.1308 vis=(False, False, 1249, 10)
+t= 75.05 tk= 800 relay: STALL_RECOVERY_RESUME,800
+t= 75.74 tk= 808 EXPLORE_MOVE    cmd=[80, 23, 79] pose=[0.2376, 0.8999, 8.3588] prim=diag_080_l035 clr=-0.0343 occ=55 mem=379 free=0.1468 vis=(False, False, 1249, 10)
+t= 76.30 tk= 814 EXPLORE_MOVE    cmd=[60, 30, 0] pose=[0.2139, 0.9313, 8.4052] prim=diag_060_l030 clr=-0.1057 occ=57 mem=306 free=0.154 vis=(False, False, 1249, 10)
+t= 76.39 tk= 815 EXPLORE_MOVE    cmd=[60, 7, 0] pose=[0.2092, 0.9368, 8.4153] prim=straight_060 clr=-0.1072 occ=57 mem=298 free=0.154 vis=(False, False, 1249, 10)
+t= 77.33 tk= 825 EXPLORE_MOVE    cmd=[60, 0, 0] pose=[0.1837, 0.975, 8.4309] prim=straight_060 clr=-0.1315 occ=58 mem=264 free=0.1503 vis=(False, False, 1249, 10)
+t= 78.27 tk= 835 EXPLORE_MOVE    cmd=[60, -23, 0] pose=[0.1561, 1.0179, 8.4354] prim=diag_060_r030 clr=-0.1464 occ=53 mem=195 free=0.1462 vis=(False, False, 1249, 10)
+t= 79.20 tk= 845 EXPLORE_MOVE    cmd=[78, -16, 0] pose=[0.1357, 1.058, 8.4061] prim=straight_100 clr=-0.121 occ=49 mem=165 free=0.143 vis=(False, False, 1249, 10)
+t= 79.67 tk= 850 EXPLORE_MOVE    cmd=[89, -19, 0] pose=[0.1184, 1.0876, 8.4019] prim=diag_080_r035 clr=-0.1403 occ=49 mem=162 free=0.1479 vis=(False, False, 827, 10)
+t= 79.77 tk= 851 EXPLORE_MOVE    cmd=[100, 0, 0] pose=[0.1122, 1.0973, 8.4028] prim=straight_100 clr=-0.066 occ=45 mem=164 free=0.1509 vis=(False, False, 827, 10)
+t= 82.02 tk= 875 EXPLORE_MOVE    cmd=[100, 0, 0] pose=[-0.007, 1.2931, 8.4152] prim=straight_100 clr=-0.0086 occ=31 mem=154 free=0.1846 vis=(False, False, 1249, 10)
+t= 82.77 tk= 883 EXPLORE_MOVE    cmd=[80, 0, 71] pose=[-0.0485, 1.3579, 8.4217] prim=arc_080_l150 clr=0.0233 occ=30 mem=140 free=0.1851 vis=(False, False, 1249, 10)
+t= 83.05 tk= 886 EXPLORE_MOVE    cmd=[58, 0, 190] pose=[-0.064, 1.3805, 8.4396] prim=None clr=0.0165 occ=32 mem=142 free=0.1857 vis=(False, False, 1249, 10)
+t= 83.42 tk= 890 explore_phase_change: {"at": 17220.468, "tick": 890, "event": "explore_phase_change", "pose_odom": [-0.077, 1.3959, 8.505], "from": "EXPLORE_MOVE", "to": "SEARCH_SPIN", "reason": "explore_duration", "cycle": 2, "swept_deg": 0.0, "explore_dist_m": 1.2962, "search_elapsed_s": 82.187, "paused_total_s": 0.0}
+t= 83.42 tk= 890 SEARCH_SPIN     cmd=[29, 0, 109] pose=[-0.077, 1.3959, 8.505] prim=None clr=0.0018 occ=30 mem=133 free=0.1906 vis=(False, False, 1249, 10)
+t= 84.36 tk= 900 SEARCH_SPIN     cmd=[0, 0, -300] pose=[-0.0819, 1.3993, 8.4637] prim=None clr=0.0018 occ=31 mem=106 free=0.193 vis=(False, False, 1009, 10)
+t= 84.55 tk= 902 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[-0.0803, 1.4011, 8.4261] prim=standstill clr=-0.0006 occ=31 mem=102 free=0.1912 vis=(False, False, 1009, 10)
+t= 85.11 tk= 908 SEARCH_SPIN     cmd=[0, 0, -71] pose=[-0.0765, 1.4007, 8.392] prim=None clr=0.012 occ=30 mem=96 free=0.1811 vis=(False, False, 1009, 10)
+t= 86.70 tk= 925 SEARCH_SPIN     cmd=[0, 0, -300] pose=[-0.0652, 1.4019, 8.1658] prim=None clr=0.0385 occ=42 mem=97 free=0.1569 vis=(False, False, 1249, 10)
+t= 89.05 tk= 950 SEARCH_SPIN     cmd=[0, 0, -300] pose=[-0.0384, 1.3997, 7.6295] prim=None clr=0.003 occ=59 mem=197 free=0.0531 vis=(False, False, 1249, 10)
+t= 91.39 tk= 975 SEARCH_SPIN     cmd=[0, 0, -300] pose=[-0.0124, 1.3826, 7.0637] prim=None clr=0.0115 occ=116 mem=283 free=0.0747 vis=(False, False, 1249, 10)
+t= 93.69 tk= 999 relay: TURN_BIND,999,RL,459,34
+t= 93.70 tk=1000 TERRAIN_ARM     cmd=[0, 0, 0] pose=[-0.011, 1.3489, 6.4967] prim=None clr=0.0038 occ=106 mem=509 free=0.0528 vis=(False, False, 1296, 10)
+t= 93.80 tk=1001 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[-0.0112, 1.3475, 6.4889] prim=terrain_exit_fwd clr=-0.0156 occ=96 mem=508 free=0.0574 vis=(False, False, 1296, 10)
+t= 93.81 tk=1001 relay: TERRAIN_AXIS,1001,85,0
+t= 94.17 tk=1005 TERRAIN_EXIT    cmd=[0, 0, 0] pose=[0.0015, 1.3494, 6.5061] prim=terrain_exit_hold clr=-0.028 occ=103 mem=488 free=0.0582 vis=(False, False, 1296, 10)
+t= 96.05 tk=1025 TERRAIN_EXIT    cmd=[0, 0, 0] pose=[0.0141, 1.3512, 6.5055] prim=terrain_exit_hold clr=-0.0406 occ=115 mem=373 free=0.0551 vis=(False, False, 1296, 10)
+t= 97.74 tk=1043 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.0141, 1.3512, 6.5055] prim=terrain_exit_fwd clr=-0.0178 occ=109 mem=237 free=0.058 vis=(False, False, 1249, 10)
+t= 98.02 tk=1046 TERRAIN_EXIT    cmd=[0, 0, 0] pose=[0.0207, 1.3525, 6.5149] prim=terrain_exit_hold clr=-0.0224 occ=119 mem=251 free=0.0557 vis=(False, False, 1249, 10)
+t= 98.39 tk=1050 TERRAIN_EXIT    cmd=[0, 0, 0] pose=[0.0353, 1.3562, 6.5191] prim=terrain_exit_hold clr=-0.038 occ=116 mem=278 free=0.0595 vis=(False, False, 1249, 10)
+t= 98.77 tk=1054 terrain_exit_retry: {"at": 17235.812, "tick": 1054, "event": "terrain_exit_retry", "retry": 1, "elapsed_s": 5.062, "neutral_seq": 1054, "pose_odom": [0.0353, 1.3562, 6.5191]}
+t= 98.77 tk=1054 TERRAIN_ARM     cmd=[0, 0, 0] pose=[0.0353, 1.3562, 6.5191] prim=terrain_exit_hold clr=-0.038 occ=119 mem=295 free=0.0625 vis=(False, False, 1249, 10)
+t= 98.86 tk=1055 TERRAIN_EXIT    cmd=[0, 0, 0] pose=[0.0353, 1.3562, 6.5191] prim=terrain_exit_hold clr=-0.038 occ=111 mem=296 free=0.0666 vis=(False, False, 1249, 10)
+t=100.74 tk=1075 TERRAIN_EXIT    cmd=[0, 0, 0] pose=[0.0353, 1.3562, 6.5191] prim=terrain_exit_hold clr=-0.038 occ=117 mem=315 free=0.0652 vis=(False, False, 1249, 10)
+t=101.67 tk=1085 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.0353, 1.3562, 6.5191] prim=terrain_exit_fwd clr=-0.015 occ=114 mem=276 free=0.0691 vis=(False, False, 1249, 10)
+t=102.05 tk=1089 TERRAIN_EXIT    cmd=[0, 0, 0] pose=[0.0478, 1.3584, 6.5208] prim=terrain_exit_hold clr=-0.0276 occ=103 mem=292 free=0.0658 vis=(False, False, 1249, 10)
+t=103.08 tk=1100 TERRAIN_EXIT    cmd=[0, 0, 0] pose=[0.0517, 1.3582, 6.5319] prim=terrain_exit_hold clr=-0.031 occ=105 mem=334 free=0.0725 vis=(False, False, 1249, 10)
+t=103.83 tk=1108 terrain_exit_timeout: {"at": 17240.875, "tick": 1108, "event": "terrain_exit_timeout", "elapsed_s": 5.063, "retries": 1, "pose_odom": [0.0517, 1.3582, 6.5319]}
+t=103.86 tk=1108 relay: STOPPED,COMMAND
+t=103.86 tk=1108 relay: STOPPED,QUIT
+t=103.92 tk=1108 relay: BRIDGE_EOF
+t=103.92 tk=1108 session_end: {"at": 17240.968, "tick": 1108, "event": "session_end", "reason": "TERRAIN_LOCK_TIMEOUT", "stop_confirmed": true, "duration_s": 104.562, "nonzero_cmds_after_stop": 0, "rollout_ratio": 0.1811}
+================================================================================
+VLA_DEBUG_20261208_165422_c91e43.zip
+t=  0.00 tk=   0 relay: READY,VLA_VELOCITY_V1
+t=  0.02 tk=   0 relay: STREAM_READY
+t=  0.08 tk=   1 WAIT            cmd=[0, 0, 0] pose=[0.0, 0.0, 0.0] prim=None clr=None occ=None mem=None free=None vis=(False, False, 1249, 10)
+t=  1.58 tk=  17 SEARCH_SPIN     cmd=[0, 0, 71] pose=[0.0, 0.0, 0.0] prim=None clr=0.0278 occ=50 mem=0 free=0.2629 vis=(False, False, 1249, 10)
+t=  2.33 tk=  25 SEARCH_SPIN     cmd=[0, 0, 141] pose=[0.0068, 0.0069, 0.1167] prim=None clr=0.014 occ=41 mem=6 free=0.2658 vis=(False, False, 1249, 10)
+t=  4.11 tk=  44 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[0.014, 0.0276, 0.4893] prim=standstill clr=-0.0004 occ=33 mem=4 free=0.272 vis=(False, False, 1249, 10)
+t=  4.20 tk=  45 SEARCH_SPIN     cmd=[0, 0, 71] pose=[0.0128, 0.0288, 0.508] prim=None clr=0.0 occ=36 mem=3 free=0.2706 vis=(False, False, 1249, 10)
+t=  4.48 tk=  48 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[0.0129, 0.0292, 0.5124] prim=standstill clr=-0.0002 occ=41 mem=3 free=0.269 vis=(False, False, 1249, 10)
+t=  4.67 tk=  50 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[0.0133, 0.0348, 0.5549] prim=standstill clr=-0.0023 occ=40 mem=2 free=0.2688 vis=(False, False, 1249, 10)
+t=  5.89 tk=  63 SEARCH_SPIN     cmd=[0, 0, 71] pose=[0.0135, 0.0352, 0.5565] prim=None clr=1.0707 occ=45 mem=0 free=0.2663 vis=(False, False, 1009, 10)
+t=  7.02 tk=  75 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.0093, 0.0408, 0.7173] prim=None clr=1.0781 occ=45 mem=0 free=0.263 vis=(False, False, 1059, 10)
+t=  9.36 tk= 100 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.0036, 0.0598, 1.3464] prim=None clr=0.1011 occ=66 mem=37 free=0.2024 vis=(False, False, 1249, 10)
+t= 11.70 tk= 125 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.0188, 0.0602, 1.9443] prim=None clr=0.1126 occ=84 mem=223 free=0.1183 vis=(False, False, 1249, 10)
+t= 14.05 tk= 150 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.032, 0.0512, 2.5343] prim=None clr=0.1717 occ=80 mem=351 free=0.0976 vis=(False, False, 1249, 10)
+t= 16.39 tk= 175 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.0378, 0.0319, 3.1878] prim=None clr=0.1963 occ=73 mem=442 free=0.1493 vis=(False, False, 1249, 10)
+t= 18.73 tk= 200 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.0298, 0.0141, 3.8007] prim=None clr=0.2372 occ=95 mem=515 free=0.1559 vis=(False, False, 1249, 10)
+t= 21.08 tk= 225 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.0114, 0.004, 4.4431] prim=None clr=0.2528 occ=113 mem=625 free=0.1315 vis=(False, False, 1249, 10)
+t= 23.42 tk= 250 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.0149, 0.0028, 5.0279] prim=None clr=0.0175 occ=101 mem=503 free=0.171 vis=(False, False, 1249, 10)
+t= 25.58 tk= 272 explore_phase_change: {"at": 18019.265, "tick": 272, "event": "explore_phase_change", "pose_odom": [0.0416, 0.0114, 5.5862], "from": "SEARCH_SPIN", "to": "EXPLORE_ALIGN", "reason": "sweep_done", "cycle": 0, "swept_deg": 320.09, "explore_dist_m": 0.0, "search_elapsed_s": 24.062, "paused_total_s": 0.0, "best_corridor_yaw_rad": 0.5568, "best_corridor_score": 1.1519}
+t= 25.58 tk= 273 EXPLORE_ALIGN   cmd=[0, 0, 258] pose=[0.0416, 0.0114, 5.5862] prim=None clr=0.2864 occ=62 mem=352 free=0.2309 vis=(False, False, 1249, 10)
+t= 25.77 tk= 275 EXPLORE_ALIGN   cmd=[0, 0, 300] pose=[0.0437, 0.0128, 5.6168] prim=None clr=0.2879 occ=60 mem=344 free=0.2382 vis=(False, False, 1249, 10)
+t= 28.11 tk= 300 EXPLORE_ALIGN   cmd=[0, 0, 300] pose=[0.0581, 0.0233, 6.2095] prim=None clr=0.0535 occ=37 mem=129 free=0.2644 vis=(False, False, 913, 10)
+t= 29.73 tk= 317 explore_phase_change: {"at": 18023.421, "tick": 317, "event": "explore_phase_change", "pose_odom": [0.0563, 0.0351, 6.6246], "from": "EXPLORE_ALIGN", "to": "EXPLORE_MOVE", "reason": "aligned_open_corridor", "cycle": 0, "swept_deg": 320.09, "explore_dist_m": 0.0, "search_elapsed_s": 28.218, "paused_total_s": 0.0, "best_corridor_yaw_rad": 0.5568, "best_corridor_score": 1.1519}
+t= 29.80 tk= 318 EXPLORE_MOVE    cmd=[23, 0, 320] pose=[0.0565, 0.0358, 6.6371] prim=arc_050_l320 clr=-0.162 occ=46 mem=44 free=0.2689 vis=(False, False, 817, 10)
+t= 30.45 tk= 325 EXPLORE_MOVE    cmd=[50, 0, 320] pose=[0.082, 0.0482, 6.8328] prim=arc_050_l320 clr=-0.1183 occ=37 mem=6 free=0.2697 vis=(False, False, 817, 10)
+t= 30.64 tk= 327 EXPLORE_MOVE    cmd=[50, 0, 249] pose=[0.0905, 0.0535, 6.8898] prim=arc_050_r320 clr=-0.1183 occ=38 mem=3 free=0.2672 vis=(False, False, 817, 10)
+t= 30.83 tk= 329 EXPLORE_MOVE    cmd=[27, 0, 106] pose=[0.0988, 0.0606, 6.9482] prim=turn_r280 clr=-0.1183 occ=49 mem=3 free=0.2645 vis=(False, False, 817, 10)
+t= 32.61 tk= 348 EXPLORE_MOVE    cmd=[22, 0, -320] pose=[0.117, 0.0557, 6.7566] prim=arc_050_r320 clr=-0.0486 occ=41 mem=21 free=0.266 vis=(False, False, 1249, 10)
+t= 32.80 tk= 350 EXPLORE_MOVE    cmd=[41, 0, -262] pose=[0.1184, 0.0547, 6.7235] prim=arc_050_r320 clr=-0.0486 occ=42 mem=22 free=0.2675 vis=(False, False, 1249, 10)
+t= 32.98 tk= 352 EXPLORE_MOVE    cmd=[50, 0, -249] pose=[0.1253, 0.0559, 6.6774] prim=arc_050_l320 clr=-0.0717 occ=37 mem=29 free=0.2671 vis=(False, False, 1059, 10)
+t= 33.08 tk= 353 EXPLORE_MOVE    cmd=[27, 0, -178] pose=[0.1281, 0.0569, 6.6606] prim=turn_l280 clr=-0.0717 occ=28 mem=28 free=0.2702 vis=(False, False, 1059, 10)
+t= 34.11 tk= 364 EXPLORE_MOVE    cmd=[22, 0, 320] pose=[0.1401, 0.0654, 6.6902] prim=arc_050_l320 clr=-0.0661 occ=34 mem=46 free=0.2675 vis=(False, False, 1249, 10)
+t= 34.58 tk= 369 EXPLORE_MOVE    cmd=[57, 21, 249] pose=[0.1422, 0.0744, 6.7867] prim=diag_060_l030 clr=-0.0819 occ=35 mem=48 free=0.2679 vis=(False, False, 1009, 10)
+t= 34.67 tk= 370 EXPLORE_MOVE    cmd=[50, 0, 177] pose=[0.1482, 0.0776, 6.8235] prim=arc_050_r320 clr=-0.0997 occ=39 mem=49 free=0.2664 vis=(False, False, 1009, 10)
+t= 35.05 tk= 374 EXPLORE_MOVE    cmd=[27, 0, -108] pose=[0.1589, 0.0882, 6.8855] prim=turn_r280 clr=-0.0997 occ=58 mem=56 free=0.2585 vis=(False, False, 1009, 10)
+t= 35.14 tk= 375 EXPLORE_MOVE    cmd=[5, 0, -179] pose=[0.1605, 0.0896, 6.8925] prim=turn_r280 clr=-0.0997 occ=58 mem=55 free=0.2585 vis=(False, False, 1009, 10)
+t= 35.80 tk= 382 EXPLORE_MOVE    cmd=[23, 0, -320] pose=[0.1639, 0.0849, 6.797] prim=arc_050_r320 clr=-0.0595 occ=56 mem=78 free=0.2586 vis=(False, False, 913, 10)
+t= 35.98 tk= 384 EXPLORE_MOVE    cmd=[23, 0, -280] pose=[0.1662, 0.0848, 6.7384] prim=turn_r280 clr=-0.0595 occ=54 mem=80 free=0.2609 vis=(False, False, 913, 10)
+t= 37.20 tk= 397 EXPLORE_MOVE    cmd=[23, 0, -209] pose=[0.179, 0.0781, 6.4268] prim=straight_100 clr=0.7729 occ=48 mem=68 free=0.2632 vis=(False, False, 1249, 10)
+t= 37.48 tk= 400 EXPLORE_MOVE    cmd=[45, 0, 5] pose=[0.1838, 0.0775, 6.3669] prim=None clr=0.48 occ=49 mem=72 free=0.2636 vis=(False, False, 1249, 10)
+t= 39.83 tk= 425 EXPLORE_MOVE    cmd=[78, 0, 160] pose=[0.3511, 0.1262, 6.697] prim=None clr=0.265 occ=52 mem=109 free=0.2409 vis=(False, False, 1249, 10)
+t= 42.17 tk= 450 EXPLORE_MOVE    cmd=[116, 32, 95] pose=[0.5331, 0.277, 7.1214] prim=None clr=0.256 occ=46 mem=154 free=0.2382 vis=(False, False, 1009, 10)
+t= 44.52 tk= 475 EXPLORE_MOVE    cmd=[113, 0, 227] pose=[0.6356, 0.4964, 7.5214] prim=None clr=0.2647 occ=63 mem=163 free=0.2118 vis=(False, False, 1249, 10)
+t= 45.73 tk= 488 explore_phase_change: {"at": 18039.421, "tick": 488, "event": "explore_phase_change", "pose_odom": [0.6528, 0.6365, 7.7783], "from": "EXPLORE_MOVE", "to": "SEARCH_SPIN", "reason": "explore_duration", "cycle": 1, "swept_deg": 0.0, "explore_dist_m": 0.9963, "search_elapsed_s": 44.218, "paused_total_s": 0.0}
+t= 45.73 tk= 488 SEARCH_SPIN     cmd=[94, 27, 181] pose=[0.6528, 0.6365, 7.7783] prim=None clr=0.2637 occ=72 mem=244 free=0.1656 vis=(False, False, 1249, 10)
+t= 46.86 tk= 500 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.6383, 0.6731, 8.0058] prim=None clr=0.2865 occ=78 mem=410 free=0.1241 vis=(False, False, 1249, 10)
+t= 49.20 tk= 525 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.6124, 0.6619, 8.5249] prim=None clr=0.2455 occ=95 mem=480 free=0.1214 vis=(False, False, 1249, 10)
+t= 51.55 tk= 550 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.596, 0.6446, 9.1233] prim=None clr=0.251 occ=81 mem=561 free=0.1691 vis=(False, False, 914, 10)
+t= 53.89 tk= 575 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.5949, 0.619, 9.6906] prim=None clr=0.2919 occ=71 mem=415 free=0.2258 vis=(False, False, 1249, 10)
+t= 56.23 tk= 600 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.6066, 0.5984, 10.2524] prim=None clr=0.3707 occ=70 mem=261 free=0.2359 vis=(False, False, 1249, 10)
+t= 58.58 tk= 625 SEARCH_SPIN     cmd=[0, 0, 270] pose=[0.6249, 0.5936, 10.88] prim=None clr=0.5596 occ=93 mem=117 free=0.2433 vis=(False, False, 1249, 10)
+t= 60.92 tk= 650 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.6469, 0.6037, 11.5037] prim=None clr=0.2785 occ=109 mem=111 free=0.21 vis=(False, False, 1249, 10)
+t= 63.27 tk= 675 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.6647, 0.6202, 12.1141] prim=None clr=0.225 occ=110 mem=171 free=0.2066 vis=(False, False, 1249, 10)
+t= 65.61 tk= 700 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.6732, 0.6337, 12.62] prim=None clr=0.2497 occ=58 mem=204 free=0.2276 vis=(False, False, 1249, 10)
+t= 67.95 tk= 725 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.6707, 0.6517, 13.2181] prim=None clr=0.2625 occ=34 mem=144 free=0.2568 vis=(False, False, 1249, 10)
+t= 68.58 tk= 731 explore_phase_change: {"at": 18062.265, "tick": 731, "event": "explore_phase_change", "pose_odom": [0.6671, 0.6552, 13.3671], "from": "SEARCH_SPIN", "to": "EXPLORE_ALIGN", "reason": "sweep_done", "cycle": 1, "swept_deg": 320.21, "explore_dist_m": 0.9963, "search_elapsed_s": 67.062, "paused_total_s": 0.0, "best_corridor_yaw_rad": -1.5737, "best_corridor_score": 0.8232}
+t= 68.61 tk= 732 EXPLORE_ALIGN   cmd=[0, 0, 229] pose=[0.6671, 0.6552, 13.3671] prim=None clr=0.2478 occ=40 mem=143 free=0.2369 vis=(False, False, 1105, 10)
+t= 70.30 tk= 750 EXPLORE_ALIGN   cmd=[0, 0, -300] pose=[0.6744, 0.6545, 13.2335] prim=None clr=0.2513 occ=33 mem=116 free=0.247 vis=(False, False, 1153, 10)
+t= 72.64 tk= 775 EXPLORE_ALIGN   cmd=[0, 0, -300] pose=[0.6862, 0.6378, 12.6104] prim=None clr=0.2548 occ=49 mem=167 free=0.239 vis=(False, False, 1296, 10)
+t= 74.98 tk= 800 EXPLORE_ALIGN   cmd=[0, 0, -300] pose=[0.6825, 0.6202, 11.9565] prim=None clr=0.2276 occ=100 mem=204 free=0.2081 vis=(False, False, 1296, 10)
+t= 77.33 tk= 825 EXPLORE_ALIGN   cmd=[0, 0, -300] pose=[0.6534, 0.6233, 11.3402] prim=None clr=0.2428 occ=115 mem=140 free=0.2047 vis=(False, False, 1059, 10)
+t= 77.36 tk= 825 relay: TURN_BIND,825,RL,459,44
+t= 77.36 tk= 826 TERRAIN_ARM     cmd=[0, 0, 0] pose=[0.6528, 0.6235, 11.3307] prim=None clr=0.2428 occ=115 mem=140 free=0.2047 vis=(False, False, 1059, 10)
+t= 77.45 tk= 827 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.6522, 0.6236, 11.3258] prim=terrain_exit_fwd clr=0.1858 occ=114 mem=135 free=0.2016 vis=(False, False, 1059, 10)
+t= 77.47 tk= 827 relay: TERRAIN_AXIS,827,85,0
+t= 78.89 tk= 842 relay: TERRAIN_CLEAR,842,90,77
+t= 78.95 tk= 843 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[0.6817, 0.5382, 11.3594] prim=terrain_exit_fwd clr=0.1406 occ=120 mem=148 free=0.2018 vis=(False, False, 911, 10)
+t= 79.61 tk= 850 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[0.6865, 0.5245, 11.3682] prim=terrain_exit_fwd clr=0.1406 occ=120 mem=148 free=0.2018 vis=(False, False, 861, 10)
+t= 80.17 tk= 855 explore_phase_change: {"at": 18073.859, "tick": 855, "event": "explore_phase_change", "pose_odom": [0.6865, 0.5245, 11.3682], "from": "EXPLORE_ALIGN", "to": "IDLE", "reason": "visible", "cycle": 1, "swept_deg": 320.21, "explore_dist_m": 0.9963, "search_elapsed_s": 75.843, "paused_total_s": 0.0, "best_corridor_yaw_rad": -1.5737, "best_corridor_score": 0.8232}
+t= 80.17 tk= 856 FOLLOW          cmd=[22, -6, -71] pose=[0.6865, 0.5245, 11.3682] prim=None clr=0.0818 occ=99 mem=134 free=0.1997 vis=(True, False, 861, 10)
+t= 81.11 tk= 866 LOCAL_AVOID     cmd=[105, -6, -114] pose=[0.6994, 0.4598, 11.2962] prim=diag_080_r035 clr=-0.0288 occ=105 mem=151 free=0.1926 vis=(False, False, 816, 10)
+t= 81.20 tk= 867 LOCAL_AVOID     cmd=[83, -3, -42] pose=[0.7019, 0.4494, 11.2814] prim=straight_060 clr=-0.0366 occ=103 mem=162 free=0.1826 vis=(False, False, 816, 10)
+t= 81.30 tk= 868 LOCAL_AVOID     cmd=[68, -20, 0] pose=[0.7046, 0.4389, 11.2754] prim=diag_060_r030 clr=-0.0366 occ=114 mem=166 free=0.1808 vis=(False, False, 816, 10)
+t= 81.95 tk= 875 LOCAL_AVOID     cmd=[60, -30, 0] pose=[0.7108, 0.4066, 11.2548] prim=diag_060_r030 clr=0.0557 occ=103 mem=212 free=0.1692 vis=(True, False, 861, 10)
+t= 82.14 tk= 877 FOLLOW          cmd=[70, -10, -71] pose=[0.7113, 0.4009, 11.2439] prim=None clr=0.0706 occ=107 mem=227 free=0.1669 vis=(True, False, 861, 10)
+t= 83.36 tk= 890 FOLLOW_SLOWDOWN cmd=[68, 0, -153] pose=[0.7257, 0.3233, 11.1069] prim=None clr=0.0473 occ=100 mem=348 free=0.1896 vis=(True, False, 861, 10)
+t= 83.45 tk= 891 FOLLOW          cmd=[91, 0, -82] pose=[0.7261, 0.3151, 11.0952] prim=None clr=0.0294 occ=100 mem=362 free=0.1921 vis=(False, False, 964, 10)
+t= 84.30 tk= 900 FOLLOW          cmd=[119, -11, -10] pose=[0.7384, 0.2301, 11.161] prim=None clr=0.043 occ=99 mem=454 free=0.1763 vis=(False, False, 1104, 10)
+t= 84.95 tk= 907 FOLLOW_SLOWDOWN cmd=[112, -7, -22] pose=[0.7497, 0.1515, 11.1449] prim=None clr=0.0429 occ=88 mem=475 free=0.1752 vis=(False, False, 1104, 10)
+t= 85.05 tk= 908 FOLLOW          cmd=[90, -5, -93] pose=[0.7516, 0.1392, 11.1453] prim=None clr=0.0434 occ=93 mem=487 free=0.1708 vis=(False, False, 1296, 10)
+t= 85.70 tk= 915 FOLLOW_SLOWDOWN cmd=[43, -31, -117] pose=[0.7522, 0.0936, 11.0781] prim=None clr=0.0412 occ=86 mem=482 free=0.1691 vis=(False, False, 1296, 10)
+t= 85.80 tk= 916 SEARCH_SPIN     cmd=[25, -18, -188] pose=[0.75, 0.0872, 11.0573] prim=None clr=0.0073 occ=83 mem=484 free=0.1716 vis=(False, False, 1249, 10)
+t= 86.64 tk= 925 SEARCH_SPIN     cmd=[0, 0, -300] pose=[0.7371, 0.0824, 10.8838] prim=None clr=0.0618 occ=98 mem=461 free=0.1855 vis=(False, False, 1296, 10)
+t= 88.98 tk= 950 SEARCH_SPIN     cmd=[0, 0, -300] pose=[0.7146, 0.1036, 10.3963] prim=None clr=0.3873 occ=67 mem=413 free=0.2394 vis=(False, False, 1296, 10)
+t= 88.98 tk= 950 relay: TURN_BIND,949,RL,464,34
+t= 89.00 tk= 951 TERRAIN_ARM     cmd=[0, 0, 0] pose=[0.7142, 0.1047, 10.3855] prim=None clr=0.3873 occ=67 mem=413 free=0.2394 vis=(False, False, 1296, 10)
+t= 89.09 tk= 952 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.7141, 0.1066, 10.3749] prim=terrain_exit_fwd clr=0.4285 occ=66 mem=402 free=0.2397 vis=(False, False, 1296, 10)
+t= 89.11 tk= 952 relay: TERRAIN_AXIS,952,85,0
+t= 89.70 tk= 958 explore_phase_change: {"at": 18083.39, "tick": 958, "event": "explore_phase_change", "pose_odom": [0.6947, 0.0833, 10.3986], "from": "SEARCH_SPIN", "to": "IDLE", "reason": "visible", "cycle": 0, "swept_deg": 38.49, "explore_dist_m": 0.0, "search_elapsed_s": 3.219, "paused_total_s": 0.0}
+t= 90.50 tk= 966 relay: TERRAIN_CLEAR,966,92,75
+t= 90.50 tk= 967 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[0.6584, 0.033, 10.4148] prim=terrain_exit_fwd clr=0.4417 occ=65 mem=310 free=0.2355 vis=(True, False, 943, 10)
+t= 91.25 tk= 975 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[0.652, 0.0234, 10.4205] prim=terrain_exit_fwd clr=0.4417 occ=65 mem=310 free=0.2355 vis=(True, False, 1087, 10)
+t= 92.19 tk= 985 FOLLOW          cmd=[23, 0, -71] pose=[0.652, 0.0234, 10.4205] prim=None clr=0.3334 occ=81 mem=138 free=0.2311 vis=(True, False, 1087, 10)
+t= 92.94 tk= 993 FOLLOW_SLOWDOWN cmd=[91, 0, -133] pose=[0.619, -0.0103, 10.3558] prim=None clr=0.3516 occ=83 mem=148 free=0.2325 vis=(True, False, 1087, 10)
+t= 93.03 tk= 994 FOLLOW          cmd=[114, 0, -203] pose=[0.6155, -0.0144, 10.3488] prim=None clr=0.3055 occ=89 mem=153 free=0.2283 vis=(True, False, 940, 10)
+t= 93.59 tk=1000 FOLLOW          cmd=[114, 0, -296] pose=[0.5781, -0.0558, 10.2668] prim=None clr=0.2667 occ=76 mem=174 free=0.2341 vis=(True, False, 940, 10)
+t= 94.53 tk=1010 FOLLOW_SLOWDOWN cmd=[111, -35, -120] pose=[0.5051, -0.114, 10.1245] prim=None clr=0.3987 occ=74 mem=221 free=0.2309 vis=(False, False, 1296, 10)
+t= 94.62 tk=1011 FOLLOW          cmd=[90, -26, -49] pose=[0.4966, -0.1193, 10.1113] prim=None clr=0.2643 occ=74 mem=221 free=0.2309 vis=(False, False, 1249, 10)
+t= 95.94 tk=1025 FOLLOW          cmd=[86, 0, 190] pose=[0.4481, -0.1637, 10.2196] prim=None clr=0.1586 occ=69 mem=230 free=0.2157 vis=(False, False, 1249, 10)
+t= 96.12 tk=1027 FOLLOW_SLOWDOWN cmd=[90, 0, 181] pose=[0.4394, -0.1748, 10.2517] prim=None clr=0.1726 occ=69 mem=224 free=0.217 vis=(False, False, 1249, 10)
+t= 96.22 tk=1028 SEARCH_SPIN     cmd=[67, 0, 110] pose=[0.4344, -0.1828, 10.27] prim=None clr=0.4856 occ=72 mem=227 free=0.219 vis=(False, False, 1249, 10)
+t= 97.80 tk=1044 explore_phase_change: {"at": 18091.484, "tick": 1044, "event": "explore_phase_change", "pose_odom": [0.4169, -0.1889, 10.0554], "from": "SEARCH_SPIN", "to": "IDLE", "reason": "visible", "cycle": 0, "swept_deg": 16.4, "explore_dist_m": 0.0, "search_elapsed_s": 1.609, "paused_total_s": 0.0}
+t= 97.81 tk=1045 FOLLOW          cmd=[22, 4, -229] pose=[0.4162, -0.1889, 10.0466] prim=None clr=0.0603 occ=75 mem=243 free=0.2121 vis=(True, False, 1080, 10)
+t= 98.28 tk=1050 FOLLOW          cmd=[116, 29, 73] pose=[0.403, -0.1941, 10.0028] prim=None clr=0.0684 occ=88 mem=241 free=0.2086 vis=(True, False, 1080, 10)
+t= 98.56 tk=1053 FOLLOW_SLOWDOWN cmd=[110, 24, 63] pose=[0.3838, -0.2118, 10.0373] prim=None clr=0.0518 occ=90 mem=245 free=0.2015 vis=(True, False, 1080, 10)
+t= 98.66 tk=1054 FOLLOW          cmd=[115, 34, 101] pose=[0.3752, -0.2204, 10.0478] prim=None clr=0.016 occ=97 mem=241 free=0.1995 vis=(True, False, 1027, 10)
+t= 99.03 tk=1058 LOCAL_AVOID     cmd=[99, 16, 166] pose=[0.3431, -0.2536, 10.1094] prim=arc_080_l350 clr=-0.0225 occ=85 mem=255 free=0.1904 vis=(True, False, 1027, 10)
+t= 99.41 tk=1062 LOCAL_AVOID     cmd=[58, 0, 279] pose=[0.3195, -0.2799, 10.1827] prim=arc_050_l320 clr=-0.0866 occ=74 mem=298 free=0.1735 vis=(True, False, 1027, 10)
+t= 99.50 tk=1063 LOCAL_AVOID     cmd=[80, 0, 350] pose=[0.314, -0.2867, 10.2177] prim=arc_080_l350 clr=0.2614 occ=78 mem=306 free=0.1667 vis=(False, False, 1249, 10)
+t= 99.78 tk=1066 FOLLOW          cmd=[102, 0, 279] pose=[0.3024, -0.3018, 10.3155] prim=None clr=0.0268 occ=88 mem=326 free=0.1532 vis=(False, False, 1249, 10)
+t=100.16 tk=1070 FOLLOW_SLOWDOWN cmd=[111, 21, 80] pose=[0.284, -0.3333, 10.4152] prim=None clr=0.054 occ=95 mem=353 free=0.1501 vis=(False, False, 1249, 10)
+t=100.25 tk=1071 LOCAL_AVOID     cmd=[92, 8, 151] pose=[0.2812, -0.3375, 10.4197] prim=arc_080_l350 clr=-0.0888 occ=103 mem=356 free=0.1506 vis=(False, False, 1249, 10)
+t=100.62 tk=1075 LOCAL_AVOID     cmd=[80, 0, 350] pose=[0.2644, -0.371, 10.493] prim=arc_080_l350 clr=-0.0782 occ=100 mem=364 free=0.147 vis=(False, False, 1249, 10)
+t=101.38 tk=1083 LOCAL_AVOID     cmd=[57, 0, 320] pose=[0.2465, -0.4217, 10.7387] prim=arc_050_l320 clr=-0.1622 occ=97 mem=383 free=0.1531 vis=(True, False, 1273, 10)
+t=102.97 tk=1100 LOCAL_AVOID     cmd=[50, 0, 320] pose=[0.2474, -0.5102, 11.2225] prim=arc_050_l320 clr=-0.1632 occ=122 mem=458 free=0.1461 vis=(False, False, 1283, 10)
+t=103.06 tk=1101 LOCAL_AVOID     cmd=[73, 0, 250] pose=[0.2489, -0.5161, 11.2553] prim=arc_080_l250 clr=-0.1624 occ=121 mem=470 free=0.1335 vis=(False, False, 1283, 10)
+t=103.34 tk=1104 LOCAL_AVOID     cmd=[75, 0, 179] pose=[0.2548, -0.5306, 11.3341] prim=arc_080_l150 clr=-0.1632 occ=114 mem=511 free=0.1321 vis=(False, False, 1283, 10)
+t=104.28 tk=1114 SEARCH_SPIN     cmd=[44, 0, 52] pose=[0.2845, -0.5933, 11.4267] prim=None clr=0.0294 occ=119 mem=585 free=0.1262 vis=(False, False, 1249, 10)
+t=105.31 tk=1125 SEARCH_SPIN     cmd=[0, 0, -300] pose=[0.2878, -0.6085, 11.3441] prim=None clr=0.0495 occ=122 mem=636 free=0.1202 vis=(False, False, 1249, 10)
+t=107.66 tk=1150 SEARCH_SPIN     cmd=[0, 0, -270] pose=[0.2583, -0.6086, 10.7914] prim=None clr=0.0947 occ=98 mem=599 free=0.1355 vis=(False, False, 1296, 10)
+t=110.00 tk=1175 SEARCH_SPIN     cmd=[0, 0, -300] pose=[0.2442, -0.5958, 10.2455] prim=None clr=0.0194 occ=85 mem=462 free=0.1167 vis=(False, False, 1298, 10)
+t=112.34 tk=1200 SEARCH_SPIN     cmd=[0, 0, -281] pose=[0.2369, -0.5697, 9.622] prim=None clr=0.0152 occ=7 mem=147 free=0.2743 vis=(False, False, 1273, 10)
+t=113.05 tk=1207 relay: TURN_BIND,1207,RL,458,50
+t=113.06 tk=1208 TERRAIN_ARM     cmd=[0, 0, 0] pose=[0.2401, -0.5583, 9.4679] prim=None clr=0.0227 occ=24 mem=129 free=0.259 vis=(False, False, 1249, 10)
+t=113.16 tk=1209 TERRAIN_EXIT    cmd=[0, 0, 0] pose=[0.2404, -0.5572, 9.46] prim=terrain_exit_hold clr=-0.0228 occ=51 mem=129 free=0.2305 vis=(False, False, 1249, 10)
+t=114.28 tk=1221 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.2407, -0.5566, 9.4563] prim=terrain_exit_fwd clr=0.0122 occ=88 mem=207 free=0.1831 vis=(False, False, 1273, 10)
+t=114.30 tk=1221 relay: TERRAIN_AXIS,1221,85,0
+t=114.66 tk=1225 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.2276, -0.5545, 9.47] prim=terrain_exit_fwd clr=-0.006 occ=84 mem=216 free=0.1748 vis=(False, False, 1273, 10)
+t=115.22 tk=1231 TERRAIN_EXIT    cmd=[0, 0, 0] pose=[0.1905, -0.5551, 9.4733] prim=terrain_exit_hold clr=-0.0205 occ=84 mem=230 free=0.1915 vis=(False, False, 1273, 10)
+t=117.00 tk=1250 TERRAIN_EXIT    cmd=[0, 0, 0] pose=[0.1757, -0.5555, 9.4792] prim=terrain_exit_hold clr=-0.0345 occ=7 mem=123 free=0.2698 vis=(False, False, 1273, 10)
+t=118.12 tk=1262 terrain_exit_retry: {"at": 18111.812, "tick": 1262, "event": "terrain_exit_retry", "retry": 1, "elapsed_s": 5.062, "neutral_seq": 1262, "pose_odom": [0.1757, -0.5555, 9.4792]}
+t=118.12 tk=1262 TERRAIN_ARM     cmd=[0, 0, 0] pose=[0.1757, -0.5555, 9.4792] prim=terrain_exit_hold clr=-0.0345 occ=10 mem=114 free=0.2667 vis=(False, False, 1273, 10)
+t=118.22 tk=1263 TERRAIN_EXIT    cmd=[0, 0, 0] pose=[0.1757, -0.5555, 9.4792] prim=terrain_exit_hold clr=-0.0345 occ=25 mem=105 free=0.2544 vis=(False, False, 1273, 10)
+t=118.69 tk=1268 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.1757, -0.5555, 9.4792] prim=terrain_exit_fwd clr=-0.0174 occ=14 mem=82 free=0.2678 vis=(False, False, 1273, 10)
+t=119.12 tk=1272 relay: TERRAIN_CLEAR,1272,90,68
+t=119.16 tk=1273 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[0.1544, -0.5551, 9.4952] prim=terrain_exit_fwd clr=0.0223 occ=13 mem=60 free=0.2647 vis=(False, False, 1297, 10)
+t=119.34 tk=1275 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[0.14, -0.5557, 9.4969] prim=terrain_exit_fwd clr=0.0223 occ=13 mem=60 free=0.2647 vis=(False, False, 1297, 10)
+t=120.75 tk=1290 SEARCH_SPIN     cmd=[0, 0, -71] pose=[0.1397, -0.5557, 9.4972] prim=None clr=0.0497 occ=6 mem=23 free=0.2744 vis=(False, False, 1273, 10)
+t=121.69 tk=1300 SEARCH_SPIN     cmd=[0, 0, -300] pose=[0.1437, -0.5462, 9.3608] prim=None clr=0.0593 occ=7 mem=39 free=0.2721 vis=(False, False, 1273, 10)
+t=124.03 tk=1325 SEARCH_SPIN     cmd=[0, 0, -300] pose=[0.157, -0.5217, 8.8093] prim=None clr=0.0103 occ=82 mem=220 free=0.1687 vis=(False, False, 1273, 10)
+t=126.38 tk=1350 SEARCH_SPIN     cmd=[0, 0, -300] pose=[0.1824, -0.5085, 8.2113] prim=None clr=0.0323 occ=59 mem=144 free=0.2604 vis=(False, False, 1296, 10)
+t=128.72 tk=1375 SEARCH_SPIN     cmd=[0, 0, -300] pose=[0.2102, -0.508, 7.6571] prim=None clr=0.117 occ=16 mem=26 free=0.2709 vis=(False, False, 1009, 10)
+t=131.06 tk=1400 SEARCH_SPIN     cmd=[0, 0, -269] pose=[0.2387, -0.5025, 7.0871] prim=None clr=0.7793 occ=8 mem=50 free=0.2715 vis=(False, False, 1251, 10)
+t=133.41 tk=1425 SEARCH_SPIN     cmd=[0, 0, -300] pose=[0.2416, -0.5193, 6.4563] prim=None clr=0.6272 occ=64 mem=157 free=0.2376 vis=(False, False, 1249, 10)
+t=134.81 tk=1440 relay: TURN_BIND,1439,RL,459,44
+t=134.83 tk=1441 TERRAIN_ARM     cmd=[0, 0, 0] pose=[0.234, -0.5313, 6.1249] prim=None clr=0.2253 occ=74 mem=283 free=0.2019 vis=(False, False, 1249, 10)
+t=134.92 tk=1442 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.2337, -0.5321, 6.1197] prim=terrain_exit_fwd clr=0.1658 occ=75 mem=296 free=0.2008 vis=(False, False, 1249, 10)
+t=134.94 tk=1442 relay: TERRAIN_AXIS,1442,85,0
+t=135.67 tk=1450 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.2705, -0.5403, 6.1503] prim=terrain_exit_fwd clr=0.1534 occ=85 mem=324 free=0.2038 vis=(False, False, 913, 10)
+t=136.23 tk=1455 relay: TERRAIN_CLEAR,1455,90,74
+t=136.23 tk=1456 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[0.3181, -0.5472, 6.1559] prim=terrain_exit_fwd clr=0.1472 occ=79 mem=348 free=0.2039 vis=(False, False, 1249, 10)
+t=137.55 tk=1470 SEARCH_SPIN     cmd=[0, 0, -71] pose=[0.3351, -0.5495, 6.1595] prim=None clr=0.1453 occ=74 mem=261 free=0.2012 vis=(False, False, 1249, 10)
+t=138.02 tk=1475 SEARCH_SPIN     cmd=[0, 0, -300] pose=[0.3341, -0.551, 6.0969] prim=None clr=0.1444 occ=78 mem=267 free=0.2 vis=(False, False, 1249, 10)
+t=138.58 tk=1481 explore_phase_change: {"at": 18132.265, "tick": 1481, "event": "explore_phase_change", "pose_odom": [0.3315, -0.556, 5.9538], "from": "SEARCH_SPIN", "to": "EXPLORE_ALIGN", "reason": "sweep_done", "cycle": 0, "swept_deg": 320.69, "explore_dist_m": 0.0, "search_elapsed_s": 23.891, "paused_total_s": 10.406, "best_corridor_yaw_rad": 1.4193, "best_corridor_score": 1.2887}
+t=138.67 tk=1482 EXPLORE_ALIGN   cmd=[0, 0, -229] pose=[0.3316, -0.5561, 5.9344] prim=None clr=0.1688 occ=84 mem=295 free=0.1788 vis=(False, False, 1249, 10)
+t=140.36 tk=1500 EXPLORE_ALIGN   cmd=[0, 0, 300] pose=[0.3433, -0.5457, 6.13] prim=None clr=0.1618 occ=78 mem=372 free=0.1902 vis=(False, False, 1249, 10)
+t=142.70 tk=1525 EXPLORE_ALIGN   cmd=[0, 0, 300] pose=[0.3497, -0.5183, 6.7851] prim=None clr=0.1705 occ=31 mem=427 free=0.2476 vis=(False, False, 1009, 10)
+t=145.05 tk=1550 EXPLORE_ALIGN   cmd=[0, 0, 300] pose=[0.3421, -0.5041, 7.402] prim=None clr=0.5565 occ=18 mem=205 free=0.2665 vis=(False, False, 1009, 10)
+t=145.36 tk=1553 explore_phase_change: {"at": 18139.046, "tick": 1553, "event": "explore_phase_change", "pose_odom": [0.3407, -0.5014, 7.4968], "from": "EXPLORE_ALIGN", "to": "EXPLORE_MOVE", "reason": "aligned_open_corridor", "cycle": 0, "swept_deg": 320.69, "explore_dist_m": 0.0, "search_elapsed_s": 30.672, "paused_total_s": 10.406, "best_corridor_yaw_rad": 1.4193, "best_corridor_score": 1.2887}
+t=145.42 tk=1554 EXPLORE_MOVE    cmd=[23, -1, 229] pose=[0.3406, -0.5016, 7.5111] prim=None clr=0.4779 occ=15 mem=159 free=0.2655 vis=(False, False, 1009, 10)
+t=145.48 tk=1554 explore_phase_change: {"at": 18139.171, "tick": 1554, "event": "explore_phase_change", "pose_odom": [0.3395, -0.5017, 7.5215], "from": "EXPLORE_MOVE", "to": "IDLE", "reason": "visible", "cycle": 0, "swept_deg": 320.69, "explore_dist_m": 0.0013, "search_elapsed_s": 30.797, "paused_total_s": 10.406, "best_corridor_yaw_rad": 1.4193, "best_corridor_score": 1.2887}
+t=145.52 tk=1555 FOLLOW          cmd=[40, -15, 157] pose=[0.3387, -0.5017, 7.531] prim=None clr=0.3414 occ=21 mem=147 free=0.265 vis=(True, False, 752, 10)
+t=146.83 tk=1569 LOCAL_AVOID     cmd=[60, 0, 95] pose=[0.3772, -0.4476, 7.4906] prim=straight_060 clr=-0.1557 occ=22 mem=51 free=0.2652 vis=(False, False, 1009, 10)
+t=146.92 tk=1570 LOCAL_AVOID     cmd=[71, 20, 23] pose=[0.3798, -0.4429, 7.5046] prim=diag_080_l035 clr=0.6568 occ=16 mem=52 free=0.2667 vis=(False, False, 1009, 10)
+t=147.20 tk=1573 FOLLOW          cmd=[102, 31, 71] pose=[0.3859, -0.4227, 7.5336] prim=None clr=0.5781 occ=17 mem=43 free=0.269 vis=(False, False, 1009, 10)
+t=147.39 tk=1575 FOLLOW          cmd=[117, 5, 190] pose=[0.3882, -0.4113, 7.5497] prim=None clr=0.5733 occ=22 mem=40 free=0.2665 vis=(False, False, 1009, 10)
+t=147.58 tk=1577 LOCAL_AVOID     cmd=[97, -11, 117] pose=[0.3934, -0.3898, 7.5964] prim=diag_060_r030 clr=-0.0972 occ=25 mem=38 free=0.2666 vis=(False, False, 1009, 10)
+t=147.67 tk=1578 LOCAL_AVOID     cmd=[100, 0, 45] pose=[0.3965, -0.3773, 7.6188] prim=straight_100 clr=0.5967 occ=25 mem=37 free=0.2661 vis=(False, False, 1009, 10)
+t=147.95 tk=1581 FOLLOW          cmd=[92, 0, 71] pose=[0.4056, -0.354, 7.6472] prim=None clr=0.6157 occ=38 mem=30 free=0.2634 vis=(False, False, 1249, 10)
+t=148.23 tk=1584 LOCAL_AVOID     cmd=[57, 0, 108] pose=[0.4137, -0.3275, 7.6756] prim=arc_050_r320 clr=-0.1347 occ=60 mem=24 free=0.2567 vis=(False, False, 1249, 10)
+t=148.33 tk=1585 LOCAL_AVOID     cmd=[79, 0, 37] pose=[0.4154, -0.3186, 7.6955] prim=arc_080_r250 clr=0.563 occ=50 mem=26 free=0.261 vis=(False, False, 1249, 10)
+t=148.61 tk=1588 FOLLOW_SLOWDOWN cmd=[58, 0, -35] pose=[0.42, -0.3038, 7.7154] prim=None clr=0.5878 occ=80 mem=27 free=0.2535 vis=(False, False, 1249, 10)
+t=148.70 tk=1589 SEARCH_SPIN     cmd=[35, 0, -107] pose=[0.4235, -0.2988, 7.7145] prim=None clr=0.5752 occ=83 mem=29 free=0.2524 vis=(False, False, 1249, 10)
+t=149.28 tk=1595 relay: TURN_BIND,1595,RL,455,48
+t=149.30 tk=1596 TERRAIN_ARM     cmd=[0, 0, 0] pose=[0.4311, -0.2987, 7.6326] prim=None clr=0.5881 occ=80 mem=35 free=0.2532 vis=(False, False, 1249, 10)
+t=149.39 tk=1597 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.4313, -0.2988, 7.6294] prim=terrain_exit_fwd clr=0.5484 occ=82 mem=40 free=0.2489 vis=(False, False, 1249, 10)
+t=149.41 tk=1597 relay: TERRAIN_AXIS,1597,85,0
+t=149.67 tk=1600 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.4334, -0.2956, 7.6374] prim=terrain_exit_fwd clr=0.5466 occ=82 mem=46 free=0.2486 vis=(False, False, 1296, 10)
+t=150.91 tk=1613 relay: TERRAIN_CLEAR,1613,91,54
+t=150.98 tk=1614 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[0.4631, -0.2074, 7.6869] prim=terrain_exit_fwd clr=0.6764 occ=87 mem=56 free=0.2495 vis=(False, False, 1249, 10)
+t=151.92 tk=1624 SEARCH_SPIN     cmd=[0, 0, -71] pose=[0.4658, -0.1941, 7.6963] prim=None clr=0.7121 occ=72 mem=58 free=0.251 vis=(False, False, 1249, 10)
+t=152.02 tk=1625 SEARCH_SPIN     cmd=[0, 0, -143] pose=[0.4658, -0.1941, 7.6963] prim=None clr=0.7121 occ=72 mem=56 free=0.251 vis=(False, False, 1249, 10)
+t=152.98 tk=1635 relay: TURN_BIND,1635,RL,455,50
+t=153.00 tk=1636 TERRAIN_ARM     cmd=[0, 0, 0] pose=[0.4762, -0.1989, 7.5243] prim=None clr=0.0756 occ=74 mem=58 free=0.2496 vis=(False, False, 1249, 10)
+t=153.09 tk=1637 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.4769, -0.1986, 7.5187] prim=terrain_exit_fwd clr=0.6577 occ=73 mem=60 free=0.2532 vis=(False, False, 1249, 10)
+t=153.11 tk=1637 relay: TERRAIN_AXIS,1637,85,0
+t=153.66 tk=1643 relay: STALL_CONTEXT,RL,1642,565,50
+t=153.66 tk=1643 relay: STALL_DETAIL,RL,28,27.1,0.0,0
+t=153.66 tk=1643 relay: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RL
+t=153.67 tk=1643 relay: STOPPED,COMMAND
+t=153.67 tk=1643 relay: STOPPED,QUIT
+t=153.73 tk=1643 relay: raise RuntimeError(line)
+t=153.73 tk=1643 relay: RuntimeError: STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RL
+t=153.78 tk=1643 relay: BRIDGE_EOF
+t=153.78 tk=1643 session_end: {"at": 18147.468, "tick": 1643, "event": "session_end", "reason": "STOPPED,ENCODER_STALL_OR_WRONG_SIGN_RL", "stop_confirmed": true, "duration_s": 154.39, "nonzero_cmds_after_stop": 0, "rollout_ratio": 0.1114}
+================================================================================
+VLA_DEBUG_20261208_170434_3818ee.zip
+t=  0.00 tk=   0 relay: READY,VLA_VELOCITY_V1
+t=  0.00 tk=   0 relay: STREAM_READY
+t=  0.08 tk=   1 WAIT            cmd=[0, 0, 0] pose=[0.0, 0.0, 0.0] prim=None clr=None occ=None mem=None free=None vis=(False, False, 1273, 10)
+t=  1.30 tk=  14 SEARCH_SPIN     cmd=[0, 0, 71] pose=[0.0, 0.0, 0.0] prim=None clr=0.8367 occ=72 mem=0 free=0.2505 vis=(False, False, 1273, 10)
+t=  2.33 tk=  25 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.0081, 0.0089, 0.1655] prim=None clr=0.8222 occ=71 mem=25 free=0.2486 vis=(False, False, 1273, 10)
+t=  4.67 tk=  50 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.0012, 0.0322, 0.745] prim=None clr=0.7104 occ=39 mem=74 free=0.2592 vis=(False, False, 1249, 10)
+t=  5.66 tk=  60 relay: TURN_BIND,60,RR,456,48
+t=  5.66 tk=  61 TERRAIN_ARM     cmd=[0, 0, 0] pose=[-0.009, 0.0366, 0.9334] prim=None clr=0.4087 occ=39 mem=95 free=0.2566 vis=(False, False, 1249, 10)
+t=  5.75 tk=  62 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[-0.0091, 0.0374, 0.9363] prim=terrain_exit_fwd clr=0.3486 occ=39 mem=95 free=0.2566 vis=(False, False, 1249, 10)
+t=  5.77 tk=  62 relay: TERRAIN_AXIS,62,85,0
+t=  6.97 tk=  75 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.0329, 0.0974, 0.9361] prim=terrain_exit_fwd clr=0.2813 occ=66 mem=121 free=0.2494 vis=(False, False, 1249, 10)
+t=  7.11 tk=  76 relay: TERRAIN_CLEAR,76,90,85
+t=  7.16 tk=  77 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[0.0429, 0.1121, 0.9385] prim=terrain_exit_fwd clr=0.2764 occ=77 mem=126 free=0.2473 vis=(False, False, 1249, 10)
+t=  8.47 tk=  91 SEARCH_SPIN     cmd=[0, 0, 71] pose=[0.0508, 0.1248, 0.9487] prim=None clr=0.3056 occ=84 mem=94 free=0.2299 vis=(False, False, 1296, 10)
+t=  9.31 tk= 100 SEARCH_SPIN     cmd=[0, 0, 222] pose=[0.0455, 0.1302, 1.0871] prim=None clr=0.2991 occ=94 mem=145 free=0.2286 vis=(False, False, 1296, 10)
+t= 11.66 tk= 125 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.0455, 0.1463, 1.4566] prim=None clr=0.1125 occ=86 mem=334 free=0.1923 vis=(False, False, 1249, 10)
+t= 14.00 tk= 150 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.015, 0.1434, 1.9938] prim=None clr=0.1447 occ=88 mem=375 free=0.1254 vis=(False, False, 1249, 10)
+t= 16.34 tk= 175 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.0136, 0.1352, 2.5186] prim=None clr=0.1438 occ=92 mem=348 free=0.1251 vis=(False, False, 1249, 10)
+t= 18.69 tk= 200 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.024, 0.1224, 3.2262] prim=None clr=0.1616 occ=95 mem=329 free=0.1632 vis=(False, False, 1249, 10)
+t= 21.03 tk= 225 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.0196, 0.1058, 3.8567] prim=None clr=0.1943 occ=119 mem=441 free=0.1981 vis=(False, False, 1009, 10)
+t= 22.45 tk= 240 relay: TURN_BIND,240,RR,458,50
+t= 22.47 tk= 241 TERRAIN_ARM     cmd=[0, 0, 0] pose=[-0.0013, 0.1048, 4.2367] prim=None clr=0.2267 occ=103 mem=493 free=0.2073 vis=(False, False, 1009, 10)
+t= 22.56 tk= 242 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[-0.0001, 0.1044, 4.2459] prim=terrain_exit_fwd clr=0.3015 occ=109 mem=490 free=0.2082 vis=(False, False, 1009, 10)
+t= 22.58 tk= 242 relay: TERRAIN_AXIS,242,85,0
+t= 23.31 tk= 250 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[-0.0153, 0.0633, 4.2571] prim=terrain_exit_fwd clr=0.3868 occ=108 mem=486 free=0.1997 vis=(False, False, 913, 10)
+t= 23.83 tk= 255 relay: TERRAIN_CLEAR,255,90,80
+t= 23.88 tk= 256 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[-0.034, 0.0201, 4.2642] prim=terrain_exit_fwd clr=0.3894 occ=112 mem=516 free=0.1861 vis=(False, False, 913, 10)
+t= 24.81 tk= 266 SEARCH_SPIN     cmd=[0, 0, 71] pose=[-0.0408, 0.005, 4.2689] prim=None clr=0.5417 occ=115 mem=386 free=0.1832 vis=(False, False, 865, 10)
+t= 25.66 tk= 275 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.0327, 0.0016, 4.394] prim=None clr=0.5345 occ=114 mem=392 free=0.185 vis=(False, False, 1249, 10)
+t= 25.70 tk= 275 relay: STALL_CONTEXT,RR,275,504,50
+t= 25.70 tk= 275 relay: STALL_RECOVERY,RR,50,17.7,0.0,0,150
+t= 25.86 tk= 277 relay: STALL_RECOVERY_RESUME,276
+t= 26.27 tk= 281 relay: TURN_BIND,281,RR,452,50
+t= 26.27 tk= 282 TERRAIN_ARM     cmd=[0, 0, 0] pose=[-0.0255, 0.0024, 4.4802] prim=None clr=0.5421 occ=101 mem=437 free=0.1899 vis=(False, False, 1249, 10)
+t= 26.36 tk= 283 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[-0.0247, 0.0024, 4.4846] prim=terrain_exit_fwd clr=0.5252 occ=109 mem=448 free=0.1853 vis=(False, False, 769, 10)
+t= 26.38 tk= 283 relay: TERRAIN_AXIS,283,85,0
+t= 27.78 tk= 298 relay: TERRAIN_CLEAR,297,90,72
+t= 27.86 tk= 299 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[-0.0344, -0.0884, 4.4977] prim=terrain_exit_fwd clr=0.4385 occ=109 mem=498 free=0.1851 vis=(False, False, 1249, 10)
+t= 27.95 tk= 300 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[-0.0376, -0.1056, 4.4971] prim=terrain_exit_fwd clr=0.4385 occ=109 mem=498 free=0.1851 vis=(False, False, 1249, 10)
+t= 28.80 tk= 309 SEARCH_SPIN     cmd=[0, 0, 71] pose=[-0.0406, -0.1187, 4.5] prim=None clr=0.4284 occ=102 mem=470 free=0.1764 vis=(False, False, 1249, 10)
+t= 30.30 tk= 325 SEARCH_SPIN     cmd=[0, 0, 234] pose=[-0.0267, -0.1261, 4.7859] prim=None clr=0.4289 occ=93 mem=514 free=0.1805 vis=(False, False, 1249, 10)
+t= 31.42 tk= 337 relay: TURN_BIND,336,RR,452,50
+t= 31.44 tk= 338 TERRAIN_ARM     cmd=[0, 0, 0] pose=[-0.0153, -0.1244, 5.0268] prim=None clr=0.4285 occ=75 mem=513 free=0.1858 vis=(False, False, 1249, 10)
+t= 31.53 tk= 339 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[-0.0142, -0.125, 5.0337] prim=terrain_exit_fwd clr=0.3747 occ=79 mem=525 free=0.1869 vis=(False, False, 1249, 10)
+t= 31.55 tk= 339 relay: TERRAIN_AXIS,339,85,0
+t= 32.56 tk= 350 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.0113, -0.1783, 5.0492] prim=terrain_exit_fwd clr=0.3457 occ=85 mem=588 free=0.1821 vis=(False, False, 1249, 10)
+t= 32.95 tk= 354 relay: TERRAIN_CLEAR,353,92,85
+t= 33.03 tk= 355 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[0.0225, -0.2147, 5.058] prim=terrain_exit_fwd clr=0.3202 occ=84 mem=552 free=0.1786 vis=(False, False, 1105, 10)
+t= 34.44 tk= 370 SEARCH_SPIN     cmd=[0, 0, 71] pose=[0.0268, -0.226, 5.0586] prim=None clr=0.3242 occ=79 mem=308 free=0.1653 vis=(False, False, 1249, 10)
+t= 34.91 tk= 375 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.0319, -0.2269, 5.1185] prim=None clr=0.3235 occ=78 mem=310 free=0.1634 vis=(False, False, 1249, 10)
+t= 35.53 tk= 381 relay: TURN_BIND,381,RL,455,48
+t= 35.53 tk= 382 TERRAIN_ARM     cmd=[0, 0, 0] pose=[0.0405, -0.2303, 5.2572] prim=None clr=0.3048 occ=83 mem=379 free=0.1628 vis=(False, False, 1249, 10)
+t= 35.62 tk= 383 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.041, -0.2303, 5.2658] prim=terrain_exit_fwd clr=0.2436 occ=73 mem=378 free=0.1631 vis=(False, False, 1249, 10)
+t= 35.64 tk= 383 relay: TERRAIN_AXIS,383,85,0
+t= 36.38 tk= 391 TERRAIN_EXIT    cmd=[0, 0, 0] pose=[0.0579, -0.2665, 5.2833] prim=terrain_exit_hold clr=-0.0222 occ=71 mem=281 free=0.1669 vis=(False, False, 1249, 10)
+t= 36.47 tk= 392 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.0613, -0.2731, 5.286] prim=terrain_exit_fwd clr=0.2065 occ=71 mem=285 free=0.1662 vis=(False, False, 1249, 10)
+t= 37.03 tk= 398 TERRAIN_EXIT    cmd=[0, 0, 0] pose=[0.0724, -0.2973, 5.3069] prim=terrain_exit_hold clr=-0.0211 occ=73 mem=289 free=0.1628 vis=(False, False, 1249, 10)
+t= 37.12 tk= 399 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.0758, -0.3026, 5.3055] prim=terrain_exit_fwd clr=0.1885 occ=62 mem=295 free=0.1641 vis=(False, False, 1249, 10)
+t= 37.22 tk= 400 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.0762, -0.3044, 5.3092] prim=terrain_exit_fwd clr=0.187 occ=65 mem=302 free=0.1614 vis=(False, False, 1249, 10)
+t= 37.50 tk= 402 relay: TERRAIN_CLEAR,402,91,50
+t= 37.50 tk= 403 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[0.077, -0.3104, 5.3133] prim=terrain_exit_fwd clr=0.1848 occ=61 mem=301 free=0.1616 vis=(False, False, 1249, 10)
+t= 39.19 tk= 421 SEARCH_SPIN     cmd=[0, 0, 71] pose=[0.085, -0.3235, 5.3476] prim=None clr=0.247 occ=60 mem=218 free=0.1693 vis=(False, False, 1105, 10)
+t= 39.56 tk= 425 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.084, -0.3236, 5.3853] prim=None clr=0.2467 occ=60 mem=203 free=0.172 vis=(False, False, 1105, 10)
+t= 39.98 tk= 429 relay: TURN_BIND,429,RL,454,44
+t= 39.98 tk= 430 TERRAIN_ARM     cmd=[0, 0, 0] pose=[0.092, -0.3227, 5.4668] prim=None clr=0.2388 occ=59 mem=197 free=0.1805 vis=(False, False, 1249, 10)
+t= 40.08 tk= 431 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.0929, -0.3228, 5.473] prim=terrain_exit_fwd clr=0.1652 occ=57 mem=203 free=0.1813 vis=(False, False, 1249, 10)
+t= 40.09 tk= 431 relay: TERRAIN_AXIS,431,85,0
+t= 41.56 tk= 446 relay: TERRAIN_CLEAR,446,94,74
+t= 41.58 tk= 447 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[0.1527, -0.3958, 5.4953] prim=terrain_exit_fwd clr=0.1259 occ=51 mem=180 free=0.1877 vis=(False, False, 1009, 10)
+t= 41.86 tk= 450 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[0.1622, -0.4046, 5.4996] prim=terrain_exit_fwd clr=0.1259 occ=51 mem=180 free=0.1877 vis=(False, False, 1009, 10)
+t= 43.17 tk= 464 SEARCH_SPIN     cmd=[0, 0, 71] pose=[0.1621, -0.4045, 5.4997] prim=None clr=0.1205 occ=55 mem=168 free=0.1851 vis=(False, False, 1249, 10)
+t= 44.20 tk= 475 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.1728, -0.4003, 5.6538] prim=None clr=0.1129 occ=48 mem=168 free=0.2004 vis=(False, False, 1249, 10)
+t= 44.84 tk= 481 explore_phase_change: {"at": 18660.281, "tick": 481, "event": "explore_phase_change", "pose_odom": [0.1793, -0.3911, 5.806], "from": "SEARCH_SPIN", "to": "EXPLORE_ALIGN", "reason": "sweep_done", "cycle": 0, "swept_deg": 320.05, "explore_dist_m": 0.0, "search_elapsed_s": 26.061, "paused_total_s": 17.533, "best_corridor_yaw_rad": 0.9005, "best_corridor_score": 0.8819}
+t= 44.86 tk= 482 EXPLORE_ALIGN   cmd=[0, 0, 300] pose=[0.1793, -0.3911, 5.806] prim=None clr=0.1056 occ=60 mem=196 free=0.2148 vis=(False, False, 1249, 10)
+t= 46.55 tk= 500 EXPLORE_ALIGN   cmd=[0, 0, 300] pose=[0.1925, -0.3786, 6.2249] prim=None clr=0.1268 occ=59 mem=295 free=0.2334 vis=(False, False, 1009, 10)
+t= 48.66 tk= 522 relay: TURN_BIND,522,RR,461,34
+t= 48.67 tk= 523 TERRAIN_ARM     cmd=[0, 0, 0] pose=[0.1817, -0.3587, 6.7437] prim=None clr=0.1526 occ=77 mem=124 free=0.2553 vis=(False, False, 1059, 10)
+t= 48.77 tk= 524 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.1819, -0.3577, 6.7502] prim=terrain_exit_fwd clr=0.1522 occ=66 mem=109 free=0.2638 vis=(False, False, 1059, 10)
+t= 48.78 tk= 524 relay: TERRAIN_AXIS,524,85,0
+t= 48.86 tk= 525 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[0.182, -0.3575, 6.7509] prim=terrain_exit_fwd clr=0.1525 occ=66 mem=86 free=0.2638 vis=(False, False, 1009, 10)
+t= 50.02 tk= 537 relay: TERRAIN_CLEAR,537,90,86
+t= 50.08 tk= 538 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[0.2658, -0.3127, 6.7698] prim=terrain_exit_fwd clr=0.1526 occ=78 mem=31 free=0.2528 vis=(False, False, 1249, 10)
+t= 51.20 tk= 550 EXPLORE_ALIGN   cmd=[0, 0, 71] pose=[0.2762, -0.307, 6.7749] prim=None clr=0.1296 occ=89 mem=14 free=0.2411 vis=(False, False, 1249, 10)
+t= 52.41 tk= 562 explore_phase_change: {"at": 18667.843, "tick": 562, "event": "explore_phase_change", "pose_odom": [0.2764, -0.2966, 6.9738], "from": "EXPLORE_ALIGN", "to": "EXPLORE_MOVE", "reason": "aligned_open_corridor", "cycle": 0, "swept_deg": 320.05, "explore_dist_m": 0.0, "search_elapsed_s": 31.092, "paused_total_s": 20.064, "best_corridor_yaw_rad": 0.9005, "best_corridor_score": 0.8819}
+t= 52.42 tk= 563 EXPLORE_MOVE    cmd=[23, 0, 350] pose=[0.2764, -0.2966, 6.9738] prim=None clr=0.4755 occ=79 mem=39 free=0.2416 vis=(False, False, 1249, 10)
+t= 53.55 tk= 575 EXPLORE_MOVE    cmd=[75, 6, 54] pose=[0.3136, -0.2413, 7.1789] prim=None clr=0.5039 occ=69 mem=69 free=0.2377 vis=(False, False, 1249, 10)
+t= 55.89 tk= 600 EXPLORE_MOVE    cmd=[104, 20, 101] pose=[0.422, -0.0403, 7.5705] prim=None clr=0.3358 occ=77 mem=212 free=0.2214 vis=(False, False, 1249, 10)
+t= 58.23 tk= 625 EXPLORE_MOVE    cmd=[115, 35, 108] pose=[0.4221, 0.2098, 8.0093] prim=None clr=0.1071 occ=82 mem=322 free=0.194 vis=(False, False, 1249, 10)
+t= 60.02 tk= 644 EXPLORE_MOVE    cmd=[99, 17, 28] pose=[0.3553, 0.3748, 8.3011] prim=diag_060_r030 clr=-0.0591 occ=85 mem=306 free=0.1807 vis=(False, False, 1009, 10)
+t= 60.30 tk= 647 EXPLORE_MOVE    cmd=[60, 0, 0] pose=[0.3426, 0.3954, 8.3222] prim=straight_060 clr=0.106 occ=84 mem=300 free=0.1857 vis=(False, False, 1249, 10)
+t= 60.58 tk= 650 EXPLORE_MOVE    cmd=[83, 0, 71] pose=[0.3356, 0.4094, 8.3175] prim=None clr=0.1084 occ=80 mem=288 free=0.1843 vis=(False, False, 1249, 10)
+t= 62.92 tk= 675 EXPLORE_MOVE    cmd=[-20, 0, 277] pose=[0.2169, 0.551, 8.6655] prim=None clr=0.0719 occ=82 mem=410 free=0.1583 vis=(False, False, 1297, 10)
+t= 63.39 tk= 680 EXPLORE_MOVE    cmd=[-14, 2, 253] pose=[0.2254, 0.5399, 8.7748] prim=arc_050_l320 clr=-0.153 occ=95 mem=473 free=0.1553 vis=(False, False, 1249, 10)
+t= 63.48 tk= 681 EXPLORE_MOVE    cmd=[8, 2, 324] pose=[0.2287, 0.5366, 8.7966] prim=arc_080_l350 clr=0.1036 occ=95 mem=494 free=0.1524 vis=(False, False, 1249, 10)
+t= 63.77 tk= 684 EXPLORE_MOVE    cmd=[75, 6, 279] pose=[0.2313, 0.5331, 8.8353] prim=None clr=0.1393 occ=86 mem=514 free=0.157 vis=(False, False, 1249, 10)
+t= 65.28 tk= 700 EXPLORE_MOVE    cmd=[85, 0, 208] pose=[0.0925, 0.5815, 9.098] prim=None clr=0.0958 occ=115 mem=514 free=0.1349 vis=(False, False, 1249, 10)
+t= 65.84 tk= 706 EXPLORE_MOVE    cmd=[85, 0, 250] pose=[0.0416, 0.5892, 9.209] prim=arc_080_l250 clr=-0.0066 occ=102 mem=493 free=0.1257 vis=(False, False, 1009, 10)
+t= 65.94 tk= 707 EXPLORE_MOVE    cmd=[100, 0, 179] pose=[0.0301, 0.5905, 9.2317] prim=straight_100 clr=-0.0003 occ=103 mem=487 free=0.1205 vis=(False, False, 1009, 10)
+t= 66.41 tk= 712 EXPLORE_MOVE    cmd=[107, 21, 71] pose=[-0.0121, 0.5952, 9.2964] prim=None clr=0.0204 occ=100 mem=488 free=0.106 vis=(False, False, 1009, 10)
+t= 66.50 tk= 713 EXPLORE_MOVE    cmd=[100, 0, 0] pose=[-0.022, 0.5964, 9.2933] prim=straight_100 clr=-0.0719 occ=94 mem=483 free=0.1051 vis=(False, False, 1249, 10)
+t= 67.25 tk= 721 EXPLORE_MOVE    cmd=[80, -11, 0] pose=[-0.0967, 0.6032, 9.315] prim=diag_060_r030 clr=-0.0606 occ=88 mem=476 free=0.0801 vis=(False, False, 1249, 10)
+t= 67.34 tk= 722 EXPLORE_MOVE    cmd=[60, 0, 0] pose=[-0.107, 0.6042, 9.3142] prim=straight_060 clr=-0.1504 occ=88 mem=467 free=0.0801 vis=(False, False, 1009, 10)
+t= 67.44 tk= 723 EXPLORE_MOVE    cmd=[80, 0, -71] pose=[-0.1158, 0.6057, 9.3175] prim=arc_080_r150 clr=-0.1566 occ=93 mem=477 free=0.0787 vis=(False, False, 1009, 10)
+t= 67.53 tk= 724 EXPLORE_MOVE    cmd=[58, 0, -142] pose=[-0.1222, 0.606, 9.3127] prim=arc_050_r320 clr=-0.1531 occ=95 mem=480 free=0.0756 vis=(False, False, 1009, 10)
+t= 67.62 tk= 725 EXPLORE_MOVE    cmd=[50, 0, -214] pose=[-0.1251, 0.6061, 9.3097] prim=arc_050_r320 clr=-0.1579 occ=83 mem=481 free=0.0708 vis=(False, False, 1009, 10)
+t= 68.19 tk= 731 EXPLORE_MOVE    cmd=[73, 0, -250] pose=[-0.1574, 0.6136, 9.1795] prim=arc_080_r250 clr=-0.1629 occ=80 mem=496 free=0.0706 vis=(False, False, 1249, 10)
+t= 68.28 tk= 732 EXPLORE_MOVE    cmd=[80, 0, -179] pose=[-0.1631, 0.6148, 9.1481] prim=arc_080_r150 clr=-0.1626 occ=80 mem=485 free=0.0706 vis=(False, False, 1249, 10)
+t= 68.44 tk= 733 explore_phase_change: {"at": 18683.875, "tick": 733, "event": "explore_phase_change", "pose_odom": [-0.1722, 0.6184, 9.1057], "from": "EXPLORE_MOVE", "to": "SEARCH_SPIN", "reason": "explore_duration", "cycle": 1, "swept_deg": 0.0, "explore_dist_m": 1.405, "search_elapsed_s": 47.124, "paused_total_s": 20.064}
+t= 68.47 tk= 734 SEARCH_SPIN     cmd=[57, 0, -79] pose=[-0.1722, 0.6184, 9.1057] prim=None clr=0.056 occ=84 mem=499 free=0.0766 vis=(False, False, 1249, 10)
+t= 69.97 tk= 750 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.1993, 0.614, 9.3087] prim=None clr=0.0321 occ=89 mem=435 free=0.0724 vis=(False, False, 1249, 10)
+t= 70.42 tk= 754 relay: TURN_BIND,754,RR,461,50
+t= 70.42 tk= 755 TERRAIN_ARM     cmd=[0, 0, 0] pose=[-0.1965, 0.607, 9.3836] prim=None clr=0.03 occ=94 mem=408 free=0.0812 vis=(False, False, 1249, 10)
+t= 70.52 tk= 756 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[-0.1969, 0.6066, 9.3857] prim=terrain_exit_fwd clr=0.0002 occ=97 mem=409 free=0.0746 vis=(False, False, 1249, 10)
+t= 70.53 tk= 756 relay: TERRAIN_AXIS,756,85,0
+t= 71.84 tk= 770 relay: TERRAIN_CLEAR,769,90,84
+t= 71.92 tk= 771 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[-0.2919, 0.605, 9.4044] prim=terrain_exit_fwd clr=0.0345 occ=90 mem=422 free=0.0857 vis=(False, False, 1249, 10)
+t= 72.30 tk= 775 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[-0.3049, 0.6051, 9.4064] prim=terrain_exit_fwd clr=0.0345 occ=90 mem=422 free=0.0857 vis=(False, False, 1249, 10)
+t= 72.95 tk= 782 SEARCH_SPIN     cmd=[0, 0, 71] pose=[-0.3049, 0.6051, 9.4064] prim=None clr=0.0101 occ=76 mem=278 free=0.1336 vis=(False, False, 1273, 10)
+t= 74.64 tk= 800 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.3061, 0.5841, 9.7497] prim=None clr=0.1387 occ=94 mem=430 free=0.1081 vis=(False, False, 1249, 10)
+t= 76.98 tk= 825 SEARCH_SPIN     cmd=[0, 0, 235] pose=[-0.2931, 0.5527, 10.3263] prim=None clr=0.1565 occ=85 mem=413 free=0.1738 vis=(False, False, 1009, 10)
+t= 79.33 tk= 850 SEARCH_SPIN     cmd=[0, 0, 258] pose=[-0.2729, 0.5408, 10.9356] prim=None clr=0.1736 occ=64 mem=249 free=0.2409 vis=(False, False, 913, 10)
+t= 81.67 tk= 875 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.246, 0.5399, 11.5234] prim=None clr=0.0081 occ=36 mem=111 free=0.2671 vis=(False, False, 817, 10)
+t= 82.98 tk= 889 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[-0.2344, 0.5405, 11.8619] prim=standstill clr=-0.0008 occ=39 mem=34 free=0.2741 vis=(False, False, 724, 10)
+t= 83.17 tk= 891 SEARCH_SPIN     cmd=[0, 0, 71] pose=[-0.2337, 0.5428, 11.8916] prim=None clr=0.0005 occ=29 mem=31 free=0.2757 vis=(False, False, 724, 10)
+t= 83.55 tk= 895 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[-0.232, 0.5391, 11.9269] prim=standstill clr=-0.0038 occ=29 mem=12 free=0.2751 vis=(False, False, 817, 10)
+t= 84.02 tk= 900 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[-0.2304, 0.5364, 11.9498] prim=standstill clr=-0.0066 occ=39 mem=5 free=0.2724 vis=(False, False, 817, 10)
+t= 86.27 tk= 924 SEARCH_SPIN     cmd=[23, 0, 71] pose=[-0.2304, 0.5364, 11.9498] prim=rolling_turn clr=0.5489 occ=37 mem=6 free=0.2724 vis=(False, False, 1249, 10)
+t= 86.36 tk= 925 SEARCH_SPIN     cmd=[45, 0, 142] pose=[-0.2304, 0.5364, 11.9498] prim=rolling_turn clr=0.5489 occ=29 mem=6 free=0.2736 vis=(False, False, 1249, 10)
+t= 86.83 tk= 930 SEARCH_SPIN     cmd=[22, 0, 300] pose=[-0.217, 0.529, 12.0324] prim=None clr=0.6487 occ=45 mem=8 free=0.27 vis=(False, False, 1249, 10)
+t= 88.70 tk= 950 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.1976, 0.5433, 12.4032] prim=None clr=0.55 occ=25 mem=52 free=0.2458 vis=(False, False, 1249, 10)
+t= 91.05 tk= 975 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.197, 0.564, 13.0523] prim=None clr=0.4641 occ=88 mem=261 free=0.1806 vis=(False, False, 1009, 10)
+t= 93.39 tk=1000 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.2055, 0.5798, 13.6418] prim=None clr=0.4495 occ=99 mem=305 free=0.1284 vis=(False, False, 1249, 10)
+t= 95.73 tk=1025 SEARCH_SPIN     cmd=[0, 0, 300] pose=[-0.2239, 0.586, 14.2358] prim=None clr=0.4148 occ=100 mem=485 free=0.1475 vis=(False, False, 1249, 10)
+t= 97.50 tk=1043 explore_phase_change: {"at": 18712.937, "tick": 1043, "event": "explore_phase_change", "pose_odom": [-0.2459, 0.5816, 14.7008], "from": "SEARCH_SPIN", "to": "EXPLORE_ALIGN", "reason": "sweep_done", "cycle": 1, "swept_deg": 320.2, "explore_dist_m": 1.405, "search_elapsed_s": 73.655, "paused_total_s": 22.595, "best_corridor_yaw_rad": -0.5217, "best_corridor_score": 1.3197}
+t= 97.52 tk=1044 EXPLORE_ALIGN   cmd=[0, 0, 229] pose=[-0.2459, 0.5816, 14.7008] prim=None clr=0.2198 occ=77 mem=474 free=0.1161 vis=(False, False, 1249, 10)
+t= 98.08 tk=1050 EXPLORE_ALIGN   cmd=[0, 0, -199] pose=[-0.249, 0.5804, 14.7494] prim=None clr=0.2156 occ=75 mem=407 free=0.115 vis=(False, False, 1249, 10)
+t=100.42 tk=1075 EXPLORE_ALIGN   cmd=[0, 0, -300] pose=[-0.2175, 0.5796, 14.287] prim=None clr=0.2479 occ=86 mem=369 free=0.1453 vis=(False, False, 1296, 10)
+t=102.77 tk=1100 EXPLORE_ALIGN   cmd=[0, 0, -300] pose=[-0.1874, 0.5629, 13.7208] prim=None clr=0.2956 occ=98 mem=404 free=0.1285 vis=(False, False, 1296, 10)
+t=103.70 tk=1110 relay: TURN_BIND,1109,RL,464,50
+t=103.72 tk=1111 TERRAIN_ARM     cmd=[0, 0, 0] pose=[-0.18, 0.5525, 13.4975] prim=None clr=0.3145 occ=94 mem=405 free=0.1304 vis=(False, False, 1249, 10)
+t=103.81 tk=1112 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[-0.1794, 0.5515, 13.4899] prim=terrain_exit_fwd clr=0.4018 occ=94 mem=396 free=0.1304 vis=(False, False, 1249, 10)
+t=103.83 tk=1112 relay: TERRAIN_AXIS,1112,85,0
+t=105.03 tk=1125 TERRAIN_EXIT    cmd=[85, 0, 0] pose=[-0.1295, 0.6114, 13.5169] prim=terrain_exit_fwd clr=0.3495 occ=94 mem=349 free=0.1189 vis=(False, False, 1296, 10)
+t=105.12 tk=1126 relay: TERRAIN_CLEAR,1125,90,75
+t=105.22 tk=1127 WAIT_NEW_VIEW   cmd=[0, 0, 0] pose=[-0.12, 0.6246, 13.5192] prim=terrain_exit_fwd clr=0.3198 occ=95 mem=354 free=0.1082 vis=(False, False, 1249, 10)
+t=106.72 tk=1143 EXPLORE_ALIGN   cmd=[0, 0, -71] pose=[-0.1111, 0.6371, 13.5214] prim=None clr=0.3504 occ=91 mem=301 free=0.0944 vis=(False, False, 1296, 10)
+t=107.38 tk=1150 EXPLORE_ALIGN   cmd=[0, 0, -300] pose=[-0.1085, 0.6325, 13.4284] prim=None clr=0.3508 occ=88 mem=333 free=0.1019 vis=(False, False, 1296, 10)
+t=109.72 tk=1175 EXPLORE_ALIGN   cmd=[0, 0, -300] pose=[-0.0926, 0.6077, 12.8436] prim=None clr=0.3284 occ=94 mem=313 free=0.1518 vis=(False, False, 1296, 10)
+t=111.91 tk=1198 explore_phase_change: {"at": 18727.343, "tick": 1198, "event": "explore_phase_change", "pose_odom": [-0.0904, 0.5843, 12.2528], "from": "EXPLORE_ALIGN", "to": "EXPLORE_MOVE", "reason": "aligned_open_corridor", "cycle": 1, "swept_deg": 320.2, "explore_dist_m": 0.0, "search_elapsed_s": 85.061, "paused_total_s": 25.595, "best_corridor_yaw_rad": -0.5217, "best_corridor_score": 1.3197}
+t=111.97 tk=1199 EXPLORE_MOVE    cmd=[23, 0, -229] pose=[-0.091, 0.5839, 12.2391] prim=None clr=0.1562 occ=58 mem=218 free=0.2216 vis=(False, False, 1296, 10)
+t=112.06 tk=1200 EXPLORE_MOVE    cmd=[45, 2, -157] pose=[-0.0922, 0.5822, 12.2238] prim=None clr=0.1562 occ=59 mem=219 free=0.2248 vis=(False, False, 1296, 10)
+t=114.41 tk=1225 EXPLORE_MOVE    cmd=[111, -22, -159] pose=[0.0872, 0.4688, 11.9457] prim=None clr=0.3006 occ=51 mem=83 free=0.264 vis=(False, False, 1296, 10)
+t=114.59 tk=1227 EXPLORE_MOVE    cmd=[100, -20, -60] pose=[0.1043, 0.4528, 11.9107] prim=diag_060_l030 clr=-0.1322 occ=63 mem=76 free=0.2632 vis=(False, False, 1296, 10)
+t=114.69 tk=1228 EXPLORE_MOVE    cmd=[97, 0, 0] pose=[0.1107, 0.4451, 11.899] prim=straight_100 clr=0.311 occ=54 mem=72 free=0.265 vis=(False, False, 1296, 10)
+t=114.78 tk=1229 EXPLORE_MOVE    cmd=[80, 14, 0] pose=[0.1182, 0.4383, 11.889] prim=diag_060_l030 clr=0.067 occ=52 mem=66 free=0.2652 vis=(False, False, 1249, 10)
+t=114.97 tk=1231 EXPLORE_MOVE    cmd=[44, 15, 71] pose=[0.1298, 0.4305, 11.8926] prim=None clr=0.0577 occ=51 mem=58 free=0.2644 vis=(False, False, 1249, 10)
+t=116.75 tk=1250 EXPLORE_MOVE    cmd=[114, 0, 184] pose=[0.2283, 0.3785, 12.1593] prim=None clr=0.1453 occ=56 mem=23 free=0.2456 vis=(False, False, 1249, 10)
+t=119.09 tk=1275 EXPLORE_MOVE    cmd=[103, 0, 191] pose=[0.4568, 0.3363, 12.5663] prim=None clr=0.2838 occ=84 mem=333 free=0.1988 vis=(False, False, 1249, 10)
+t=121.44 tk=1300 EXPLORE_MOVE    cmd=[111, 0, 220] pose=[0.691, 0.408, 12.9812] prim=None clr=0.0729 occ=92 mem=484 free=0.1019 vis=(False, False, 1249, 10)
+t=122.09 tk=1307 EXPLORE_MOVE    cmd=[82, 6, 153] pose=[0.7503, 0.4418, 13.1001] prim=arc_080_l350 clr=-0.0578 occ=110 mem=568 free=0.0608 vis=(False, False, 1249, 10)
+t=123.50 tk=1322 EXPLORE_MOVE    cmd=[57, 0, 287] pose=[0.8295, 0.5136, 13.5659] prim=arc_050_l320 clr=-0.0782 occ=100 mem=646 free=0.0565 vis=(False, False, 1249, 10)
+t=123.78 tk=1325 EXPLORE_MOVE    cmd=[50, 0, 320] pose=[0.8369, 0.5263, 13.6451] prim=arc_050_l320 clr=-0.1515 occ=82 mem=616 free=0.0576 vis=(False, False, 1296, 10)
+t=124.53 tk=1333 EXPLORE_MOVE    cmd=[57, 21, 249] pose=[0.851, 0.5622, 13.8542] prim=diag_060_l030 clr=-0.1623 occ=87 mem=489 free=0.0611 vis=(False, False, 1273, 10)
+t=125.38 tk=1342 EXPLORE_MOVE    cmd=[53, 9, -71] pose=[0.8539, 0.5945, 13.9387] prim=arc_050_r320 clr=-0.1594 occ=84 mem=420 free=0.0824 vis=(False, False, 1298, 10)
+t=126.12 tk=1350 EXPLORE_MOVE    cmd=[50, 0, -320] pose=[0.8647, 0.6209, 13.8406] prim=arc_050_r320 clr=-0.1266 occ=73 mem=317 free=0.0807 vis=(False, False, 1298, 10)
+t=126.22 tk=1351 EXPLORE_MOVE    cmd=[60, 0, -249] pose=[0.8659, 0.6254, 13.8155] prim=straight_060 clr=-0.1351 occ=73 mem=312 free=0.0807 vis=(False, False, 1298, 10)
+t=126.31 tk=1352 EXPLORE_MOVE    cmd=[60, -23, -177] pose=[0.8679, 0.6288, 13.7945] prim=diag_060_r030 clr=-0.1488 occ=66 mem=320 free=0.082 vis=(False, False, 1298, 10)
+t=126.41 tk=1353 EXPLORE_MOVE    cmd=[75, -6, -248] pose=[0.8694, 0.6328, 13.7714] prim=arc_080_r250 clr=-0.1481 occ=82 mem=317 free=0.0879 vis=(False, False, 1298, 10)
+t=126.50 tk=1354 EXPLORE_MOVE    cmd=[80, 0, -319] pose=[0.8727, 0.6367, 13.7555] prim=arc_080_r350 clr=-0.1527 occ=82 mem=307 free=0.0879 vis=(False, False, 1298, 10)
+t=126.59 tk=1355 EXPLORE_MOVE    cmd=[57, 0, -320] pose=[0.8765, 0.6407, 13.7393] prim=arc_050_r320 clr=-0.1297 occ=72 mem=303 free=0.0935 vis=(False, False, 1298, 10)
+t=126.88 tk=1358 EXPLORE_MOVE    cmd=[26, 0, -242] pose=[0.8808, 0.6565, 13.6754] prim=turn_r280 clr=-0.1268 occ=83 mem=287 free=0.0976 vis=(False, False, 1298, 10)
+t=127.44 tk=1364 EXPLORE_MOVE    cmd=[23, 0, -209] pose=[0.8863, 0.6655, 13.5879] prim=straight_060 clr=-0.1613 occ=53 mem=245 free=0.1416 vis=(False, False, 1298, 10)
+t=127.72 tk=1367 EXPLORE_MOVE    cmd=[31, 0, -138] pose=[0.8906, 0.6643, 13.5381] prim=arc_050_r320 clr=-0.1606 occ=36 mem=221 free=0.1699 vis=(False, False, 1298, 10)
+t=127.91 tk=1369 explore_phase_change: {"at": 18743.343, "tick": 1369, "event": "explore_phase_change", "pose_odom": [0.8945, 0.6672, 13.5227], "from": "EXPLORE_MOVE", "to": "SEARCH_SPIN", "reason": "explore_duration", "cycle": 2, "swept_deg": 0.0, "explore_dist_m": 1.2275, "search_elapsed_s": 101.061, "paused_total_s": 25.595}
+t=127.91 tk=1369 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[0.8945, 0.6672, 13.5227] prim=standstill clr=-0.0165 occ=36 mem=213 free=0.1674 vis=(False, False, 1298, 10)
+t=128.47 tk=1375 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[0.8983, 0.6706, 13.4977] prim=standstill clr=-0.0218 occ=44 mem=197 free=0.1676 vis=(False, False, 1298, 10)
+t=130.16 tk=1393 SEARCH_SPIN     cmd=[0, 0, -71] pose=[0.8983, 0.6706, 13.4977] prim=None clr=0.0028 occ=45 mem=135 free=0.1669 vis=(False, False, 1297, 10)
+t=130.81 tk=1400 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[0.9027, 0.668, 13.4139] prim=standstill clr=-0.0002 occ=43 mem=79 free=0.1598 vis=(False, False, 1297, 10)
+t=131.19 tk=1404 SEARCH_SPIN     cmd=[0, 0, 71] pose=[0.9048, 0.6697, 13.401] prim=None clr=0.0028 occ=46 mem=87 free=0.1762 vis=(False, False, 1297, 10)
+t=131.28 tk=1405 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[0.9048, 0.6697, 13.401] prim=standstill clr=-0.0001 occ=44 mem=87 free=0.1722 vis=(False, False, 1297, 10)
+t=131.47 tk=1407 SEARCH_SPIN     cmd=[0, 0, 71] pose=[0.9048, 0.6697, 13.401] prim=None clr=0.0028 occ=46 mem=87 free=0.1665 vis=(False, False, 1297, 10)
+t=131.66 tk=1409 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[0.9048, 0.6697, 13.4012] prim=standstill clr=-0.0001 occ=49 mem=88 free=0.1693 vis=(False, False, 1297, 10)
+t=132.03 tk=1413 SEARCH_SPIN     cmd=[0, 0, 71] pose=[0.9054, 0.6699, 13.4083] prim=None clr=0.0004 occ=46 mem=88 free=0.1753 vis=(False, False, 1297, 10)
+t=132.12 tk=1414 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[0.9054, 0.6699, 13.4083] prim=standstill clr=-0.0006 occ=44 mem=90 free=0.1745 vis=(False, False, 1297, 10)
+t=132.22 tk=1415 SEARCH_SPIN     cmd=[0, 0, 71] pose=[0.9054, 0.6699, 13.4083] prim=None clr=0.0004 occ=44 mem=92 free=0.1753 vis=(False, False, 1297, 10)
+t=132.41 tk=1417 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[0.9054, 0.6699, 13.4083] prim=standstill clr=-0.0006 occ=43 mem=91 free=0.1758 vis=(False, False, 1297, 10)
+t=132.69 tk=1420 SEARCH_SPIN     cmd=[0, 0, 71] pose=[0.9061, 0.6698, 13.4113] prim=None clr=0.0001 occ=54 mem=92 free=0.1664 vis=(False, False, 1297, 10)
+t=132.78 tk=1421 LOCAL_BLOCKED   cmd=[0, 0, 0] pose=[0.9061, 0.6698, 13.4113] prim=standstill clr=-0.0009 occ=43 mem=89 free=0.174 vis=(False, False, 1297, 10)
+t=132.97 tk=1423 SEARCH_SPIN     cmd=[0, 0, -71] pose=[0.9061, 0.6698, 13.4113] prim=None clr=0.0028 occ=47 mem=90 free=0.1726 vis=(False, False, 1297, 10)
+t=133.16 tk=1425 SEARCH_SPIN     cmd=[0, 0, -214] pose=[0.906, 0.6698, 13.411] prim=None clr=0.0005 occ=49 mem=92 free=0.1663 vis=(False, False, 1297, 10)
+t=135.50 tk=1450 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.8965, 0.6701, 13.5752] prim=None clr=0.0027 occ=49 mem=107 free=0.1641 vis=(False, False, 1297, 10)
+t=137.84 tk=1475 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.8728, 0.6761, 14.1969] prim=None clr=0.0133 occ=18 mem=117 free=0.2443 vis=(False, False, 1249, 10)
+t=140.19 tk=1500 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.8427, 0.6727, 14.7902] prim=None clr=0.0023 occ=57 mem=343 free=0.1545 vis=(False, False, 1249, 10)
+t=142.53 tk=1525 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.8252, 0.6535, 15.3804] prim=None clr=0.0093 occ=21 mem=256 free=0.2477 vis=(False, False, 1249, 10)
+t=144.88 tk=1550 SEARCH_SPIN     cmd=[0, 0, 300] pose=[0.8234, 0.6292, 16.0225] prim=None clr=0.0633 occ=4 mem=84 free=0.2726 vis=(False, False, 1249, 10)
+t=146.86 tk=1571 explore_phase_change: {"at": 18762.296, "tick": 1571, "event": "explore_phase_change", "pose_odom": [0.8359, 0.6159, 16.5242], "from": "SEARCH_SPIN", "to": "SEARCH_TIMEOUT", "reason": "total_timeout", "cycle": 2, "swept_deg": 199.98, "explore_dist_m": 1.2275, "search_elapsed_s": 120.014, "paused_total_s": 25.595}
+t=146.94 tk=1572 SEARCH_TIMEOUT  cmd=[0, 0, 0] pose=[0.8367, 0.6151, 16.5366] prim=None clr=0.512 occ=25 mem=26 free=0.2741 vis=(False, False, 1249, 10)
+t=146.95 tk=1572 relay: STOPPED,COMMAND
+t=146.95 tk=1572 relay: STOPPED,QUIT
+t=147.02 tk=1572 relay: BRIDGE_EOF
+t=147.02 tk=1572 session_end: {"at": 18762.453, "tick": 1572, "event": "session_end", "reason": "SEARCH_TIMEOUT", "stop_confirmed": true, "duration_s": 147.657, "nonzero_cmds_after_stop": 0, "rollout_ratio": 0.0848}
